@@ -1,0 +1,347 @@
+{
+ "items": [
+  {
+   "key": "5f669a4fa47fd088",
+   "title": "Mass Data Run for SAP Sales & Service Cloud V2 — Built the Clean Core Way",
+   "link": "https://community.sap.com/t5/crm-and-cx-blog-posts-by-sap/mass-data-run-for-sap-sales-amp-service-cloud-v2-built-the-clean-core-way/ba-p/14531174",
+   "published": "2026-11-28T15:26:53+00:00",
+   "author": "elam_bharathy_kuppusamy",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Mass Data Run Out was one of the most-used admin features in SAP Cloud for Customer — and is not part of SSC V2's core — by design. This post documents a BTP extension that brings it back: configurable business objects, customer-specific action APIs, scheduled batch execution, and record-level failure logging. Built clean core."
+  },
+  {
+   "key": "d4bae7483384bcd5",
+   "title": "SAP CDP and Maxxing: Integrating Loyalty and Customer Data on SAP BTP",
+   "link": "https://community.sap.com/t5/crm-and-cx-blog-posts-by-sap/sap-cdp-and-maxxing-integrating-loyalty-and-customer-data-on-sap-btp/ba-p/14531170",
+   "published": "2026-11-28T14:03:37+00:00",
+   "author": "elam_bharathy_kuppusamy",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Loyalty platforms know what customers buy. Customer data platforms know who they are. This post documents a real-world bidirectional integration between Maxxing and SAP Customer Data Platform, built on SAP BTP Cloud Integration — covering what flows, how the middleware was designed, and what to watch out for if you face the same requirement."
+  },
+  {
+   "key": "224e9232b9fd37f7",
+   "title": "it's a first (for me)",
+   "link": "https://community.sap.com/t5/coffee-corner-discussions/it-s-a-first-for-me/m-p/14531157#M3475",
+   "published": "2026-11-28T13:28:37+00:00",
+   "author": "greg_not_so",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "Oh (it will be back but...): \n Sign In \n SAP BTP Trial (Our trial environment is temporarily offline)"
+  },
+  {
+   "key": "0bcbf446fcba6ef2",
+   "title": "SAP Inside Track Paraguay – Asunción 2026 | La nueva amenaza cuántica",
+   "link": "https://community.sap.com/t5/asunci%C3%B3n-blog-posts/sap-inside-track-paraguay-asunci%C3%B3n-2026-la-nueva-amenaza-cu%C3%A1ntica/ba-p/14531260",
+   "published": "2026-11-28T20:45:24+00:00",
+   "author": "Zamichiei",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Carlos Benítez, CTO de Platinum Ciberseguridad, cerró el SAP Inside Track Paraguay – Asunción 2026 con \"La nueva amenaza cuántica\". \"Last but not least\", arrancó. La charla es una evolución de la que dio el año pasado en el SIT de Ciudad del Este, con un foco nuevo: lo que SAP ya está haciendo y lo que les va a exigir a sus clientes."
+  },
+  {
+   "key": "40f2bba0faea0f2e",
+   "title": "SAP Inside Track Paraguay – Asunción 2026 | SAP en el mundo del Agronegocio: Las Misiones Imposibles",
+   "link": "https://community.sap.com/t5/asunci%C3%B3n-blog-posts/sap-inside-track-paraguay-asunci%C3%B3n-2026-sap-en-el-mundo-del-agronegocio-las/ba-p/14531247",
+   "published": "2026-11-28T20:10:32+00:00",
+   "author": "Zamichiei",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "José Sequeira, arquitecto de soluciones SAP de Brasil, se conectó en forma remota al SAP Inside Track Paraguay – Asunción 2026 para presentar \"SAP en el mundo del Agronegocio: las Misiones Imposibles\". Armó la charla como una película de cuatro misiones, con casos reales que ya funcionan en el campo: problemas de clientes que parecen imposibles y no lo son."
+  },
+  {
+   "key": "8d1ae37e1c14bebf",
+   "title": "Understanding document storage and processing in outbound emails",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/understanding-document-storage-and-processing-in-outbound-emails/ba-p/14530497",
+   "published": "2026-11-28T19:29:23+00:00",
+   "author": "VikasSingh2",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "An outbound email with a PDF uses the document server twice. Once when the email is created and once when it is sent. A slow document server delays the batch jobs and every email in the queue."
+  },
+  {
+   "key": "d6b995f4ae142c75",
+   "title": "SAP Inside Track Paraguay – Asunción 2026 | Gestión del riesgo humano en proyectos SAP",
+   "link": "https://community.sap.com/t5/asunci%C3%B3n-blog-posts/sap-inside-track-paraguay-asunci%C3%B3n-2026-gesti%C3%B3n-del-riesgo-humano-en/ba-p/14531051",
+   "published": "2026-11-28T19:04:57+00:00",
+   "author": "Zamichiei",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Carlos Cantero nos propuso en el SAP Inside Track Paraguay – Asunción 2026 una charla distinta: un taller vivencial de coaching ontológico aplicado a SAP. Carlos es coach, desarrollador ABAP y bombero voluntario, y desde esa mezcla habló de un tema que en los proyectos casi nunca se mide: el riesgo humano. El propósito del taller quedó en una frase: el riesgo emocional también es un riesgo operativo."
+  },
+  {
+   "key": "8c7140bf1cb77299",
+   "title": "Gross Pricing in Procurement – Combining Key User and ABAP Developer Extensibility",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/gross-pricing-in-procurement-combining-key-user-and-abap-developer/ba-p/14531223",
+   "published": "2026-11-28T18:24:09+00:00",
+   "author": "JensK",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Introduction \n One of the recurring questions when implementing SAP Cloud ERP (SAP S/4HANA Cloud Public Edition) is how to address customer-specific business requirements while maintaining a clean core. \n While standard business processes cover a wide range of requirements, local business practices sometimes require additional flexibility. In many cases, these requirements can be addressed by combining standard configuration with the extensibility capabilities available in SAP Cloud ERP. \n In this blog, I would like to share a practical example from a customer engagement in Guatemala, where we addressed a specific procurement pricing requirement using extensibility. \n The requirement was seemingly simple: allow purchasers to enter tax-inclusive prices (gross prices) when creating purchase orders instead of net prices. \n Beyond the actual pricing requirement, this example demonstrates how key user extensibility and ABAP developer extensibility can be combined to exchange information between different Business Add-Ins (BAdIs) using a session buffer. \n Let’s look at the business challenge, the solution, and how it can be implemented. \n 1. The Business Challenge \n In many markets, suppliers communicate prices inclusive of taxes. Purchasing organizations negotiate and agree on these gross prices, and purchasers expect to enter the agreed amount directly when creating a purchase order. \n In the standard procurement pricing process, however, the purchase price typically represents a net price, with applicable taxes calculated separately. \n This creates an additional step for purchasers working with tax-inclusive supplier prices. Before entering a price into the purchase order, they may need to manually calculate the corresponding net amount. \n Consider the following simplified example using an illustrative tax rate of 19%: \n\n Pricing element \n Amount \n\n Agreed supplier price including tax \n 1,190.00 \n\n Applicable tax rate \n 19% \n\n Net purchase price \n 1,000.00 \n\n Tax amount \n 190.00 \n\n Total amount including tax \n 1,190.00 \n While the calculation itself is straightforward, performing it manually across numerous purchase orders and line items introduces unnecessary effort and potential errors, particularly when different quantities and rounding rules are involved. \n The objective was therefore to allow purchasers to work with gross prices while enabling the system to automatically derive the corresponding net condition value. \n An Additional Technical Challenge \n The solution needs to support both gross and net pricing within the same procurement process. Consequently, the alternative condition amount calculation routine needs to know whether the purchaser has entered a gross or a net price. \n To address this requirement, we introduced a custom tax code field at purchase order item level. Entering a tax code in this field indicates that the entered purchase price includes tax and that a gross-to-net calculation is required. \n However, the purpose of this custom field in our implementation is not to dynamically determine the applicable tax rate. Since the customer scenario in Guatemala required only a single tax rate, the rate could be hardcoded directly in the calculation logic. The tax code entered in the custom field serves exclusively as a trigger for the gross-to-net calculation. \n The challenge is that the custom field is not directly available through the interface of the alternative condition amount calculation BAdI. \n This raises an interesting technical question: \n How can we make information available to a BAdI when the required information is not part of its interface? \n This is where the combination of key user extensibility, ABAP developer extensibility, and the use of a session buffer comes into play. \n 2. Solution Overview \n Rather than introducing a separate procurement process or an external application, the requirement can be addressed directly within the existing pricing framework of SAP Cloud ERP. \n The solution combines standard configuration, key user extensibility, and ABAP developer extensibility through the following components: \n A custom field at purchase order item level to capture the tax code for gross pricing. \n A custom ABAP class providing access to the session buffer, released for key user apps. \n A custom BAdI implementation to transfer the tax code into the session buffer. \n A custom purchasing condition type. \n A custom pricing BAdI implementation to retrieve the tax code and perform the gross-to-net calculation. \n An alternative condition amount calculation routine. \n A custom purchasing calculation schema. \n Exchanging Information Between BAdIs Using a Session Buffer \n The key technical element of the solution is the exchange of information between two different extension points: \n\n BAdI \n Purpose \n\n MM_PUR_S4_PO_MODIFY_ITEM \n Reads the tax code from the custom purchase order item field and transfers it into the session buffer. \n\n PRCG_DOC_ITEM_CONDITION_AMOUNT \n Retrieves the tax code from the session buffer and uses its presence to trigger the gross-to-net price calculation. \n A custom ABAP class is created using developer extensibility to provide access to the session buffer. By releasing this class for key user apps, it becomes available to the BAdI implementations created using the Custom Logic app. \n When a purchaser enters a tax code in the custom field, the purchase order item modification BAdI reads the value and transfers it into the session buffer. \n During pricing, the alternative condition amount calculation BAdI retrieves the tax code from the session buffer through the custom ABAP class. \n Since the original customer scenario required only a single applicable tax rate, the rate was hardcoded directly in the pricing BAdI. The tax code retrieved from the session buffer is therefore used exclusively to determine whether the gross-to-net calculation should be performed. \n The calculation logic distinguishes between two scenarios: \n Custom tax code field is empty: No gross-to-net conversion is performed, and the original condition amount is retained. \n Custom tax code field is populated: The gross-to-net calculation is performed using the predefined tax rate. \n This allows both gross and net pricing scenarios to be supported within the same procurement process. \n Gross-to-Net Calculation \n The formula used to determine the net amount is: \n Net amount = Gross amount / (1 + Tax rate) \n For example, assuming a tax rate of 19%: \n 1,190 / 1.19 = 1,000 \n The standard tax calculation subsequently adds 190, resulting in the originally agreed gross amount of 1,190. \n For illustration purposes, this blog uses a tax rate of 19%, rather than the tax rate applicable to the original customer scenario. \n 3. Implementing the Solution \n The following steps describe how to implement the solution. \n All condition types, identifiers, and routine numbers used in this example are illustrative and can be adapted to the customer’s environment. \n Step 1: Create an ABAP Class for Session Buffer Access \n Using ABAP Development Tools (ADT), create a custom ABAP class in the developer extensibility environment of SAP Cloud ERP. \n The purpose of this class is to provide access to the session buffer, allowing information to be exchanged between the purchase order item modification BAdI and the pricing BAdI. \n The class provides the functionality required to: \n Store the tax code in the session buffer. \n Retrieve the tax code from the session buffer during pricing. \n Class example: \n CLASS zcl_sapiens_buffer DEFINITION \n PUBLIC \n FINAL \n CREATE PUBLIC . \n PUBLIC SECTION. \n CLASS-METHODS get_instance \n RETURNING VALUE(ro_instance) TYPE REF TO zcl_sapiens_buffer. \n METHODS: \n set_tax_code IMPORTING iv_value TYPE char2 , \n get_tax_code RETURNING VALUE(rv_value) TYPE char2. \n PROTECTED SECTION. \n PRIVATE SECTION. \n CLASS-DATA mo_instance TYPE REF TO zcl_sapiens_buffer. \n DATA mv_value TYPE char2. \n ENDCLASS. \n CLASS zcl_sapiens_buffer IMPLEMENTATION. \n METHOD get_tax_code. \n rv_value = mv_value. \n ENDMETHOD. \n METHOD get_instance. \n IF mo_instance IS NOT BOUND. \n mo_instance = NEW #( ). \n ENDIF. \n ro_instance = mo_instance. \n ENDMETHOD. \n METHOD set_tax_code. \n mv_value = iv_value. \n ENDMETHOD. \n ENDCLASS. \n Once the class has been implemented and activated, it must be released for use in key user apps . \n This step is essential because both BAdI implementations will be created using key user extensibility in the Custom Logic app and need to access the functionality provided by the custom ABAP class. \n This is a practical example of how developer extensibility can provide reusable technical functionality that can subsequently be consumed by key user extensions. \n Step 2: Create a Custom Tax Code Field \n Open the Custom Fields app and create a custom field in the purchasing document item business context. \n Enable the field for the relevant purchase order application and publish it. \n The purpose of this field is to allow purchasers to indicate that they are working with a tax-inclusive price. \n From a business user perspective, the process is straightforward: \n Net pricing scenario: The custom tax code field remains empty. \n Gross pricing scenario: The purchaser enters the applicable tax code in the custom field. \n In the current implementation, the presence of a tax code in this field serves as the trigger for the gross-to-net calculation. It is not used to determine the tax rate dynamically. \n\n Step 3: Implement the Purchase Order Item Modification BAdI \n Open the Custom Logic app and create an implementation for the following BAdI: \n MM_PUR_S4_PO_MODIFY_ITEM \n When the purchaser enters a value in the custom tax code field, the purchase order item modification BAdI is triggered as part of item processing. \n Within the BAdI implementation, read the tax code from the custom field and use the previously created ABAP class to transfer the value into the session buffer. \n\n The tax code is now available for retrieval by the alternative condition amount calculation BAdI during pricing. \n Particular attention should be paid to scenarios in which a purchaser changes or removes the tax code, as well as purchase orders containing multiple items with a combination of gross and net prices. \n Step 4: Create a Custom Condition Type \n In SAP Central Business Configuration (CBC), navigate to the configuration activity: \n Define Condition Types – Set Pricing Condition Types \n Create a custom condition type by copying an existing standard price condition type, such as PPR0. \n For this example, we use: \n Reference condition type: PPR0 \n Custom condition type: ZPR0 \n The remaining condition type settings can initially be retained from the reference condition type. \n The custom condition type will be used to support gross price entry in the purchasing process. \n\n Step 5: Implement the Custom Pricing Logic \n Open the Custom Logic app in the SAP Fiori launchpad and create a new implementation using the following BAdI: \n Define Alternative Calculation of Condition Amount in Document Item \n Technical name: \n PRCG_DOC_ITEM_CONDITION_AMOUNT \n This extension point allows us to implement an alternative calculation of the condition amount at document item level. \n Create an implementation and assign a custom formula identifier, for example, 990 . \n The identifier is important because it will subsequently be used to connect the BAdI implementation to the pricing routine. \n\n Within the BAdI implementation, use the custom ABAP class to retrieve the tax code previously stored in the session buffer. \n The calculation logic follows these steps: \n Retrieve the tax code from the session buffer. \n Check whether a tax code has been provided. \n If a tax code is available, calculate the net condition amount using the hardcoded tax rate. \n Return the calculated net condition amount to the pricing framework. \n Since the original customer requirement involved only a single applicable tax rate, there was no n"
+  },
+  {
+   "key": "491941abe093c1c3",
+   "title": "Track your Lifeline",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/track-your-lifeline/ba-p/14531272",
+   "published": "2026-11-29T08:21:05+00:00",
+   "author": "Ari",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Dear SAP Business One community Today I want to talk about how you could leverage the inventory movement report functionality within the web client. Let’s look at this video to learn more: \n\n You can find additional information in the SAP Business One Web client user guide and the Learning journey . \n Best wishes, Ari"
+  }
+ ],
+ "triage": {
+  "0": {
+   "i": 0,
+   "category": "BTP & ABAP Cloud",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Documents a BTP extension restoring SAP C4C mass data run for SSC V2, using custom action APIs, scheduled batch jobs and record-level failure logging."
+  },
+  "1": {
+   "i": 1,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Real-world bidirectional integration between Maxxing loyalty and SAP CDP via BTP Cloud Integration, covering flows, middleware design and pitfalls."
+  },
+  "2": {
+   "i": 2,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Personal forum post about a first experience; only mentions the BTP trial environment being temporarily offline."
+  },
+  "3": {
+   "i": 3,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Event recap of a quantum-computing security talk at SAP Inside Track Paraguay 2026; no development content."
+  },
+  "4": {
+   "i": 4,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Event recap of an agribusiness SAP talk at SAP Inside Track Paraguay 2026; no development content."
+  },
+  "5": {
+   "i": 5,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Explains how outbound email documents use the document server during creation and sending, and how slowness delays email batch jobs. Admin-focused, not development."
+  },
+  "6": {
+   "i": 6,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Event recap of a coaching workshop on human risk in SAP projects at SAP Inside Track Paraguay 2026."
+  },
+  "7": {
+   "i": 7,
+   "category": "S/4HANA Development & Extensibility",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Shows combining key-user and ABAP developer extensibility to implement gross pricing in procurement on SAP S/4HANA Cloud Public Edition while keeping a clean core."
+  },
+  "8": {
+   "i": 8,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Short promo about using the inventory movement report in the SAP Business One web client; functional end-user content."
+  }
+ },
+ "deep": {
+  "7": {
+   "summary": "The post describes a Guatemala customer case in SAP S/4HANA Cloud Public Edition where purchasers enter tax-inclusive (gross) prices on purchase orders, and the system derives the net condition value. The author's key point is how to pass information that is missing from a BAdI interface: a custom tax-code field on the PO item is copied into a session buffer by one BAdI and read by the pricing BAdI. The text is cut off before the full calculation logic (the branch for custom versus standard tax codes), so the implementation details end partway through.",
+   "key_points": [
+    "Gross-to-net pricing is handled inside the standard pricing framework, not with a separate procurement process or external app.",
+    "A custom tax-code field at PO item level acts only as a trigger for gross-to-net calculation; the tax rate is hardcoded because the customer needs a single rate.",
+    "The alternative condition amount calculation BAdI cannot see the custom field, so the value is bridged through a session buffer.",
+    "A custom ABAP class (built with developer extensibility) wraps the session buffer and is released for key user apps, so Custom Logic app BAdI implementations can use it.",
+    "The solution needs a custom purchasing condition type, an alternative condition amount calculation routine, and a custom purchasing calculation schema.",
+    "The post is cut off before the full gross/net branch logic is shown, so the code-level detail is incomplete in this excerpt."
+   ],
+   "technical_details": [
+    "BAdI MM_PUR_S4_PO_MODIFY_ITEM: reads the custom PO item tax-code field and writes it to the session buffer.",
+    "BAdI PRCG_DOC_ITEM_CONDITION_AMOUNT: reads the tax code from the session buffer; its presence triggers gross-to-net calculation.",
+    "Custom ABAP class providing session buffer access, created with ABAP developer extensibility and released for key user apps (Custom Logic app).",
+    "Custom purchasing condition type and custom purchasing calculation schema.",
+    "Alternative condition amount calculation routine, with the 19% rate hardcoded in the pricing BAdI (the post uses 19% as an illustrative example).",
+    "Platform: SAP S/4HANA Cloud Public Edition (clean core extensibility model)."
+   ],
+   "why_it_matters": "It shows a practical pattern for the clean core model: when a BAdI interface lacks a needed field, a released session-buffer class can carry context between two extension points without changing standard objects. It also shows how a key user field, a developer-built class and a pricing BAdI combine in Public Edition.",
+   "is_release_or_announcement": false,
+   "developer_problem": "How can information from a custom PO item field be made available to a pricing BAdI whose interface does not include that field?",
+   "teaching_angle": "Good case study for a class on the Public Edition extensibility model: walk through why a session buffer is needed, how the release contract on the ABAP class makes it usable from Custom Logic, and where the BAdI call sequence matters. Have trainees trace the buffer lifecycle and discuss the risk of hardcoded rates versus a tax determination lookup. Note that the excerpt is incomplete, so students should not treat it as full reference code.",
+   "quality": 4
+  },
+  "0": {
+   "summary": "The post is a short abstract announcing a BTP-based extension that restores a Mass Data Run Out-style capability for SAP Sales and Service Cloud V2, which the author says is not part of the core product. It claims configurable business objects, customer-specific action APIs, scheduled batch execution and record-level failure logging. The excerpt gives no architecture, code, objects, APIs or setup steps, so none of the claims can be checked or reused from this text.",
+   "key_points": [
+    "Mass Data Run Out was a frequently used admin feature in SAP Cloud for Customer; the author says it is absent from SSC V2 core by design.",
+    "The extension is built on SAP BTP as a clean core approach.",
+    "Claimed features: configurable business objects, customer-specific action APIs, scheduled batch execution, record-level failure logging.",
+    "No technical detail (objects, APIs, runtime, data model, auth) is given in the excerpt.",
+    "The post is a project description, not a tutorial."
+   ],
+   "technical_details": [
+    "Product: SAP Sales and Service Cloud V2 (SSC V2), compared with SAP Cloud for Customer.",
+    "Platform: SAP BTP (extension pattern, per the post's clean core claim).",
+    "Features named: configurable business objects, customer-specific action APIs, scheduled batch execution, record-level failure logging.",
+    "No ABAP, CDS, RAP, API or annotation details are present in the excerpt."
+   ],
+   "why_it_matters": "Mass-update and data-run tooling is a common gap when moving from C4C to SSC V2, so the topic is relevant to migration and admin teams. But the excerpt is marketing-style and does not show how the solution is built, so its practical value cannot be judged from this text alone.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Useful only as a discussion starter on what admin tools must be rebuilt on BTP when a cloud product drops them. For a training session, pair it with the SSC V2 extensibility docs and ask trainees to design the same features (batch scheduling, per-record error logs) before reading the full post. Do not present the excerpt as a worked example.",
+   "quality": 2
+  },
+  "1": {
+   "summary": "The post promises a real-world bidirectional integration between Maxxing (loyalty platform) and SAP Customer Data Platform, middleware-built on SAP BTP Integration Suite Cloud Integration. The excerpt covers only the intent: loyalty purchase data and customer identity data are to be exchanged. It does not show the data flows, mappings, iFlow design, authentication, or the pitfalls the abstract mentions, so it is a teaser rather than technical content.",
+   "key_points": [
+    "Goal: combine loyalty transaction data (Maxxing) with customer identity and profile data (SAP CDP) in both directions.",
+    "Middleware is SAP BTP Cloud Integration, per the abstract.",
+    "The abstract says the post covers what flows, the middleware design, and pitfalls, but none of these are in the excerpt.",
+    "No API names, message formats, mappings, or security setup are given.",
+    "The content is a project summary; its depth can only be judged from the full post."
+   ],
+   "technical_details": [
+    "Platform: SAP BTP, middleware on Cloud Integration.",
+    "Systems: Maxxing (loyalty) and SAP Customer Data Platform (CDP).",
+    "Direction: bidirectional data exchange (described only in general terms).",
+    "No iFlow, adapter, mapping, or API details appear in the excerpt."
+   ],
+   "why_it_matters": "Loyalty and CDP integration is a real and common requirement, and a documented case on BTP Cloud Integration could help integration developers. The excerpt alone gives little to act on, so its value depends on the full article.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use as a prompt for an integration design exercise: have trainees list the data objects that should flow each way, decide the system of record for each field, and choose between push and pull on Cloud Integration. Read the full post before using it as a reference, since the excerpt contains no implementation detail.",
+   "quality": 2
+  }
+ },
+ "digest": {
+  "headline": "A thin Sunday: one useful Public Edition extensibility pattern (session buffer between BAdIs) and two teaser posts with no technical detail.",
+  "overview": "Only three items were collected. Ref 7 is the one with technical content. It describes gross pricing on purchase orders in S/4HANA Cloud Public Edition. A custom PO item tax-code field is copied into a session buffer in BAdI MM_PUR_S4_PO_MODIFY_ITEM. The pricing BAdI PRCG_DOC_ITEM_CONDITION_AMOUNT then reads it, because that BAdI cannot see the field. The excerpt is cut off before the gross/net branch logic.\n\nRefs 0 and 1 are project abstracts: a Mass Data Run extension for SAP Sales and Service Cloud V2, and a Maxxing to SAP CDP integration on BTP Cloud Integration. Neither gives objects, APIs, code or mappings, so nothing in them can be verified or reused. The only practical takeaway today is the session-buffer pattern in ref 7, and that is only partly shown.",
+  "top_stories": [
+   {
+    "title": "Gross pricing in procurement: bridging two BAdIs with a session buffer",
+    "summary": "For a Guatemala case, purchasers enter tax-inclusive prices on POs and the system derives the net condition value. A custom tax-code field on the PO item is written to a session buffer in MM_PUR_S4_PO_MODIFY_ITEM. PRCG_DOC_ITEM_CONDITION_AMOUNT (alternative condition amount calculation) reads it, and the field's presence triggers gross-to-net calculation. The buffer is wrapped in a custom ABAP class built with developer extensibility and released for key user apps, so Custom Logic BAdI implementations can call it. The solution also needs a custom condition type, an alternative condition amount calculation routine and a custom calculation schema. The tax rate is hardcoded because the customer needs one rate. The excerpt ends before the full branch logic.",
+    "why_it_matters": "It is a concrete clean-core pattern: carry context between extension points through a released class, without modifying standard objects. The hardcoded rate and the buffer lifecycle are the risks to discuss.",
+    "priority": 1,
+    "refs": [
+     7
+    ]
+   },
+   {
+    "title": "Mass Data Run for SAP Sales and Service Cloud V2 on BTP",
+    "summary": "The author says the Mass Data Run Out feature from Cloud for Customer is not in the SSC V2 core. They describe a BTP extension with configurable business objects, customer-specific action APIs, scheduled batch runs and record-level failure logging. The excerpt gives no architecture or code.",
+    "why_it_matters": "It points to a real gap for C4C to SSC V2 migrations, but the claims cannot be checked from this text.",
+    "priority": 3,
+    "refs": [
+     0
+    ]
+   },
+   {
+    "title": "SAP CDP and Maxxing loyalty integration on BTP Cloud Integration",
+    "summary": "The post announces a bidirectional exchange of loyalty purchase data and customer identity data between Maxxing and SAP Customer Data Platform, using Cloud Integration as middleware. The excerpt has no iFlow, mapping, API or security details.",
+    "why_it_matters": "Integration developers may find it useful, but only the full post can show whether it has substance.",
+    "priority": 3,
+    "refs": [
+     1
+    ]
+   }
+  ],
+  "releases": [],
+  "deep_dives": [
+   {
+    "title": "Passing context between BAdIs with a released session-buffer class",
+    "explanation": "The problem in ref 7: the pricing BAdI `PRCG_DOC_ITEM_CONDITION_AMOUNT` does not expose the custom PO item tax-code field, but its result depends on that field. The post's fix is to copy the value into a session buffer earlier in the same processing session. `MM_PUR_S4_PO_MODIFY_ITEM` runs when the PO item is modified and has the field. It writes the value to the buffer. The pricing BAdI then reads the buffer, and a tax code being present triggers the gross-to-net calculation.\n\nThe buffer is a custom ABAP class created with developer extensibility. It is released for key user apps. That release is what lets a Custom Logic app BAdI implementation call the class, because key user code can only use released APIs. The post does not show the class code, so any concrete design (static attributes, key structure, clearing) would be our assumption, not part of the source.\n\nThe surrounding pricing setup is a custom purchasing condition type, an alternative condition amount calculation routine and a custom purchasing calculation schema. The 19% rate is hardcoded as an illustrative example, and the author says the customer needs only one rate. For several rates, a tax determination lookup would be the better design. The excerpt stops before the branch between custom and standard tax codes.\n\nThings to check in your own implementation: the buffer must be filled before pricing reads it, so call order matters. Stale values must not leak between items or documents. The pricing BAdI must behave exactly as standard when the buffer is empty. The post does not cover these points, so verify them yourself.",
+    "key_concepts": [
+     "Session buffer between extension points",
+     "Released ABAP class for key user use (Custom Logic)",
+     "MM_PUR_S4_PO_MODIFY_ITEM",
+     "PRCG_DOC_ITEM_CONDITION_AMOUNT",
+     "Custom condition type and calculation schema",
+     "Hardcoded rate vs tax determination"
+    ],
+    "refs": [
+     7
+    ]
+   }
+  ],
+  "trending_problems": [
+   {
+    "theme": "BAdI interface lacks a field you need",
+    "description": "A custom PO item field is not visible in the pricing BAdI. The workaround is to carry the value in a session buffer from an earlier BAdI.",
+    "teaching_tip": "Ask trainees to list the alternatives (another BAdI, a released API, a different extension point) and explain the lifecycle risks of a shared buffer.",
+    "refs": [
+     7
+    ]
+   }
+  ],
+  "post_drafts": [
+   {
+    "title": "Session buffer between BAdIs",
+    "text": "*BAdI is missing the field you need? One clean-core pattern*\n\nS/4HANA Cloud Public Edition, gross pricing on POs:\n- Custom tax-code field on the PO item\n- BAdI MM_PUR_S4_PO_MODIFY_ITEM writes it to a session buffer\n- BAdI PRCG_DOC_ITEM_CONDITION_AMOUNT reads it and triggers gross-to-net\n- The buffer is a custom ABAP class, *released for key user apps*\n\nCaveat: the rate is hardcoded in the example, and the post is cut off before the full logic.\n\nhttps://community.sap.com/t5/technology-blog-posts-by-sap/gross-pricing-in-procurement-combining-key-user-and-abap-developer/ba-p/14531223"
+   }
+  ],
+  "interview_questions": [
+   {
+    "question": "A pricing BAdI in S/4HANA Cloud Public Edition needs a custom PO item field that is not in its interface. How would you provide it, and what are the risks?",
+    "answer": "Use an earlier extension point that does see the field, here MM_PUR_S4_PO_MODIFY_ITEM, and copy the value into a session buffer. The pricing BAdI PRCG_DOC_ITEM_CONDITION_AMOUNT then reads it. The buffer is a custom ABAP class built with developer extensibility and released for key user apps, so Custom Logic implementations can call it. The risks are call order, because the buffer must be filled before pricing reads it. Stale values across items or documents are another risk. Standard behaviour must also be preserved when the buffer is empty. The source does not show the class code, so these design points are our own reasoning.",
+    "level": "Senior",
+    "refs": [
+     7
+    ]
+   },
+   {
+    "question": "Why must the session-buffer class be released for key user apps in a Public Edition scenario?",
+    "answer": "Key user extensibility, such as the Custom Logic app, can only use released objects. A developer-extensibility class holding the buffer is not usable from Custom Logic unless it carries a release contract. Releasing it exposes a controlled API instead of letting key user code touch internals. This supports the clean core model, because the extension depends on a stable released interface rather than modified standard objects.",
+    "level": "Mid-level",
+    "refs": [
+     7
+    ]
+   },
+   {
+    "question": "The solution hardcodes a 19% tax rate. How would you judge whether that is acceptable, and what would you do for several rates?",
+    "answer": "Hardcoding is defensible only when the customer truly needs a single rate, as in the post. The custom tax code acts only as a trigger, so the rate is not derived from tax determination. If rates can vary by country, date or product, a hardcoded rate becomes a maintenance and audit risk. I would then read the rate from a maintained source, such as tax determination or a configuration table, inside the pricing routine. I would also document the assumption and add tests covering both the custom and standard tax-code branches.",
+    "level": "Architect",
+    "refs": [
+     7
+    ]
+   }
+  ],
+  "class_idea": {
+   "title": "Carrying context between extension points in a clean core landscape",
+   "why_now": "Ref 7 shows a Public Edition pattern: a custom field, a session buffer and a pricing BAdI working together.",
+   "outline": [
+    "Why BAdI interfaces miss fields",
+    "Call order of the two BAdIs in ref 7",
+    "Designing a buffer class: scope, keys, clearing",
+    "Releasing the class for key user apps",
+    "Custom Logic vs developer extensibility",
+    "Hardcoded rate vs tax determination lookup",
+    "Testing the empty-buffer path"
+   ],
+   "exercise": "In ADT, design and sketch a buffer class with set, get and clear methods. Write down which extension points call each one. Then list three failure scenarios (stale value, missing call, multiple items) and how the design handles each.",
+   "refs": [
+    7
+   ]
+  },
+  "whatsapp_highlights": "Gross pricing on POs in S/4HANA Cloud Public Edition: a session buffer passes a custom tax code from MM_PUR_S4_PO_MODIFY_ITEM to PRCG_DOC_ITEM_CONDITION_AMOUNT | Buffer class is released for key user apps | Two other posts (SSC V2 Mass Data Run, CDP–Maxxing) are teasers with no technical detail"
+ }
+}

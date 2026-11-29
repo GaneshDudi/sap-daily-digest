@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-11-29",
+  "label": "Sunday, 29 November 2026",
+  "headline": "A thin Sunday: one useful Public Edition extensibility pattern (session buffer between BAdIs) and two teaser posts with no technical detail.",
+  "items": 9,
+  "deep": 3
+ },
+ {
   "date": "2026-11-28",
   "label": "Saturday, 28 November 2026",
   "headline": "A quiet Saturday: one RAP OData V4 file-download security post stands out, while the rest is integration material and unanswered Q&A.",
