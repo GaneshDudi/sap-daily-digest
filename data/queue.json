@@ -1,1 +1,46 @@
-[]
+[
+ {
+  "key": "1bf48188fe6b3300",
+  "title": "How to Check If SAP Signavio AI Is Switched On for You",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/how-to-check-if-sap-signavio-ai-is-switched-on-for-you/ba-p/14531338",
+  "published": "2026-11-29T17:28:44+00:00",
+  "author": "RodEdang",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Everyone wants to try the AI features in SAP Signavio. Half the time, though, the real question is not \"how do I use it?\" — it is \"is it even turned on for my workspace?\" These are the checks so you know exactly what you can try today, and who to ask if you cannot."
+ },
+ {
+  "key": "87e6fa93bb091f96",
+  "title": "SAP Enterprise Support Value Map for Business Transformation Management: What It Is and How to Acces",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-enterprise-support-value-map-for-business-transformation-management/ba-p/14531306",
+  "published": "2026-11-29T14:05:06+00:00",
+  "author": "RodEdang",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Business transformation rarely stalls for lack of good software. It stalls in the gap between a capable platform and a team still learning how to use it well — the stretch where people reinvent what others have already solved, make decisions without an expert to call, and lose momentum before value appears. SAP Enterprise Support closes that gap with a program many customers already own but have never switched on: the SAP Enterprise Support Value Map for Business Transformation Management. \n A value map is not a product and not a document library. It is a guided enablement experience composed of structured learning, direct access to SAP experts, peer collaboration, quality-check services, and innovation updates organized around a single goal and delivered to you through SAP Enterprise Support in SAP Community. This one is built for business transformation, and it supports the three solutions that carry that work: SAP Signavio, SAP LeanIX, and WalkMe. \n What are SAP Enterprise Support Value Maps? \n\n SAP Enterprise Support Value Maps are an empowerment and support program that is part of SAP Enterprise Support. It is part of our foundational support offering and included with every SAP cloud subscription. SAP Enterprise Support Value Maps give you solution specific expert-led groups that fast-track your success through targeted guidance. In practice, each value map is a curated space that leads you through the knowledge, skills, experts, and services you need to address a business challenge and adopt new technology. \n The program has been around for years, and it has grown with the community it serves. It began as a guided enablement offering delivered through a learning room on SAP Learning Hub, and over time it matured into the broad, multi-topic program it is today, now with a dedicated home in SAP Community. That longevity matters: the value maps are not a new experiment but an established part of SAP Enterprise Support, refined over many releases and expanded to cover a wide range of solution areas. \n What is the Business Transformation Management Value Map? \n The Business Transformation Management value map is the enablement space that helps you lead transformation, manage change, and align decisions with your strategic goals. It brings the learning, guidance, and services for SAP's Business Transformation Management solutions — SAP Signavio , SAP LeanIX , and WalkMe — together in one place, so you can build the skills to run a transformation end to end rather than piece the knowledge together yourself. \n Think of it less as a catalog of documents and more as a set of offerings you can draw on whenever you need them. In line with how SAP describes the program, the value map gives you: \n Structured learning — curated enablement content organized by topic, so you can follow a path rather than hunt for individual pieces. \n Expert guidance — advisory services tailored to your goals, including the option to request a call with a topic expert who points you to the right content and resources. \n Continuous Quality Checks and improvement services — analysis and action plans that help you validate your approach against SAP's recommendations. \n Peer collaboration and knowledge sharing — a place to exchange strategies and real-world experience with SAP experts and industry peers. \n Ongoing innovation — early access to product updates and roadmap details, so you stay current without monitoring many sources. \n Inside the Business Transformation Management value map group, the content is curated by topic and refreshed as SAP's solutions evolve, so the best source of the current, detailed list is always the group itself in SAP Community. At a level that stays stable, the value map brings together enablement for all three Business Transformation Management solutions and helps you: \n Understand and improve your processes with SAP Signavio — learn how to analyze where processes underperform, design better ways of working, and keep them compliant. \n See and plan your application landscape with SAP LeanIX — learn how to map the applications that support your processes and plan the changes a transformation requires. \n Help people adopt the change with WalkMe — learn how to guide users so new and redesigned processes actually take hold. \n Alongside the learning content, the group gives you the expert guidance, Continuous Quality Checks and improvement services, peer collaboration, and innovation updates described above — all focused on business transformation. \n How to access it \n Getting started is straightforward, and it all happens in SAP Community: \n Sign in to SAP Community using your S-user ID or SAP Universal ID. If you do not have an SAP Universal ID yet, visit the SAP Universal ID website, sign up with your company email, and link your existing S-user ID. \n Explore the value map groups on the SAP Enterprise Support Value Maps page, organized by line of business and solution area. \n Select the Business Transformation Management value map and choose \"Join Group\" so you become a member and stay informed. \n Start learning, and reach out when you need to — work through the curated content at your own pace, and request a call with a topic expert when you want guidance on where to go next. \n The starting point is the SAP Enterprise Support Value Maps page in SAP Community. \n Visit us  on SAP Community for more information and to get access. Don’t forget you can “ Request a Call ”  with one of our topic experts to connect you with the right enablement resources, fast."
+ },
+ {
+  "key": "d471ca1fa051c321",
+  "title": "SAP Inside Track Paraguay – Asunción 2026 | Hands On: S/4HANA en tu celular con SAP Build Apps",
+  "link": "https://community.sap.com/t5/asunci%C3%B3n-blog-posts/sap-inside-track-paraguay-asunci%C3%B3n-2026-hands-on-s-4hana-en-tu-celular-con/ba-p/14531309",
+  "published": "2026-11-29T13:04:53+00:00",
+  "author": "Zamichiei",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "En el SAP Inside Track Paraguay – Asunción 2026 no todo fue escuchar charlas. En paralelo, una sala se convirtió en laboratorio: notebooks abiertas, celulares a mano y un desafío concreto. El Hands On \"SAP Build Apps: S/4HANA en tu celular\" propuso tener S/4HANA en el bolsillo sin escribir una línea de ABAP. Y lo cumplió: cada participante se fue con una app propia, funcionando en su teléfono."
+ },
+ {
+  "key": "6a487a8442eb29ee",
+  "title": "CDS view for combined tables VBAK,VBAP,VBEP,LIPS,KNA1,MEAN tables",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/cds-view-for-combined-tables-vbak-vbap-vbep-lips-kna1-mean-tables/qaq-p/14531340",
+  "published": "2026-11-29T17:33:20+00:00",
+  "author": "kirankumardara",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hi Experts, \n We have a requirement to manually extract daily report from fields in combination of tables VBAK,VBAP,VBEP,LIPS,KNA1,MEAN. \n Can you please CDS view to extract this daily report which can avoid manual work."
+ }
+]
