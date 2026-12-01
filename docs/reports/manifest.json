@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-12-01",
+  "label": "Tuesday, 1 December 2026",
+  "headline": "A light day for core ABAP: update-task debugging of a credit BAdI, a stuck DDIC activation after SPAU, and camt.054 mapping are the most useful items.",
+  "items": 107,
+  "deep": 24
+ },
+ {
   "date": "2026-11-30",
   "label": "Monday, 30 November 2026",
   "headline": "A quiet day: mostly community questions, with BAPI_PO_CREATE1 return-table analysis, a custom-logic proposal example for F8947, and Adobe Form debugging as the practical items.",
