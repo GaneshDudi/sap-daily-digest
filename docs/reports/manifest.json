@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-12-03",
+  "label": "Thursday, 3 December 2026",
+  "headline": "Thin day for core ABAP: a performance-analysis series opens, Chrome 158 breaks Screen Personas XSLT, and open questions cover SSAM and AFRU confirmation BAdIs.",
+  "items": 88,
+  "deep": 22
+ },
+ {
   "date": "2026-12-01",
   "label": "Tuesday, 1 December 2026",
   "headline": "A light day for core ABAP: update-task debugging of a credit BAdI, a stuck DDIC activation after SPAU, and camt.054 mapping are the most useful items.",
