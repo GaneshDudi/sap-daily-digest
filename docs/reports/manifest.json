@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-12-04",
+  "label": "Friday, 4 December 2026",
+  "headline": "Quiet day: a RAP/Fiori performance triage method, AMDP_UTILS tracing and RAP rule basics lead, while forum questions show recurring BAPI, exit and OData V4 URL pain points.",
+  "items": 105,
+  "deep": 24
+ },
+ {
   "date": "2026-12-03",
   "label": "Thursday, 3 December 2026",
   "headline": "Thin day for core ABAP: a performance-analysis series opens, Chrome 158 breaks Screen Personas XSLT, and open questions cover SSAM and AFRU confirmation BAdIs.",
