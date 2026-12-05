@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-12-05",
+  "label": "Saturday, 5 December 2026",
+  "headline": "Thin day for ABAP: a useful TMC performance-analysis method, an unmanaged RAP walkthrough, a Job Scheduling timeout contract, and several syntax index posts with no code.",
+  "items": 76,
+  "deep": 19
+ },
+ {
   "date": "2026-12-04",
   "label": "Friday, 4 December 2026",
   "headline": "Quiet day: a RAP/Fiori performance triage method, AMDP_UTILS tracing and RAP rule basics lead, while forum questions show recurring BAPI, exit and OData V4 URL pain points.",
