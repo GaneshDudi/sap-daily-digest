@@ -1,0 +1,173 @@
+{
+ "items": [
+  {
+   "key": "f7d5d025edbb5af2",
+   "title": "Manufacturing Order Revaluation at Actual Cost Rates in SAP S/4HANA Cloud Public Edition",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/manufacturing-order-revaluation-at-actual-cost-rates-in-sap-s-4hana-cloud/ba-p/14536517",
+   "published": "2026-12-05T11:31:41+00:00",
+   "author": "Li_Sen",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "In my previous blog on actual cost rate calculation, I discussed how SAP S/4HANA Cloud Public Edition helps users calculate and analyze actual activity rates. The next question is how to apply those rates to activity costs already recorded on manufacturing orders. \n Manufacturing-order revaluation connects actual cost rates with the activity costs on the order. It adjusts the amounts originally allocated during production and makes the effect visible in manufacturing-order cost analysis. \n This blog introduces the Run Revaluation at Actual Cost Rates - Order and PCC job template, illustrates its results, and explains its relationship with Actual Costing. It assumes familiarity with actual cost rates, Actual Costing runs, and event-based production postings. \n 1. What manufacturing-order revaluation changes \n During production, confirmed activity quantities are initially valued using the relevant planned activity rates. At period end, actual rates may differ from those used for the original allocations. \n Manufacturing-order revaluation determines the difference between the activity costs already posted and the costs valued at the applicable actual rates. It posts that difference—not the full activity cost again. For an increase, the receiving manufacturing object is debited and the supplying cost center is credited. A decrease reverses the direction of the adjustment. \n The activity quantity is not allocated a second time. Revaluation changes its value, while preserving the recorded consumption quantity. \n The job supports production orders, process orders, and product cost collectors. Its focus is activity-cost revaluation; it is not a general recalculation of every component of production cost.[1] \n The rates used in this example \n For simplicity, I maintained the actual rates manually in my test scenario. In the Display Cost Rates screenshot below, MPCR identifies a planned cost rate and MACR identifies a manual actual cost rate. The planned and manual actual rates are displayed together for the same period. \n In a closing process that uses actual cost rate calculation, the result would normally be an activity-based actual cost rate (AACR) . The order-revaluation job can use both calculated activity-based actual rates and manual actual rates. Where an applicable manual actual rate exists, it takes precedence over the calculated activity-based rate. \n As shown below, the rates used for revaluation differ from the planned rates used for the initial allocations. The following screenshots focus on the resulting cost adjustments rather than a detailed rate calculation. \n\n The order before revaluation \n For the before-and-after analysis, I use Production Cost Summarization - Event-Based . Since CE2608, the app supports a target-versus-actual cost comparison. Planned costs remain available as additional columns, but are no longer shown in the standard view. See Comparison of Target Cost With Actual Cost in Production Cost Summarization - Event-Based App [2]. \n The screenshot below shows Total Target Cost alongside the selected planned-cost, actual-cost, and WIP columns. This broader analysis context is useful for reviewing production costs; the example here focuses on the activity-cost revaluation effect rather than a full variance analysis. \n Before revaluation, order 1014881 shows machine activity costs of CNY 2,000.00, setup costs of CNY 3.33, and personnel activity costs of CNY 1,500.00. Total actual cost and total WIP are both CNY 3,503.33. These are the starting values for the subsequent comparison. \n\n 2. Where it fits in the closing process \n Cost collection and cost center allocations provide the basis for actual cost rate calculation. Once the relevant actual rates are available, the subsequent process depends on the activity-update scenario. \n With order-level revaluation, the job applies activity-value differences to eligible manufacturing objects. Settlement then reflects the effects according to the order's status and processing settings. This may affect WIP for unfinished production or variances for completed production. \n If event-based settlement is used, the revaluation can trigger the corresponding settlement automatically. With manual settlement, the relevant follow-on settlement must be performed. Revaluation and settlement are connected processes, but they are not the same step. \n As illustrated in the diagram below, three branches follow actual cost rate calculation: order revaluation without Actual Costing, order revaluation with Actual Costing and activity update 1, or material-level activity adjustment through Actual Costing with activity update 2. In the last case, the job treats the plant's orders as irrelevant to order-level revaluation. \n\n The diagram is a conceptual overview, not a universal closing checklist. The Actual Costing scenarios are explained in section 5. \n 3. The job template and its results \n Introduced with CE2608, the Run Revaluation at Actual Cost Rates - Order and PCC template is available through Schedule Product Costing Jobs .[3] It provides organizational and order selections, a posting date, and a test-run option. \n Company code and posting date define key aspects of the run. Plant, order category, order type, and individual order selections can narrow its scope. The posting date is adjusted to the last day of the selected fiscal period if another date is entered.[1] \n Before posting, the applicable actual rates must be available and the relevant posting period must be open for activity revaluation. A test run allows users to review the calculated results and messages before making actual postings. The screenshot below shows the selection and processing options used for the illustrative run. \n\n The job posts to all ledgers. Actual rates therefore need to be available for each ledger; a rate calculation in one ledger does not automatically provide rates for the others.[1] \n Read the results, not only the job status \n The job log distinguishes successful postings, errors, and orders with no changes. It also identifies exclusions, such as orders whose status does not allow revaluation. \n As shown in the job log below, the run identifies 21 eligible orders: two posted successfully, none with errors, and 19 with no changes . The warning messages also identify orders excluded because they were marked for deletion or were still in Created status. These exclusions are distinct from the eligible orders summarized in the processing result. The message-type filter helps users focus on warnings or other results of interest. \n\n “No changes” does not necessarily mean that the actual rate equals the original rate. For example, an order may have no activity allocation, no actual rate, or may already have been revaluated at the applicable rate. SAP documents repeat execution with only the relevant differences posted, rather than charging the original adjustment again.[1] \n Review the posting details by order and ledger \n The job output also provides the line-item details behind the revaluation results. In the screenshot below, the Ld column identifies the ledger, BusTranCat shows the business transaction category RKLN , and Object identifies the receiving order or the supplying cost center/activity object. The origin cost center and activity columns provide additional context for the activity being revaluated. \n The highlighted rows relate to order 1014881 . They show corresponding order and cost center/activity entries, with opposite signs for the adjustment, and amounts in company code currency CNY and global currency USD. Results are shown for ledgers 0L, 2L, and 3L . These are parallel ledger views, not amounts to add together across ledgers. \n This output lets users move beyond the job summary and see which order, activity, account, and ledger received a revaluation adjustment. The report also contains another processed order; the highlighted rows identify the order used in this blog's before-and-after comparison. \n\n Trace the adjustment in production-accounting line items \n The same adjustment can be reviewed in Display Line Items - Production Accounting . In the screenshot below, the highlighted order line items show RKLN in both Business Transaction Type and Business Transaction Category . These amounts are the deltas posted by the order-revaluation job, not the full revaluated activity costs. \n For order 1014881 in ledger 0L, the highlighted adjustments are CNY 1,000.00 for machine activity, CNY 1.67 for setup, and CNY 750.00 for personnel activity. Together, they total CNY 1,751.67 . The other rows include the original activity postings and event-based WIP entries; the overall table total should therefore not be interpreted as the revaluation delta alone. \n\n 4. See the effect on manufacturing-order costs \n Returning to Production Cost Summarization - Event-Based , the screenshot below shows order 1014881 after revaluation. Machine activity costs are now CNY 3,000.00, setup costs are CNY 5.00, and personnel activity costs are CNY 2,250.00. Total actual cost and total WIP increase to CNY 5,255.00 . \n The activity quantities remain unchanged: 100 machine hours, 0.333 displayed setup hours, and 50 personnel hours . The actual values change, while the planned-cost columns continue to provide the original comparison basis. \n\n Compared with order before revaluation, the increase in total actual cost and WIP is CNY 1,751.67 . This matches the three RKLN adjustment amounts shown in Picture 5. Together, the images connect the run summary, detailed revaluation postings, and their effect on the order's costs. \n This unfinished-order example uses activity update setting 1 . It demonstrates the WIP effect in my test scenario; other orders may produce different follow-on effects depending on their status and settlement settings. \n 5. How Actual Costing changes the revaluation path \n Whether Actual Costing is active determines how order revaluation fits into the overall value flow. When scope item 33Q is active, two activity-update approaches are relevant. The configuration descriptions may change, but the business distinction remains: are activity-rate differences first posted to orders, or handled directly at material level in Actual Costing? The setting numbers below follow the CE2608 documentation.[1] \n\n Scenario \n Treatment of activity-rate differences \n\n Actual Costing not active \n Eligible manufacturing objects can be revaluated, followed by the applicable settlement. No Actual Costing run follows. \n\n Actual Costing active, setting 1 — Activity update not relevant to price determination \n Differences are posted to manufacturing objects. Settlement transfers the resulting effects to subsequent objects, including the Actual Costing process where applicable. \n\n Actual Costing active, setting 2 — Activity update relevant to price determination \n Activity differences are handled between cost centers and materials in Actual Costing. The revaluation job treats the plant's orders as not relevant to order-level revaluation. \n\n As illustrated Above , setting 1 enables order-level revaluation, followed by settlement and Actual Costing where applicable. Setting 2 retains the material-level activity-adjustment path, and the job excludes the plant's orders from order revaluation. \n Setting 2 is the default option when Actual Costing is active. If the business wants the differences reflected on manufacturing orders instead, setting 1 is required. This is not simply a different way of viewing the same result: it changes where the adjustment is posted and how it reaches subsequent product costing processes. \n Refer to the documentation for the prerequisites rather than treating this blog as a configuration procedure.[1] \n The revaluation job's applicability without 33Q should not be confused with the availability of a particular actual cost rate calculation app. Regardless of the scenario, the actual rates required by the job must be available. \n 6. Import"
+  },
+  {
+   "key": "54f293bb2b965a95",
+   "title": "How do you keep Employee Central business rules manageable as they pile up?",
+   "link": "https://community.sap.com/t5/human-capital-management-q-a/how-do-you-keep-employee-central-business-rules-manageable-as-they-pile-up/qaq-p/14536578",
+   "published": "2026-12-05T17:24:03+00:00",
+   "author": "Santosh_Ramdas_Shivane",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "On most EC projects I've worked on, the rule count creeps up release after release. Before long nobody's quite sure which onChange or onSave rules fire on Job Info, or in what order. We've tried naming conventions with a prefix for the object and event, plus a simple rule inventory sheet, and that helps. Still, old rules hang around because people are nervous about switching them off. How do you handle this? Do you run a regular clean-up, use the Check Tool or rule trace before removing anything, or keep a design document that maps every rule to its trigger? Curious what's worked for you at scale."
+  },
+  {
+   "key": "d5befb5ada878b21",
+   "title": "#CoE#CCS Qustion about TDR",
+   "link": "https://community.sap.com/t5/technology-q-a/coe-ccs-qustion-about-tdr/qaq-p/14536534",
+   "published": "2026-12-05T13:49:56+00:00",
+   "author": "RavenXia",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Our company is undergoing an external audit, which requires us to provide SAP's disaster recovery plan. Can we use Test Data Refresh service to as a disaster recovery drill?"
+  },
+  {
+   "key": "adc1ce0c92dad593",
+   "title": "The SAP AI Stack Simplified",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/the-sap-ai-stack-simplified/ba-p/14536615",
+   "published": "2026-12-06T08:44:09+00:00",
+   "author": "sanjanasatyan",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Wondering how the SAP stack is and where are you supposed to be building? Don’t worry, I have got you covered. Consider me your friendly guide to the world of SAP AI. SAP has built an incredibly powerful AI ecosystem, but navigating all its layers and figuring out where everything fits can take some reading. So, I am here to do the heavy lifting, simplify the complexity, and save you with time to build. Let’s decode SAP’s AI architecture and figure out where the real building happens."
+  },
+  {
+   "key": "53198de2cbecf12d",
+   "title": "NSA/CISA urges to move to post-quantum cryptography after AI Labs disclosed to Public - Dec 3rd 🚨",
+   "link": "https://community.sap.com/t5/security-and-compliance-discussions/nsa-cisa-urges-to-move-to-post-quantum-cryptography-after-ai-labs-disclosed/m-p/14536640#M32",
+   "published": "2026-12-06T08:43:31+00:00",
+   "author": "Yogananda",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "What just happened in recent last week (Nov 29 to Dec 4th 2026) \n\n OpenAI and Anthropic Confirm AI Models Discovered Weaknesses in Internet Cryptography \n Joint statement from OpenAI and Anthropic confirmed that researchers at the two companies independently discovered weaknesses in some of the cryptography that protects the internet while testing unreleased AI models. The companies said the weaknesses had always existed in the underlying mathematics, rather than being introduced by a software update. They said the findings do not pose an immediate threat to the public and do not affect U.S. post-quantum cryptography standards. The companies reported their findings to the U.S. government and consulted officials on what to disclose and when. The companies have not publicly disclosed which algorithms are affected or explained how their models revealed the weaknesses. \n Anthropic and OpenAI will accelerate their systems’ migration to post-quantum cryptography standards by the end of the first half in 2027, in response to vulnerabilities discovered in current standards for the internet \n On December 2, the National Security Agency (NSA) issued new cybersecurity guidance urging organizations to speed up their transition to post-quantum cryptography (PQC) . While there is no immediate crisis, recent progress in human and agentic cryptanalysis underscores that organizations need practical, proven defenses to protect enterprise systems — like hybrid PQC deployments, cryptographic agility, and key rotation. \n References : \n https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html \n https://www.openssh.org/pq.html \n https://cybersecuritynews.com/chrome-stop-trusting-https-certificates-in-2027/ \n https://www.rfc-editor.org/rfc/rfc9958.html \n https://github.com/recursiveascent/pqc - PQC Readiness Checker tool \n https://www.gotpqc.com/?domain=cap.cloud.sap - Check your domains \n https://pqc.censys.com/ \n https://evilpet.app/pqc \n Google Chrome to Distrust Websites With Certain HTTPS Certificates in 2027 \n Google Chrome will stop trusting HTTPS certificates issued by certificate authorities using ECDSA P-256 keys from March 15, 2027, displaying full-page security warnings for affected websites. Website operators will need to install a replacement certificate before the deadline to keep their sites trusted by default in Chrome. The Chrome Security team announced the change on December 3. It said it had contacted all certificate authorities using the affected keys. The move is part of Google’s shift to post-quantum cryptography, which uses methods designed to resist attacks from future quantum computers. \n Private/Public Keys for SSH for Data transfer \n If you still running any AD CS on RSA-2048? The NSA's new advisory sets RSA 3072-bit or EC P-384 as the baseline for roots and calls for PQC certificate authorities now. \n RFC 9958 - Post-Quantum Cryptography for Engineers \n Post-Quantum Cryptography (PQC) Readiness Checklist \n Inventory RSA and ECC usage \n Identify quantum-vulnerable algorithms \n Assess Harvest Now, Decrypt Later risks \n Check ML-KEM and ML-DSA support \n Evaluate cryptographic agility \n Audit TLS, SSH, VPN and PKI \n Check cloud and vendor PQC readiness \n Create a PQC migration roadmap Identify. Assess. Migrate. Validate. \n For more details on PQC; https://pqc101.com/"
+  }
+ ],
+ "triage": {
+  "0": {
+   "i": 0,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Business-process walkthrough of manufacturing order revaluation at actual activity rates in S/4HANA Cloud Public Edition; controlling configuration, not developer work."
+  },
+  "1": {
+   "i": 1,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Asks how to govern growing Employee Central onChange/onSave business rules; this is HR configuration and rule governance rather than ABAP development."
+  },
+  "2": {
+   "i": 2,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Asks whether the Test Data Refresh service can serve as a disaster recovery drill for an audit; a Basis and audit question, not development."
+  },
+  "3": {
+   "i": 3,
+   "category": "AI & Joule",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Overview of SAP's AI stack and where developers should build AI solutions, covering the platform layers and how they fit together."
+  },
+  "4": {
+   "i": 4,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Discussion of a claimed AI-lab cryptography disclosure and NSA/CISA post-quantum guidance; general security news with no SAP development content."
+  }
+ },
+ "deep": {
+  "3": {
+   "summary": "A short introductory blog promising to map SAP's AI ecosystem and show where developers should build. The text is a teaser: it says SAP has a layered AI architecture and that the post will 'decode' it, but it never names a layer, product, service, or development surface. The excerpt contains no technical content beyond the framing.",
+   "key_points": [
+    "Positions itself as a high-level guide to SAP's AI stack and where building happens",
+    "Makes no concrete claims about specific SAP AI products, layers, or tools",
+    "No code, APIs, services, releases, or architecture diagram appear in the text provided",
+    "Content is marketing-style framing rather than technical explanation"
+   ],
+   "technical_details": [],
+   "why_it_matters": "For an ABAP developer, the real question is which SAP AI surfaces are usable from ABAP and which are for other roles, such as SAP AI Core, SAP AI Launcher, Joule, or the generative AI hub in BTP. This post does not answer that in the text provided, so it gives no actionable guidance on its own.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Understanding where SAP AI components fit together and where a developer should start building.",
+   "teaching_angle": "Use it as a prompt rather than a reference. Ask trainees to draw the SAP AI stack themselves (BTP AI services, AI Core, generative AI hub, Joule, ABAP-side integration) and check the layers against the official SAP Help Portal or architecture docs. Then discuss which layer an ABAP developer would actually call from ABAP code.",
+   "quality": 1
+  }
+ },
+ "digest": {
+  "headline": "Quiet Sunday: one SAP AI stack teaser blog with no technical content, so nothing here for ABAP developers to act on.",
+  "overview": "Only one item was collected today: a community blog titled \"The SAP AI Stack Simplified\" [3]. It says SAP has a layered AI architecture and promises to explain where developers should build. The excerpt names no layer, product, service, API or release, and has no code or diagram.\n\nFor ABAP developers this changes nothing. The useful question is which SAP AI surfaces you can call from ABAP and which belong to other roles. This post doesn't answer it. Treat it as a prompt to check against official SAP documentation, not as a reference. Nothing on RAP, CDS, SQL, enhancements or ADT was collected today.",
+  "top_stories": [
+   {
+    "title": "SAP AI stack blog: framing only, no technical content",
+    "summary": "A community blog promises to map SAP's layered AI architecture and show where developers should build. The excerpt never names a layer, product or development surface. It has no code, APIs, releases or diagrams [3].",
+    "why_it_matters": "The open question for ABAP developers is which AI components can be called from ABAP code. This post doesn't answer it, so verify against the SAP Help Portal before relying on it or repeating it to students.",
+    "priority": 3,
+    "refs": [
+     3
+    ]
+   }
+  ],
+  "releases": [],
+  "deep_dives": [],
+  "trending_problems": [
+   {
+    "theme": "Unclear map of SAP AI components for ABAP developers",
+    "description": "The blog's stated aim is to explain where SAP AI components fit together and where a developer should start building [3]. The excerpt doesn't deliver this, so the gap remains.",
+    "teaching_tip": "Have trainees draw the stack themselves (BTP AI services, AI Core, generative AI hub, Joule, ABAP-side integration). Then check each layer against official SAP documentation and mark which one ABAP code would actually call.",
+    "refs": [
+     3
+    ]
+   }
+  ],
+  "post_drafts": [
+   {
+    "title": "Don't trust AI stack overviews blindly",
+    "text": "*SAP AI stack: read the docs, not the teaser*\n\nA new community blog promises to \"simplify\" SAP's AI stack.\nThe text names no layer, product or API. No code either.\n\nFor ABAP devs the real question is:\n*which AI surface can I call from ABAP?*\n\nTry this: draw the stack yourself, then check each layer against the SAP Help Portal.\n\nhttps://community.sap.com/t5/technology-blog-posts-by-sap/the-sap-ai-stack-simplified/ba-p/14536615"
+   }
+  ],
+  "interview_questions": [
+   {
+    "question": "A colleague shares a high-level blog on SAP's AI architecture and suggests building on it. How do you decide which layer is relevant to ABAP development?",
+    "answer": "First I check whether the source names concrete layers, services and interfaces. A framing-only post, like the one collected today, doesn't [3]. Then I go to official SAP Help Portal and architecture documentation to list the layers, for example BTP AI services, AI Core, the generative AI hub, Joule and ABAP-side integration. For each layer I ask who builds there and how it is called. For an ABAP developer the key test is whether a layer can be consumed from ABAP code or only configured elsewhere. I confirm the release and version requirements against our system, such as S/4HANA 2023 or ABAP Platform 2023. Only then do I start a proof of concept.",
+    "level": "Senior",
+    "refs": [
+     3
+    ]
+   }
+  ],
+  "class_idea": {
+   "title": "Mapping the SAP AI stack from an ABAP developer's viewpoint",
+   "why_now": "Today's only item promises a map of the SAP AI stack but gives no concrete layers [3]. That mirrors the gap developers face, so trainees can build the map themselves from official sources.",
+   "outline": [
+    "Why overview blogs are not a reference",
+    "Layers to research: BTP AI services, AI Core, generative AI hub, Joule, ABAP-side integration",
+    "Reading the SAP Help Portal and architecture docs",
+    "Separating what ABAP code calls from what other roles build",
+    "Checking release prerequisites against S/4HANA 2023 / ABAP Platform 2023",
+    "Presenting and peer-reviewing each map"
+   ],
+   "exercise": "In groups, draw the SAP AI stack on one page using only official SAP documentation. Label each layer with its purpose and its intended builder. Mark the one layer an ABAP developer would call from code, and cite the doc page that supports it.",
+   "refs": [
+    3
+   ]
+  },
+  "whatsapp_highlights": "Quiet Sunday: only one item today | \"The SAP AI Stack Simplified\" blog names no layers, products or APIs, so it has no technical content [3] | Takeaway: verify which AI surfaces ABAP can call against the SAP Help Portal"
+ }
+}

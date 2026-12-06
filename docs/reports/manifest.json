@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-12-06",
+  "label": "Sunday, 6 December 2026",
+  "headline": "Quiet Sunday: one SAP AI stack teaser blog with no technical content, so nothing here for ABAP developers to act on.",
+  "items": 5,
+  "deep": 1
+ },
+ {
   "date": "2026-12-05",
   "label": "Saturday, 5 December 2026",
   "headline": "Thin day for ABAP: a useful TMC performance-analysis method, an unmanaged RAP walkthrough, a Job Scheduling timeout contract, and several syntax index posts with no code.",
