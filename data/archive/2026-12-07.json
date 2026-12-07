@@ -1,0 +1,895 @@
+{
+ "items": [
+  {
+   "key": "024b61e772a9c168",
+   "title": "Before an AI agent migrates your custom code: three checks in your own system",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/before-an-ai-agent-migrates-your-custom-code-three-checks-in-your-own/ba-p/14536681",
+   "published": "2026-12-06T15:25:07+00:00",
+   "author": "AlexandrePassarelli",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "SAP News described an AI agent that migrates custom code to S/4HANA. Before any agent runs, three things in your own system decide what it can find. I checked them on a 2023 system."
+  },
+  {
+   "key": "efa732c977e1cebe",
+   "title": "Cash and Liquidity Management: Derivation of Liquidity Items from Flow Builder Plus Part II",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/cash-and-liquidity-management-derivation-of-liquidity-items-from-flow/ba-p/14536663",
+   "published": "2026-12-06T13:19:35+00:00",
+   "author": "pradeshtripathy",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Hello and welcome to the second part of the blog post for derivation of liquidity items in flow builder plus. This blog is a continuation of Part 1, where we explored some common scenarios of liquidity item derivation through document chain tracing in Flow Builder Plus. The link to the part 1 of the blog is below : \n Cash and Liquidity Management: Derivation of Liquidity Items from Flow Builder Plus Part I \n In this blog, we will go through some more distinctive scenarios of liquidity item derivation via ‘Liquidity Analysis’ executions in Flow Builder Plus for different kinds of FI transactions. \n Image/Data is from SAP internal systems, sample data, or demo systems. Any resemblance to real data is purely coincidental. \n 1. Derivation of liquidity items with merge tax option. \n The below scenario represents amount transfer between bank clearing G/L to vendor G/L. Here the Doc A 2000092246 represents payment document from bank clearing G/L to vendor G/L. The Doc B 5100107636 represents vendor document with its expense and tax line items. \n BSEG_1 \n When we execute Doc A in flow builder plus, without the merge tax, the program traces the offset vendor line item, and through the Doc B clearing, traces itself to its expense line items and tax line items. The liquidity item is derived from the last line items of the document chain, which are the expense line item and tax line items. \n Flow Builder_1 \n When we execute the same document, with merge tax, the program traces the vendor line item and to its expense line items and tax line items. However, when we select the merge tax checkbox, the tax line items merge with expense line items and the liquidity item is derived from the expense line item only, as shown in the below screenshot. \n Flow Builder_2 \n 2. Derivation with assignment from FLQINFACC transaction with and without ‘Continue/Further’ flag. \n The below document chain represents an amount transfer between bank to vendor. The Doc A (1500000230) represents money transfer from Bank G/L to vendor account. The Doc B (1900012212) represents vendor document with its expense line items. \n BSEG_2 \n The flow builder traces the vendor document from the bank statement line item as expected below. \n Flow Builder_3 \n Here each final line item derives the liquidity item its assigned. The Doc A (1500000230) first line item (bank line item) traces the second and third items. Since the third line does not have a clearing and is a FX difference line item, it’s considered the final item and chain tracing branches out for the second line item’s clearing to find the vendor document with its expense line items. The Doc B (1900012212) ‘s second- and third-line items are treated as final line items as they are expense line items and there is no further clearing. \n Now if we define the bank G/L account in FLQINFACC with Continue/Further flag, like below. \n Config_1 \n When we select Further/Continue flag, the flow builder stops chain tracing from that G/L account. Here we created an entry for Bank G/L account with Continue/Further flag checked. \n Flow Builder_4 \n Here, the flow builder plus does not chain trace anymore as it encounters a G/L account which has its further/continue flag checked. \n Points to note: \n This feature is only enabled when you enable the default standard implementation of BADI ‘FCLM_FB2_EXT’. \n From design perspective, it’s important to understand that enabling continue/further flag will stop chain tracing for every type of document chain(transactions) for that G/L account. \n 3. Derivation of liquidity items where liquidity assignment is from Origin B. \n The below scenario here represents a chain where the amount is transferred from bank to bank clearing G/L account. Here the Bank G/L document is a bank statement document created after posting the EBS to accounting side. In such a scenario, you can use Origin B to assign liquidity items to such EBS documents. The detailed explanation of derivation of liquidity items from Origin B is described in KBA 3669054 . We will go through a scenario in this blog. \n BSEG_3 \n Considering the above example where Doc A (1708950484) is the EBS document, and below Origin B is defined to derive liquidity items for the bank G/L line of the EBS document. \n Config_2 \n The derivation of liquidity items was activated with the below setting in ‘Define Basic Settings for Liquidity Analysis’. \n Note : An important thing to notice here is assignment of liquidity items through Origin B does not happen in BSEG table. The liquidity item for Origin B is only derived from the flow builder plus program for the first line item of the EBS document. If the assignment of liquidity item for the bank G/L line item of EBS document is done via Origin D, flow builder will override the liquidity item with Origin B’s derivation. \n Config_3 \n As explained in KBA 3669054 , the Origin B derivation is done in flow builder plus during the start item. Hence the flow builder plus derives the liquidity item from Origin B for the first line of the EBS document. After that, the program follows the chain tracing to its original clearing. \n Flow Builder_5 \n As shown in the above screenshot of flow builder plus tracing, Doc A (1708950484) line item 1 gets the liquidity item ‘A-L0000500’ from Origin B. The flow builder then continues to trace further the chain to find the bank clearing documents along with its expense line items. \n 4. Derivation of Liquidity Items with Cross Company Code postings. \n The below scenario represents a bank payment towards couple of invoices; however, it involves a cross-company code posting, which means that the invoice was generated for one company code, but the payment was done via another company code. \n Consider the below scenario of Invoice and its clearing: \n Here there are two invoices represented by Doc A (1900000927) and Doc B (1900000928), which are being cleared with the help of a clearing G/L payment document, Doc C (2600000888) of the same company code. \n BSEG_4 \n The above clearing G/L payment document, Doc C (2600000888), from the vendor side is being cleared by a clearing G/L payment document, Doc D (2200007267), from the bank side of another company code, which in turn gets cleared after the payment is registered by the bank statement document, Doc E (2800014274). \n BSEG_5 \n As mentioned in KBA 3610356 , cross company code transactions do not generally have a flowtype and are marked as BSEG-KTOSL = ‘BUV’. As also mentioned in the article, flow builder plus ignores the BUV line items and builds the chain using the two cross company code documents non-BUV line items. \n The flow builder plus program traces the invoices through the cross-company code linkage established while posting the documents. \n FB03 \n Below is the traceability of the flow builder plus program. As established in the below screenshot, the document offset of the clearing G/L payment document, Doc D (2200007267), from the bank side is Doc C (2600000888) clearing G/L payment document from the vendor side, through the cross-company code linkage established as shown above. \n Therefore, when we execute the flow builder for the bank statement document, the liquidity item is being picked from the expense line items i.e. the second line items of Doc A (1900000927) and Doc B (1900000928). \n Flow Builder_6 \n 5. Derivation of Liquidity Items with multiple Cross Company Code postings (complex scenario). \n The below scenario represents a bank payment towards couple of invoices where the expense line items are attached to expense documents via cross-company code linkages. These expense documents belong to different company codes and are tagged under two invoices to be cleared from the same bank statement document of the same company code as the invoice. \n Consider the below scenario of Invoice and its clearing from the vendor and bank side: \n BSEG_6 \n The two invoices Doc A (0000418015) and Doc B (0000418092) are tagged to two different expense documents Doc C (0000446250) and Doc D (0000422053) via cross company code linkage as shown in the above screenshot. The linkage line items are marked as BSEG-KTOSL = ‘BUV’ as mentioned in the above point as well. These invoices are cleared by payment documents Doc E (0018060867) and Doc F (0018060869) and then the payment documents are cleared by the bank statement document Doc G (0024148946). \n Below is the flow builder plus’s traceability. As established in the screenshot above, the linkages of the invoices to the expense documents directly affect the flow builder’s offset selection. \n Flow Builder_7 \n Unlike the previous scenario, where flow builder first lands on the non BUV line item of cross company code document and then links to the other non BUV line item through the cross-company linkage, here the flow builder plus directly traces the expense line items of Doc C (0000446250) and Doc D (0000422053), of other company codes, from the invoice line items i.e. first line items of Doc A (0000418015) and Doc B (0000418092), as shown in Document Offset Step 002. The cross-company code linkage happens in the background, and the results are shown tracing to every expense line item of the invoices (of company code DE10) and the expense documents (of company codes DE01 and DE03). \n\n In this blog, we explored some of the more distinctive scenarios of liquidity item derivation in Flow Builder Plus, including the impact of merge tax settings, FLQINFACC configurations, Origin B derivation, and cross-company code postings. Through these examples, we understood how Flow Builder Plus handles different document structures and follows the underlying transaction chain to determine the appropriate liquidity items. \n As demonstrated, liquidity item derivation can vary depending on the document relationships, configuration settings, and specific tracing logic involved. Understanding these scenarios helps in analysing derivation results, identifying unexpected behaviour, and ensuring accurate liquidity item assignments in SAP Cash and Liquidity Management. \n Together, the scenarios covered in Part 1 and Part 2 provide a better understanding of how Flow Builder Plus performs liquidity item derivation across different FI transaction scenarios."
+  },
+  {
+   "key": "5c869b9381a0e650",
+   "title": "What is AI? - Exploring the World of AI - Week 1",
+   "link": "https://community.sap.com/t5/sap-young-thinkers-program-blog-posts/what-is-ai-exploring-the-world-of-ai-week-1/ba-p/14535207",
+   "published": "2026-12-06T12:18:23+00:00",
+   "author": "Jadga",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "This Blogpost contains the materials of the first week of the course \"Exploring the World of AI\"."
+  },
+  {
+   "key": "69f292c1e247bfbe",
+   "title": "SAP Community CWB na AI Engineering Leadership Summit 2026 da Forja School",
+   "link": "https://community.sap.com/t5/curitiba-blog-posts/sap-community-cwb-na-ai-engineering-leadership-summit-2026-da-forja-school/ba-p/14536793",
+   "published": "2026-12-07T01:03:38+00:00",
+   "author": "LuizSouza_cwb",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Insights de grandes players como Itaú, iFood e Mercado Livre no AI Engineering & Leadership Summit 2026 — e por que a comunidade SAP precisa olhar cada vez mais para fora do ecossistema tradicional."
+  },
+  {
+   "key": "8b4fd5f1de640ec4",
+   "title": "Getting Started with SAP Universal ID — How to Create Your Account, Link Your S-User and Reset Your",
+   "link": "https://community.sap.com/t5/crm-and-cx-blog-posts-by-sap/getting-started-with-sap-universal-id-how-to-create-your-account-link-your/ba-p/14537058",
+   "published": "2026-12-07T10:00:52+00:00",
+   "author": "barbara2020",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Category: SAP Support | SAP Universal ID | SAP for Me | S-User"
+  },
+  {
+   "key": "7726ae83b83e28c2",
+   "title": "Stateful and Stateless Events: Understanding the lifecycle of an event situation",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/stateful-and-stateless-events-understanding-the-lifecycle-of-an-event/ba-p/14537034",
+   "published": "2026-12-07T10:00:21+00:00",
+   "author": "Syril",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Learn about Stateful and Stateless events, the classification that determines how SAP Cloud ALM handles events: identifying when a problem begins, how it evolves, and when it ends."
+  },
+  {
+   "key": "0db6c3464a337853",
+   "title": "Smarter Baseline Management for Professional Services Projects in SAP S/4HANA",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/smarter-baseline-management-for-professional-services-projects-in-sap-s/ba-p/14526138",
+   "published": "2026-12-07T09:52:16+00:00",
+   "author": "Harish_Gour",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Accidental baseline overwrites in Professional Services Projects are a real risk — and SAP has addressed it head-on. With the redesigned Manage Projects app (F8336), the Update Baseline option has been intentionally removed from the project screen to prevent unintentional clicks by Project Managers. But the capability is far from gone. It has been reimagined as a controlled, schedulable background job within the Transfer Project Plan to Finance (F7293) application — complete with granular work-package-level scoping, Finance integration under Plan Category PRO01, and a Simulation mode to validate your selection before anything is committed. Read on to learn how this enhancement gives your organisation both the protection it needs and the flexibility it deserves."
+  },
+  {
+   "key": "d733a72034cb2cc5",
+   "title": "How to Configure Follow-Up Item Status for Solution Orders",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/how-to-configure-follow-up-item-status-for-solution-orders/ba-p/14535924",
+   "published": "2026-12-07T09:30:12+00:00",
+   "author": "Wei",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Introduction \n When you release service-related items in a solution order, the system creates follow-up service orders and service contracts. By default, the items in these service contracts and service orders have the Released status, even when you or your teams still need to process them for business reasons. \n As of SAP S/4HANA Cloud Public Edition 2702, the new configuration activity Define Item Status of Follow-Up Transactions (ID: 107458) allows you to set this initial item status. The activity also helps you discover the supported service-related source item categories in solution orders and see their follow-up transaction type and item category. In this blog, we are going to introduce this activity and configure two examples to demonstrate how the item statuses are controlled in the follow-up service order and service contract. \n 1. Business Background \n Consider a company that sells a one-time service together with a long-term service agreement in a solution order. The order is ready to be handed over to the service and contract teams, but they still need to prepare these follow-up transactions. \n Creating both transactions with their items in In Process status gives these teams the opportunity to complete their preparation before release. Note that any changes remain subject to the standard determination rules for follow-up service transactions created from solution orders. \n 2. Solution \n Search for the configuration activity Define Item Status of Follow-Up Transactions (ID: 107458) in your configuration environment. \n Each entry specifies the source transaction type , source item category , and follow-up status . For a standard solution order, the source transaction type is SOLO . \n Check supported items and see their follow-up mapping. Open the Source Item Category value help to browse all service-related source item categories supported for solution orders in your system. After you select the source transaction type and item category, the system automatically displays the Target Trans. Type , Target Item Category , and their descriptions as read-only fields. You can see which follow-up transaction and item your status setting will affect before you save, without entering target codes yourself. \n According to the configuration help provided along with the configuration activity, you have the following options to determine the follow-up item status: \n\n Follow-Up Status Explanation \n Blank Released, as the default setting without this configuration activity \n A Open \n B In process \n C Released \n X Not specified. No status is forwarded to the follow-up service transactions. The follow-up service transaction determines the initial status using its own logic. \n Please note the following aspects when using these settings: \n A blank setting keeps Released as the default. With this setting, the system follows the default logic as before without this configuration activity. \n With X Not Specified , the system determines the item initial status based on how the logic defines in the follow-up transactions. \n The setting applies to items . Each follow-up transaction determines its header status using its existing logic. Releasing the source solution order items triggers follow-up creation, and the setting controls the initial status of the generated items only. \n Entries are keyed by the source transaction type and item category , even when different source categories share a target. For example, SOCB and SOSC are two types of service contract items in solution orders. They both map to SC1 / SCN1 in follow-up service contracts but can have different item statuses. \n We will use SOFP and SOCB below as examples to demonstrate how the system controls the item status according to the settings here. Try out the value help to find other supported item categories for your own business scenario. For our two examples, you only set values for the first three columns below, and the system retrieves the target transaction types and target item categories automatically: \n Source trans. type Source item category Follow-Up Status Target trans. type Target item category \n SOLO (Solution order) SOFP (Fixed price service part item) B — In Process SVO1 (Service order) SVR2 (Fixed price stock service part) \n SOLO (Solution order) SOCB (Service contract item without billing request lines) B — In Process SC1 (Service contract) SCN1 (Service contract item) \n\n 3. Procedure \n 3.1 Prepare the roles and products \n Before you start, make sure your users have access to the required apps and that suitable products are available for the source item categories in this example. \n To make the configuration settings, you must be a configuration expert (SAP_BR_BPC_EXPERT) or a key user with the configuration expert role. \n Use the Solution Order Specialist (SAP_BR_SOLN_ORDER_SPCLST) business role to access the Manage Solution Orders app for test. \n Prepare a service part product for SOFP and a service contract product for SOCB . In this example we use SRV_05 and SRV_CONTRACT , respectively. You can use suitable products from your own system. Ensure that both products have the relevant sales area data. For the service part product, use an appropriate item category group, such as SVST or NORM ; for the service contract product, use SCNP . If the expected source item category is unavailable when creating the items in solution orders, check the product master settings. \n Make sure the business user can also access the generated service order and service contract to check the results. If you use role template for solution order specialist, the apps for service orders and service contracts should be accessible. \n 3.2 Open the configuration activity \n Find the activity by name or ID in your configuration environment. This example uses Manage Your Solution : \n Log on as the configuration expert and open Manage Your Solution → Configure Your Solution . \n Find Follow-Up Documents and Transactions under Sales → Solution Order Management . \n Open Define Item Status of Follow-Up Transactions (ID: 107458) and choose Configure . \n Fig.1 Find the configuration activity \n 3.3 Maintain the follow-up item status \n Create an entry for each source item category that needs a specific initial status. If an entry already exists for the same source transaction type and item category, update it. \n To create an entry, choose New Entries and enter SOLO in Source Trans. Type . \n Open the Source Item Category value help to view the supported categories and select SOFP . The system automatically displays SVO1 (service order) and SVR2 (target item category). Select B — In Process in Follow-Up Status . \n Create or update the entry for SOLO / SOCB . The system automatically displays SC1 (service contract) and SCN1 (target item category). Select B — In Process . \n Save your changes. \n Both source fields are required. Use the value help to select valid values; the system checks the combinations when you save. \n The target fields are read-only . Check the automatically displayed mapping for each selection; to configure another supported source category, select it using the value help and maintain a separate entry. \n Fig.2 Set the follow-up status \n 3.4 Create and release a solution order \n\n Log on as the solution order specialist and create a new solution order to check your configuration. \n Open the Manage Solution Orders app and create a solution order. Enter the sold-to party and the required sales area information. This example uses 1710 / 10 / 00 . \n Add SRV_05 with source item category SOFP and SRV_CONTRACT with SOCB . Make sure the categories match your configuration entries. \n Complete the required header and item information, then save the solution order. \n Release the relevant solution order items and save. Once follow-up processing is complete, refresh the solution order to see the generated service order and service contract in Transaction History . \n If a follow-up transaction does not appear, check the source item’s distribution status and the orchestration messages. The transaction must be created successfully before you can check its item status. \n Fig.3 Create solution order with items and release \n 3.5 Check the generated service order and service contract \n Open the follow-up transactions directly from the solution order and check their item statuses: \n In Transaction History , open the generated service order and find the item created from SOFP . Its status should be In Process . Fig.4.1 In process in service order app (display) \n Fig.4.2 Status in service order app (edit) \n\n Return to the solution order and open the generated service contract. The item created from SOCB should also have In Process status. Fig.4.3 Status in service contract app \n\n Check the item status even if the header shows a different status. The follow-up document’s existing logic still determines the header status. \n Complete the remaining preparation and release the follow-up items when ready, following each transaction’s standard processing steps and editing restrictions. \n Note: For service bundles, the follow-up service order applies its own status rules to the root item and subitems. As a result, their statuses may differ from the configured values. Check the root item and all subitems together. \n Conclusion \n With this new configuration activity in SAP S/4HANA Cloud Public Edition, you can set the initial status of follow-up service order and service contract items that are generated from solution orders. Keep these points in mind: \n Use the Source Item Category value help to select supported categories and check the automatically displayed target transaction and item category . Configure each source combination separately in Define Item Status of Follow-Up Transactions (ID: 107458) . \n Choose Open or In Process to allow further preparation. A blank setting or no matching entry keeps Released as the default. \n Use Not Specified to let the follow-up service transaction determine the initial item status. \n Check item status separately from header status. For service bundles, check the root item and all subitems together. \n I hope this blog helps you get started. Try the configuration settings in your own environment and share your experiences. \n Additional Information \n For more information, see these SAP Help Portal topics: \n Solution Order Management \n Solution Orders \n Solution Order Orchestration \n Service Items, Expense Items, and Service Part Items in Solution Orders \n Service Contract Items in Solution Orders"
+  },
+  {
+   "key": "8efd2922805f1b35",
+   "title": "Unlocking Legacy Closed Data Management with SAP Business Data Cloud for Corporate SMEs",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/unlocking-legacy-closed-data-management-with-sap-business-data-cloud-for/ba-p/14535919",
+   "published": "2026-12-07T08:55:43+00:00",
+   "author": "NaliniPati",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Introduction: The Hidden Challenge of Cloud ERP Migration Not Talked About Enough \n Cloud ERP adoption is accelerating as organizations seek to modernize their business operations, improve agility, and embrace data-driven decision-making. For small and mid-sized enterprises (SMEs), migrating from legacy ERP systems to Cloud ERP is an important step towards digital transformation. \n During ERP transformations, some key pain points the customers face are: \n\n What happens to years (sometimes decades) of legacy business data that doesn't make the journey? \n\n Where can organizations access their valuable legacy data while simplifying their ERP landscape? \n While organizations successfully transition their current operations, they still need access to legacy information like financial records, transactional data, and supplier histories. These are critical business contexts that teams rely on for daily operations, business and transactional continuity, financial references, reconciliation, decision-making, consistent reporting, and analytics. \n As a result, many organizations are forced to retain their legacy ERP systems solely to access the data. This leads to: \n\n Continued licensing and maintenance costs for systems that are otherwise obsolete. \n\n Operational complexity and fragmented user experience from managing parallel environments. \n\n Compliance and security risks tied to aging infrastructure. \n\n Slow Cloud adoption. \n Rethinking Legacy Data Management with SAP BDC \n SAP has introduced a fully managed SaaS platform that connects, unifies, and makes available data from SAP systems and external sources within a single semantic layer. SAP Business Data Cloud (BDC) includes SAP Datasphere—a modern data warehouse solution—and SAP Analytics Cloud—the front-end for reporting, analytics, planning, and predictive capabilities. \n There is currently no standardized or partner-ready solution to address this cleanly, and that's exactly the gap our promising solution fills in using Legacy Closed Data Management with SAP Business Data Cloud (SAP BDC). \n Example Business Use Case \n A solution approach Proof of Concept (PoC) is implemented for Legacy Data Management using SAP Business Data Cloud (SAP BDC), using Sales Orders as the reference use case. \n How the Solution Works \n The solution focuses on the selective migration of closed legacy business documents. It enables customers and partners to transform legacy data using the Cloud ERP migration template and load it into SAP Datasphere for further data modelling, analytics, and reporting. \n The solution provides a transformation option using two extraction mechanisms depending on the customer's existing landscape: \n Stage 1 – Data Extraction and Transformation \n Legacy data is fetched from the source system. The data is then transformed using the Cloud Migration Cockpit and prepared for load to SAP Datasphere. \n Stage 2 – Data Modelling for Analytics \n Transformed data is converted and loaded into the target environment. Both initial full loads and selective data approaches are supported. \n Stage 3 – Modelling for Analytics and AI \n Once data lands in SAP Datasphere, it is modelled and made ready for sharing or performing analytics in SAP Analytics Cloud. \n Step 1: Data Extraction and Transformation \n Option 1: Extraction for ECC Customers Only \n For customers transitioning from SAP ECC, the ECC connector is readily available in SAP Datasphere to directly connect to ECC and extract relevant legacy data via automated replication flows into the local tables of SAP Datasphere. \n Once the legacy data is replicated to SAP Datasphere, this data is modified and mapped by leveraging the same standard Cloud ERP Migration template that is usually used for transitioning open transactional data from legacy systems. \n With this, we bring consistency and uniformity between both closed legacy data that is transitioned to BDC as well as open transactional data transitioned to Cloud ERP. \n\n Diagram 1.1: ECC extraction and transformation overview using replication flow \n Option 2: Extraction for Any Legacy Customers (ECC/SAP Business One/SAP ByDesign/Other Third-Party Systems) \n For customers transitioning from any legacy system, we extract the data from the source legacy system, map it into the Cloud ERP migration template structure, and load it into Datasphere manually as flat files. \n\n Step 2: Data Modelling \n Irrespective of the source legacy system (ECC vs. non-ECC), the data is modelled in SAP Datasphere as below: \n The dataset will be made accessible to modelers through Data Builder, where a graphical view will be created. Based on this graphical view, an analytical model will then be developed. \n This analytical model can subsequently be leveraged by customers to create stories in Analytics Story or support other operational use cases. \n Key Capabilities: \n\n Mass data replication: Parallelized movement from all supported source systems simultaneously. \n\n Integrated monitoring: Full visibility into logs within a single monitoring application. \n\n Delta replication: Support for both initial full loads and ongoing delta change capture (for sources which are delta capable). \n\n Diagram 1.2: Sample reference for SAP Datasphere Graphical View showcasing data modelling for ECC Sales Order \n\n Diagram 1.3: Sample SAP Datasphere Analytic Model merging data coming from ECC and Cloud ERP \n\n Step 3: Final Step with a Possible Output Form (SAC Dashboard) \n Once the analytical model is ready with the required data, we can use it in reporting tools like SAP Analytics Cloud. \n Please preview the data as shown in the analytical model and apply necessary filters based on your scenario. \n\n Diagram 1.4: Selection of Data Model for building in a story for analytics SAP Analytics Cloud \n\n Selection of various Sales Order measures and dimensions while creating the analytics story will produce the desired output in SAP Analytics Cloud as below: \n\n Diagram 1.5: Sample analytics story for demonstration purposes only. Selection of various Sales Order measures and dimensions which will produce the output as shown. \n Overall Solution Approach Summary \n\n Diagram 1.6: Solution approach architecture diagram illustrating E2E data flow – SAP ECC and Cloud ERP \n The above process flow illustrates the E2E data flow from two source systems – SAP ECC and Cloud ERP – into SAP Analytics Cloud (SAC) for reporting and analysis. \n Data from SAP ECC is extracted and transferred via replication flows into the inbound layer, modelled together with data from Cloud ERP. It then moves to the harmonization layer, where data is standardized and associated with Master Data to ensure consistency across both systems. \n The harmonized data from ECC and Cloud ERP is subsequently combined through a union process into a merged harmonization layer. This consolidated data is then processed in the merged reporting layer and made available in SAP Analytics Cloud (SAC) Stories, providing a unified view of business information for reporting and analytics. \n The Opportunity: SAP Business Data Cloud as a Legacy Data Hub \n For Small and mId-Market corporate segment customers navigating the transition to Cloud ERP, the legacy data option \n Legacy data shouldn't be a reason to keep a legacy system alive. With SAP Business Data Cloud, customers now have a credible, scalable path to migrate that data, retire their old systems, and unlock analytics and AI capabilities on a modern platform without sacrificing the business context they've built over years. \n If you are working on an existing SAP Cloud ERP transition project and wondering how to manage your legacy data, please reach out to us. \n Turning the PoC Solution Approach into a Scalable Solution \n The Sales Order PoC demonstrates how selected closed business documents can be transformed and made available within SAP BDC. \n The broader vision is to extend this approach across relevant business documents and use cases, enabling customers and partners to adopt a repeatable method for legacy data management. \n By combining the ECC connector, Cloud ERP migration templates, SAP Datasphere, and the SAP BDC ecosystem, the solution aims to address a critical gap in the Cloud ERP transition journey: ensuring that customers can modernize their ERP landscape without losing access to their valuable legacy business information."
+  },
+  {
+   "key": "68ce1ad28becaf5e",
+   "title": "How to Reset Your SAP Password — A Step-by-Step Guide for Universal ID and S-User",
+   "link": "https://community.sap.com/t5/crm-and-cx-blog-posts-by-sap/how-to-reset-your-sap-password-a-step-by-step-guide-for-universal-id-and-s/ba-p/14536976",
+   "published": "2026-12-07T08:37:43+00:00",
+   "author": "barbara2020",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Category: SAP Support | SAP for Me | Universal ID \n Part 1 — Resetting Your SAP Universal ID Password \n Part 2 — Resetting Your SAP S-User Password \n Part 3 - Still Need Help? \n Part 4 - Quick Reference"
+  },
+  {
+   "key": "d49e9632694efca1",
+   "title": "Letting an AI agent near your ABAP system? A 6-point safety checklist",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/letting-an-ai-agent-near-your-abap-system-a-6-point-safety-checklist/ba-p/14536975",
+   "published": "2026-12-07T08:35:58+00:00",
+   "author": "ERPClimb",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "AI agents can now work with ABAP through SAP's official ADT MCP server. Here is a practical 6-point checklist to adopt it safely, built on SAP's safety-by-default design."
+  },
+  {
+   "key": "57f237f7658e5e4a",
+   "title": "The ABAP Cloud Developer Trial is gone: how to keep learning ABAP Cloud for free",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/the-abap-cloud-developer-trial-is-gone-how-to-keep-learning-abap-cloud-for/ba-p/14536974",
+   "published": "2026-12-07T08:34:34+00:00",
+   "author": "ERPClimb",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "SAP has retired the ABAP Cloud Developer Trial. Here is what is confirmed, and a 4-step plan to keep learning ABAP Cloud for free."
+  },
+  {
+   "key": "d15340d7268bc2ce",
+   "title": "Two-Tier ERP with SAP S/4HANA: Deployment Models, Master Data Realities and Business Archetypes",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/two-tier-erp-with-sap-s-4hana-deployment-models-master-data-realities-and/ba-p/14528221",
+   "published": "2026-12-07T08:08:03+00:00",
+   "author": "Thorsten_Seegers",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "An intro to running headquarters and subsidiaries on different cloud tiers — and what it takes to make them work together. A snapshot from 2026."
+  },
+  {
+   "key": "00f7bbef0b250254",
+   "title": "Harvest now, decrypt later: what post-quantum cryptography means for your SAP landscape",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/harvest-now-decrypt-later-what-post-quantum-cryptography-means-for-your-sap/ba-p/14536765",
+   "published": "2026-12-07T07:24:37+00:00",
+   "author": "Mukund_Kshirsagar",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Encrypted SAP traffic can be recorded today and decrypted later. Here is what SAP already ships for post-quantum protection in S/4HANA, HANA and CommonCryptoLib."
+  },
+  {
+   "key": "3e448f994161f964",
+   "title": "Green on the Dashboard, Ready in Reality? 12 Signals of SAP S/4HANA Readiness",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/green-on-the-dashboard-ready-in-reality-12-signals-of-sap-s-4hana-readiness/ba-p/14534565",
+   "published": "2026-12-07T07:03:34+00:00",
+   "author": "vikramramdev",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Drawing on 26+ years of enterprise technology, SAP delivery, multi-cloud operations and customer success leadership, I explore 12 critical transformation readiness signals that conventional status reports may overlook, and how SAP Business AI, Joule Studio, BTP and evidence-based governance can help bridge the gap between reported progress and actual readiness."
+  },
+  {
+   "key": "5f4dc63f919dfa73",
+   "title": "Discovering IBM watsonx Orchestrate AI Agents in SAP LeanIX with a Custom Discovery Connector",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/discovering-ibm-watsonx-orchestrate-ai-agents-in-sap-leanix-with-a-custom/ba-p/14533333",
+   "published": "2026-12-07T06:36:03+00:00",
+   "author": "jdtrivedi",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "AI agents are appearing faster than architecture teams can track them. This post shows how I used the SAP LeanIX Custom Discovery Connector to automatically discover IBM watsonx Orchestrate agents and add them to the LeanIX inventory as AI Agent fact sheets."
+  },
+  {
+   "key": "43bdfce22dfea0ac",
+   "title": "Using Database Explorer to View, Analyze and Download Data from SAP Datasphere Objects",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/using-database-explorer-to-view-analyze-and-download-data-from-sap/ba-p/13757347",
+   "published": "2026-12-07T06:08:09+00:00",
+   "author": "NilimaRodrigues06",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "This article describes how to use Database Explorer to view/analyze/download the data from SAP datasphere objects such as relational datasets/graphical views etc. using database analysis user."
+  },
+  {
+   "key": "f055ed12fe65246f",
+   "title": "Inside SAP Datasphere: Where Does Your Data Actually Go?",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/inside-sap-datasphere-where-does-your-data-actually-go/ba-p/14532662",
+   "published": "2026-12-07T03:30:00+00:00",
+   "author": "suryacreatx",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Part 2: Understanding Replication, Remote Tables, Local Tables, CDC, and Data Persistence."
+  },
+  {
+   "key": "321f4b1a2a386a22",
+   "title": "Coding for VOFM Text data transfer into invoice header text",
+   "link": "https://community.sap.com/t5/technology-q-a/coding-for-vofm-text-data-transfer-into-invoice-header-text/qaq-p/14537056",
+   "published": "2026-12-07T09:57:31+00:00",
+   "author": "patrick_g1",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Dear experts, \n I need a coding for a routine in VOFM for creating invoice text during invoice creation. \n As preparation I created new entry (91) in VOFM for new routine in application V3 (Invoice): \n\n In Customizing I went to \"Set Up Text Determination\" and created new Text ID ZPRF and this access sequence with the new routine 91: \n\n All OK so far. My breakpoint also stopped there during invoice creation. \n Now my question. Which logic I have to implement to get the determined text into the document during creation? \n I guess I have to CALL FUNCTION 'SAVE_TEXT' to get the text saved. \n Does anyone has a template or something linke this? Many thanks in advance. \n Best regards \n Patrick"
+  },
+  {
+   "key": "dc1bb56f8bd69d06",
+   "title": "General Task List Duplicate Operation/Suboperation Number Error",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/general-task-list-duplicate-operation-suboperation-number-error/qaq-p/14537024",
+   "published": "2026-12-07T09:37:00+00:00",
+   "author": "Zeytin",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi Experts! \n I am experiencing an issue when adding suboperations to a general maintenance task list using transaction IA06 or IA05 \n When I add suboperations to different main operations and try to save the task list, I receive the following error: \n CP046 – Task list inconsistent due to duplicate operation number. \n\n However, the operation and suboperation number combinations appear to be unique. Additionally, I noticed that the suboperations of the second main operation are displayed above their corresponding main operation. \n In some cases, I also receive an update termination error. When I check SM13, I find the following details: \n\n Function module: CP_VB_CHANGEDOCUMENT_CLOSE \n\n Message class: CD \n\n Message number: 328 \n\n Error message: DUPREC :POS &PLAN&PLPO \n\n Program: LSCD0F04 \n Also got a abap error one time when i try to save task list. \n\n I tested the same scenario in multiple SAP systems, where I was able to add and save suboperations without any issues. \n Is there any specific customizing setting that controls operation/suboperation number uniqueness or affects this behavior?"
+  },
+  {
+   "key": "9ee69ddf5bd09062",
+   "title": "GRN Allowed for SLOC Not Extended to Material, Resulting in Error During 102 Reversal",
+   "link": "https://community.sap.com/t5/supply-chain-management-q-a/grn-allowed-for-sloc-not-extended-to-material-resulting-in-error-during-102/qaq-p/14536913",
+   "published": "2026-12-07T07:34:55+00:00",
+   "author": "qwio",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Issue Description \n A Goods Receipt with movement type 101 was successfully posted for material document 5000002868 in: \n Plant: 6001 \n Storage Location: 6102 \n Subsequently, when the user attempted to reverse/cancel the Goods Receipt using movement type 102 , the system did not allow the reversal due to stock-related validation at Plant 6001 / Storage Location 6102. \n During our analysis, we identified that Storage Location 6102 was not extended/maintained for any of the materials involved in the original Goods Receipt . \n To enable further processing, Storage Location 6102 was subsequently extended to the relevant materials. \n Main Concern \n Our concern is regarding the behavior during the original Goods Receipt posting . \n Although Storage Location 6102 was not extended to the materials at the time of the 101 posting , the system allowed the Goods Receipt to be posted successfully for this stora"
+  },
+  {
+   "key": "e7d98e64010d6473",
+   "title": "Beyond Chatbots: How Agentic AI and Joule Studio Are Reshaping Enterprise Workflows in SAP",
+   "link": "https://community.sap.com/t5/technology-q-a/beyond-chatbots-how-agentic-ai-and-joule-studio-are-reshaping-enterprise/qaq-p/14536891",
+   "published": "2026-12-07T06:59:01+00:00",
+   "author": "GOPIREDDY_HEMANTHREDDY",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Beyond Chatbots: How Agentic AI and Joule Studio Are Reshaping Enterprise Workflows in SAP \n For the past two years, enterprise AI has largely focused on conversational copilots—answering questions, summarizing documents, and assisting users one prompt at a time. Today, the real shift is toward Agentic AI: goal-driven systems that can reason across business context, plan multi-step actions, call enterprise APIs, and collaborate across systems with human-in-the-loop governance. \n In the SAP ecosystem, Joule Studio brings this shift into practical reality by allowing teams to build custom agents tailored to real business processes rather than generic chat prompts: \n\n Goal-Oriented Execution Over Single Prompts: Instead of asking an assistant for status updates across three screens, an agent can detect an exception (such as a delayed purchase order, an incomplete vendor onboarding check, or a stalled data pipeline), evaluate policy rules, and initiate the next step automatically. \n\n Deep Enterprise Grounding: Agents become genuinely useful when connected to live business objects via SAP Integration Suite, OData APIs, and SAP Knowledge Graph / Business Data Cloud, ensuring decisions reflect real-time transactional truth rather than static text. \n\n Multi-Agent Collaboration: Complex end-to-end processes rarely live in one module. Specialist agents—for instance, one handling procurement compliance and another managing financial validation or HR onboarding—can coordinate tasks while keeping clear audit trails and approval guardrails. \n As more organizations move from proof-of-concept bots to production agents, the key design question is no longer \"What can the model say?\" —it is \"Which end-to-end workflow can an agent safely own from trigger to resolution?\" \n Which enterprise process in your SAP landscape do you see benefiting first from autonomous multi-step agents? \n #AgenticAI #SAPJoule #JouleStudio #SAPBTP #EnterpriseAI #AIAgents #SAPIntegrationSuite #SAPS4HANA #SAPBusinessDataCloud #SAPCommunity"
+  },
+  {
+   "key": "107847bf3e76236b",
+   "title": "View dont show content of column",
+   "link": "https://community.sap.com/t5/technology-q-a/view-dont-show-content-of-column/qaq-p/14536886",
+   "published": "2026-12-07T06:49:39+00:00",
+   "author": "kai_seegerse10878",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi, \n this is my problem: \n\n On the left side: The original table content \n On the right side: The view with this table inside \n Any ideas? \n\n Heike / Kai"
+  },
+  {
+   "key": "f60fe7ee74b088eb",
+   "title": "Need guide to config the ariba system and cloud connector config for s4hana system",
+   "link": "https://community.sap.com/t5/technology-q-a/need-guide-to-config-the-ariba-system-and-cloud-connector-config-for-s4hana/qaq-p/14536844",
+   "published": "2026-12-07T06:26:06+00:00",
+   "author": "TruAlt",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Need guideance to config the ariba system and cloud connector config for s4hana system"
+  },
+  {
+   "key": "0dae0c41491e8e11",
+   "title": "SAP Business One Mobile App on iPhone 16 iOS No Install Option Appearing for Self Signed SSL",
+   "link": "https://community.sap.com/t5/technology-q-a/sap-business-one-mobile-app-on-iphone-16-ios-no-install-option-appearing/qaq-p/14536840",
+   "published": "2026-12-07T06:23:36+00:00",
+   "author": "Krishna42",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello SAP Community, \n We have set up the SAP Business One Mobile App on our server and generated a self-signed SSL certificate following SAP Note 2019275 ( SAP Business One mobile apps require a valid SSL certificate ). \n\n Current Working Status: The SSL certificate installs and works properly on Android devices, and users can log in to the SAP Business One mobile app without issues. \n\n Issue on iOS: When attempting to install the same certificate on an iPhone 16 , opening the certificate file only shows a preview screen with \"Done\" at the top right (and no \"Install\" / \"Install Profile\" button as shown in the SAP documentation). Furthermore, the profile does not appear under Settings > General > VPN & Device Management or Settings > General > About > Certificate Trust Settings . \n\n Following up : https://help.sap.com/doc/16e0a7310eae4dc4808607a1fa38a6a3/9.0/en-US/Setup_Secured_Connectivity_to_SAP_Business_One_Mobile_App.pdf \n Environment Details: \n\n SAP Business One Version & Patch Level: [Insert your version, e.g., SAP Business One 10.0 FP 2405] \n\n Integration Framework (B1if) Version: [Insert version, e.g., 1.22.x] \n\n Device: iPhone 16 (latest iOS) 26.5 \n\n Certificate Generation Method: [Specify: B1if Certificate Tool / OpenSSL per SAP Note 2019275 Section C]"
+  },
+  {
+   "key": "a4fc474221692d5c",
+   "title": "how to config auto clearing for AR",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/how-to-config-auto-clearing-for-ar/qaq-p/14536794",
+   "published": "2026-12-07T01:22:34+00:00",
+   "author": "xinran_hu",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi all, \n We want to implement automatic clearing for advance payments and receivables. The logic is: if an order number can be matched, clearing by order takes priority; if no order number is available, clearing is performed chronologically from the earliest to the latest date. \n How to realize？ It's an urgent need."
+  },
+  {
+   "key": "ea30a3e826b75957",
+   "title": "\"Display Filter Criteria\" Button Not Responding in Replicate by Replication Model App",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/quot-display-filter-criteria-quot-button-not-responding-in-replicate-by/qaq-p/14536788",
+   "published": "2026-12-06T23:34:42+00:00",
+   "author": "ryoga_taguchi",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello SAP Community, \n I am experiencing an issue with the \"Replicate by Replication Model\" app in SAP S/4HANA Cloud Public Edition. \n We are using the replication model \"MATGRP 993_MATGRP\" to replicate Material Group master data from SAP S/4HANA Cloud Public Edition to SAP Ariba. \n The filter criteria for the replication model have already been configured. \n However, when I click the \"Display Filter Criteria\" button in the \"Replicate by Replication Model\" app, nothing happens. \n No filter criteria are displayed, and there is no visible response after clicking the button. \n As a result, I am unable to view or verify the configured filter criteria from this screen. \n Steps to Reproduce \n Open the \"Replicate by Replication Model\" app in SAP S/4HANA Cloud Public Edition. \n Select the replication model \"MATGRP 993_MATGRP\". \n Select the target system and the Material Group business object. \n Click the \"Display Filter Criteria\" button. \n Observe that nothing happens. \n Actual Results \n The filter criteria have already been configured. \n Clicking \"Display Filter Criteria\" produces no visible response. \n The configured filter criteria are not displayed. \n No error message appears. \n Expected Results \n When clicking \"Display Filter Criteria\", the system should display the filter criteria configured for the selected replication model. \n Questions \n I would appreciate your guidance on the following questions: \n\n Are there any prerequisites or additional configurations required to use the \"Display Filter Criteria\" function? \n\n Is this a known issue in SAP S/4HANA Cloud Public Edition? \n\n Are there any specific authorizations or settings required to display the configured filter criteria? \n\n What troubleshooting steps would you recommend to resolve this issue? \n Are there any relevant SAP Notes, KBAs, or documentation related to this behavior? \n Any suggestions or solutions would be greatly appreciated. \n Thank you in advance for your support."
+  },
+  {
+   "key": "a1fd05e380e58229",
+   "title": "SAP S/4HANA Cloud Public Edition to SAP Ariba: Material Group Replication Does Not Update Existing R",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/sap-s-4hana-cloud-public-edition-to-sap-ariba-material-group-replication/qaq-p/14536787",
+   "published": "2026-12-06T23:29:48+00:00",
+   "author": "ryoga_taguchi",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello SAP Community, \n I am experiencing an issue with Material Group master data replication from SAP S/4HANA Cloud Public Edition to SAP Ariba. \n We are using the \"Replicate by Replication Model\" app with the replication model \"MATGRP 993_MATGRP\" . \n When executing the replication process, newly created Material Groups are successfully replicated to SAP Ariba. \n However, when existing Material Groups are modified in SAP S/4HANA Cloud Public Edition, the changes are not reflected in SAP Ariba. \n The replication process appears to complete successfully, and no error messages are displayed in the \"Monitor Replication\" app. \n Steps to Reproduce \n Create or modify a Material Group in SAP S/4HANA Cloud Public Edition. \n Open the \"Replicate by Replication Model\" app. \n Select the replication model \"MATGRP 993_MATGRP\". \n Select the replication mode (Manual / Scheduled). \n Click \"Trigger\" to execute the replication. \n Check the replication status in the \"Monitor Replication\" app. \n Verify the Material Group master data in SAP Ariba. \n Actual Results \n New Material Groups: Successfully created in SAP Ariba. \n Existing Material Groups: Changes are not reflected in SAP Ariba. \n Replication Status: Completed successfully. \n Error Messages: None. \n Expected Results \n Both newly created and modified Material Groups should be replicated from SAP S/4HANA Cloud Public Edition to SAP Ariba. \n Questions \n I would appreciate your guidance on the following questions: \n\n Does Material Group replication using the \"Replicate by Replication Model\" app support updating existing records in SAP Ariba? \n\n Are there any additional configurations or specific steps required to enable updates to existing Material Groups? \n\n If the replication process completes successfully but existing records are not updated, which settings or logs should be checked? \n\n Are there any relevant SAP Notes, KBAs, or documentation related to this behavior? \n Any suggestions or insights would be greatly appreciated. \n Thank you in advance for your support."
+  },
+  {
+   "key": "ecec46b488913835",
+   "title": "Universal ID",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/universal-id/qaq-p/14536777",
+   "published": "2026-12-06T21:59:08+00:00",
+   "author": "Ifeanyi_Osuji",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "hello \n Can somebody please advise. I tried to book my SAP exam for over 5 days now and I couldn't due to the system require me to link my second email account which I did, but each time I want to register for my actual exam it still redirects me to linking my second email which I have already did. SAP Certified Associate - Financial Accounting SAP S/4HANA Do I need S-user ID before I can register for my exam?"
+  },
+  {
+   "key": "d1b56c405dec37d7",
+   "title": "S/4HANA Cloud Private Edition on RISE: is there out-of-the-box AI to match VIM invoices without PO t",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/s-4hana-cloud-private-edition-on-rise-is-there-out-of-the-box-ai-to-match/qaq-p/14536639",
+   "published": "2026-12-06T06:10:15+00:00",
+   "author": "silvana69",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi everyone, \n We're planning our move to RISE with SAP – S/4HANA Cloud Private Edition (latest release) . I'd like to understand which standard, ready-to-use AI capabilities will be available to us for one specific accounts payable scenario, so we can plan our target process. \n The scenario \n Supplier invoices come into SAP Invoice Management by OpenText (VIM) with no PO number on them . The vendor usually has several open POs, and some goods receipts (MIGO) are already posted for other deliveries, but not necessarily for the one being invoiced. \n Today an AP clerk handles this manually: \n Looks at the vendor's open POs and the GRs not yet invoiced \n Compares them with the invoice (delivery note number, quantities, amounts, material descriptions, dates) \n Decides whether one of the existing GRs belongs to this invoice \n If none matches, sends a reminder to the buyer (to post the GR or create the PO) \n What I'd like to know \n Once we're on RISE / Private Edition, will there be delivered capabilities (standard Joule features, SAP Joule Agents or VIM features) that cover some or all of these steps, ready to activate and configure? For example, suggesting the right PO/GR, or sending the reminder to the buyer automatically. \n We'd rather not build a custom solution with APIs/OData services, custom Joule Studio agents or other development work. We're looking for what comes out of the box with RISE. \n Specific questions \n Which Joule capabilities for supplier invoices and goods receipts are available in Private Edition , as opposed to Public Cloud only? Several of the ones I've found are documented for Public Edition only. \n Will SAP's delivered invoicing agents (e.g. Missing Receipts Invoicing Agent , Invoice Validation and Exception Handling Agent , Missing Invoice Reference Agent ) be available on Private Edition? Will they work with invoices processed in OpenText VIM, or do they require SAP Ariba Invoicing / next-gen invoicing? \n Does the VIM 26.2 integration with Joule go beyond invoice approval on Private Edition, e.g. PO/GR determination for invoices without a PO reference? Is anything like that on the roadmap? \n Has anyone already on RISE / Private Edition implemented something similar? What was standard and what had to be built? \n Thanks in advance for any experience, roadmap pointers or links to documentation!"
+  },
+  {
+   "key": "ccb1fa347763b0b9",
+   "title": "SAP HCM Technical Consulting Required: Dynamic Selection of Calculated Q-Field in Ad Hoc",
+   "link": "https://community.sap.com/t5/human-capital-management-q-a/sap-hcm-technical-consulting-required-dynamic-selection-of-calculated-q/qaq-p/14536542",
+   "published": "2026-12-05T14:34:24+00:00",
+   "author": "bhavanim_penugonda",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello SAP Experts, \n We are facing an issue with dynamic selection of a calculated retirement-date field in SAP HCM Ad Hoc Query. \n Technical Details: \n Transaction: S_PH0_48000510 \n Logical Database: PNPCE \n Infotype: 0020 \n Custom Field: P0020-ZRETIREMENT_AGE \n Custom Include: CI_P0020 \n SQ02 Additional Field: ZRETIREMENT_DATE \n Function Module: /LIG/HRFLDE_RETIRE_DATE \n Current Implementation: \n We have a custom field ZRETIREMENT_AGE in Infotype 0020, which receives its value from the corresponding Q-field during PA30 processing. \n However, the updated value is reflected in Ad Hoc Query only after resaving the IT0020 record in PA30. \n To overcome this, we implemented a function module to calculate the retirement date dynamically and assigned the result to an SQ02 additional field. \n The existing calculation is: ABAP CLEAR zretirement_date. CALL FUNCTION '/LIG/HRFLDE_RETIRE_DATE' EXPORTING iv_pernr = p0020-pernr iv_keydate = sy-datum is_p0020 = p0020 IMPORTING ev_retirement_date = zretirement_date. \n The function module successfully calculates and displays the correct retirement date without requiring PA30 resaving. \n Issue: \n The SQ02 additional field ZRETIREMENT_DATE is available only as an Output field in Ad Hoc Query. The Selection checkbox is unavailable. \n The standard custom infotype field P0020-ZRETIREMENT_AGE supports selection, but it uses the stored PA0020 value, which may be outdated. \n Requirement: \n We need to: \n Continue using the existing Ad Hoc Query ( S_PH0_48000510 ). \n Filter employees using the dynamically calculated retirement date. \n Support date-range selection. \n Avoid resaving IT0020 records in PA30. \n Avoid updating PA0020 or creating a separate report. \n Investigation Performed: \n Implemented an SQ02 additional field with dynamic calculation. \n Created an additional selection criterion in SQ02. \n Investigated available enhancement points. \n Confirmed that the existing Infotype 0020 enhancement executes during PA30 processing. \n SAP Support explained that Ad Hoc Query reads data directly from transparent database tables and that Q-fields are populated only during infotype processing. \n Questions: \n Is there a supported enhancement, BAdI, or user exit that allows dynamic selection of calculated fields in PNPCE-based Ad Hoc Query? \n Can an SQ02 additional field be made available as a Selection field in S_PH0_48000510 ? \n Is there a supported way to reuse the existing function module during Ad Hoc Query selection processing, without updating PA0020? \n Has anyone implemented a similar solution for dynamically calculated HR infotype fields? \n Any guidance or implementation examples would be greatly appreciated. \n Thanks in advance. \n Best regards, \n Bhavani"
+  },
+  {
+   "key": "b517cf38a82b8664",
+   "title": "Hello from Singapore",
+   "link": "https://community.sap.com/t5/welcome-corner-discussions/hello-from-singapore/m-p/14536629#M10848",
+   "published": "2026-12-06T00:29:57+00:00",
+   "author": "Steven_Barry",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "Hi everyone, \n I'm Steven, an SAP consultant based in Singapore. I have spent more than twenty years implementing and supporting SAP, mostly SD, MM and customer service, with a good working knowledge of PP and FI/CO, for manufacturing, retail and high-tech companies. \n These days I am especially interested in how AI assistants can work safely in the SAP systems companies already run, including ECC: what they should be allowed to do, and how security and audit teams can see what they did. \n I'm looking forward to learning from this community and sharing what I find along the way. \n This post was assisted by GenAI."
+  },
+  {
+   "key": "8cb00300fedab34b",
+   "title": "Helping Build India’s Future with Inclusive Social Impact Investments",
+   "link": "https://news.sap.com/2026/12/build-india-future-inclusive-social-impact-investments/",
+   "published": "2026-12-07T05:15:00+00:00",
+   "author": "Bettina Wunderle",
+   "tags": [
+    "Corporate",
+    "India"
+   ],
+   "feed": "SAP News Center",
+   "kind": "news",
+   "text": "Technology is reshaping India’s economy, and SAP India is helping drive that change. Alongside this, people are gaining access to new opportunities and SAP India’s Social Responsibility, Inclusion, & Communities (SRI&C) team is helping more people share in the country’s growth. \n\n India’s rapid economic growth and large youth population present significant societal challenges. According to Sagarika Bose, SAP’s regional head of SRI&C for Asia Pacific, public education and healthcare systems remain under considerable pressure, while too few graduates secure jobs in the formal economy. “Less than 30% of engineering graduates find jobs each year. That leaves a huge gap. Among non-STEM graduates, the figure is probably around 25%,” she says. \n\n As a result, many young people turn to informal or gig work, while migration adds pressure to already crowded cities. Economically and socially disadvantaged communities are particularly affected, underscoring the need for inclusive education, digital skills, and sustainable economic opportunities. \n SAP’s role in India has never been only about technology \n\n Read how SAP is helping accelerate india’s growth \n\n Since SAP established its presence in India, employees have supported disadvantaged communities through volunteering. Today, this long-standing commitment is complemented by professionally managed strategic programs. \n\n Skilling as a driver of social mobility \n\n SAP’s flagship skilling programs in India, including SAP Educate to Employ and Code Unnati , help young people from economically disadvantaged communities learn digital and employability skills. The programs place particular emphasis on women, neurodivergent young people, and learners outside of major metro hubs, connecting participants with local jobs when possible. \n\n As Bose explains, SAP is “preparing tomorrow’s employees—not just for us, but for the overall SAP ecosystem.” The approach is practical and forward-looking: in a new program for non-STEM learners, she says, “We are not teaching theory. We are teaching AI through practice by training non-STEM college students to graduate from passive AI consumers into creators—building real apps, chatbots, and more.” \n\n This hands-on focus extends beyond learners to the organizations driving social impact, she says: “We are also exploring how our employees’ expertise can help non-profits and social enterprises use AI more effectively.” \n\n Since 2017, SAP’s skilling programs in India have reached more than 4 million people, according to Bose. Over 250,000 young people have completed 200 to 300 hours of intensive training delivered through non-profit partners, with around 44% moving into jobs or internships and others continuing their education. In 2026, SAP Labs India also welcomed eight participants from the programs as interns for the first time. \n\n Strengthening the impact enterprise ecosystem \n\n Helping individuals prepare for employment is only one part of inclusive growth. SAP India also works with “impact businesses,” companies that put people and planet ahead of profit. As an example, SAP India helps farmer producer companies (FPCs), agricultural cooperatives, and women’s self-help groups strengthen their institutional capabilities. Supported by non-profit partners and SAP employee volunteers, the programs offer training in financial planning, inventory management, technology, and procurement readiness. This helps the small impact businesses reach new customers, increase revenue, and build more resilient businesses. \n\n Bose describes how impressed she was during a visit to Janadhanya , a women-led FPC located two hours from SAP’s Whitefield campus in Bengaluru. The FPC membership comprises mainly women, many of whom are school dropouts and belong to socio-economically disadvantaged communities. The FPC produces grains, millets, oils, lentils, and a range of processed foods. \n\n She recalls: “At the beginning of the program, the women were very shy and rarely spoke during the workshops and group meetings. Now they are full of confidence and enthusiasm with greater agency over their own lives.” \n\n The women also talked about financial matters and how they had managed to save money for their children’s education, Bose says. “Some of them had even saved enough to buy motorcycles for their husbands and appliances for their homes, which I see as a sign of changing household dynamics.” \n\n SRI&C in India’s legal context \n\n India’s regulatory framework makes social impact a formal business obligation rather than a purely voluntary commitment. Under Section 135 of the Companies Act 2013, qualifying companies are required to allocate funds to eligible social impact activities and report on their spending and outcomes. \n\n As Bose explains, “It’s not just that you’re spending. You also have to share the outcomes of the investment, such as how many people you’re skilling, how many have found jobs and internships, and the details of the non-profit you have donated to.” For SAP in India, SRI&C therefore combines social impact with rigorous governance, transparent reporting, and measurable accountability. \n\n A broad approach to inclusion \n\n Across these efforts, inclusion is defined broadly, encompassing gender, sexual orientation, and disability, as well as expression, economic circumstances, geography, neurodiversity, and educational background. Non-profit partners help SAP reach people who might otherwise lack access to training. As Bose explains, “One underlying factor of all our programs is that we work with the most vulnerable, underprivileged communities.” \n\n Taken together, SAP India’s skilling, rural development, and inclusion initiatives show how technology, partnerships, and accountable social impact can translate economic growth into broader opportunity. These initiatives may also offer lessons that extend far beyond India. \n\n “The opportunity in India is unique in both its scale and its urgency. As technology transforms industries and creates new jobs, we have a responsibility to help ensure that talent is everywhere, not just in major cities or among those who already have access to opportunity. Digital skilling is one of the most powerful ways to connect India’s young population with the future of work and make economic growth more inclusive.” \n Rashmi Verma, Chief Inclusion and Social Impact Officer at SAP \n Get the latest SAP news delivered to your inbox once a week \n\n Sign up for the newsletter"
+  }
+ ],
+ "triage": {
+  "0": {
+   "i": 0,
+   "category": "S/4HANA Development & Extensibility",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Checks in a 2023 system that determine what an AI agent can find when migrating custom ABAP code to S/4HANA."
+  },
+  "1": {
+   "i": 1,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Part 2 on deriving liquidity items via document chain tracing in Flow Builder Plus; functional cash management configuration."
+  },
+  "2": {
+   "i": 2,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Week 1 course material introducing AI concepts; general learning content, not developer-focused."
+  },
+  "3": {
+   "i": 3,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Event recap of an AI Engineering Leadership Summit in Brazil featuring non-SAP companies."
+  },
+  "4": {
+   "i": 4,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Guide to creating a SAP Universal ID, linking an S-user and resetting credentials; support account admin."
+  },
+  "5": {
+   "i": 5,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Explains stateful versus stateless event classification in SAP Cloud ALM for event lifecycle handling."
+  },
+  "6": {
+   "i": 6,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Baseline update handling in the redesigned Manage Projects app for Professional Services; functional project management."
+  },
+  "7": {
+   "i": 7,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Configuring default follow-up item status for service orders and contracts from solution orders in S/4HANA Cloud."
+  },
+  "8": {
+   "i": 8,
+   "category": "Analytics & Data",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Business Data Cloud approach for migrating legacy closed-period data for SMEs; data strategy, not development."
+  },
+  "9": {
+   "i": 9,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Step-by-step password reset for SAP Universal ID and S-user accounts; support account admin."
+  },
+  "10": {
+   "i": 10,
+   "category": "AI & Joule",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Six-point safety checklist for letting AI agents work on ABAP systems via SAP's official ADT MCP server."
+  },
+  "11": {
+   "i": 11,
+   "category": "BTP & ABAP Cloud",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "SAP retired the ABAP Cloud Developer Trial; outlines a four-step plan to keep learning ABAP Cloud for free."
+  },
+  "12": {
+   "i": 12,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Architecture and deployment-model overview for two-tier ERP with S/4HANA; not hands-on development."
+  },
+  "13": {
+   "i": 13,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Overview of post-quantum cryptography support in S/4HANA, HANA and CommonCryptoLib against harvest-now-decrypt-later risk."
+  },
+  "14": {
+   "i": 14,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Conceptual article on twelve S/4HANA transformation readiness signals beyond status dashboards; project governance."
+  },
+  "15": {
+   "i": 15,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Uses SAP LeanIX Custom Discovery Connector to inventory IBM watsonx Orchestrate agents as AI Agent fact sheets; enterprise architecture."
+  },
+  "16": {
+   "i": 16,
+   "category": "Analytics & Data",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Using Database Explorer with a database analysis user to view and download Datasphere object data."
+  },
+  "17": {
+   "i": 17,
+   "category": "Analytics & Data",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Explains Datasphere replication, remote versus local tables, CDC and data persistence; data architecture."
+  },
+  "18": {
+   "i": 18,
+   "category": "ABAP & Clean Code",
+   "in_scope": true,
+   "importance": 2,
+   "one_liner": "Asks for ABAP coding of a new VOFM routine to transfer text into invoice header during billing text determination."
+  },
+  "19": {
+   "i": 19,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Duplicate operation number error when saving general task lists in IA06/IA05; PM master data configuration issue."
+  },
+  "20": {
+   "i": 20,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Goods receipt reversal blocked by storage location stock validation not extended to material; MM configuration issue."
+  },
+  "21": {
+   "i": 21,
+   "category": "AI & Joule",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Conceptual overview of agentic AI and Joule Studio for enterprise workflows; no concrete developer guidance."
+  },
+  "22": {
+   "i": 22,
+   "category": "ABAP & Clean Code",
+   "in_scope": true,
+   "importance": 1,
+   "one_liner": "Vague question on a database view not displaying a table column's content; little detail to diagnose."
+  },
+  "23": {
+   "i": 23,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 2,
+   "one_liner": "Asks for guidance configuring the Ariba system and SAP Cloud Connector for an S/4HANA integration."
+  },
+  "24": {
+   "i": 24,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Self-signed SSL certificate install issue with the SAP Business One mobile app on iPhone; not development."
+  },
+  "25": {
+   "i": 25,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks how to configure automatic AR clearing for advances by order number, then by date; FI configuration."
+  },
+  "26": {
+   "i": 26,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Filter criteria button unresponsive in Replicate by Replication Model app for Material Group replication to Ariba."
+  },
+  "27": {
+   "i": 27,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Material Group replication from S/4HANA Cloud to Ariba not updating existing records; replication configuration issue."
+  },
+  "28": {
+   "i": 28,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "User cannot book SAP certification exam because Universal ID keeps redirecting to second email linking."
+  },
+  "29": {
+   "i": 29,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Asks whether RISE S/4HANA Private Edition includes standard AI to match VIM invoices without purchase orders."
+  },
+  "30": {
+   "i": 30,
+   "category": "S/4HANA Development & Extensibility",
+   "in_scope": true,
+   "importance": 2,
+   "one_liner": "Dynamic selection of a calculated retirement-date custom field in an HCM ad hoc query using a custom include and function module."
+  },
+  "31": {
+   "i": 31,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Self-introduction from an SAP consultant in Singapore interested in safe AI assistants; community greeting."
+  },
+  "32": {
+   "i": 32,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "SAP India corporate social responsibility post on social impact investments; not technical."
+  }
+ },
+ "deep": {
+  "10": {
+   "summary": "A short blog teaser announcing a 6-point safety checklist for letting AI agents work with ABAP through SAP's official ADT MCP server. It says the approach is built on SAP's safety-by-default design. The six points themselves are not in the excerpt, so the actual guidance cannot be assessed.",
+   "key_points": [
+    "Subject is SAP's official ADT MCP server, which lets AI agents work with ABAP code.",
+    "The author presents a 6-point checklist for adopting it safely.",
+    "The checklist is said to build on SAP's safety-by-default design.",
+    "The excerpt contains no checklist items, configuration steps, or version details."
+   ],
+   "technical_details": [
+    "ADT MCP server (ABAP Development Tools, Model Context Protocol server)",
+    "SAP's 'safety-by-default' design (named only, not described)"
+   ],
+   "why_it_matters": "Agent access to a live ABAP system is a real security and change-control question for developers and basis teams. The post's value depends entirely on the six points, which are not visible here.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use as a discussion prompt: what permissions, transport handling, and authorisation scoping should an AI agent have against a dev system before it touches ABAP code. Check the full post for the six points before teaching from it.",
+   "quality": 2
+  },
+  "0": {
+   "summary": "A short teaser saying an SAP News item described an AI agent that migrates custom code to S/4HANA. The author argues that three things inside your own system determine what such an agent can find, and says they checked these on a 2023 system. The three checks are not listed in the excerpt.",
+   "key_points": [
+    "Context is an SAP News item about an AI agent for custom code migration to S/4HANA.",
+    "The author claims three checks in the customer's own system determine what the agent can find.",
+    "The checks were run on a 2023 system.",
+    "The excerpt does not name the three checks, so their technical content is unknown."
+   ],
+   "technical_details": [
+    "Custom code migration to S/4HANA (context of the agent)",
+    "'2023 system' (release not further specified in the excerpt)"
+   ],
+   "why_it_matters": "Migration agents only report what they can see. Scope gaps such as unmaintained scope, usage data, or missing code-inventory inputs would give false confidence in a clean result. The premise is sound even though the detail is missing here.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Good prompt for a custom-code migration lesson: ask learners what inputs a scanner needs (custom code inventory, usage data, object scope) before trusting any automated findings. Read the full post for the three specific checks first.",
+   "quality": 2
+  },
+  "11": {
+   "summary": "A teaser stating that SAP has retired the ABAP Cloud Developer Trial and offering a 4-step plan to keep learning ABAP Cloud for free. The excerpt does not give the retirement date, the replacement offer, or the four steps, so its 'confirmed' claims cannot be checked here.",
+   "key_points": [
+    "SAP has retired the ABAP Cloud Developer Trial.",
+    "The post says the retirement facts are confirmed.",
+    "It promises a 4-step plan for free ABAP Cloud learning.",
+    "No dates, URLs, replacement offers, or steps appear in the excerpt."
+   ],
+   "technical_details": [
+    "ABAP Cloud Developer Trial (retired, per the post)",
+    "ABAP Cloud (the subject of the learning plan)"
+   ],
+   "why_it_matters": "Trainers and learners who pointed people to the trial need to know it is gone. Any replacement path matters for anyone preparing for ABAP Cloud or RAP work.",
+   "is_release_or_announcement": true,
+   "developer_problem": "",
+   "teaching_angle": "Update course material that links to the trial. Verify the retirement and any replacement from SAP's own channels before sending learners anywhere.",
+   "quality": 2
+  },
+  "18": {
+   "summary": "A developer, Patrick, wants to add a text-determination routine in VOFM for invoice creation. He has created routine 91 for application V3 (Invoice), defined text ID ZPRF under 'Set Up Text Determination', and linked it through an access sequence. The breakpoint is hit during invoice creation. He asks what logic is needed to get the determined text saved into the document, and he guesses CALL FUNCTION 'SAVE_TEXT'. The routine code is not shown and no answer is given in the excerpt.",
+   "key_points": [
+    "Routine 91 was created in VOFM for application V3 (Invoice) and is hit during invoice creation.",
+    "Text ID ZPRF was defined in Set Up Text Determination and tied to an access sequence that uses routine 91.",
+    "The open question is how the determined text ends up saved on the invoice header during creation.",
+    "The author's guess is CALL FUNCTION 'SAVE_TEXT'.",
+    "The routine's source code, structure fields, and any return values are not shown."
+   ],
+   "technical_details": [
+    "VOFM routine entry 91, application V3 (Invoice)",
+    "Text determination customising: Set Up Text Determination, text ID ZPRF, access sequence with routine 91",
+    "CALL FUNCTION 'SAVE_TEXT' (author's guess, not confirmed)"
+   ],
+   "why_it_matters": "Text determination routines and manual text saves are easy to mix up. Calling SAVE_TEXT directly inside a pricing or output-style routine during a save-sensitive transaction can cause side effects. Knowing whether the framework copies the determined text, or whether custom code must write it, is the key point here. The post does not settle it.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Get a text determined by a custom VOFM routine (V3 invoice, text ID ZPRF) to be saved into the invoice header text during invoice creation.",
+   "teaching_angle": "Use it to show the VOFM routine pattern (access sequence, routine number, application, and the way the routine fills the result) and how to step through it in the debugger. Discuss why a manual SAVE_TEXT call is usually the wrong tool and ask learners to check the determined-text handling in the framework first. Verify the answer against the routine's documented interface before reusing any code.",
+   "quality": 2
+  },
+  "23": {
+   "summary": "A one-line question asking for guidance on configuring SAP Ariba and the Cloud Connector for an S/4HANA system. It gives no versions, scenario, error, or setup context.",
+   "key_points": [
+    "Asks for configuration guidance covering Ariba and the Cloud Connector for S/4HANA.",
+    "No scenario, release, or error message is given.",
+    "No answer or detail is provided."
+   ],
+   "technical_details": [
+    "SAP Ariba (integration target, unspecified)",
+    "SAP Cloud Connector (named, no configuration given)",
+    "S/4HANA (release not specified)"
+   ],
+   "why_it_matters": "The topic is real and common in hybrid integration projects, but the question is too vague to answer usefully.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Configure SAP Ariba and SAP Cloud Connector so that an S/4HANA system can connect to Ariba.",
+   "teaching_angle": "Weak as teaching material. It can illustrate how to write a useful forum question: state the scenario (Ariba solution, S/4HANA release, deployment model), the connector setup, and the exact error.",
+   "quality": 1
+  },
+  "30": {
+   "summary": "Bhavani describes an HCM Ad Hoc Query (S_PH0_48000510, logical database PNPCE) where a retirement-date value is calculated by a function module (/LIG/HRFLDE_RETIRE_DATE) and returned to an SQ02 additional field, ZRETIREMENT_DATE. The field shows as output only and cannot be used as a selection criterion. The existing custom Q-field ZRETIREMENT_AGE in infotype 0020 is selectable but only reflects stored PA0020 values, which are refreshed only when the record is re-saved in PA30. SAP Support says Ad Hoc Query reads transparent tables directly and that Q-fields are filled only during infotype processing. The author asks for a supported enhancement, BAdI, or user exit and for a way to make the calculated field selectable.",
+   "key_points": [
+    "The calculated retirement date is an SQ02 additional field fed by a function module, so it is output-only in the query.",
+    "The stored Q-field ZRETIREMENT_AGE is selectable but stale until IT0020 is re-saved in PA30.",
+    "SAP Support states that Ad Hoc Query reads transparent tables directly, so Q-fields only update during infotype processing.",
+    "The author wants date-range selection without touching PA0020 or building a separate report.",
+    "No accepted answer is shown in the post."
+   ],
+   "technical_details": [
+    "Ad Hoc Query transaction S_PH0_48000510, logical database PNPCE",
+    "Infotype 0020, custom field P0020-ZRETIREMENT_AGE, custom include CI_P0020",
+    "SQ02 additional field ZRETIREMENT_DATE (output only, no selection checkbox)",
+    "Function module /LIG/HRFLDE_RETIRE_DATE called with IV_PERNR, IV_KEYDATE, IS_P0020, returning EV_RETIREMENT_DATE",
+    "Existing enhancement in infotype 0020 that runs during PA30 processing"
+   ],
+   "why_it_matters": "It exposes a real architectural limit. Ad Hoc Query selection works on the database layer, so a value computed in ABAP at display time cannot be filtered on in the same way. Any fix has to either persist the derived value at a point the query can read, or change how selection is evaluated. Both need an honest design choice, not just a form tweak.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Filter HR employees in an Ad Hoc Query by a retirement date computed at runtime by a function module, with date-range support, without re-saving IT0020 or updating PA0020.",
+   "teaching_angle": "Use as a case study on the difference between display-time derived fields and database-level selection in HR reporting. Ask learners to list the options: persist the derived value at save time, use a Q-field recalculation, or build a dedicated report. Also note the naming mismatch in the post (ZRETIREMENT_AGE versus ZRETIREMENT_DATE) as a point to check when debugging.",
+   "quality": 3
+  },
+  "22": {
+   "summary": "A very short question from two users (Heike and Kai) describing a display problem: the original database table content is shown on the left, and a view built on that table is shown on the right, but a column does not appear in the view. The post gives no object names, view type, SELECT statement, field names, screenshots, or release information. It asks only for ideas.",
+   "key_points": [
+    "The post describes a symptom (a column missing from the view output) without naming the table, view, or column.",
+    "No view definition (DDIC database view, projection view, CDS view, or SE11 view maintenance) is given.",
+    "No ABAP release, S/4HANA version, or tool (SE11, SE16, ADT) is mentioned.",
+    "The post has no code, no error message, and no attempt at diagnosis."
+   ],
+   "technical_details": [],
+   "why_it_matters": "The post is too thin to yield a technical answer. It is a typical unanswerable support request, useful mainly as an example of how not to ask a question on a developer forum.",
+   "is_release_or_announcement": false,
+   "developer_problem": "A column from a base table does not appear in a view that is built on that table, and the cause is not identified.",
+   "teaching_angle": "Use it as a negative example in a class on asking good questions. A good post would include the view type (DDIC database view, maintenance view, CDS view), the view definition or DDL, the missing field and its key or data-type attributes, the release, and a SELECT or SE16 comparison. Students can also list likely causes to check: the field was not added to the view's field list, the view is stale and needs reactivation or a rebuild, the column is a key or MANDT field handled differently, or a CDS view omits the element from the select list or uses an annotation that hides it in the UI.",
+   "quality": 1
+  }
+ },
+ "digest": {
+  "headline": "A thin day: teasers on AI agents and ABAP Cloud trial retirement, plus a useful HCM Ad Hoc Query selection limit and a VOFM text question.",
+  "overview": "Three community blog teasers cover AI agents against ABAP systems (a 6-point safety checklist for SAP's ADT MCP server, and three pre-checks before an AI custom code migration agent) and the retirement of the ABAP Cloud Developer Trial. None of the excerpts contain the actual checklist items, checks, dates or replacement offers, so they cannot be assessed technically.\n\nThe Q&A items are more useful. The HCM Ad Hoc Query case shows that selection runs on the database layer, so a value computed in ABAP at display time cannot be filtered. The VOFM text routine question shows confusion between text determination and manual text saving. Two further questions (Ariba/Cloud Connector, a missing view column) are too vague to answer.",
+  "top_stories": [
+   {
+    "title": "Ad Hoc Query cannot select on a calculated additional field",
+    "summary": "In Ad Hoc Query S_PH0_48000510 (logical database PNPCE), a retirement date computed by function module /LIG/HRFLDE_RETIRE_DATE is exposed as SQ02 additional field ZRETIREMENT_DATE. It is output-only. The stored Q-field ZRETIREMENT_AGE in IT0020 is selectable but stale until the record is re-saved in PA30. SAP Support says the query reads transparent tables directly and Q-fields fill only during infotype processing.",
+    "why_it_matters": "It shows the general limit: selection happens at database level, so a derived value must be persisted somewhere the query can read, or a dedicated report is needed.",
+    "priority": 1,
+    "refs": [
+     30
+    ]
+   },
+   {
+    "title": "AI agents and ABAP: ADT MCP server safety checklist and migration pre-checks",
+    "summary": "Two member blog teasers discuss AI agents. One offers a 6-point safety checklist for agents working through SAP's official ADT MCP server, built on its safety-by-default design. The other says three checks in your own system determine what a custom code migration agent can find, run on a 2023 system. Neither excerpt lists the points.",
+    "why_it_matters": "Agent access to a dev system raises authorisation and change-control questions. Read the full posts before teaching from them.",
+    "priority": 2,
+    "refs": [
+     10,
+     0
+    ]
+   },
+   {
+    "title": "ABAP Cloud Developer Trial reported retired",
+    "summary": "A blog states SAP has retired the ABAP Cloud Developer Trial and gives a 4-step plan for free learning. Dates and the replacement are not in the excerpt.",
+    "why_it_matters": "Trainers who linked to the trial need to update material, after verifying on SAP's own channels.",
+    "priority": 2,
+    "refs": [
+     11
+    ]
+   },
+   {
+    "title": "VOFM text determination routine for invoice header text",
+    "summary": "A developer built VOFM routine 91 (application V3) with text ID ZPRF in an access sequence. The breakpoint is hit, but he does not know how the determined text gets saved, and guesses SAVE_TEXT. No answer is shown.",
+    "why_it_matters": "Calling SAVE_TEXT inside a document-processing routine can cause side effects. The routine's interface and the framework's text handling should be checked first.",
+    "priority": 3,
+    "refs": [
+     18
+    ]
+   }
+  ],
+  "releases": [
+   {
+    "title": "ABAP Cloud Developer Trial retirement (per blog)",
+    "summary": "A member blog says SAP retired the trial. No date or replacement is given in the excerpt, so verify with SAP.",
+    "refs": [
+     11
+    ]
+   }
+  ],
+  "deep_dives": [
+   {
+    "title": "Display-time derived fields vs database-level selection (HCM Ad Hoc Query)",
+    "explanation": "The case in ref 30 has two fields. `ZRETIREMENT_DATE` is an SQ02 additional field filled by function module `/LIG/HRFLDE_RETIRE_DATE` after data is read. It can be displayed but has no selection checkbox. `ZRETIREMENT_AGE` is a custom field in `CI_P0020`, stored in PA0020, so it is selectable, but only holds what was last saved.\n\nSAP Support's statement is that Ad Hoc Query reads transparent tables directly. Selection is therefore evaluated against stored columns. A value derived in ABAP after the read cannot be part of the WHERE condition.\n\nThe design options follow from this. First, persist the derived value whenever its inputs change, for example in the existing IT0020 enhancement that runs in PA30. Second, run a one-off or periodic mass update to refresh stored values, accepting that this changes PA0020 data, which the author wants to avoid. Third, build a dedicated report that calculates the date for a selected population and filters afterwards. The post does not confirm any of these as supported by SAP, so treat them as options to evaluate.\n\nAlso note the naming mismatch in the post between the age field and the date field when debugging.",
+    "key_concepts": [
+     "SQ02 additional fields are output-only",
+     "Ad Hoc Query reads transparent tables directly",
+     "Q-fields fill only during infotype processing",
+     "Persist derived value vs dedicated report"
+    ],
+    "refs": [
+     30
+    ]
+   },
+   {
+    "title": "VOFM routines and text determination: determine vs save",
+    "explanation": "Ref 18 describes routine 91 for application V3 (Invoice), text ID `ZPRF`, linked through an access sequence under 'Set Up Text Determination'. The breakpoint is hit, so customising and routine assignment work.\n\nThe open question is what the routine must return so the determined text lands in the header. The author's guess is `CALL FUNCTION 'SAVE_TEXT'`. The post gives no routine code or interface, and no answer, so this is unconfirmed.\n\nA sound approach is to inspect the routine's interface in the debugger, see what fields the framework passes in and expects back, and check how the standard text determination copies texts when the document is created. Writing directly with SAVE_TEXT during document creation risks saving before the document key exists or saving even if the document is later not posted. Verify against the documented interface before reusing any code.",
+    "key_concepts": [
+     "VOFM routine numbering and application V3",
+     "Access sequence in text determination",
+     "Framework copy vs manual SAVE_TEXT",
+     "Debugger inspection of routine interface"
+    ],
+    "refs": [
+     18
+    ]
+   }
+  ],
+  "trending_problems": [
+   {
+    "theme": "Derived values that must be filterable",
+    "description": "Developers want to filter on values computed at runtime, but selection tools work on stored columns.",
+    "teaching_tip": "Have students list where a value is computed versus where it is persisted, and what the selection layer can see.",
+    "refs": [
+     30
+    ]
+   },
+   {
+    "theme": "Text determination vs manual text saving in SD",
+    "description": "Uncertainty about whether a VOFM text routine only determines text or must also save it.",
+    "teaching_tip": "Trace a standard text determination in the debugger before writing any SAVE_TEXT code.",
+    "refs": [
+     18
+    ]
+   },
+   {
+    "theme": "Unanswerable forum questions",
+    "description": "Posts on a missing view column and Ariba/Cloud Connector setup give no object names, release or error.",
+    "teaching_tip": "Teach a question template: release, object type, definition, expected vs actual, error text.",
+    "refs": [
+     22,
+     23
+    ]
+   }
+  ],
+  "post_drafts": [
+   {
+    "title": "Ad Hoc Query and calculated fields",
+    "text": "*Why you can't select on a calculated Ad Hoc Query field*\n\nHCM case from the community:\n- SQ02 additional field filled by a function module = output only\n- Stored Q-field in IT0020 = selectable, but stale until PA30 re-save\n- SAP Support: Ad Hoc Query reads transparent tables directly\n\n*Takeaway:* if you need to filter on it, the value must be stored where the query can read it, or you need a dedicated report.\n\nhttps://community.sap.com/t5/human-capital-management-q-a/sap-hcm-technical-consulting-required-dynamic-selection-of-calculated-q/qaq-p/14536542"
+   },
+   {
+    "title": "ABAP Cloud trial retired?",
+    "text": "*Heads-up for trainers*\n\nA community blog says SAP has retired the ABAP Cloud Developer Trial.\nThe excerpt gives no date or replacement.\n\n*Check SAP's own channels* before sending learners to any trial link.\n\nhttps://community.sap.com/t5/technology-blog-posts-by-members/the-abap-cloud-developer-trial-is-gone-how-to-keep-learning-abap-cloud-for/ba-p/14536974"
+   }
+  ],
+  "interview_questions": [
+   {
+    "question": "A business user wants to filter an HCM Ad Hoc Query by a date calculated by a function module at runtime. Why does this fail, and what are your options?",
+    "answer": "Ad Hoc Query reads transparent tables directly, so selection is applied to stored columns. An SQ02 additional field filled by a function module is computed after the read and is output-only. A Q-field stored in an infotype include is selectable but only reflects what was last saved. Options: persist the derived value whenever inputs change, for example in an enhancement running during infotype processing. Or refresh stored values with a mass update, which changes infotype data. Or build a dedicated report that calculates the value and filters afterwards. I would pick based on data-change tolerance and volume.",
+    "level": "Senior",
+    "refs": [
+     30
+    ]
+   },
+   {
+    "question": "In a VOFM text determination routine for invoices, would you call SAVE_TEXT to store the determined text? Why or why not?",
+    "answer": "Not as a first choice. Text determination is meant to determine a text and let the framework copy it into the document. SAVE_TEXT inside a routine during creation can write before the document number exists, or persist text even if the document is not saved. First I would check the routine's interface and how the standard copies determined texts, using the debugger. Only if the framework does not handle it would I consider a controlled write at a safe point. I would verify this against the documented interface.",
+    "level": "Senior",
+    "refs": [
+     18
+    ]
+   },
+   {
+    "question": "What controls would you require before allowing an AI agent to work on ABAP code through the ADT MCP server?",
+    "answer": "The full checklist is not in the source excerpt, so this is general practice. Connect only to a development system, never production. Use a dedicated technical user with a narrow authorisation set, no more than a developer would need. Keep all changes in a dedicated transport request that is reviewed before release. Log agent actions. Require human review of generated code, including ATC checks. The source says its checklist builds on SAP's safety-by-default design, which should be read in full.",
+    "level": "Architect",
+    "refs": [
+     10
+    ]
+   }
+  ],
+  "class_idea": {
+   "title": "Derived values vs selectable data: designing filterable HR and reporting fields",
+   "why_now": "A current community question shows developers hitting the limit that computed fields cannot be used as database selection criteria.",
+   "outline": [
+    "How Ad Hoc Query reads data (transparent tables, LDB PNPCE)",
+    "SQ02 additional fields vs infotype Q-fields",
+    "Why computed fields are output-only",
+    "Option 1: persist at save time",
+    "Option 2: mass refresh and its data risks",
+    "Option 3: dedicated report",
+    "Choosing by volume, audit and maintenance cost"
+   ],
+   "exercise": "Given a calculated retirement date, implement the date calculation in a class, then build a small report that selects employees by a date range using that class, and compare it with the stored-field approach.",
+   "refs": [
+    30
+   ]
+  },
+  "whatsapp_highlights": "Ad Hoc Query can't select on SQ02 calculated fields: it reads stored tables, so persist the value or build a report | ABAP Cloud Developer Trial reported retired, verify with SAP | AI agent + ADT MCP server: 6-point safety checklist blog (items not visible) | VOFM text routine: determine vs SAVE_TEXT question"
+ }
+}
