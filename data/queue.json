@@ -31,5 +31,16 @@
   "feed": "SAP Community blog posts",
   "kind": "blog",
   "text": "This Blogpost contains the materials of the first week of the course \"Exploring the World of AI\"."
+ },
+ {
+  "key": "69f292c1e247bfbe",
+  "title": "SAP Community CWB na AI Engineering Leadership Summit 2026 da Forja School",
+  "link": "https://community.sap.com/t5/curitiba-blog-posts/sap-community-cwb-na-ai-engineering-leadership-summit-2026-da-forja-school/ba-p/14536793",
+  "published": "2026-12-07T01:03:38+00:00",
+  "author": "LuizSouza_cwb",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Insights de grandes players como Itaú, iFood e Mercado Livre no AI Engineering & Leadership Summit 2026 — e por que a comunidade SAP precisa olhar cada vez mais para fora do ecossistema tradicional."
  }
 ]
