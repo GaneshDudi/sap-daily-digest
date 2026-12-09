@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-12-09",
+  "label": "Wednesday, 9 December 2026",
+  "headline": "Thin day for ABAP: RAP image upload and numbering guides, a currency conversion post with code flaws, SAPXPG deactivation, and AI-agent guardrails.",
+  "items": 109,
+  "deep": 24
+ },
+ {
   "date": "2026-12-08",
   "label": "Tuesday, 8 December 2026",
   "headline": "Thin day: a new RAP-based BAdI for service transactions, plus open community questions on BP recon accounts, DR slowdown and OData adapters.",
