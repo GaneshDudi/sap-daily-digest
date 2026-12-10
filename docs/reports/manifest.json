@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-12-10",
+  "label": "Thursday, 10 December 2026",
+  "headline": "A thin day for core ABAP: the one ABAP-stack question is the VA02 item-number (POSNR) behaviour, and the rest covers federation, Document AI, HANA JSON and CAP.",
+  "items": 76,
+  "deep": 13
+ },
+ {
   "date": "2026-12-09",
   "label": "Wednesday, 9 December 2026",
   "headline": "Thin day for ABAP: RAP image upload and numbering guides, a currency conversion post with code flaws, SAPXPG deactivation, and AI-agent guardrails.",
