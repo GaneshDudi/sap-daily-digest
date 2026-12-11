@@ -1,0 +1,1745 @@
+{
+ "items": [
+  {
+   "key": "46942aa0c770d3a8",
+   "title": "Showing job relationship coverage in the SAP SuccessFactors org chart",
+   "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-members/showing-job-relationship-coverage-in-the-sap-successfactors-org-chart/ba-p/14532885",
+   "published": "2026-12-11T05:41:25+00:00",
+   "author": "thomaswozniak_talensya",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Who holds each job relationship in a team, who has none, and which holders are inactive? A read-only org chart view built on the Employee Central OData API, with the techniques and numbers from our demo tenant."
+  },
+  {
+   "key": "76a66fddc47fc026",
+   "title": "The behavior for Down Payment Request in Project Billing",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/the-behavior-for-down-payment-request-in-project-billing/ba-p/14539817",
+   "published": "2026-12-11T05:39:21+00:00",
+   "author": "dianne_ji",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Sometimes we are confused about the behavior for Down Payment Request in Project Billing process. \n I tested in my internal system and documented the whole process and behaviors here. \n The process in help document : \n Down Payment items are created in the Plan Customer Projects app. Such billing items must have a due date set up and the Item Usage type Down Payment Request . To generate a billing document request for down payment: \n\n Select the billing element with a down payment item for which you want to create a billing document request. \n\n Choose Prepayments . The dialog window will indicate the type of prepayment and its amount or, if there is more than one prepayment item, the list of available prepayments is displayed. \n\n Choose Submit . This action creates a billing document request and displays a pop up with Create Billing Document link. This link opens up Create Billing Document app where you can create a billing document on selecting the generated billing document request. \n\n Once the billing document request is created, the column Down Payment Requested reflects the requested amount. \n\n When the amount of down payment is settled by the customer, the column Down Payment Requested gets cleared and the received amount is reflected in the column Down Payment Received . \n\n When a billing document for a billing element is created, the amount of down payment received is settled against the amount of corresponding billing document request, and the final invoice is released. As a result, the value of estimated actuals is not affected, and the value of down payment received is set to zero or reduced accordingly. \n Here is the detail screenshots for each step. \n In Customer Projects-->Billing tab, create 'Billing Due Dates' for Down Payment Request. \n\n In Manage Project Billing app, select the Billing Element, click Prepayment. \n\n Submit and Create Billing Document. \n\n Save and Post Billing Document for the invoice of Down Paypemnt Request. \n Here the associated Journal Entry is not cleared. \n\n Go back to \"Manage Project Billing\", we observe the value for Down Payment Request is displayed in column 'Down Payment Requested'. \n\n We go to \"Post Incoming Payments\" app to clear the down payment. \n\n Now the value for down payment flow to 'Down Payment Received'. \n\n Proceed to Prepare Billing for To Bill 100 on Time&Expenses. \n Submit to create Billing Document Request and Billing Document, Post Billing Document. \n Then go back to \"Manage Project Billing\", the 'Billed' is 100 and 'Down Payment Received' reduced from original 200 to 100."
+  },
+  {
+   "key": "7eead7fe50b7fca0",
+   "title": "Understanding Identifying & Non-Identifying Relationships During SAP PowerDesigner - erwin Migration",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/understanding-identifying-amp-non-identifying-relationships-during-sap/ba-p/14531503",
+   "published": "2026-12-11T05:26:22+00:00",
+   "author": "Writabrata_Chakraborti",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "SAP PowerDesigner provides an explicit Dependent checkbox to define whether a child entity depends on its parent for existence. erwin Data Modeler, on the other hand, provides Identifying and Non-Identifying relationship types to represent the dependency through the entity's key structure. Understanding how these concepts correspond is essential to preserving relationship semantics during migration."
+  },
+  {
+   "key": "a033c2ecfc21422b",
+   "title": "Autonomous Project Delivery: From Opportunity to Invoice",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/autonomous-project-delivery-from-opportunity-to-invoice/ba-p/14535801",
+   "published": "2026-12-11T05:25:22+00:00",
+   "author": "Icechan",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Winning a project is one thing. Delivering it profitably is another. Discover how SAP is bringing Autonomous Project Delivery to life through AI assistants, agents, and real customer co-innovation — reimagining the project lifecycle from opportunity to invoice."
+  },
+  {
+   "key": "7ae02c0b5974c0bc",
+   "title": "Extensibility in Advanced Variant Configuration (AVC): Five BAdIs for More Flexibility",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/extensibility-in-advanced-variant-configuration-avc-five-badis-for-more/ba-p/14535999",
+   "published": "2026-12-11T05:12:34+00:00",
+   "author": "florian_soe",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "SAP S/4HANA for advanced variant configuration (AVC) offers you a wide variety of features to manage your configurable products. Most of the time, the standard software does exactly what you need: It reads your master data, evaluates dependencies, and computes a valid configuration. Yet, in some cases, you might want to deviate from the conventional process, be it to make characteristic values appear only in particular cases, or to have a weight that has to be summed across the whole bill of materials (BOM). This is when to use the AVC BAdIs. \n A short coding example \n The following listing is taken from the example class"
+  },
+  {
+   "key": "6580917bdf590a53",
+   "title": "Strengthening SAP License Governance and Optimization Practices",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/strengthening-sap-license-governance-and-optimization-practices/ba-p/14539786",
+   "published": "2026-12-11T04:45:54+00:00",
+   "author": "mohammad_hanfi2",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Introduction \n As SAP landscapes evolve through cloud adoption, integrations, business expansion, and new digital initiatives, license-management activities become increasingly complex. Maintaining effective governance over SAP entitlements, consumption, renewals, and contractual obligations helps organizations maximize the value of their investments while reducing the risk of avoidable licensing, compliance, and commercial challenges. \n Establish a Centralized SAP License Repository \n Organizations should maintain a centralized inventory containing key licensing information, including: \n SAP products and subscriptions \n Contract references and entitlement details \n Applicable licensing metrics \n Renewal and maintenance dates \n Business and technical owners \n Procurement and commercial information \n A consolidated repository improves visibility across the SAP landscape and supports informed decision-making during renewals, audits, and future procurement activities. \n Perform Regular License Utilization Reviews \n SAP environments change continuously as users join, leave, change roles, or adopt new solutions. Periodic utilization reviews help organizations: \n Understand actual license consumption \n Reassign unused licenses \n Identify underutilized subscriptions \n Improve entitlement utilization \n Support budgeting and forecasting activities \n Reviews should be performed at predefined intervals and involve both business and technology stakeholders to ensure consumption trends are properly understood. \n Incorporate Digital Access into Governance Activities \n Organizations increasingly integrate SAP systems with non-SAP applications, automated workflows, and external platforms. As a result, Digital Access considerations should form part of the overall license-governance process. \n Good practices include: \n Maintaining an inventory of SAP-connected applications \n Understanding key transaction flows between systems \n Periodically assessing new integrations and business processes \n Documenting Digital Access reviews and decisions \n Tracking items requiring clarification from SAP or licensing specialists \n Integrating Digital Access assessments into routine governance activities helps organizations remain aware of evolving usage patterns and contractual considerations. \n Implement Structured Monitoring and Reporting \n Organizations should establish reporting mechanisms that provide ongoing visibility over: \n License allocations and consumption \n Subscription utilization trends \n Pending renewals \n Optimization opportunities \n Significant changes in usage patterns \n Management reporting should be supported by reliable data sources and reviewed regularly to facilitate proactive decision-making rather than reactive remediation activities. \n Define Clear Roles and Responsibilities \n Effective license governance requires clear accountability across key stakeholders, including: \n SAP application owners \n Technology administrators \n Procurement teams \n Contract-management teams \n Vendor-management functions \n Finance and budgeting teams \n Documented responsibilities help ensure that monitoring, optimization, procurement, and renewal activities are consistently performed and appropriately governed. \n Promote Continuous License Optimization \n License governance should extend beyond compliance and entitlement tracking. Organizations should periodically evaluate opportunities to: \n Reallocate unused licenses \n Retire obsolete subscriptions \n Consolidate overlapping capabilities \n Align future purchases with actual business demand \n Improve commercial efficiency across the SAP estate \n Regular optimization reviews can support both operational efficiency and long-term cost management objectives. \n Key Takeaway \n Organizations that maintain a centralized license inventory, perform regular utilization reviews, incorporate Digital Access considerations, establish clear accountability, and monitor licensing data through structured reporting are better positioned to manage SAP licensing effectively. Embedding these practices into routine governance activities can help improve visibility, support informed decisions, and reduce the likelihood of licensing-related issues being identified during internal reviews, vendor assessments, or compliance activities."
+  },
+  {
+   "key": "1bf94b46b9a3e68d",
+   "title": "Autonomous Asset Management: From Business to Asset Strategy",
+   "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-sap/autonomous-asset-management-from-business-to-asset-strategy/ba-p/14539620",
+   "published": "2026-12-10T21:16:18+00:00",
+   "author": "jennifer_scholze",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "What does it take to turn an asset warning into a coordinated maintenance response? See how SAP and two customers are developing AI agents to help offshore wind technicians troubleshoot failures and oil and gas teams capture better failure data when they close work orders."
+  },
+  {
+   "key": "18ff43ba3b246bc6",
+   "title": "Santa plans for his busiest night. Can your logistics system handle yours?",
+   "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-sap/santa-plans-for-his-busiest-night-can-your-logistics-system-handle-yours/ba-p/14539685",
+   "published": "2026-12-10T19:46:12+00:00",
+   "author": "Bill_King",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Let's take a moment to appreciate Santa Claus as a logistics professional."
+  },
+  {
+   "key": "d37e335c6af0baa0",
+   "title": "SAP Inside Track Paraguay – Asunción 2026 | los premios de Logali",
+   "link": "https://community.sap.com/t5/asunci%C3%B3n-blog-posts/sap-inside-track-paraguay-asunci%C3%B3n-2026-los-premios-de-logali/ba-p/14539689",
+   "published": "2026-12-10T19:39:34+00:00",
+   "author": "Zamichiei",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Todos conocemos a alguien que viene diciendo \"este año sí me pongo a estudiar\". Capaz que ese alguien somos nosotros. Después aparecen el trabajo, la familia, los gastos, y queda para el año que viene. \n En el SITPY Asunción 2026, Logali nos dio un gran empujón hacia nuestra capacitación."
+  },
+  {
+   "key": "9e16546eeccb5d0e",
+   "title": "SAP Inside Track Paraguay – Asunción 2026 | los premios de Axigma",
+   "link": "https://community.sap.com/t5/asunci%C3%B3n-blog-posts/sap-inside-track-paraguay-asunci%C3%B3n-2026-los-premios-de-axigma/ba-p/14539679",
+   "published": "2026-12-10T19:20:42+00:00",
+   "author": "Zamichiei",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "\"¿Está en la sala?\" \n Esa era la pregunta que aparecía en la pantalla con cada nombre sorteado. Si la persona estaba, subía a buscar su premio. Si no, se sorteaba de nuevo. Así que sí: en el SITPY, quedarse hasta el final tenía su recompensa."
+  },
+  {
+   "key": "0309c9c30d5a271e",
+   "title": "Meet Your Tricentis AI Expert for SAP Testing",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/meet-your-tricentis-ai-expert-for-sap-testing/ba-p/14539665",
+   "published": "2026-12-10T18:44:57+00:00",
+   "author": "Chandan_Gurav",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "You’ve got one testing question and a browser full of documentation tabs. Now you’re trying to work out which answer applies to your Tosca edition. A little help would be welcome. \n With Joule for Consultants, you can ask Tricentis AI Experts for guidance on the product you use. SAP Activate’s Self-Enable on Test Management and Tools task walks you through choosing an Expert, adding its documentation, and starting a conversation. \n Let’s meet the four Experts, then set one up using Tosca Cloud as the example."
+  },
+  {
+   "key": "adf22765157137be",
+   "title": "Feature in Focus: Cost Optimization, Invoice Accuracy, and Talent Quality",
+   "link": "https://community.sap.com/t5/spend-management-blog-posts-by-sap/feature-in-focus-cost-optimization-invoice-accuracy-and-talent-quality/ba-p/14539660",
+   "published": "2026-12-10T18:36:20+00:00",
+   "author": "KateMcCusker_",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Welcome to the fifth installment of our Feature in Focus series. In this edition, we showcase SAP Fieldglass features that help organizations with cost optimization, invoice accuracy, and talent quality. \n Each short video provides a practical walkthrough to help you unlock value from features you may not be using today. \n\n Invoice Adjustment Groups \n Invoice Adjustment Groups can be used by Buyers to consolidate tax and non-tax invoice adjustments, enabling region- or category-specific groupings that are automatically applied to an Invoice record. \n\n Projects \n This feature allows Buyers to group and monitor multiple Job Postings, Statements of Work (SOWs), and SOW Bids to track total spend across related documents using a Project budget. \n\n Show Lowest Submitted Bill and Rate Negotiation \n This feature helps organizations leverage bill rate visibility and rate negotiation features to streamline the hiring process and ensure competitive, transparent pricing for contingent workforce engagements. \n\n SOW Bid \n This feature allows Buyers to receive responses for SOW projects from multiple Suppliers. \n\n Interviews \n Buyers can choose to schedule interviews with Job Seekers to determine if they are a good fit for the position, and to learn more about the candidate’s history beyond what is shown on their Job Seeker record. \n\n Recommend Skills and Qualifications for Job Postings \n Learn how to leverage machine learning to suggest relevant Qualifications for a Job Posting from your Qualification Library. \n\n Skills-Based Matching of Potential Candidates \n This feature allows you to identify existing workers that can be potential candidates for your Job Posting. Potential Candidates are matched on Job Code and at least one matching Qualification. \n\n Qualifications and Flexible Assessment Scales \n Discover how Qualifications and Flexible Assessment Scales work together to give your hiring process the precision and consistency it needs. \n\n Check out the full Feature in Focus series \n Catch up on previous Feature in Focus topics and discover more SAP Fieldglass functionalities: \n Feature in Focus: Capabilities for Compliance and Scalability \n Feature in Focus: Reducing Cycle Times, Visibility and Analytics \n Feature in Focus: Process Efficiency and Automation \n Feature in Focus: User Experience"
+  },
+  {
+   "key": "4865eab842c6440b",
+   "title": "eSocial - Nota Técnica S-1.3 Nº 07/2026 - Fase 3 Concluída",
+   "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-sap/esocial-nota-t%C3%A9cnica-s-1-3-n%C2%BA-07-2026-fase-3-conclu%C3%ADda/ba-p/14539633",
+   "published": "2026-12-10T17:59:46+00:00",
+   "author": "AndersonMarques",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Olá, pessoal, \n Concluímos a Fase 3 das entregas referentes à Nota Técnica S-1.3 Nº 07/2026 do eSocial. Esta fase introduz o suporte ao salário-paternidade e demais melhorias exigidas pela NT, garantindo que seu sistema HCM Brasil esteja em conformidade com as obrigações legais. \n O que representa essa entrega? \n Com a Fase 3 concluída, o módulo HCM passa a: \n Suportar o salário-paternidade (paternity leave pay) com a inclusão de novos códigos de natureza de rubrica [4052, 4053, 9928, 9929] nas views de tabela V_T596G e V_T596J. \n Incluir novos códigos de motivos de afastamento para licença-paternidade [46, 47, 48, 49, 50, 51, 52 e 53] na view V_T7BREFDMEVENTS (Mapeamento de códigos para o eSocial). \n Gerar o evento S-1010 com os novos valores [23 - Salário-paternidade mensal, pago pelo empregador] e [24 - Salário-paternidade 13º salário, pago pelo empregador] para o campo codIncCP. \n Incluir o novo campo indSiafi no evento S-1000, destinado a órgãos da Administração Pública Federal que utilizam o SIAFI (Sistema Integrado de Administração Financeira). \n SAP Notes liberadas \n Aplique as SAP Notes na seguinte sequência: \n 3853827 - eSocial S-1.3 NT 07/2026 - New Absence Types \n 3857611 - eSocial S-1.3 NT 07/2026 - S-2230 - Absence Mapping \n 3858775 - eSocial S-1.3 NT 07/2026 - S-1010 - New nature codes for paternity wage types \n 3857609 - eSocial S-1.3 NT 07/2026 - S-1000 - New field indSiafi \n Principais mudanças realizadas \n Atualização e novos subtipos de ausência: O subtipo 0433 (Lic.Pat. - Solo - Aus.Mat / Sole Father – Mother's Absence) teve sua descrição atualizada para identificar claramente o cenário de pai solo por ausência da mãe. Dois novos tipos de ausência foram disponibilizados para empregados que são pai/responsável em arranjos de adoção ou tutela judicial — ambos com duração de até 120 dias e geração de rubricas conforme o subtipo 0433: \n 0435 - Lic.Pat. - Solo Ado./Jud. (Sole Father – Adoption/Judicial Custody) \n 0436 - Lic.Pat. - Res. Ado./Jud. (Responsible – Adoption/Judicial Custody) \n Novos tipos de afastamento: Inclusão dos códigos [46, 47, 48, 49, 50, 51, 52, 53] na view V_T7BREFDMEVENTS (Mapeamento de códigos para o eSocial) para mapeamento de licença-paternidade. \n Novas naturezas de rubrica: Inclusão dos códigos [4052, 4053, 9928, 9929] nas views V_T596G (Especificação rubricas salariais acumulação p/subaplicações) e V_T596J (Atribuição RubrsSals.a RubrsSals.acumulação) para rubricas de salário-paternidade. \n Novo método de BAdI para indSiafi: Para preencher o campo indSiafi no evento S-1000, utilize a BAdI eSocial - informações do empregador (HRPAYBR_EFD_EMPLOYER_INFO), especificamente o método Preencher Indicador de utilização do SIAFI (FILL_IND_SIAFI). \n Próximas entregas \n Esta é a terceira de quatro fases planejadas para a Nota Técnica S-1.3 Nº 07/2026: \n Fase 1 Concluída ✅ \n Fase 2 Concluída ✅ \n Fase 3 Concluída ✅ \n Fase 4 01 de fevereiro de 2027 \n Próximos passos \n Aplique as SAP Notes listadas acima e, em seguida, envie os eventos ao governo utilizando as novas funcionalidades. Recomendamos realizar testes em ambiente de qualidade antes da transmissão em produção. \n Para mais informações e documentação completa sobre este tema, acesse a página dedicada no Workzone: 👉 eSocial - Nota Técnica S-1.3 Nº 07/2026 \n Gostou deste conteúdo? Deixe seu like, compartilhe com colegas e registre dúvidas, experiências ou sugestões nos comentários! Siga a tag HCM Payroll Brazil na SAP Community para se manter sempre atualizado. \n Atenciosamente, \n Anderson Marques"
+  },
+  {
+   "key": "5e151759a452b138",
+   "title": "Update on SAP Trial Environments",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/update-on-sap-trial-environments/ba-p/14539603",
+   "published": "2026-12-10T16:01:29+00:00",
+   "author": "CarolinBoeke",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Dear Trials Community, \n We would like to share an update on the availability of our trial environments."
+  },
+  {
+   "key": "4a508e5088f1e353",
+   "title": "First and Last Day of Month in SuccessFactors Integration Center Using Only Calculated Fields",
+   "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-sap/first-and-last-day-of-month-in-successfactors-integration-center-using-only/ba-p/14539553",
+   "published": "2026-12-10T16:00:55+00:00",
+   "author": "SumitAG008",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Integration Center has no LAST_DAY() function and no way to get the first day of a source date's month. Here's how to calculate both inside a single IC integration using only standard Calculated Field operators and a \"binary month ladder\", shown on a real TOIL time account scenario, with a recipe you can reuse for any date field."
+  },
+  {
+   "key": "b972c65e5382fd91",
+   "title": "SAP Joule Studio developer practice system , develop option is missing.",
+   "link": "https://community.sap.com/t5/technology-q-a/sap-joule-studio-developer-practice-system-develop-option-is-missing/qaq-p/14539781",
+   "published": "2026-12-11T04:20:47+00:00",
+   "author": "Priyadarchini",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "I got the access to SAP Joule Studio developer practice system , but the develop option is missing. I am unable to do the agent creation. I have tried refreshing and multiple logins attempts. still not working. I am not sure whether the incident will be resolved in one day . Can anyone support?"
+  },
+  {
+   "key": "077fd508928c3f4f",
+   "title": "MMBE results in HANA",
+   "link": "https://community.sap.com/t5/technology-q-a/mmbe-results-in-hana/qaq-p/14539749",
+   "published": "2026-12-10T22:31:02+00:00",
+   "author": "shawn_young2425c5",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello group. I'm noping to get some help with my MMBE results page. In the old version when I would search, the results could be narrowed by just my facility. The results page would show the description, plant, storage location, material, unrestricted stock, etc. I have been struggling foy years finding parts the hard way because HANA only shows description, language, material. I just get a list, have to keep cearching in another session to narrow the results to only my plant. If the results would come back with just my plant, I'd still have to do a second search for storage location. Our SAP \"super users\" are also no help with this situation"
+  },
+  {
+   "key": "e067c3e0cb6f903b",
+   "title": "Pushing Purchase Order Data to a Third-Party Portal in SAP S/4HANA Cloud Public Edition",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/pushing-purchase-order-data-to-a-third-party-portal-in-sap-s-4hana-cloud/qaq-p/14539673",
+   "published": "2026-12-10T19:10:35+00:00",
+   "author": "Krithika_B80",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Introduction \n A common integration requirement in SAP S/4HANA Cloud Public Edition procurement projects is the need to push Purchase Order (PO) data to an external system — a supplier portal, a contract management platform, a compliance system, or a custom third-party application — immediately after a PO is created. \n If you are coming from an SAP ECC or S/4HANA On-Premise background, your first instinct might be to look for a user exit, BAdI, or a custom ABAP class that fires an HTTP callout on PO save. In SAP S/4HANA Cloud Public Edition, that approach does not exist — and for good reason. \n This blog explains why , walks through all supported options , and helps you choose the right one for your scenario. \n Understanding the Clean-Core Constraint \n SAP S/4HANA Cloud Public Edition operates on a clean-core principle . The application core is locked — you cannot add custom ABAP code that makes direct outbound HTTP calls to external systems from within the SAP application tier. This is intentional: it ensures upgradability, security, and stability of the cloud system. \n This means: \n\n Custom Logic (Cloud BAdIs) can modify business object behaviour inside SAP — but cannot call external APIs \n\n Local event consumption handles events within the same SAP system — but cannot push data outside \n\n All outbound integration to external systems must go through approved, SAP-managed communication channels \n The good news: SAP provides multiple supported patterns. Here is a complete overview. \n Option 1 — Event-Driven Integration via SAP BTP (Recommended) \n When to use this \n Use this option when your organisation has an SAP BTP subscription with SAP Event Mesh and SAP Integration Suite (Cloud Integration), and the third-party portal exposes a REST or SOAP API. \n Architecture \n PO created in S/4HANA Cloud\n ↓\nEnterprise Event Enablement fires business event\nTopic: /sap/s4/beh/purchaseorder/v1/PurchaseOrder/Created/v1\n ↓\nSAP Event Mesh (BTP) — receives and buffers the event\n ↓\nSAP Integration Suite iFlow — triggered by Event Mesh message\nFetches full PO data via API_PURCHASEORDER_2 (OData V4)\nTransforms payload to portal's expected format\n ↓\nThird-Party Portal — receives PO data via its REST/SOAP/webhook API \n Why this is recommended \n This is the SAP-recommended clean-core approach for S/4HANA Cloud Public Edition integrations. It is near-real-time, typically firing within seconds of PO save. SAP Event Mesh buffers messages so they are not lost if the portal is temporarily unavailable, and SAP Integration Suite provides built-in retry and error handling. Because the iFlow handles payload transformation, the portal can receive data in any format it requires — REST/JSON, SOAP, or a custom schema. No modifications are made to the SAP core. \n Key configuration steps \n In S/4HANA Cloud: \n\n Open the Enterprise Event Enablement app \n\n Create a channel and activate the topic: /sap/s4/beh/purchaseorder/v1/PurchaseOrder/Created/v1 \n\n Create a Communication Arrangement using scenario SAP_COM_0092 pointing to your SAP Event Mesh instance on BTP \n In SAP BTP: \n\n Provision SAP Event Mesh and create a queue subscribed to the PurchaseOrder topic \n\n Build an integration flow in SAP Integration Suite with the following steps: \n\n Trigger on a new Event Mesh message (PurchaseOrder.Created event) \n\n Call the PO OData V4 API ( API_PURCHASEORDER_2 , communication scenario SAP_COM_0053 ) to fetch the full PO payload \n\n Transform the payload to the portal's required format \n\n Send via HTTP or SOAP to the third-party portal endpoint \n Note on the PO API \n The OData V4 Purchase Order API ( API_PURCHASEORDER_2 ) was released with SAP S/4HANA Cloud Public Edition 2302 and is the current recommended API. The older OData V2 API ( API_PURCHASEORDER_PROCESS_SRV ) is deprecated as of S/4HANA 2023. \n Option 2 — Native SOAP Outbound via Communication Arrangement (No BTP Required) \n When to use this \n Use this option when your organisation does not have SAP Event Mesh or Integration Suite, and the third-party portal can accept SAP's standard SOAP/XML format natively. \n Background: What is OrderRequest_Out? \n The SOAP outbound service OrderRequest_Out (Purchase Order – Send, Update, Cancel) is a built-in SAP outbound interface originally designed for buyer-to-supplier system integration — for example, sending a PO from a buyer's SAP system to a supplier's SAP system or to SAP Business Network. It fires automatically when a PO is created or changed, based on Output Management rules, and sends a structured SOAP/XML payload to a configured HTTPS endpoint — no BTP required. \n This service can be pointed at a third-party portal's endpoint, provided the portal meets the following conditions: \n\n It must accept HTTPS POST requests \n\n It must handle SAP's SOAP/XML format (OrderRequest_Out WSDL schema) \n\n It must respond with an HTTP acknowledgement \n If the portal only accepts REST/JSON, this approach will not work without a transformation layer in between. \n Architecture \n PO saved in \"Create Purchase Order – Advanced\"\n ↓\nOPD rule fires → Output Type: PO_OUT, Channel: EDI/XML\n ↓\nSAP picks up Communication Arrangement SAP_COM_0238\n ↓\nS/4HANA sends SOAP/XML (OrderRequest_Out) to portal endpoint\n ↓\nThird-party portal receives PO data \n The configuration is split into two parts: technical setup and output rules . \n Part 1 — Technical Setup: Register the Third-Party Portal \n Step 1 — Create a Communication User \n A Communication User is the technical identity SAP uses to authenticate when sending data out. Open the Maintain Communication Users app on the Fiori launchpad and choose New . Enter a User Name (e.g. PO_OUTBOUND_USER ) and a Description, then set a Password. Note the password down — the portal will need it for authentication. Choose Create . \n Step 2 — Create a Communication System \n A Communication System registers the third-party portal as a known external endpoint in SAP. Open the Communication Systems app and choose New . Enter a System ID (e.g. THIRD_PARTY_PORTAL ) and a System Name. Under Technical Data → General , enter the portal's Host Name (e.g. portal.company.com ). Under Users for Outbound Communication , choose + and assign the user created in Step 1. Choose Save . \n Step 3 — Create a Communication Arrangement \n The Communication Arrangement ties the outbound SOAP service to the registered portal. Open the Communication Arrangements app and choose New . In the Scenario field, select SAP_COM_0238 (Purchase Order Process Integration) and enter an Arrangement Name (e.g. PO_TO_THIRD_PARTY ). Choose Create . \n Under Common Data , select the Communication System created in Step 2. Scroll to Outbound Services and locate Purchase Order – Send, Update, Cancel (OrderRequest_Out) . Ensure the service is set to Active and enter the portal's full endpoint path (e.g. https://portal.company.com/api/purchaseorder/receive ). Choose Save . \n Part 2 — Output Rules: Tell SAP When to Fire the SOAP Message \n Output Parameter Determination (OPD) is the rule engine that decides when an output should be sent, to whom , and through which channel . It is configured in the Output Parameter Determination app using decision tables — no coding required. \n Open the Output Parameter Determination app and set Show Rules for = Purchase Order . Configure the following four determination steps in sequence. \n Step 4a — Output Type \n This step defines what type of output is generated and when. Set the Determination Step to Output Type , choose Edit , and add a new row. Set the Output Type to PO_OUT (the SOAP/EDI output type) and set the Dispatch Time to Immediately so the message fires as soon as the PO is saved. You can optionally add conditions such as Purchasing Organisation or Document Type to restrict the rule — leave these blank to apply to all POs. Choose Activate . \n Step 4b — Receiver \n This step defines who receives the output. Set the Determination Step to Receiver , choose Edit , and add a new row. Set the receiver to the Supplier (SAP reads the supplier directly from the PO) or to a fixed Communication System if you are sending all POs to a central portal regardless of supplier. Choose Activate . \n Step 4c — Channel \n This step defines how the output is transmitted. Set the Determination Step to Channel , choose Edit , and add a new row. Set the Channel to EDI or XML (the SOAP outbound channel) and link it to the Communication System created in Step 2. Choose Activate . \n Step 4d — Form Template \n This step is only needed if you need to send a formatted PDF document alongside the SOAP message. If you are sending structured SOAP/XML data only, skip this step entirely. \n Part 3 — Testing End to End \n Step 5 — Create a Test PO and Verify \n Open Create Purchase Order – Advanced , create a PO, and Save it. After saving, navigate to the Output section in the PO header by clicking the output icon or going to Display Header Details → Output . Verify that an output record was generated with Status = Sent and Channel = EDI/XML . Then check the portal side to confirm the SOAP/XML payload was received at the configured endpoint. \n Step 6 — Monitor and Troubleshoot \n If the output does not appear or shows a failed status, open the Message Monitoring for Integration Experts app and filter by Application Object = Purchase Order . Review failed messages. The most common root causes are: \n\n Wrong endpoint URL — re-verify the path entered in the Communication Arrangement under Outbound Services \n\n Authentication failure — re-check the username and password in the Communication System and confirm the portal accepts Basic Authentication \n\n Portal unreachable — confirm the portal endpoint is publicly accessible over HTTPS from SAP's cloud network \n\n Payload format mismatch — confirm the portal can parse SAP's OrderRequest_Out XML schema \n Option 3 — API Polling by the Third-Party Portal (No BTP Required) \n When to use this \n Use this option when \"immediately\" is flexible (minutes rather than seconds), the third-party portal has development capability to implement a polling client, and you want the simplest possible setup on the SAP side. \n How it works \n Instead of SAP pushing data out, the portal periodically calls S/4HANA Cloud's Purchase Order OData V4 API to fetch newly created POs. On the SAP side, the setup is minimal: create a Communication User , Communication System , and Communication Arrangement for scenario SAP_COM_0053 (Purchase Order — Read), then provide the portal development team with the API endpoint URL and credentials. \n The portal then calls the API on a schedule, filtering for POs created since the last run — for example, GET /API_PURCHASEORDER_2/PurchaseOrder?$filter=CreationDate gt <last_run_timestamp> . All processing logic sits on the portal side. \n The main limitation is that this is not truly real-time — the polling interval introduces latency. This approach is best suited for scenarios where a 5–15 minute window is acceptable and the portal team is comfortable owning the polling logic. \n What About Custom Logic (Cloud BAdIs)? \n A frequently asked question is whether a Cloud BAdI can be used to trigger the outbound push on PO save. The short answer is no — not for calling external systems. Cloud BAdIs in S/4HANA Cloud Public Edition can validate or enrich PO data within SAP, but they cannot make outbound HTTP calls to external portals. This is a deliberate clean-core restriction. \n However, if you have custom fields on the PO that need to be included in the outbound payload, you can enable those fields for API exposure in the Custom Fields app. The OData V4 API ( API_PURCHASEORDER_2 ) will then include them, and Option 1 (Integration Suite iFlow) can pick them up when fetching the full PO payload. \n Choosing the Right Option \n Before choosing, ask your third-party portal vendor two questions: \n 1. What inbound protocol does your portal support — SOAP, REST, or webhook? 2. Can you accept SAP's standard OrderRequest_Out SOAP/XML "
+  },
+  {
+   "key": "8f3263cb4c7ed097",
+   "title": "SAP Public Cloud – Edit Option Disabled for Alternative G/L Accounts",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/sap-public-cloud-edit-option-disabled-for-alternative-g-l-accounts/qaq-p/14539629",
+   "published": "2026-12-10T17:33:49+00:00",
+   "author": "-mario_2026",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Title: SAP Public Cloud – Edit Option Disabled for Alternative G/L Accounts \n Hi everyone, \n I'm facing an issue in SAP S/4HANA Public Cloud when managing alternative G/L accounts. \n In the Manage G/L Account Master Data app, the Edit option is disabled for all alternative charts of accounts, while it works correctly for YCOA. \n Additional information: \n\n I'm working in the Development environment. \n\n This is not related to account balances. \n\n The same functionality works correctly in another customer environment. \n Is there any specific configuration, authorization, or restriction that could explain this behaviour? \n Thanks in advance!"
+  },
+  {
+   "key": "70e7bdc952073ddd",
+   "title": "Unplanned Component Consumption – Consume Button Issue",
+   "link": "https://community.sap.com/t5/supply-chain-management-q-a/unplanned-component-consumption-consume-button-issue/qaq-p/14539498",
+   "published": "2026-12-10T13:19:09+00:00",
+   "author": "Pandidivya_Ganesh",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi SAP Community, \n We are currently testing the new Unplanned Component Consumption functionality in POD 2.0 and have observed a difference in button behavior between planned and unplanned components: \n Planned BOM Components \n After consuming a planned component, the Consume button disappears, and only the Remove button remains. \n Unplanned Components \n After adding an unplanned component through the Add Component option in the Component Consumption List plugin and successfully consuming it, the Consume button continues to remain visible. Both Consume and Remove buttons are still available even after the component has been consumed. \n We would appreciate clarification on the following points: \n Is the continued availability of the Consume button for unplanned components after successful consumption an expected system behavior, and what is the functional reason behind this difference compared to planned BOM components? \n Is there any configuration or system setting that influences how the Consume button behaves for unplanned components, including whether it should disappear after consumption? \n Note: Highlighted the unplanned components in the screen print. \n We would also be interested to know whether other users have encountered similar behavior while testing this feature. \n\n Regards, \n Divya"
+  },
+  {
+   "key": "ee9a0c4701b609cb",
+   "title": "Work Instruction Approval Flow – Editing and Save Issues",
+   "link": "https://community.sap.com/t5/supply-chain-management-q-a/work-instruction-approval-flow-editing-and-save-issues/qaq-p/14539488",
+   "published": "2026-12-10T13:01:36+00:00",
+   "author": "Pandidivya_Ganesh",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi SAP Community, \n We are currently evaluating the newly introduced Work Instruction Approval Flow functionality in SAP Digital Manufacturing and have encountered the following behaviors during testing. We would appreciate clarification on the following points: \n 1. Inability to Edit Approved Work Instructions \n Once a Work Instruction has been approved and reaches the Releasable status, it cannot be edited. No option is available to modify the content or resubmit it for approval. \n What is the recommended process for updating an already approved Work Instruction? \n Is there a provision to create a new version and route it through the approval flow again? \n\n 2. Inability to Save Changes in the Assignment Section \n Although the Edit button is enabled in the Assignment section and allows modifications, there is no Save option to confirm and store the updated assignments. \n Why does the Assignment section allow edits if the changes cannot be saved? Are any additional configurations or authorizations required to enable these actions? \n We would also be interested to know whether other users have observed similar behavior while working with the Work Instruction Approval Flow. \n\n Regards, \n Divya"
+  },
+  {
+   "key": "18d8f1ffc5b5bcbf",
+   "title": "SAP Business Data Cloud (BDC) - Catalog of Standard SAC Reports / Intelligent Applications",
+   "link": "https://community.sap.com/t5/technology-q-a/sap-business-data-cloud-bdc-catalog-of-standard-sac-reports-intelligent/qaq-p/14539452",
+   "published": "2026-12-10T11:58:24+00:00",
+   "author": "Nikita_Sakunde",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi Experts, \n I am preparing a reporting catalog for SAP Business Data Cloud (BDC) and am looking for an official source that lists all standard SAP Analytics Cloud (SAC) reports, dashboards, and Intelligent Applications delivered with BDC. \n Specifically, I would like to identify: \n Standard \n SAC content available through BDC \n BDC Intelligent Applications (for example, Revenue Intelligence, Finance Intelligence, Spend Intelligence, etc.) \n Business process mapping (O2C, S2P, R2R) \n Documentation or catalogs that list the underlying SAC stories and dashboards \n I have already reviewed the SAC Content Network and SAP Help Portal content packages for SAP S/4HANA, but I am specifically looking for content delivered as part of SAP Business Data Cloud , not standalone SAP Datasphere content packages. \n In addition, I would like to review the actual SAC dashboard layouts/pages/KPIs delivered with BDC Intelligent Applications. For example, if there are standard O2C, S2P, or R2R applications in BDC, is there documentation, screenshots, demos, or catalogs that show the delivered SAC dashboards and story layouts? \n I am particularly interested in understanding whether BDC provides standard dashboard experiences (for example, Working Capital, Finance, Revenue, Procurement, etc.) and how they compare to SAP Datasphere-based content packages. \n Is there an official catalog, SAP Help page, SAP Note, or other documentation that provides the complete list and dashboard details?"
+  },
+  {
+   "key": "4a963dc9318d1bdc",
+   "title": "Moving to H4S4: how are you handling employee to Business Partner sync?",
+   "link": "https://community.sap.com/t5/mid-atlantic-discussions/moving-to-h4s4-how-are-you-handling-employee-to-business-partner-sync/m-p/14539767#M195",
+   "published": "2026-12-11T00:39:16+00:00",
+   "author": "Santosh_Ramdas_Shivane",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "We're looking at the employee to Business Partner piece for an H4S4 move. For those who've done it, did you run the sync (HRALXSYNC) as a one-time load or on a schedule? Also curious how you dealt with employees that had missing or odd address data. It seemed to cause most of the errors in our test runs. Anything you'd check before the first full run?"
+  },
+  {
+   "key": "80bfb818db5b4214",
+   "title": "Fit-to-Standard Workshop: Same Session, New Perspective",
+   "link": "https://community.sap.com/t5/coffee-corner-discussions/fit-to-standard-workshop-same-session-new-perspective/m-p/14539583#M3484",
+   "published": "2026-12-10T15:34:10+00:00",
+   "author": "LSANDERS7",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "Just wrapped up a live Fit-to-Standard workshop session, and this time it changed my perspective on how far the process has come. \n I sat in on this same session over the summer while I was preparing for my exam. This time I'd passed it, and I could connect what was on screen to what I've actually lived. \n I've been in Fit-to-Standard workshops from every seat: as a User, a Super User, a Subject Matter Expert, and a Functional Analyst, the one asking the questions. Those sessions are what first pulled me toward the SAP technical side. \n What stood out is the evolution. We used to run Fit-Gap analysis, documenting the \"As-Is\" process and designing the \"To-Be\". In SAP Activate, Fit-to-Standard starts with preconfigured best practices, and customizations are discouraged. That speaks to me because I remember constantly visiting the ABAP team for customizations. I also love that SAP Cloud ALM's Implementation area gives teams one clean space inside SAP, instead of a patchwork of separate tools that had to be constantly updated and audited for accuracy. \n Pairing that with my Project Management and Agile/Scrum background adds another layer. It's one thing to study a methodology and another to recognize it from past projects. \n If you're early in your SAP journey, don't just prepare for the exam. Come back to the content once you have some experience under your belt, because you'll see it differently. \n Well worth the time. Grateful for this community!"
+  },
+  {
+   "key": "69b2b84b00041ab5",
+   "title": "Data and AI Success Plans - How SAP Guides Customers from Data Foundation to Autonomous Enterprise",
+   "link": "https://community.sap.com/t5/sap-learning-adoption-business-transfomation-blog/data-and-ai-success-plans-how-sap-guides-customers-from-data-foundation-to/ba-p/14540340",
+   "published": "2026-12-11T16:19:23+00:00",
+   "author": "ThomasJenewein",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "SAP's Data and AI Success Plans give customers one guided path from data foundation to autonomous enterprise. But what does that look like in practice? In a recent webinar, colleagues from the Success Plans organization shared the engagement model step by step and presented two real customer examples: a German high-tech manufacturer migrating 50% of their BW footprint to SAP Business Data Cloud, and Basler Verkehrs-Betriebe going live on schedule with cost-predictable expert support. This blog summarizes the key takeaways, including the two-track approach (BDC + AI), the role of the CSM, and what changes between Advanced and Max."
+  },
+  {
+   "key": "e251bb7c85219f44",
+   "title": "AI-Driven Datasphere Modeling: Why You Need a Three-Layer Validation Pipeline to Improve Deployment",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/ai-driven-datasphere-modeling-why-you-need-a-three-layer-validation/ba-p/14540320",
+   "published": "2026-12-11T16:08:08+00:00",
+   "author": "Yonggang_Yu",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "The Problem \n When I first started building an AI-powered model deployment pipeline for SAP Datasphere earlier this year, the approach seemed obvious: reverse-engineer the CSN structure by fetching existing models via @sap/datasphere-cli , study the JSON patterns, and have the AI generate new CSN directly from natural language descriptions. \n Using Claude Code and Natural Language to Create SAP Datasphere Artifacts \n It worked - sometimes. Simple views with a few columns and a straightforward SELECT could be deployed on the first try. But as models grew more complex - joins, aggregations, computed columns, analytic models - the success rate dropped sharply. Each failed deployment produced a cryptic error from Datasphere, and fixing one issue often introduced another. The feedback loop was slow and unpredictable. \n The root cause: CSN (Core Schema Notation) is JSON, so any valid JSON is syntactically legal. But syntactically legal JSON is a long way from a deployable Datasphere model. The gap between \"valid JSON\" and \"SAP Datasphere accepts it\" is filled with implicit rules that cannot be detected by structural JSON Schema validation alone: \n A LEFT JOIN with filter conditions in the ON clause instead of WHERE - JSON-valid, compiles fine, but the semantics differ in ways that can be hard to debug (though there are valid use cases for ON-clause filtering) \n A GROUP BY that lists three out of four projected dimensions - JSON-valid, compiles fine, but produces the wrong grain \n A SUM() over a String column - JSON-valid, compiles fine, but semantically nonsensical \n A computed column without an explicit cast() - JSON-valid, compiles fine, but may infer a type that is unsuitable or insufficiently explicit for downstream consumers \n Each of these passes every structural check you could write against the CSN JSON schema. The errors are semantic , not syntactic. And AI models - which are excellent at producing well-formed JSON - are particularly prone to exactly these kinds of mistakes. \n After months of iteration, I arrived at a three-layer validation pipeline that catches these errors before they reach Datasphere. This article explains why each layer exists and what it catches. \n Layer 1: Write CDS, Not CSN (When You Can) \n The first insight was to prefer CDS over raw CSN wherever possible. \n CSN is a compiler output. For object types that have a CDS representation - views and local tables - you should write CDS and compile to CSN with @sap/cds-compiler rather than hand-crafting JSON. For Analytic Models, the compiler produces standard CSN, but an additional transformation step is needed to generate the SAP Datasphere-specific businessLayerDefinitions structure. \n That said, CDS compilation is not always required. A simple local table can be represented directly as CSN. A trivial projection view can also be written as CSN, but doing so bypasses the CDS compilation and Layer 2 validation path described here. For validated view generation, CDS remains the preferred input. Some SAP Datasphere object types (such as Replication Flows and Task Chains) use a different CSN structure altogether and don't go through CDS compilation. The pipeline supports both paths. But the moment complexity enters - joins, GROUP BY, computed columns, type casts - CDS compilation pays for itself immediately. \n CDS is a typed, structured language with a real grammar. The compiler catches what JSON never can: \n Syntax errors : misspelled keywords, unbalanced braces, malformed expressions \n Unresolved references : a FROM clause referencing a table or type that doesn't exist in the current compilation unit \n FQN handling : names with dots are parsed as namespace paths - my.namespace.Table tries to resolve my as an artifact. In CSN JSON you can put any string as a reference and it's silently accepted; the compiler forces you to get the naming right at compile time \n Here's the flow: \n CDS source code \n → @sap/cds-compiler compileSources() \n → CSN JSON (guaranteed structurally valid) \n Both @sap/cds-compiler and @sap/datasphere-cli are publicly available on npm. The compilation step is a single function call: \n import { compileSources } from '@sap/cds-compiler' \n\n const model = compileSources(\n { 'input.cds' : cdsSourceText },\n { messages: [] }\n)\n // model is now valid CSN - or the compiler threw with precise line:col errors \n\n What Layer 1 catches : every structural defect that a programming language compiler catches - syntax, scoping, basic type validity. \n What Layer 1 misses : the compiler says \"this CDS is grammatically correct.\" It does not say \"this model will work in Datasphere.\" That's what Layer 2 is for. \n Layer 2: Semantic Validation \n A CDS file that compiles cleanly produces valid CSN. But valid CSN is not necessarily a viable Datasphere model. The gap is semantic: rules about how JOINs, aggregations, type casts, and annotations must be structured for the model to actually work correctly. \n The CDS compiler guarantees grammar. It does not guarantee meaning. Here are a few examples of things the compiler happily accepts but that cause real problems downstream: \n Incomplete GROUP BY. An AI generates a view that projects four dimension columns and aggregates a measure with SUM - but only puts three of the four dimensions in the GROUP BY. The CDS compiles. The CSN is valid. But the resulting model has the wrong grain - one dimension is projected without being grouped or aggregated, which is semantically incoherent. \n Currency mixing. A view sums an amount field across rows that carry different currency codes (EUR, USD, GBP) - but the currency field is not in the GROUP BY. The CDS compiles. The result is a single number that adds euros to dollars - meaningless, but nothing in the compiler flags it. Catching this requires knowing that amount fields have currency companions (via @Semantics.amount.currencyCode annotations) and checking that the companion is grouped alongside the measure. \n Dead joins. A LEFT JOIN is added in the FROM clause, the ON condition references both sides - but no column from the joined table is actually used anywhere in the SELECT, WHERE, or GROUP BY. The join does nothing except multiply row counts. The CDS compiles. The data is silently inflated. \n The pattern is consistent: these are defects where the structure is fine but the intent doesn't match the semantics . A compiler can't catch them because they require domain knowledge - understanding what a currency companion is, what a correct aggregation grain looks like, or what a \"useful\" join means. \n The approach I took is AST-level assertions that run against the compiled CSN. Each assertion walks the exact AST nodes and checks a specific semantic property. They are organized into severity tiers - some block deployment (the model is genuinely broken), others are advisory (the model works but has a tradeoff the modeler should be aware of). The key design principle is: not every imperfection should block a deployment . \n What Layer 2 catches : semantic defects that compile cleanly but produce wrong data or cause downstream failures. \n What Layer 2 misses : SAP Datasphere object-specific structures that go beyond standard CDS/CSN. \n Layer 3: SAP Datasphere Object-Specific Validation \n Standard CDS views are only part of the Datasphere model universe. Analytic Models, Replication Flows, and Task Chains each have their own CSN structure with business rules that Layers 1 and 2 don't cover. And some of these object types don't go through CDS compilation at all - their CSN is constructed directly as JSON with no CDS source as a starting point, making Layer 3 their only quality gate. \n Analytic Model validation checks the businessLayerDefinitions structure - a SAP Datasphere-specific CSN extension that defines measures, dimensions, fact sources, and dimension sources. This structure doesn't exist in standard CDS and has its own consistency requirements. The validator currently covers source, attribute, and measure mapping checks, but not all BLD fields are validated yet. \n One area that remains error-prone: when cloning an Analytic Model, it's not enough to update the definitions block with new column names - the sourceKey references inside dimensionSources.associationContexts in the BLD must also be updated in sync. Miss any of them and the deploy succeeds, but the model is structurally broken in the SAP Datasphere UI. The current validator does not yet check these fields, so fetch-based verification is currently used to detect them. \n Replication Flow validation checks the orchestration JSON structure - task definitions, source/target configurations, and connection declarations. \n Task Chain validation checks node definitions, links between nodes, supported application/activity combinations, status-based branches, cycles, and reachability. \n Deployment Strategy: DAG Order and --allow-missing-dependencies \n Even with all three validation layers passing, updating an existing dependency chain introduces deployment concerns beyond model correctness. \n For non-breaking changes - such as adding a column or making a change that preserves downstream references - update the source first and deploy downstream objects in DAG order. \n For breaking changes - renaming or removing a column, or making an incompatible type change - downstream references are temporarily invalidated regardless of which object is updated first. In this case, save all affected definitions with --allow-missing-dependencies , then deploy them in DAG order after the entire chain is consistent again. The flag relaxes dependency validation only during the save phase; it does not deploy the objects or make deployment order irrelevant. \n For a detailed walkthrough, see my colleague @FredericWall 's article Working with Large Data Models in SAP Datasphere Using Claude Code . \n Putting It Together \n The recommended workflow: \n Simple Table: \n CDS → Layer 1 compilation → @sap/datasphere-cli deploy \n or direct CSN → @sap/datasphere-cli deploy \n\n View: \n CDS \n → Layer 1 compilation and CSN generation \n → Layer 2 semantic validation \n → @sap/datasphere-cli deploy \n\n Analytic Model: \n CDS \n → Layer 1 compilation \n → custom AM transformation \n → Layer 3 AM validation \n → @sap/datasphere-cli deploy \n\n Replication Flow / Task Chain: \n construct Datasphere-specific CSN JSON \n → Layer 3 orchestration validation \n → @sap/datasphere-cli deploy \n\n Non-breaking batch changes: \n deploy from sources to consumers in DAG order \n\n Breaking batch changes: \n save all affected objects with --allow-missing-dependencies \n → deploy in DAG order \n\n Each layer catches a different class of error that the previous layers cannot detect. Skip any applicable layer and you're back to the trial-and-error cycle of deploy → fail → read the cryptic error → guess → retry. \n The entire toolchain is built on two publicly available npm packages ( @sap/cds-compiler and @sap/datasphere-cli ) plus the custom validation layer. The validation rules are AST-based and deterministic - they don't require a Datasphere connection to run, so they complete in milliseconds and can give fast feedback for AI self-correction. \n The result: with the validation pipeline, AI-generated models deploy with a significantly higher success rate, often reducing the number of deployment-and-correction cycles. \n This article presents one possible approach. If you have a better one, I'd welcome the exchange in the comments."
+  },
+  {
+   "key": "54d70b357fb80701",
+   "title": "AI This Week #3: Dario’s Paradox, Astra 6.3 Rumors, Photoshop-Killing Bananas & The Crypto Sequel",
+   "link": "https://community.sap.com/t5/developer-news/ai-this-week-3-dario-s-paradox-astra-6-3-rumors-photoshop-killing-bananas/ba-p/14540293",
+   "published": "2026-12-11T16:13:09+00:00",
+   "author": "KartikeyaChauhan",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Welcome back to another week where the AI industry moved faster than a junior developer trying to force-push to main on a Friday afternoon. Last time on AI This Week #2 , every tech giant held hands to warn us about the post-quantum crypto apocalypse, Claude solved a 160-year-old math problem, Jensen Huang pulled the ultimate Uno Reverse on his own board, and Google went full periodic table with Gemini 4 Neon. Since then? Dario Amodei collected a TIME trophy while Anthropic started writing $1.4B checks for pirated books, AI Twitter decided OpenAI is \"dead\" (again) while refreshing for Astra 6.3, and Google casually shipped a banana that splits flat images into editable Photoshop layers. Grab your Ozempic injection and dig in."
+  },
+  {
+   "key": "c6e57fb6b21a12f6",
+   "title": "Admin Guide for SAP Document AI (Document Grounding) – SAP-managed provisioning for Joule",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/admin-guide-for-sap-document-ai-document-grounding-sap-managed-provisioning/ba-p/14539705",
+   "published": "2026-12-11T16:12:24+00:00",
+   "author": "nageshcaparthy",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Admin Guide for SAP Document AI (Document Grounding) – SAP-managed provisioning for Joule \n With SAP-managed provisioning for Joule Work, we're happy to introduce SAP Document AI. I understand your question, well, wasn't this service already part of SAP Business Technology Platform (SAP BTP)? Yes, and it's now also available through SAP-managed provisioning. It's included by default when you provision Joule Work, so there's no additional provisioning activity required. \n Tip: SAP Document AI is available in both customer-managed and SAP-managed offerings. You can find the details here: SAP Document AI . \n This blog focuses on SAP-managed provisioning capabilities and the additional capabilities it offers. The image below shows what we'll cover. \n With SAP-managed provisioning, SAP Document AI still includes familiar capabilities from the customer-managed offering, such as document extraction, classification, and processing. \n We're also excited to include the document grounding capability, which helps Joule answer questions using documents such as company policies. With the new offering, we have improved the capabilities and made them easy to use. \n Note: General availability for Autonomous Enterprise agents, Joule Work, and Joule Studio is underway through a phased approach, with availability expanding progressively across customer segments and regions. Customers can check for available capabilities and use the guidance in this blog to follow the SAP-Managed Provisioning process. Additional guidance is available on SAP Help, and customers can reach out to their SAP contact with questions about availability and options to participate in the AI journey. \n\n ======================================================== \n This blogpost is part of the SAP-managed Provisioning for Joule (SMJ) Series: \n Introducing Joule Work - the new UI for AI from SAP \n SAP-Managed Provisioning of Joule Work & Joule Studio – End-to-End Setup Guide for all Applications \n Getting Started with Joule Work Desktop – an Administrator Guide \n Getting Started with Joule Work Desktop – A User Onboarding Guide \n Admin Guide for SAP Document AI (Document Grounding) – SAP-managed provisioning for Joule \n ========================================================= \n In this blog post, we will now be focusing on the document grounding capability. \n\n Image 1 \n We'll focus on items 8 and 8.1 to show you which roles you need to access these capabilities. Here's what you'll need to get started: \n AI Units SKU \n A successfully provisioned Joule Work instance \n An SAP Cloud Identity Services administrator \n To set up document grounding, you'll also need one of the following: \n A Microsoft Entra administrator and Microsoft SharePoint details \n Google Drive administrator and Google Drive details \n Tip: If you already use document grounding with a customer-managed provisioning of Joule, we recommend planning your migration for month-end. That way, you can start a new billing cycle for your document grounding pipelines with SAP-managed provisioning for Joule Work. If you're migrating to Joule Work and no longer need document grounding, make sure you delete any document grounding pipelines you no longer use. For details, see the official migration guide - Migrate Document Grounding Pipelines and Destinations to SAP-Managed Joule . \n 1. Identify SAP Document AI Services \n First, verify which capabilities were provisioned with Joule Work. For this, go to me.sap.com. Under \"Portfolio & Products\", open \"My Product Packages\", then select \"Customer Landscape\" and \"Formations\". Search for \"SAP Document AI\". \n Use the combination of the Joule Work tenant URL and the corresponding SAP Cloud Identity Services tenant to validate the service. \n\n Image 2 \n 2. Access your SAP Document AI tenant \n Access your SAP Document AI services in two approaches: \n Open the tenant URL directly, or, \n In Joule Work, go to the Joule Admin center, and select the \"Document\" section. \n\n Image 3 \n 3. Documents in Joule Admin Center \n Here, you'll find three tiles: \n Manage Files and Metadata \n Manage Channels \n Manage Metadata Profile \n Take time to familiarize yourself with the 3 topics. You'll use these three tiles in the next steps. Before you open them, assign the roles that grant access. \n\n Image 4 \n 4. SAP Document AI – Application and Groups in SAP Cloud Identity Service \n During provisioning, the service creates an Application and more than 25 user groups in SAP Cloud Identity Services. The image below shows the application details for Document Grounding and SAP Document AI. You can navigate to your SAP Cloud Identity and in Application & Resources , and in Application you search with the Tenant ID of the SAP Document AI service. \n\n Image 5 \n Go to Users and Authorizations , then Groups , and search for DocumentAI . You should see the groups shown below. \n Tip: The search is case-sensitive, so please use the exact match of characters. \n Image 6 \n\n I will only be focusing on the roles you'll need to get started with document grounding: \n DocumentAI - ChannelAdmin \n DocumentAI – MetadataProfileAdmin \n DocumentAI – ReferenceDataAdmin \n DocumentAI – FileAdmin \n DocumentAI - DocumentEditor \n You can find the official information about each of the group policies here - Authorization Policies. \n Tip: Pay special attention to metered vs. unmetered roles before assigning them. For example, don't assign the \"DocumentAI – Admin\" role in any landscape for this setup, as it triggers SAP Document AI billing. The document grounding roles listed above are unmetered. For details on metered charges, see the premium edition documentation. \n Assign users to the roles listed above. Use the example below and follow the same steps for each group. \n\n Image 7 \n 5. SAP Document AI – Document Grounding connect Data Source \n Navigate to Joule Admin Center, open the \"Documents\" section, and click on the links, you should now be able to see the SAP Document AI cockpit. \n\n Image 8 \n We'll focus on the three tiles shown above: \n Manage Channels – Connect external data repositories, configure authentication and source folders, and set indexing schedules. Files are then automatically retrieved and ready for AI-powered document processing. \n Manage Metadata Profiles - Define and manage reusable metadata templates that specify which metadata keys are available for your connected channels and AI agents. Assign profiles to channels and agents so that documents are consistently tagged with the structured context needed for accurate retrieval and processing. \n Manage Files and Metadata - Manage files and folders across connected repositories, assign metadata to individual files, folders, or repositories, and associate AI agents with documents. This gives your documents the structured context needed for accurate retrieval and AI processing. \n SAP Document AI works with several supported sources. In this post, we'll focus on Microsoft SharePoint and Google Drive repositories. \n First, let's gather what you'll need to connect Microsoft SharePoint and Google Drive. \n 5.1 Prerequisites for setting up document grounding with Microsoft SharePoint \n Microsoft SharePoint URL \n Client ID \n Client Secret \n OAuth Tenant ID (Microsoft Entra Tenant ID) \n Tip: Complete the Microsoft Entra app registration and obtain Microsoft admin consent for the delegated or application permissions (Sites.Read.All and Sites.Selected). Follow your company's policy when choosing API permissions. For guidance, follow our previous post, Joule – Getting Started with Document Grounding - setup guide - 1, through step 6 (image 22). Skip step 7 (image 23) and later steps for SAP-managed provisioning. If you are connecting with SAP SuccessFactors for Metadata Contextualization , please Application permission must be enabled for HR Policy Q&A. \n 5.2 Prerequisites for setting up document grounding with Google Drive \n Resource ID \n ClientID \n Private Key \n Client Email \n Tip: Set up a service account and key in the Admin Console to get these values. We'll walk through the process in our next post. \n 5.3 Connect Source to SAP Document AI \n The images below shows the series of steps that we follow and the required details to create a channel, index the channel, and test an indexed document. \n\n Image 9 \n Let's get started. Open SAP Document AI from Joule Work Admin and click Manage Channels. \n Image 10 \n Click Create Channel. You can create an inbound channel with an Email Connector, a Pull Connector, or a Lookup Connector. For document grounding, we'll use the Pull Connector to connect to an external document repository. It uses the configured authentication to retrieve documents from the source on a schedule and index them for AI-powered retrieval. For more details, see Manage Channels. \n\n Image 11 \n Enter the settings below for your source. Use your naming conventions for the destination name. In this example, I used DevSystem. \n\n Microsoft SharePoint Google Drive \n Channel Inbound Channel Inbound \n Inbound Type Pull Connector Inbound Type Pull Connector \n Connector Type Microsoft SharePoint Connector Type Google Drive \n Site URL SharePoint URL URL Auto-filled with GoogleAPI \n Description Optional Resource ID From Service Account – Shared Drive ID \n Destination Name Free text. It will be prefixed with \"DOC_AI_\" by default Description Optional \n Destination Name Free text. It will be prefixed with \"DOC_AI_\" by default \n\n Image 12 \n Based on your selection, enter the details about Authentication as shown below and click on Next Step. \n\n Image 13 \n In step 3, select the Document Grounding service and click Next Step. \n\n Image 14 \n In step 4, select Lookup Connector and click Next Step. \n Tip: For more details, see Lookup Connector and Metadata Profile . \n Next select the Metadata Configuration and click on Next Step . \n\n Image 15 \n Review the details and click on Finish. \n\n Image 16 \n Once you've added the channel, click Activate to activate the service. \n\n Image 17 \n To add metadata, click Add Metadata on the same page. You can also open the Files and Metadata tile from the home page. \n\n Image 18 \n 5.4 Manage Files and Metadata \n The view is already filtered to your channel. Its status is Inactive, and you'll see files from the Microsoft SharePoint or Google Drive source you connected. \n\n Image 19 \n Please click on Start Indexing and the status should now turn to Active. Ideally the service should be auto triggered in 1hrs time as per the schedule, but if you are in a hurry you may click on it. \n\n Image 20 \n Make sure Relevant for Joule is selected. As indexing finishes, each file's status changes to Indexed. This may take several minutes, depending on the files in your drive. \n\n Image 17 \n That's it—you've set up document grounding with Microsoft SharePoint or Google Drive. \n Once a file's status changes to Indexed, try asking Joule a question that the file can answer. \n 6. Test Indexed Files \n\n Image 22 \n Explore the official documentation for more options and let us know how the setup goes. See you in the next post! \n Regards, \n Nagesh \n Coauthored with Product Engineering Team – @Sebastian Beghelli, @RameshaRN @komal_narsinghani"
+  },
+  {
+   "key": "717f8f4930ca2de9",
+   "title": "Writeback with SAP Signavio: SAP Build Process Automation, SAP Integration Suite or a Combination?",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/writeback-with-sap-signavio-sap-build-process-automation-sap-integration/ba-p/14540222",
+   "published": "2026-12-11T13:47:27+00:00",
+   "author": "JonasGermann",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Writeback with SAP Signavio Process Intelligence can be implemented through human-in-the-loop workflows, automated system-to-system integration, or a combination of both. This article compares SAP Build Process Automation and SAP Integration Suite (Cloud Integration), explains their respective architectural roles, and provides guidance on selecting the appropriate approach. Three practical implementation guides provide the technical details for building these scenarios."
+  },
+  {
+   "key": "71105dc917434cba",
+   "title": "Writeback with SAP Signavio and SAP Integration Suite: Architecture, Implementation and Limitations",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/writeback-with-sap-signavio-and-sap-integration-suite-architecture/ba-p/14540084",
+   "published": "2026-12-11T13:53:12+00:00",
+   "author": "JonasGermann",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Operational writeback connects process mining insights with actions in SAP and non-SAP systems. This article examines when this approach creates business value, where its limitations lie, and how to implement it using SAP Signavio Process Intelligence and SAP Integration Suite. A practical proof of concept covers Analysis Workflows, operational execution, duplicate prevention, and feedback integration. It also discusses why automating corrective actions must not replace sustainable process improvement."
+  },
+  {
+   "key": "203945ca7cd79f69",
+   "title": "Year-End Readiness: Is Your SAP Central Business Configuration Ready for 2027?",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/year-end-readiness-is-your-sap-central-business-configuration-ready-for/ba-p/14540169",
+   "published": "2026-12-11T13:00:59+00:00",
+   "author": "FabianAckermann",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "As 2026 comes to a close, it's time to prepare your SAP S/4HANA Cloud Public Edition environment for the holiday break. Let us share a few best practices that come in handy during this time of the year."
+  },
+  {
+   "key": "02d999470bc471c2",
+   "title": "Business Builders Gameplay: безкоштовні сесії для студентів та викладачів",
+   "link": "https://community.sap.com/t5/kyiv-blog-posts/business-builders-gameplay-%D0%B1%D0%B5%D0%B7%D0%BA%D0%BE%D1%88%D1%82%D0%BE%D0%B2%D0%BD%D1%96-%D1%81%D0%B5%D1%81%D1%96%D1%97-%D0%B4%D0%BB%D1%8F-%D1%81%D1%82%D1%83%D0%B4%D0%B5%D0%BD%D1%82%D1%96%D0%B2-%D1%82%D0%B0-%D0%B2%D0%B8%D0%BA%D0%BB%D0%B0%D0%B4%D0%B0%D1%87%D1%96%D0%B2/ba-p/14540062",
+   "published": "2026-12-11T11:04:05+00:00",
+   "author": "Anastasiia_Zhukova",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "SAP University Alliances запрошує на безкоштовні інтерактивні онлайн-сесії Business Builders — платформи для навчання аналітиці даних та бізнес-рішенням у форматі гри."
+  },
+  {
+   "key": "e8988f23c55a7548",
+   "title": "Your Next Caller Won't Read the Spec: MCP on SAP BTP",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/your-next-caller-won-t-read-the-spec-mcp-on-sap-btp/ba-p/14538609",
+   "published": "2026-12-11T11:01:39+00:00",
+   "author": "svishnu76",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Until now, every call into SAP was chosen by a developer who had read the spec. AI agents skip that step: they discover interfaces at run time and decide for themselves what to call. This post explains what MCP is, how it changes interface design, and where the SAP Integration Suite MCP Gateway fits."
+  },
+  {
+   "key": "348411ec112cc7b0",
+   "title": "SU24_AUTO_REPAIR Explained: All 10 Repair Options with Before and After Examples",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/su24-auto-repair-explained-all-10-repair-options-with-before-and-after/ba-p/14538125",
+   "published": "2026-12-11T10:46:41+00:00",
+   "author": "Ashutosh_V",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Every SAP system collects SU24 leftovers over time: values hidden behind status \"No\", fields that no longer match SU21, missing SE93 start objects and data for deleted transactions. The report SU24_AUTO_REPAIR fixes them with ten repair options, but its documentation does not show what each option actually changes. In this blog post, I go through all ten, each with a before and after example from USOBT_C, plus a short checklist for running the cleanup safely before your next SU25 upgrade."
+  },
+  {
+   "key": "b7c734a2e2498f56",
+   "title": "How to create a Custom Fiori tile for analytical query",
+   "link": "https://community.sap.com/t5/data-and-analytics-blog-posts/how-to-create-a-custom-fiori-tile-for-analytical-query/ba-p/14540019",
+   "published": "2026-12-11T09:56:51+00:00",
+   "author": "Pruthvi_Renukarya",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Introduction \n This article focuses on creating a custom Fiori tile for a query generated by consumption CDS view. This will enable the end user to access the analytic queries from the Fiori launchpad without getting into technical know-how of query technical name and opening individual queries from RSRT or Query Browser. \n\n Deep dive \n Step-1: \n Open Transaction /N/UI2/FLPD_CUST in SAP GUI ➡️ Fiori Launchpad Designer opens in a browser. \n\n Step-2: \n Search for a catalog. \n Note: Do not use * while searching catalog \n\n Step-3: \n Click on the catalog and select + Tile to create a new tile. \n\n Step-4: \n Click on App Launcher - Static \n\n Step-5: \n A new tile gets created. Click on it. \n\n Step-6: \n Property page opens for the tile \n\n Step-7: \n Fill in below details and click Save \n Title \n Subtitle \n Select Icon from list \n Uncheck Use semantic object navigation \n Target URL : #AnalyticQuery-analyze?XQUERY=2C< SQLVIEW of Consumption CDS > \n\n Step-8: \n Tile gets updated \n\n Step-9: \n Open Fiori Launchpad ➡️ Manage Launchpad Pages \n\n Step-10: \n Click on edit (blue pencil icon) \n\n Step-11: \n Under Page Content tab click Add next the Tile updated in Step-8 \n\n Step-12: \n New tile gets added to the page. Click Save \n\n Step-13: \n The new tile will be available in Fiori Launch Pad under the specific page \n\n Conclusion \n Having individual Fiori tile for each query helps end user to easily locate and access the analytic queries with a single click along with other transactional Fiori apps. And end users can easily tag the frequently used query tiles into their favourites."
+  },
+  {
+   "key": "065cbaadd99fe464",
+   "title": "Persisting email meta-data into a document",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/persisting-email-meta-data-into-a-document/ba-p/14509108",
+   "published": "2026-12-11T09:50:01+00:00",
+   "author": "skoebe",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "When a document arrives via email or as a file upload, there is often valuable context surrounding it that gets lost: who sent it, what the subject line said, how many pages it has. SAP Document AI Workflows lets you capture this information and store it directly in your document — without any manual effort. This post is the first in a series exploring practical workflow features that help you get more out of your document processing."
+  },
+  {
+   "key": "e34d678ac628b592",
+   "title": "Does Procurement User Experience Still Matter When AI Acts on Your Behalf?",
+   "link": "https://community.sap.com/t5/spend-management-blog-posts-by-sap/does-procurement-user-experience-still-matter-when-ai-acts-on-your-behalf/ba-p/14539979",
+   "published": "2026-12-11T09:33:43+00:00",
+   "author": "Lars_Elmquist",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "If AI removes the need to navigate procurement — finding the supplier, checking the contract, raising the requisition — does user experience still matter? I started this research assuming it would matter less. That assumption did not survive the evidence. When an assistant acts on a buyer's behalf, UX does not disappear — it shifts from navigation to the ability to understand, trust, and control what the assistant does."
+  },
+  {
+   "key": "744d1eedd757830f",
+   "title": "External Planning in SAP Transportation Management: Let your partners plan the transport",
+   "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-sap/external-planning-in-sap-transportation-management-let-your-partners-plan/ba-p/14539956",
+   "published": "2026-12-11T09:15:11+00:00",
+   "author": "martin_stocker",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Not every shipper wants to plan every route. Many would rather hand the transportation planning to a carrier or 4PL and simply consume the result. In SAP Transportation Management (SAP TM), that pattern has a name — external planning — and in our recent Meet the Expert session on SAP TM 2025 FPS2, we explored what it is, how to connect it, and what’s new. Here are the highlights, together with some of the best questions from the audience and of course the responses of the SAP experts."
+  },
+  {
+   "key": "8585887f4bcd0282",
+   "title": "SAP Release Strategy: як не відстати від оновлень і не втопитися в них",
+   "link": "https://community.sap.com/t5/kyiv-blog-posts/sap-release-strategy-%D1%8F%D0%BA-%D0%BD%D0%B5-%D0%B2%D1%96%D0%B4%D1%81%D1%82%D0%B0%D1%82%D0%B8-%D0%B2%D1%96%D0%B4-%D0%BE%D0%BD%D0%BE%D0%B2%D0%BB%D0%B5%D0%BD%D1%8C-%D1%96-%D0%BD%D0%B5-%D0%B2%D1%82%D0%BE%D0%BF%D0%B8%D1%82%D0%B8%D1%81%D1%8F-%D0%B2-%D0%BD%D0%B8%D1%85/ba-p/14539939",
+   "published": "2026-12-11T08:34:43+00:00",
+   "author": "Volodymyr",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "🔄 «Ми оновимось коли-небудь потім» \n\n Знайоме рішення, яке потім коштує дуже дорого. \n\n Компанії, що відстають від поточної версії на 2+ роки, платять значно більше за один «здоганяючий» апгрейд, ніж за регулярні невеликі оновлення. \n\n 3 моделі оновлень SAP: \n\n ☁️ Public Cloud (GROW) - оновлення двічі на рік, обов'язкові. Ви завжди на останній версії. \n 🔒 Private Cloud (RISE) - ви плануєте самостійно, але SAP встановлює мінімум «свіжості». \n 🖥 On-Premise - повний контроль. Але відповідальність - тільки на вас. \n\n 5 кроків для нормального Release Management: \n\n 1️⃣ Призначте відповідального - людину, що відстежує SAP Road Map \n 2️⃣ Підпишіться на SAP What's New Viewer - огляд нових функцій кожного релізу \n 3️⃣ Плануйте регресійне тестування заздалегідь \n 4️⃣ Залучайте бізнес до оцінки нових функцій \n 5️⃣ Використовуйте SAP Maintenance Planner для технічного планування \n\n Детальніше - у новій статті 👇"
+  },
+  {
+   "key": "d29293e980c88357",
+   "title": "Stop Reacting, Start Preventing: How Transport Checks Protect Your Production System",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/stop-reacting-start-preventing-how-transport-checks-protect-your-production/ba-p/14535259",
+   "published": "2026-12-11T08:14:28+00:00",
+   "author": "Dominik98",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Most risks to your production imports — from incorrect import sequences that overwrite newer object versions to missing dependencies that cause Return Code 8 errors — can be prevented if you spot them in time. In this post, we walk through all five Transport Checks: what each one validates, when it matters most, and how to run them in transaction /SDF/TRCHECK or SAP Cloud ALM."
+  },
+  {
+   "key": "006f6f6c6ecd4943",
+   "title": "The config mistakes that keep breaking my SAP BTP deploys, and how I catch them before cf deploy",
+   "link": "https://community.sap.com/t5/tooling-sap-build-blog-posts/the-config-mistakes-that-keep-breaking-my-sap-btp-deploys-and-how-i-catch/ba-p/14535698",
+   "published": "2026-12-11T07:14:18+00:00",
+   "author": "HemanthKKodhanda",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Tired of waiting 15 minutes for cf deploy only to fail on a typo in mta.yaml or a missing XSUAA binding? Here are the 5 configuration mistakes that kept breaking my BTP deploys, and the free VS Code/BAS extension I built to catch them on save."
+  },
+  {
+   "key": "8a6f4e00ce136f71",
+   "title": "Modify a field in an internal table without a LOOP: VALUE + BASE in modern ABAP",
+   "link": "https://community.sap.com/t5/abap-blog-posts/modify-a-field-in-an-internal-table-without-a-loop-value-base-in-modern/ba-p/14537365",
+   "published": "2026-12-11T06:41:45+00:00",
+   "author": "vargas_dn",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "In modern ABAP, there is a way to modify fields of an internal table without a LOOP statement. I will explain VALUE with BASE to achieve this, as well as a warning regarding a silent row filter with FOR and WHERE, tested on S/4HANA 2023."
+  },
+  {
+   "key": "f2788f4043218a92",
+   "title": "My First Joule Agent: What Happened When I Tested AI's Work Like a Consultant",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/my-first-joule-agent-what-happened-when-i-tested-ai-s-work-like-a/ba-p/14534412",
+   "published": "2026-12-11T06:37:00+00:00",
+   "author": "VijjeyRao",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Joule built my order-to-cash agent, PRD, specs and 135 of 136 passing tests in minutes. Then I tested it like a consultant and found two business-logic bugs the automated tests missed. Here's what happened, and why process knowledge still matters."
+  },
+  {
+   "key": "5ad6c0cafd3db183",
+   "title": "From AI Opportunities to AI-Ready Processes",
+   "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-sap/from-ai-opportunities-to-ai-ready-processes/ba-p/14538347",
+   "published": "2026-12-11T06:27:28+00:00",
+   "author": "fdiehlmann",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "A faster forecast won’t fix a demand-planning process if promotional inputs still arrive late. Using this example, the article shows how supply chain leaders can pair clear business goals with insights from frontline teams to redesign workflows and decide where automation, AI or human judgement fits best."
+  },
+  {
+   "key": "151e4d016e7ba8e3",
+   "title": "ABAP Cloud clean core: the first ATC findings and how to fix them",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/abap-cloud-clean-core-the-first-atc-findings-and-how-to-fix-them/ba-p/14539830",
+   "published": "2026-12-11T05:56:15+00:00",
+   "author": "ERPClimb",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "The first ATC run on classic custom code returns a long list of findings. This post groups the common ones by cause and shows how to fix each, plus three mistakes that slow clean core work down."
+  },
+  {
+   "key": "7f6090cf0680daa5",
+   "title": "CAP authorization: three @requires and @restrict mistakes to avoid",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/cap-authorization-three-requires-and-restrict-mistakes-to-avoid/ba-p/14539829",
+   "published": "2026-12-11T05:55:18+00:00",
+   "author": "ERPClimb",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "In CAP, authorization is declared with @requires and @restrict. This post shows where each annotation belongs and three mistakes that leave a service open or lock everyone out."
+  },
+  {
+   "key": "3f9da4f96e9f86d9",
+   "title": "RAP managed vs unmanaged: how to choose the right flavour",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/rap-managed-vs-unmanaged-how-to-choose-the-right-flavour/ba-p/14539827",
+   "published": "2026-12-11T05:54:05+00:00",
+   "author": "ERPClimb",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Choose managed when you build a new business object on new tables, and unmanaged when you must wrap existing business logic such as a BAPI. This post gives the decision rule, a decision table and three mistakes that cost the most rework."
+  },
+  {
+   "key": "bea37fca50b16975",
+   "title": "Request access to infrastructure performance monitoring for RISE systems",
+   "link": "https://community.sap.com/t5/technology-q-a/request-access-to-infrastructure-performance-monitoring-for-rise-systems/qaq-p/14540235",
+   "published": "2026-12-11T14:14:39+00:00",
+   "author": "SAPSupport",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "We need visibility into the performance of all our RISE servers CPU, memory, disk and network utilization, plus availability and alerts. Please help us with the following: 1. Confirm whether SAP Cloud ALM (Health Monitoring / Technical Monitoring) is enabled for our RISE landscape, and connect all our systems (production and non-production) if it is not. 2. Grant our administrators [name / S-user ID] the authorizations needed to access these monitoring views. 3. If OS-level and infrastructure metrics are not available in Cloud ALM, please tell us which reports or tools SAP provides for this (for example, ECS Customer Center reports or any other service) and how we can get access to them. \n ------------------------------------------------------------------------------------------------------------------------------------------------ \n Learn more about the SAP Support user and program here ."
+  },
+  {
+   "key": "41cd314a6e7380be",
+   "title": "PO Fetches Tax Rate from FV11, but Tax Is Not Calculated During MIRO Posting",
+   "link": "https://community.sap.com/t5/financial-management-q-a/po-fetches-tax-rate-from-fv11-but-tax-is-not-calculated-during-miro-posting/qaq-p/14540054",
+   "published": "2026-12-11T10:40:56+00:00",
+   "author": "AbhishekSankpal1245",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi Experts, \n We are working on an SAP S/4HANA system and have a requirement to determine tax rates based on specific combinations maintained in FV11. \n For this purpose, we have created a custom access sequence ZYAC and assigned it to the relevant tax condition type. We have also maintained the required condition records in FV11. \n Current System Behaviour: \n\n During Purchase Order creation (ME21N), the system successfully determines the tax rate of 2% from FV11 using our custom access sequence ZYAC. \n\n The tax rate is correctly fetched and displayed in the PO. \n\n However, while posting the vendor invoice through MIRO, the system does not calculate the tax as expected. \n Has anyone encountered a similar scenario or implemented tax determination through a custom access sequence in FV11 that works consistently in both PO and MIRO? \n Any suggestions or guidance would be highly appreciated. \n Thanks in advance! \n Aaryan Sawant"
+  },
+  {
+   "key": "3b3660dd484534e5",
+   "title": "Persian (Jalali) dates show the wrong year in Fiori apps F0843 and F1076",
+   "link": "https://community.sap.com/t5/technology-q-a/persian-jalali-dates-show-the-wrong-year-in-fiori-apps-f0843-and-f1076/qaq-p/14540052",
+   "published": "2026-12-11T10:38:36+00:00",
+   "author": "ali_pakdel1373",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi SAP Community, \n\n We’re seeing an issue with default dates in SAP S/4HANA 2025 when the user’s date format in SU3 is set to C (Iranian Date). The SAPUI5 runtime in our test system is 1.136.0. \n\n - F0843 – Post Goods Receipt for Purchasing Document: The default date can appear as 0784/06/21 instead of 1405/09/12 (2026-12-03 Gregorian). \n - F1076 – Stock – Single Material: We’ve seen the same wrong-year behavior in the default Reporting Date. \n\n In a standalone OpenUI5 reproduction, we could reproduce the wrong year by letting the formatter inherit the Persian calendar for an internal value that was then read as Gregorian. Explicitly using Gregorian for internal parsing and OData formatting, while keeping the date picker display Persian, worked in that test. We haven’t applied or verified this change in the standard apps. \n\n Has anyone encountered this on S/4HANA 2025? Is there a SAP Note, supported patch, or configuration workaround that keeps the Persian display and ensures the correct date is sent to the backend? If you’ve verified a fix, please share the Note number, affected app, and software version. \n\n Thanks."
+  },
+  {
+   "key": "dd38fc50937c6944",
+   "title": "Problem mit zusätzlichem Tag in AXZ-Datei",
+   "link": "https://community.sap.com/t5/financial-management-q-a/problem-mit-zus%C3%A4tzlichem-tag-in-axz-datei/qaq-p/14540051",
+   "published": "2026-12-11T10:38:16+00:00",
+   "author": "axelfoley",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hallo zusammen, \n Wir haben ein ähnlich gelagertes Problem damit, dass wir in manchen Fällen ein zusätzliches fast leeres Tag der Form: - < CdtTrfTxInf > - < PmtTpInf > - < SvcLvl > < Cd > NÜRG </ Cd > </ SvcLvl > </ PmtTpInf > </ CdtTrfTxInf > erhalten Dies sollte für gewöhnlich wie folgt aussehen: - < PmtTpInf > <InstrPrty> NORM </InstrPrty> - < SvcLvl > < Cd > NÜRG </ Cd > </ SvcLvl > </ PmtTpInf > Hat jemand eine Idee, woran das liegen kann? Bei der Bank kann das zusätzliche Tag offenlegen, die Zahl der Positionen, die erwartet wird, beeinflussen. Dies hat dann zB zur Folge, dass man eine Fehlermeldung zurückerhält: „die Zahl der Posten muss 3 sein“, obwohl der Zahlungsträger nur 2 enthält. Auf dem technischen Knoten PmtTpIn findet sich eine Bedingung: Arg1-1 Arg1-2 Typ-Operator Arg2-1 Typ-Operator -PMTTPINF 1 3 <> 'X' 1 Kann es was damit zu tun haben? Danke für die Tipps! VG Alex"
+  },
+  {
+   "key": "7ca74f52516cac66",
+   "title": "JWT Bearer Token Not Working in Action.Type.RestService.SendRequest for SQL API",
+   "link": "https://community.sap.com/t5/technology-q-a/jwt-bearer-token-not-working-in-action-type-restservice-sendrequest-for-sql/qaq-p/14540049",
+   "published": "2026-12-11T10:27:51+00:00",
+   "author": "Sourabh1",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Subject: JWT Bearer Token Not Working in Action.Type.RestService.SendRequest for SQL API \n Hi Community and @Jitendra_Kansal , \n I am trying to call a secured SQL API using Action.Type.RestService.SendRequest and need to pass a JWT Bearer token in the request header. \n I have configured the header as: \n { \"Authorization\": \"Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\" } \n\n The API works correctly when tested from Postman with the same JWT token, but it fails when called through Action.Type.RestService.SendRequest . \n Configuration: \n { \"_Type\" : \"Action.Type.RestService.SendRequest\" , \"ActionResult\" : { \"_Name\" : \"GetMaterialMaster\" }, \"Target\" : { \"Service\" : \"/DigiPRO/Services/MYSql.service\" , \"Path\" : \"/api/data}\" , \"RequestProperties\" : { \"Method\" : \"GET\" , \"Headers\" : { \"Authorization\" : \"Bearer {#Application/#ClientData/JWTToken}\" }, \"FetchCSRF\" : false } } } \n\n Issue: \n API returns Unauthorized (401) or token validation failure. \n Same token works successfully in Postman. \n Already tried passing the token using: \n Authorization: Bearer <token> \n Dynamic header values \n Hardcoded token value \n Questions: \n Does Action.Type.RestService.SendRequest support JWT Bearer authentication directly? \n Is there any special way to pass the Authorization header? \n Are there any restrictions on custom headers when calling external SQL APIs? \n Has anyone successfully used JWT Bearer tokens with Action.Type.RestService.SendRequest ? \n Any example configuration or guidance would be greatly appreciated. \n Thanks"
+  },
+  {
+   "key": "6681ffe6bd77cc72",
+   "title": "Vendor credit memo (KG) auto-posted after MvT 551 is not reversed when 551 is cancelled by 552.",
+   "link": "https://community.sap.com/t5/technology-q-a/vendor-credit-memo-kg-auto-posted-after-mvt-551-is-not-reversed-when-551-is/qaq-p/14539967",
+   "published": "2026-12-11T09:24:06+00:00",
+   "author": "Krishna_3157",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi all, \n Scenario \n Scrapping is posted with movement type 551 (material doc A, user: dialog user). Standard FI document is G/L only. \n About 5.5 hours later, a vendor credit memo, document type KG , is posted automatically in FI: \n User: a technical user (BASIS), TCode empty \n Ref. Transaction: BKPFF \n Reference (XBLNR): material document number A \n Header text: \"Credit Memo\" \n FI confirmed that this posting is automatic and not manual. \n Since April 2026 there are about 313 such KG documents. None has ever been reversed. \n Issue \n The 551 was later cancelled with 552 (SMBLN = material doc A, so it was a proper cancellation). \n The 552's FI document contains only G/L lines, no vendor line . \n The KG credit memo was not reversed , so the vendor balance (FBL1N) still shows the credit memo amount even though the scrap was cancelled. \n No new KG was created for the 552 either. \n What we checked \n Standard 551/552 posting works as expected (quantity and value net to zero). \n The KG document is not linked to the material document (AWTYP = BKPFF, not MKPF). \n Old job logs for the posting date are deleted, so SM37 shows nothing for that date. The process still runs today. \n A document-level search gives no program name, because FI documents don't store one. \n Questions \n How can I identify the custom program, job or interface that posts documents with Ref. Transaction BKPFF and an empty TCode? We have tried SM37, TBTCO/TBTCP, and source scans for the header text. \n Is there a standard way, or a best practice, to reverse such a vendor document automatically when the originating goods movement is cancelled (for example BAPI_ACC_DOCUMENT_REV_POST, driven by the SMBLN link)? \n Has anyone handled this in a custom job? The two options are to pick up 552 documents in the same job and reverse the KG found via XBLNR, or to use a BAdI at cancellation time. \n Any pointers will help. Thanks!"
+  },
+  {
+   "key": "c24a2ef29d1985bc",
+   "title": "Automatically execute Report right before stopping SAP on Prem",
+   "link": "https://community.sap.com/t5/technology-q-a/automatically-execute-report-right-before-stopping-sap-on-prem/qaq-p/14539937",
+   "published": "2026-12-11T08:28:40+00:00",
+   "author": "marie_renneke",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Dear experts, \n we're trying to find a way to automatically execute an SAP report with certain values right before an on Prem SAP system is stopped. \n There are different ways a SAP system could be stopped in this scenario - e.g. by SAP LaMa or on OS level - or even other scripts, tools etc. So we're looking for a solution where it doesn't matter where the stop signal comes from. \n Does anyone of you have experience with something like this? \n Thanks and regards, Marie"
+  },
+  {
+   "key": "f8970490808a509a",
+   "title": "Value of stocks in MB52 for unvaluated items",
+   "link": "https://community.sap.com/t5/supply-chain-management-q-a/value-of-stocks-in-mb52-for-unvaluated-items/qaq-p/14539919",
+   "published": "2026-12-11T08:09:43+00:00",
+   "author": "MayurNegandhi",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "IN MB52, we have some non valuated material. In normal course of stock count , the inventory value shows 0. \n Since the material is configured as a non-valuated material ( ZNVA) , SAP manages only the inventory quantity and does not maintain inventory value for this material. No valuation record exists in table MBEW \n Post June 2027 after a SAP update ,whenever the MB52 is executed at the plant level , the same material is displayed with a value . This does not align with the material master configuration, as no valuation data exists for the material. \n Also the value changes by its own without any authorized changes in value of non valuated material. Our technical team believes the value is being derived during standard SAP processing , rather than through a custom enhancement. \n How do we trace the cause of this error ? How can we resolve this issue ?"
+  },
+  {
+   "key": "f321bf40ac243a0e",
+   "title": "SAP S/4HANA Public Cloud 2608 – Reversing QM Stock Posting (SPCO → SPRQ)",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/sap-s-4hana-public-cloud-2608-reversing-qm-stock-posting-spco-sprq/qaq-p/14539910",
+   "published": "2026-12-11T08:00:42+00:00",
+   "author": "tks_varun09",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi Experts, \n In SAP Public cloud (2608), once the Usage Decision (UD) is completed and the stock posting is executed, there may be scenarios where the stock posting needs to be reversed, moving the quantity back to Quality Inspection stock and resetting the inspection lot status from SPCO to SPRQ (Stock Posting Required). \n In Private Cloud, I understand this can be handled through an enhancement. I would like to know how this requirement can be addressed in Public Cloud 2608. \n Is there any standard functionality available in public cloud on this, where to reverse the stock posting against an inspection lot and reset its status from SPCO to SPRQ ? If not, are there any technical feasibility , or other supported extensibility options to achieve this requirement ? \n Has anyone implemented a similar requirement in SAP S/4HANA Public Cloud ? \n Any suggestions or technical insights would be appreciated. \n Thanks in advance!"
+  },
+  {
+   "key": "cdb86156ec7d7638",
+   "title": "Impact of 1SG on existing S/4Hana FI system",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/impact-of-1sg-on-existing-s-4hana-fi-system/qaq-p/14539880",
+   "published": "2026-12-11T07:21:12+00:00",
+   "author": "NVChaitanya",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi Experts, \n I have running S/4Hana FI Private Cloud and now Group Reporting is getting added 2501 FPS1. Need to install 1SG component. No existing Best practice component in solution builder. \n Need to create document showing if 1SG has any impact on existing FI configuration. \n Can you someone guide on the same?"
+  },
+  {
+   "key": "bcb77c35059ec09f",
+   "title": "SAP Quality Management: Stock stuck in Quality Inspection after UD reversal.",
+   "link": "https://community.sap.com/t5/technology-q-a/sap-quality-management-stock-stuck-in-quality-inspection-after-ud-reversal/qaq-p/14539846",
+   "published": "2026-12-11T06:38:13+00:00",
+   "author": "MrsShamsa",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "We have an issue with one inspection lot that was created at goods receipt. In May, we ran a program to reverse the usage decision (UD). As a result, the stock went back into quality inspection: movement type 322 was posted, which reversed the earlier movement type 321. The May posting period has since been closed. \n The stock is still in quality inspection, and the stock status of the lot is SPRQ. When we try to post this stock using QA11, QA12, QA32 or QA01, the inspection lot does not open. The lot status also shows it as closed, which is not normal. \n Each transaction blocks the other. When we try to move the stock through MIGO, the system says that quality management is active for the material. When we try to release the stock from the QM side, the system says that the stock is in quality inspection. \n So far, we have applied SAP Note 48815 and run the programs ZQEVAC22 and ZQEVAC20. Neither program found any inconsistency in the inspection lot or on the MM side. \n Could you please suggest a workaround or a solution to fix this?"
+  },
+  {
+   "key": "ee667173338727ef",
+   "title": "Issue with SAP Business One HANA External Web Browser Access in Azure – SLD Public IP Configuration",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/issue-with-sap-business-one-hana-external-web-browser-access-in-azure-sld/qaq-p/14539837",
+   "published": "2026-12-11T06:10:34+00:00",
+   "author": "Omkar_Trivedi",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Issue with SAP Business One HANA External Web Browser Access in Azure – SLD Public IP Configuration Causing System Crash \n Dear Experts, \n I am facing an issue while configuring external access to the SAP Business One Web Browser in an Azure Cloud environment. I would appreciate your guidance in resolving this issue. \n 1. Server Infrastructure \n The client is using SAP Business One HANA hosted in Microsoft Azure, with two separate Virtual Machines: \n - Windows VM: Hosting the SAP Business One Windows components. \n - Linux VM: Hosting SAP HANA and related SAP Business One services. \n Both VMs have separate private and public IP addresses. \n 2. Current SAP Configuration \n Currently, the System Landscape Directory (SLD) is configured using the Linux VM's private IP address. \n The client now wants to access the SAP Business One Web Browser externally. We have configured the external Web Browser link in SLD. \n Since the Windows and Linux VMs have different private IP addresses, we have configured port forwarding and port binding through Azure using the Windows VM's public IP. \n The port configuration is as follows: \n Windows VM: \n - 8100 \n Linux VM: \n - 40000 \n - 40020 \n - 443 \n The required ports have been configured in Azure Network Security Groups (NSGs), and port forwarding/binding has also been configured. We have tested connectivity using Telnet, and the ports are responding successfully. \n 3. Issue Encountered \n As soon as we change the IP address in the SLD Security tab from the Linux VM's private IP to its public IP, the following happens: \n 1. The SLD IP address changes to the public IP. \n 2. The external SAP Business One Web Browser link starts working. \n 3. SAP Business One also works initially. \n 4. However, after approximately 10 minutes, the SLD and SAP services stop functioning, and the entire SAP environment becomes inaccessible. \n To restore normal functionality, we have to restart all SAP services on the Linux VM and revert the SLD Security configuration to the original Linux private IP address. \n After reverting to the private IP, SAP Business One starts functioning normally again. \n 4. Assistance Required \n I would appreciate your suggestions on the following: \n 1. Is this issue related to Azure networking, such as NSG rules, port forwarding, NAT or communication between the two VMs? \n 2. Is configuring the public IP address in the SLD Security tab the correct approach for enabling external Web Browser access? \n 3. Is there any recommended configuration to enable external access while keeping the SLD configured with the Linux VM's private IP? \n 4. Is there any specific SAP Business One HANA configuration required when Windows and Linux components are hosted on separate Azure VMs with different private and public IP addresses? \n Our objective is to enable external access to the SAP Business One Web Browser without affecting the existing SAP environment or changing the internal SLD configuration. \n Any suggestions, recommendations or references to SAP documentation would be highly appreciated. \n Thank you in advance for your support."
+  },
+  {
+   "key": "4c8aebad1a5779a0",
+   "title": "Public Cloud App\"Valuation Management\" When HGB (GE GAAP) No Place to Input Interest Rate",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/public-cloud-app-quot-valuation-management-quot-when-hgb-ge-gaap-no-place/qaq-p/14539835",
+   "published": "2026-12-11T06:04:09+00:00",
+   "author": "alice_shenf208cc",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Dear 1T6 Leasing Expert, \n In public cloud, when we try to create a contract valuation to select Ledger for HGB, there is no place to input interest rate, very different from other GAAP. But for IFRS and other GAAP (for example OM GAAP), everything is well. \n Could you please advise? \n Thank you very much. \n Alice"
+  },
+  {
+   "key": "4c8d4e74192d8e52",
+   "title": "Equiv.nos, quantities, and amounts not poss. for source assignment ' 'Message no. KD082",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/equiv-nos-quantities-and-amounts-not-poss-for-source-assignment-message-no/qaq-p/14539769",
+   "published": "2026-12-11T02:20:07+00:00",
+   "author": "Saray168",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "we can't create Production Order error Equiv.nos, quantities, and amounts not poss. for source assignment ' 'Message no. KD082 \n can help check ?"
+  },
+  {
+   "key": "e84f78e6f4d6852f",
+   "title": "SAP Quality Management: Stock stuck in Quality Inspection after UD reversal.",
+   "link": "https://community.sap.com/t5/supply-chain-management-q-a/sap-quality-management-stock-stuck-in-quality-inspection-after-ud-reversal/qaq-p/14539453",
+   "published": "2026-12-10T12:01:42+00:00",
+   "author": "MrsShamsa",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "We have an issue with one inspection lot that was created at GR (stock posting). \n In May, UD done and due to some reasons user ran a program to reverse the usage decision (UD). As a result, the stock went back into quality inspection: movement type 322 was posted, which reversed the earlier 321. The May posting period has since been closed. \n We have found that the stock is still in quality inspection, and the stock status of the lot is SPRQ. When try to post this stock using QA11, QA12, QA32 or QA01, the lot does not open. The lot status also shows it as closed, which is not normal. \n • If move the stock through MIGO, the system says quality management is active. \n • If it releases it from the QM side, the system says the stock is in quality inspection. \n So far, we have: \n • Applied SAP Note 48815 \n • Run the programs ZQEVAC22 and ZQEVAC20 \n Neither of these programs found any inconsistency in the inspection lot (QM repair) or on the MM side. Could you please suggest a workaround or a solution to fix this?"
+  },
+  {
+   "key": "d9cb5cd2e4f6aa04",
+   "title": "SAP CX Wins TrustRadius Buyer’s Choice 2027: Unveiling the SAP Autonomous Enterprise",
+   "link": "https://news.sap.com/2026/12/sap-cx-wins-trustradius-buyers-choice-2027-unveiling-the-sap-autonomous-enterprise/",
+   "published": "2026-12-11T11:15:00+00:00",
+   "author": "Binod Negi",
+   "tags": [
+    "CRM and customer experience",
+    "Solutions",
+    "Autonomous CX",
+    "Autonomous Enterprise",
+    "SAP Commerce Cloud",
+    "SAP Customer Experience",
+    "SAP Sales Cloud",
+    "SAP Service Cloud",
+    "TrustRadius"
+   ],
+   "feed": "SAP News Center",
+   "kind": "news",
+   "text": "For the third consecutive year, SAP Customer Experience has been named a TrustRadius Buyer’s Choice Award winner across SAP Sales Cloud, SAP Service Cloud, and SAP Commerce Cloud. \n Explore intelligent CX innovations fueled by AI and composability \n\n Learn more \n\n In a market where vendor-led claims are everywhere, this recognition is different: It is determined entirely by the people who actually use the products. \n\n What the Buyer’s Choice Award really means \n\n The TrustRadius Buyer’s Choice Award is not a nomination. It is not a paid placement. It is not determined by an analyst panel. It is earned through authentic, verified customer feedback and the bar is deliberately high. \n\n To qualify, a product must receive at least 10 new reviews within the eligibility window, and at least 75% of those reviews must rate the product as best-in-class across three dimensions: capabilities, value for price, and customer relationship . TrustRadius reviewers are asked directly whether the product lives up to expectations, whether the value justifies the price, and whether they would purchase it again. There is no room to game those questions. \n\n Winning once is meaningful. Winning three years in a row means SAP CX has consistently cleared that threshold, not as a snapshot, but as a pattern. That is the kind of trust that compounds. \n\n What our customers are saying \n\n SAP Sales Cloud \n\n “ SAP Sales Cloud helped us in increasing sales velocity because we could tag our potential customers more clearly and know exactly in which phase they were.” – Elena Tur, Email Marketing, Copyholic ( Read the full review here .) \n\n “SAP Sales Cloud is greatly scalable. It can be used across multiple departments with consistent functionality and is beneficial for big organisations due to its integration with ERP.” – Shubhank Shrivastava, Support Analyst, ShipBob ( Read the full review here .) \n\n SAP Service Cloud \n\n “Implementing SAP Service Cloud in our organization has significantly enhanced our enterprise support capabilities and has also led to positive client feedback, resulting in rapid customer acquisition globally. SAP Service Cloud helped us to shift from a manual support model to an automated fast-tracking process.” – Verified Reviewer, 501–1,000 employees ( Read the full review here .) \n\n “SAP Service Cloud is well-suited for handling a large number of customer complaints. For example, as a financial company, we receive customer inquiries about transaction failures. Once the client reaches us, we assign the problem to the right team and people, and that is all thanks to SAP Service Cloud, which helps ensure customer problems are solved in the best possible time.” – Jitu Yuddapa, Project Manager, Vanguard ( Read the full review here .) \n\n SAP Commerce Cloud \n\n “The most demanded product is SAP Commerce due to its flexibility and out-of-the-box integration available for both SAP and non-SAP products. It has all the modules available for B2C and B2B.” – Verified Reviewer, 10,001+ employees ( Read the full review here .) \n\n “We are using SAP Commerce Cloud for B2B business and line of business is Building automation and process technology. Site is available in 10-20 different languages across the globe and give customers seamless journey to checkout. Integration with SAP ERP with Odata, hotfolder has made it easy for data sync and help in seamless data flow.” – Verified Reviewer, 10,001+ employees ( Read the full review here .) \n\n From vision to life: Autonomous CX \n\n Winning this award three years running is not a destination; it is confirmation that the foundation is strong enough to build something bolder. That next chapter is already arriving. \n\n SAP CX is bringing Autonomous CX to life as part of SAP’s vision for the Autonomous Enterprise. This is not AI that surfaces recommendations and waits for a human to act. It is AI that coordinates and executes work across the full customer journey, continuously, in the background, at scale. \n\n In sales, the new Deal Qualification Assistant deploys specialized agents to enrich leads, evaluate fit, and convert opportunities, compressing what once took days into a process that runs without interruption. \n\n In service, the Case Management Assistant coordinates intake, routing, resolution, and follow-up through a set of purpose-built agents, shifting teams from reactive ticket handling to proactive experience delivery. \n\n In commerce, SAP Commerce Cloud, cloud ERP edition now connects B2B buyers directly to real-time ERP data for seamless self-service, while new retail capabilities bring centralized promotion management and sharper inventory intelligence to every customer interaction. \n\n These are not road map promises. They are in motion, built on the same foundation of customer trust that this award reflects. \n\n Trust is the foundation \n\n The customers who reviewed SAP on TrustRadius were not asked to champion a brand. They were asked to give an honest account of their experience, whether expectations were met, whether the value was real, whether they would do it again. Three years in a row, across three product lines, they said yes. \n\n To every customer who took the time to share their perspective: this recognition is yours as much as ours. Your voice is what makes it mean something. \n\n Learn more about SAP Customer Experience innovations here . Explore the TrustRadius Buyer’s Choice methodology at trustradius.com . \n Sign up for our newsletter to receive weekly news, stories and highlights from the SAP News Center \n\n Subscribe here"
+  }
+ ],
+ "triage": {
+  "0": {
+   "i": 0,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Shows how to build a read-only SuccessFactors org chart view on the Employee Central OData API, with demo-tenant numbers."
+  },
+  "1": {
+   "i": 1,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Explains the business behavior of down payment requests in Project Billing; a functional process question, not development."
+  },
+  "2": {
+   "i": 2,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Maps PowerDesigner dependent flags to erwin identifying relationships during a data-modeling tool migration; migration planning."
+  },
+  "3": {
+   "i": 3,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Marketing overview of SAP's Autonomous Project Delivery vision with AI assistants and agents."
+  },
+  "4": {
+   "i": 4,
+   "category": "S/4HANA Development & Extensibility",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Covers five BAdIs for extending Advanced Variant Configuration in S/4HANA, a developer extensibility topic."
+  },
+  "5": {
+   "i": 5,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "General article on SAP license governance and entitlement optimization; licensing, not development."
+  },
+  "6": {
+   "i": 6,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Marketing piece on AI agents for asset maintenance warnings and failure data capture in offshore wind and oil and gas."
+  },
+  "7": {
+   "i": 7,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Light holiday-themed logistics marketing article with no technical content."
+  },
+  "8": {
+   "i": 8,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Event recap from SAP Inside Track Paraguay about Logali's prizes and training push; community news."
+  },
+  "9": {
+   "i": 9,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Event recap from SAP Inside Track Paraguay about Axigma's prize raffle; community news."
+  },
+  "10": {
+   "i": 10,
+   "category": "AI & Joule",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Tricentis promotes an AI Expert for Joule for Consultants to answer SAP testing product questions; vendor promo, not development."
+  },
+  "11": {
+   "i": 11,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Fieldglass video roundup on invoice adjustment, cost optimization and talent quality features; functional."
+  },
+  "12": {
+   "i": 12,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Brazilian eSocial Technical Note S-1.3 phase 3 delivery covering paternity pay; payroll compliance, not development."
+  },
+  "13": {
+   "i": 13,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Announcement about availability of SAP trial environments; no development content."
+  },
+  "14": {
+   "i": 14,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Computes first and last day of month in SuccessFactors Integration Center using only calculated field operators, with a reusable recipe."
+  },
+  "15": {
+   "i": 15,
+   "category": "AI & Joule",
+   "in_scope": true,
+   "importance": 2,
+   "one_liner": "Developer asks why the Develop option is missing in the Joule Studio practice system, blocking agent creation."
+  },
+  "16": {
+   "i": 16,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "User asks how to get MMBE results on HANA showing plant and storage location filters like the old version; a usability question."
+  },
+  "17": {
+   "i": 17,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Covers pushing purchase order data to a third-party system in S/4HANA Cloud Public Edition right after PO creation, an integration build task."
+  },
+  "18": {
+   "i": 18,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Edit option disabled for alternative G/L charts of accounts in Public Cloud Manage G/L Account Master Data; configuration issue."
+  },
+  "19": {
+   "i": 19,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Compares Consume button behavior for planned versus unplanned components in Digital Manufacturing POD 2.0; functional behavior."
+  },
+  "20": {
+   "i": 20,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Questions on editing and saving approved work instructions in the Digital Manufacturing approval flow; functional behavior."
+  },
+  "21": {
+   "i": 21,
+   "category": "Analytics & Data",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Asks for an official catalog of standard SAC reports and Intelligent Applications delivered with SAP Business Data Cloud."
+  },
+  "22": {
+   "i": 22,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Asks whether HRALXSYNC employee-to-Business Partner sync was run one-time or scheduled during an H4S4 move; migration planning."
+  },
+  "23": {
+   "i": 23,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Personal reflection on attending a Fit-to-Standard workshop after passing the exam; career and community post."
+  },
+  "24": {
+   "i": 24,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Overview of SAP's Data and AI Success Plans engagement model with customer examples; services marketing."
+  },
+  "25": {
+   "i": 25,
+   "category": "Analytics & Data",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Builds a three-layer validation pipeline for AI-generated Datasphere CSN models using the datasphere CLI, addressing failed deployments."
+  },
+  "26": {
+   "i": 26,
+   "category": "AI & Joule",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Weekly AI news roundup covering industry headlines, not developer how-to content."
+  },
+  "27": {
+   "i": 27,
+   "category": "AI & Joule",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Admin guide for SAP-managed provisioning of Document AI document grounding for Joule; provisioning, not building."
+  },
+  "28": {
+   "i": 28,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Compares SAP Build Process Automation and Integration Suite for Signavio writeback, explaining architectural roles and selection criteria."
+  },
+  "29": {
+   "i": 29,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Implements Signavio writeback via Integration Suite with analysis workflows and a proof of concept, including limitations."
+  },
+  "30": {
+   "i": 30,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Year-end checklist for SAP Central Business Configuration in S/4HANA Cloud Public Edition; configuration maintenance."
+  },
+  "31": {
+   "i": 31,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Announces free Business Builders game sessions for students and educators through SAP University Alliances."
+  },
+  "32": {
+   "i": 32,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Explains MCP on SAP BTP and how the Integration Suite MCP Gateway changes API design for AI agent callers."
+  },
+  "33": {
+   "i": 33,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 3,
+   "one_liner": "Walks through the ten SU24_AUTO_REPAIR options with before and after examples; authorization data maintenance."
+  },
+  "34": {
+   "i": 34,
+   "category": "Fiori & UI5",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Step-by-step creation of a custom Fiori tile that launches an analytic query built on a consumption CDS view."
+  },
+  "35": {
+   "i": 35,
+   "category": "AI & Joule",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Shows how to capture email metadata and store it in documents using SAP Document AI Workflows, first post of a series."
+  },
+  "36": {
+   "i": 36,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Research on whether procurement UX still matters when AI acts for buyers; UX research, not development."
+  },
+  "37": {
+   "i": 37,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Describes external planning in SAP TM where carriers plan transports; logistics business process."
+  },
+  "38": {
+   "i": 38,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Ukrainian article on SAP release strategy and update cadence for Public Cloud, private and on-premise editions."
+  },
+  "39": {
+   "i": 39,
+   "category": "Developer Tools & DevOps",
+   "in_scope": false,
+   "importance": 3,
+   "one_liner": "Covers the five transport checks in /nwbc-style CTS tooling to prevent bad imports; transport administration rather than development."
+  },
+  "40": {
+   "i": 40,
+   "category": "BTP & ABAP Cloud",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Five common mta.yaml and XSUAA configuration mistakes that break BTP deployments, plus a VS Code extension to catch them."
+  },
+  "41": {
+   "i": 41,
+   "category": "ABAP & Clean Code",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Uses VALUE with BASE to modify internal table fields without LOOP, and warns about silent row filtering with FOR and WHERE."
+  },
+  "42": {
+   "i": 42,
+   "category": "AI & Joule",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Joule generated an order-to-cash agent and tests; a consultant-style review found business-logic bugs the automated tests missed."
+  },
+  "43": {
+   "i": 43,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Business-process perspective on redesigning demand planning workflows before applying AI; no technical content."
+  },
+  "44": {
+   "i": 44,
+   "category": "S/4HANA Development & Extensibility",
+   "in_scope": true,
+   "importance": 5,
+   "one_liner": "Groups first ATC clean core findings on classic custom code by cause, with fixes and common mistakes to avoid."
+  },
+  "45": {
+   "i": 45,
+   "category": "BTP & ABAP Cloud",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Shows where @requires and @restrict belong in CAP services and three mistakes that leave services open or lock users out."
+  },
+  "46": {
+   "i": 46,
+   "category": "RAP",
+   "in_scope": true,
+   "importance": 5,
+   "one_liner": "Decision rule and table for choosing RAP managed versus unmanaged implementation, with three costly mistakes."
+  },
+  "47": {
+   "i": 47,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Requests confirmation that Cloud ALM infrastructure monitoring is enabled for RISE servers; Basis monitoring setup."
+  },
+  "48": {
+   "i": 48,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Custom access sequence for tax rates from FV11 is not applied during MIRO posting; a tax configuration issue."
+  },
+  "49": {
+   "i": 49,
+   "category": "Fiori & UI5",
+   "in_scope": true,
+   "importance": 2,
+   "one_liner": "Reports Persian Jalali default dates showing wrong year in standard Fiori apps F0843 and F1076 on SAPUI5 1.136.0."
+  },
+  "50": {
+   "i": 50,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "German question about an extra near-empty tag in a bank payment file; payment format configuration."
+  },
+  "51": {
+   "i": 51,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 2,
+   "one_liner": "Adaptive Card SendRequest fails to pass a JWT bearer token header when calling a secured SQL API."
+  },
+  "52": {
+   "i": 52,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Vendor credit memo auto-posted after movement 551 is not reversed when cancelled by 552; FI/MM process issue."
+  },
+  "53": {
+   "i": 53,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Asks how to run an SAP report automatically before an on-prem system stops, regardless of the stop method."
+  },
+  "54": {
+   "i": 54,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "MB52 shows zero value for non-valuated materials after an update; valuation and stock configuration question."
+  },
+  "55": {
+   "i": 55,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Asks how to reverse QM stock posting from SPCO back to SPRQ in S/4HANA Public Cloud 2608; QM process."
+  },
+  "56": {
+   "i": 56,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks for guidance on the impact of installing component 1SG on an existing S/4HANA FI system."
+  },
+  "57": {
+   "i": 57,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Stock remains in quality inspection after a usage decision reversal in a closed period; QM stock posting issue."
+  },
+  "58": {
+   "i": 58,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "SAP Business One HANA external web browser access fails in Azure after SLD public IP configuration; infrastructure admin."
+  },
+  "59": {
+   "i": 59,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks where to enter interest rates for HGB contract valuation in Public Cloud Valuation Management; leasing configuration."
+  },
+  "60": {
+   "i": 60,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "User cannot create a production order due to KD082 'Equiv.nos, quantities, and amounts not possible for source assignment'; a functional troubleshooting question with no development content."
+  },
+  "61": {
+   "i": 61,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Inspection lot stock stuck in quality inspection after a UD reversal via program, with movement type 322 posted into a closed May period; functional QM/MM stock issue."
+  },
+  "62": {
+   "i": 62,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "SAP Customer Experience marketing announcement about a TrustRadius Buyer's Choice award across Sales, Service and Commerce Cloud; no developer content."
+  }
+ },
+ "deep": {
+  "44": {
+   "summary": "The post is about the findings a first ATC run on classic custom code produces against ABAP Cloud clean core rules. It says the findings are grouped by cause, each with a fix, and that it lists three mistakes that slow clean core work. The excerpt stops after the introduction, so none of the individual findings, fixes, or the three mistakes are visible.",
+   "key_points": [
+    "Framed around a first ATC run on classic (non-cloud-ready) custom code that returns a long list of findings.",
+    "Promises findings grouped by root cause, with a fix for each group.",
+    "Promises a section on three common mistakes that slow clean core remediation.",
+    "The excerpt contains no concrete check names, released API names, or code, so its technical depth cannot be judged from what is shown."
+   ],
+   "technical_details": [
+    "ATC (ABAP Test Cockpit) run against classic custom code, the context for clean core / ABAP Cloud readiness findings.",
+    "No specific ATC check variant, finding message, or replacement API is named in the excerpt."
+   ],
+   "why_it_matters": "Clean core remediation is a common real-world task, and a grouped view of ATC findings would be useful. The excerpt alone does not show whether the fixes are concrete enough to act on.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Useful as a discussion prompt: take a sample ATC clean core run and have trainees group findings by cause (direct use of unreleased objects, dynamic calls, direct table access) before reading the fixes. Check the full post for the actual fix patterns before using it in class.",
+   "quality": 2
+  },
+  "46": {
+   "summary": "The post gives a decision rule for choosing between RAP managed and unmanaged implementations. The rule is to choose managed for a new business object on new tables, and unmanaged when existing business logic such as a BAPI must be wrapped. It also promises a decision table and three costly mistakes. The excerpt stops before the table and the mistakes, so only the rule itself is visible.",
+   "key_points": [
+    "Decision rule: managed for a new business object built on new tables.",
+    "Decision rule: unmanaged when existing logic such as a BAPI must be wrapped.",
+    "Promises a decision table and three mistakes that cause the most rework.",
+    "The excerpt contains no behaviour definition code, so the implementation detail cannot be checked."
+   ],
+   "technical_details": [
+    "RAP (ABAP RESTful Application Programming Model) behaviour definitions: 'implementation type managed' versus 'implementation type unmanaged' (general RAP knowledge, not shown in the excerpt).",
+    "Managed: the RAP runtime handles standard CRUD and save sequence. Unmanaged: the developer implements the save and CRUD logic, for example by calling a BAPI."
+   ],
+   "why_it_matters": "Choosing the wrong RAP flavour is an expensive early decision. A short rule with a decision table is practical for design reviews.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Good for an interview or class exercise: give a scenario (new table vs. wrapping a BAPI with complex update logic) and ask learners to pick managed or unmanaged and justify it. Add the nuances the excerpt skips, such as draft handling and the cost of re-implementing save logic in unmanaged.",
+   "quality": 2
+  },
+  "4": {
+   "summary": "The post introduces the AVC (Advanced Variant Configuration) BAdIs in S/4HANA as a way to deviate from standard configuration processing. It gives two example use cases: showing characteristic values only in certain cases, and summing a weight across the whole BOM. It then says a coding example is taken from an example class. The excerpt ends before any BAdI is named or any code is shown, although the title promises five.",
+   "key_points": [
+    "Standard AVC reads master data, evaluates dependencies and computes a valid configuration.",
+    "BAdIs are for cases where standard behaviour must be changed, such as conditional display of characteristic values.",
+    "Example of a BOM-wide weight summation that standard processing does not cover.",
+    "Title says five BAdIs, but their names are not in the excerpt."
+   ],
+   "technical_details": [
+    "SAP S/4HANA advanced variant configuration (AVC).",
+    "AVC BAdIs (names not given in the excerpt).",
+    "Example class referenced but not shown."
+   ],
+   "why_it_matters": "AVC extensibility is a niche area with little public material, so a worked example would be valuable. The excerpt is too short to judge how precise it is.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Standard AVC processing does not always give the result a business needs, such as conditional visibility of characteristic values or a BOM-wide weight total.",
+   "teaching_angle": "Useful as an orientation topic for configuration-focused ABAP developers. Pair it with the full post's example class: have trainees identify which BAdI covers each use case before reading the code. Verify BAdI names in the SAP system before using them.",
+   "quality": 2
+  },
+  "25": {
+   "summary": "The author describes building an AI-driven deployment pipeline for SAP Datasphere, where generating CSN JSON directly from natural language worked only for simple views and failed as complexity grew. The core argument is that valid JSON does not imply a deployable model, because semantic errors (wrong GROUP BY grain, SUM over strings, missing casts, currency mixing) pass schema checks. The proposed fix is a validation pipeline, starting with Layer 1, which writes CDS and compiles it to CSN with @sap/cds-compiler. Layer 2 adds semantic checks. The excerpt cuts off during Layer 2, so Layer 3 is not visible.",
+   "key_points": [
+    "Generating CSN JSON directly from AI is unreliable; success drops as joins, aggregations, computed columns and analytic models are added.",
+    "Schema-valid CSN can still be semantically wrong: incomplete GROUP BY, SUM over a String column, computed columns without cast(), LEFT JOIN with ON-clause filters.",
+    "Layer 1: write CDS and compile with @sap/cds-compiler compileSources(), which catches syntax, unresolved references and dotted-name (FQN) resolution errors.",
+    "Layer 2: semantic checks, such as currency mixing (amount fields need their currencyCode companion grouped) and dead joins.",
+    "Analytic models need an extra transformation step to produce businessLayerDefinitions."
+   ],
+   "technical_details": [
+    "@sap/cds-compiler: compileSources({ 'input.cds': text }, { messages: [] }) returns CSN or throws with line:col errors.",
+    "@sap/datasphere-cli (npm) used to fetch existing models for study.",
+    "CSN (Core Schema Notation) JSON as compiler output.",
+    "CDS annotation @Semantics.amount.currencyCode used to identify currency companions.",
+    "Object types: views and local tables go through CDS; Replication Flows and Task Chains use a different CSN structure and skip CDS compilation.",
+    "Dotted names parsed as namespace paths (e.g. my.namespace.Table)."
+   ],
+   "why_it_matters": "The post identifies a real gap in AI-assisted code generation: structural validation does not catch semantic errors that produce wrong results. The layered approach with a real compiler is a sound pattern for any generated artefact.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Strong material for a session on validating generated code. Use the GROUP BY grain and currency-mixing examples to show why a compiler is not enough. Learners can write their own semantic checks, such as 'every SUM measure has its currency companion grouped'. Note that the excerpt is cut off, so read the full post for Layer 2 completeness and Layer 3.",
+   "quality": 4
+  },
+  "32": {
+   "summary": "The post argues that AI agents, unlike developers, do not read specifications before calling SAP interfaces. Instead, they discover interfaces at run time and choose their own calls. It explains what MCP (Model Context Protocol) is, how it changes interface design, and where the SAP Integration Suite MCP Gateway fits. The excerpt is a summary only, with no configuration steps, schemas or code.",
+   "key_points": [
+    "Core claim: agents discover interfaces at run time, so the interface description is the only guidance they get.",
+    "Explains MCP and its effect on interface design.",
+    "Places the SAP Integration Suite MCP Gateway on SAP BTP as the entry point for these calls.",
+    "The excerpt contains no concrete MCP tool definitions, gateway setup or examples."
+   ],
+   "technical_details": [
+    "Model Context Protocol (MCP).",
+    "SAP Integration Suite MCP Gateway on SAP BTP.",
+    "No version numbers or configuration details are given in the excerpt."
+   ],
+   "why_it_matters": "As agents start calling SAP systems, the quality of names, descriptions and error messages affects whether they call correctly. This shifts some interface design work from documentation to metadata.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use it as a conceptual lead-in for a session on agent-facing API design. Ask trainees what a good tool description should contain for an agent. Verify gateway capabilities in current SAP documentation, since the excerpt gives no details.",
+   "quality": 2
+  },
+  "41": {
+   "summary": "The post shows how to change a field across an internal table without a LOOP, using VALUE with BASE in modern ABAP. It also warns about a silent row filter when FOR combined with WHERE is used. The author says the techniques were tested on S/4HANA 2023. The excerpt has no code, so the exact syntax and the behaviour of the warning are not visible.",
+   "key_points": [
+    "Uses VALUE #( BASE ... ) to build a modified copy of an internal table without LOOP ... ASSIGNING.",
+    "Warns that FOR ... WHERE in a constructor expression filters rows silently.",
+    "Tested on S/4HANA 2023 (ABAP platform 2023)."
+   ],
+   "technical_details": [
+    "ABAP constructor expressions: VALUE with BASE and FOR iteration.",
+    "FOR ... IN ... WHERE filtering within VALUE.",
+    "Platform: S/4HANA 2023."
+   ],
+   "why_it_matters": "Constructor expressions can be concise, but they can also drop or duplicate rows in ways that are easy to miss in review. The warning is the most useful part for experienced developers.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Good for a short lab. Ask trainees to predict the result of VALUE #( FOR wa IN itab WHERE (cond) ( ... ) ) versus VALUE #( BASE itab FOR wa IN itab WHERE (cond) ( ... ) ) with a small table, then check the result. Behaviour for BASE is general ABAP knowledge; confirm it on a 2023 system, because the excerpt does not show the author's exact example.",
+   "quality": 3
+  },
+  "42": {
+   "summary": "A blog about building an order-to-cash agent with Joule, where Joule produced the agent, PRD, specs and a test suite reporting 135 of 136 passing tests. The author then tested the agent manually from a consultant's perspective and found two business-logic bugs that the automated tests did not catch. The post argues that process knowledge is still needed to validate AI-generated work. The text is a short teaser, so the bugs and the test setup are not described.",
+   "key_points": [
+    "Joule generated the agent, PRD, specs and tests for an order-to-cash scenario in a short time.",
+    "The generated suite had 135 of 136 tests passing.",
+    "Two business-logic defects were found by manual, process-driven testing, not by the automated tests.",
+    "The author's conclusion is that domain/process knowledge is still required to review AI-built agents.",
+    "No details of the agent's objects, the failing test, or the two bugs are given in the text."
+   ],
+   "technical_details": [
+    "Joule (SAP's AI copilot) used to generate agent artefacts.",
+    "Test result cited: 135 of 136 passing.",
+    "Scenario: order-to-cash."
+   ],
+   "why_it_matters": "It is a useful reminder that green automated tests do not prove business correctness, especially for AI-generated code. As written, though, it is a personal experience post with no reproducible technical content.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use it as a discussion prompt on test-design gaps: ask trainees which business rules (status transitions, pricing, credit or delivery logic) their unit tests would not cover, and how they would write acceptance scenarios from process knowledge.",
+   "quality": 2
+  },
+  "45": {
+   "summary": "A short post on CAP (Cap Application Programming model) authorization, saying that access is declared with the @requires and @restrict annotations. It promises to show where each annotation belongs and to list three mistakes that either leave a service open or lock all users out. The body of the post is not included, so the three mistakes and the placement rules are not visible.",
+   "key_points": [
+    "Authorization in CAP is declared with @requires and @restrict.",
+    "The post covers where each annotation should be placed.",
+    "It lists three mistakes, described as leaving a service open or locking everyone out.",
+    "The three specific mistakes are not present in the provided text."
+   ],
+   "technical_details": [
+    "Annotations: @requires, @restrict.",
+    "Framework: SAP Cloud Application Programming Model (CAP)."
+   ],
+   "why_it_matters": "Misplaced authorization annotations are a common source of both security holes and total lockouts in CAP services, so the topic is relevant to anyone building CAP services. The teaser alone does not provide enough detail to judge the advice.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Build a lab where trainees deliberately misplace @requires and @restrict on a service and entity, then observe the effect on access for an open and a restricted role. This gives a concrete way to teach service-level versus entity-level authorization.",
+   "quality": 2
+  },
+  "17": {
+   "summary": "A question-type post on how to push Purchase Order data from SAP S/4HANA Cloud Public Edition to a third-party portal, given the clean-core restriction that rules out custom outbound HTTP calls from the application tier. It describes Option 1, an event-driven design using Enterprise Event Enablement, SAP Event Mesh and an Integration Suite iFlow that calls API_PURCHASEORDER_2. It starts Option 2, a native SOAP output via OrderRequest_Out and Communication Arrangement SAP_COM_0238, with communication user and system setup. The text is cut off before the remaining steps and any further options.",
+   "key_points": [
+    "Option 1 (recommended) chains the PurchaseOrder.Created business event, SAP Event Mesh, and an Integration Suite iFlow that fetches the PO and forwards it to the portal.",
+    "Option 2 uses the built-in OrderRequest_Out SOAP interface, which fires from Output Management rules and needs an HTTPS endpoint that speaks its SOAP/XML schema.",
+    "Option 2 is only viable if the portal accepts SAP's SOAP/XML format; REST/JSON needs a transformation layer.",
+    "Setup for Option 2 starts with a Communication User and a Communication System for the portal.",
+    "The article is truncated, so later options and the complete configuration are missing."
+   ],
+   "technical_details": [
+    "Business event topic: /sap/s4/beh/purchaseorder/v1/PurchaseOrder/Created/v1 (Enterprise Event Enablement channel).",
+    "SAP Event Mesh queue subscribed to the PurchaseOrder topic.",
+    "Communication scenario SAP_COM_0092 for Event Mesh connection (per the post).",
+    "API_PURCHASEORDER_2 (OData V4), communication scenario SAP_COM_0053, used in the iFlow to fetch the full PO.",
+    "Post claims API_PURCHASEORDER_2 was released in S/4HANA Cloud Public Edition 2302 and that API_PURCHASEORDER_PROCESS_SRV (OData V2) is deprecated as of S/4HANA 2023. These version claims should be checked against the API Business Hub before reuse.",
+    "OrderRequest_Out (Purchase Order – Send, Update, Cancel) SOAP outbound service; Output Type PO_OUT, channel EDI/XML; Communication Arrangement SAP_COM_0238 (per the post).",
+    "Apps named: Maintain Communication Users, Communication Systems, Create Purchase Order – Advanced."
+   ],
+   "why_it_matters": "It gives a clean-core-compliant way to integrate PO events with external systems, which is a frequent request in Public Edition projects. The two options and their trade-offs are useful, though the scenario IDs and release/deprecation claims need verification before use in a real project.",
+   "is_release_or_announcement": false,
+   "developer_problem": "How to push Purchase Order data from S/4HANA Cloud Public Edition to an external third-party system without custom ABAP HTTP calls, given the clean-core restriction.",
+   "teaching_angle": "Use it to teach the clean-core extensibility model: contrast on-premise user exits and BAdIs that call HTTP with event-driven pull from BTP, and have trainees map each step to the artefacts (event topic, Event Mesh queue, iFlow, communication arrangement). Ask them to verify the API version claims themselves in the API Business Hub.",
+   "quality": 4
+  },
+  "0": {
+   "summary": "A short post on building a read-only org chart view in SAP SuccessFactors that shows who holds each job relationship in a team, who holds none, and which holders are inactive. It says the view is built on the Employee Central OData API and that the author used numbers from a demo tenant. The body is not included, so the entities, fields and query logic are not visible.",
+   "key_points": [
+    "The goal is to show job relationship coverage in an org chart.",
+    "The view answers three questions: who holds each relationship, who has none, and which holders are inactive.",
+    "It is read-only and built on the Employee Central OData API.",
+    "The post presents results from a demo tenant; no details are given in the teaser."
+   ],
+   "technical_details": [
+    "SuccessFactors Employee Central OData API (as the data source).",
+    "Concepts: job relationships, relationship holders, inactive holder status."
+   ],
+   "why_it_matters": "Job relationship data is often hard to see in standard EC views, so an OData-based read-only report of coverage is practically useful for HR-IT teams. The teaser does not show how it is done.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use it as a practice exercise: have trainees query Employee Central OData entities for a manager's direct reports and their job relationships, then flag missing or inactive holders. This teaches OData filtering and effective-dated data handling.",
+   "quality": 2
+  },
+  "14": {
+   "summary": "A blog showing how to compute the first and last day of a month for a source date inside a SuccessFactors Integration Center integration, using only Calculated Field operators. The author notes that Integration Center has no LAST_DAY() function and no direct first-of-month function. The method is a \"binary month ladder\", demonstrated on a TOIL time account scenario, and the author provides a recipe for reuse with any date field. The teaser does not show the actual expressions.",
+   "key_points": [
+    "Integration Center lacks LAST_DAY() and a first-day-of-month function.",
+    "The solution uses only standard Calculated Field operators.",
+    "The technique is called a \"binary month ladder\".",
+    "It is demonstrated on a TOIL (time off in lieu) time account scenario.",
+    "The author provides a reusable recipe for any date field."
+   ],
+   "technical_details": [
+    "SAP SuccessFactors Integration Center, Calculated Fields.",
+    "Scenario: TOIL time account.",
+    "Technique name: binary month ladder (the expressions themselves are not in the teaser)."
+   ],
+   "why_it_matters": "Integration Center's expression language is limited, and date arithmetic is a common need in HR integrations. A tested workaround saves time for consultants who cannot write custom code in IC.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use it as a constrained-expression exercise: give trainees a date-derivation requirement with no built-in function and ask them to design a calculation using only conditionals and arithmetic. Then compare with the author's ladder approach.",
+   "quality": 3
+  },
+  "28": {
+   "summary": "An article comparing SAP Build Process Automation and SAP Integration Suite (Cloud Integration) for writing decisions or data back from SAP Signavio Process Intelligence. It presents the two as roles in an architecture: human-in-the-loop workflows versus automated system-to-system integration, or a mix of both. It promises selection guidance and three implementation guides, which are not included in the text provided.",
+   "key_points": [
+    "Writeback to Signavio Process Intelligence can be human-in-the-loop, system-to-system, or combined.",
+    "The article compares SAP Build Process Automation and SAP Integration Suite (Cloud Integration).",
+    "The two services have different architectural roles.",
+    "Three implementation guides are referenced but their content is not provided."
+   ],
+   "technical_details": [
+    "SAP Signavio Process Intelligence (writeback source/target).",
+    "SAP Build Process Automation (human-in-the-loop workflows).",
+    "SAP Integration Suite, Cloud Integration (automated system-to-system integration)."
+   ],
+   "why_it_matters": "Choosing between a workflow tool and an integration flow for writeback affects ownership, approval handling and error recovery. A clear decision rule is useful to architects, but the teaser does not give the rules.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use it as a design exercise: give trainees a process-mining finding that needs a human approval and another that needs an automatic ERP update, and ask them to choose a service for each and justify the choice.",
+   "quality": 2
+  },
+  "29": {
+   "summary": "A blog on operational writeback, which pushes process mining insights from SAP Signavio Process Intelligence back into SAP and non-SAP systems through SAP Integration Suite. It claims to cover when the approach creates business value, its limitations, and a proof of concept using Analysis Workflows, operational execution, duplicate prevention, and feedback integration. It ends by arguing that automated corrective actions should not replace sustainable process improvement. Only the abstract is present in the text, so the implementation depth cannot be verified.",
+   "key_points": [
+    "Writeback closes the loop from process mining findings to actions in SAP and non-SAP systems.",
+    "Architecture is built on SAP Signavio Process Intelligence and SAP Integration Suite.",
+    "The PoC covers Analysis Workflows, operational execution, duplicate prevention, and feedback back into the mining data.",
+    "The post explicitly treats automated fixes as a complement to, not a substitute for, root-cause process redesign.",
+    "Only the abstract is in the text; the actual flow definitions, APIs, and limitations are not visible here."
+   ],
+   "technical_details": [
+    "SAP Signavio Process Intelligence",
+    "SAP Integration Suite",
+    "Analysis Workflows (Signavio)",
+    "Duplicate-prevention logic for writeback actions",
+    "Feedback integration from executed actions back to process data"
+   ],
+   "why_it_matters": "Writeback from process mining into transactional systems is a real integration pattern, and the duplicate-prevention and feedback concerns are the parts that usually break in production. The post frames the limitations up front, which is useful for setting expectations.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use it as a discussion case on event-driven actions from analytics: ask learners how they would make a writeback idempotent, what happens when the same violation is detected twice, and how to close the feedback loop. Pair it with an ABAP-side equivalent (BAPI or OData call with a duplicate check) for comparison.",
+   "quality": 3
+  },
+  "34": {
+   "summary": "A step-by-step guide to exposing a query built on a consumption CDS view as a static Fiori launchpad tile. It uses the Fiori Launchpad Designer (/N/UI2/FLPD_CUST) to create a tile in a catalog, sets the target URL to the AnalyticQuery-analyze intent with an XQUERY parameter, disables semantic object navigation, and adds the tile to a launchpad page. The stated benefit is one-click access to analytic queries without opening RSRT or Query Browser.",
+   "key_points": [
+    "Create the tile via /N/UI2/FLPD_CUST, using an App Launcher - Static tile inside a catalog.",
+    "Set the target URL to #AnalyticQuery-analyze with an XQUERY parameter pointing at the query.",
+    "Uncheck 'Use semantic object navigation' for this tile.",
+    "Add the tile to a page via Manage Launchpad Pages, then save.",
+    "Do not use * when searching for the catalog."
+   ],
+   "technical_details": [
+    "/N/UI2/FLPD_CUST (Fiori Launchpad Designer, customizing)",
+    "App Launcher - Static tile type",
+    "Target URL: #AnalyticQuery-analyze?XQUERY=...",
+    "Consumption CDS view (the post refers to its SQL view name)",
+    "Fiori Launchpad page editing via Manage Launchpad Pages"
+   ],
+   "why_it_matters": "Giving analytical queries a launchpad entry point is a practical end-user improvement. However, the post does not say which query identifier belongs in XQUERY, and the literal '2C' in the URL is unclear, so it should not be copied blindly.",
+   "is_release_or_announcement": false,
+   "developer_problem": "End users must know the technical name of an analytic query or open it through RSRT or Query Browser, which is not practical for business users.",
+   "teaching_angle": "Use as a lab on Fiori launchpad customizing. Ask learners to confirm what identifier the XQUERY parameter expects (query technical name versus CDS SQL view name), test the tile with a user lacking authorization, and compare a static tile with a semantic-object-based tile. The post is missing troubleshooting and authorization guidance, so add those in class.",
+   "quality": 2
+  },
+  "35": {
+   "summary": "A short introductory post about SAP Document AI Workflows capturing email metadata, such as sender, subject line, and page count, and storing it with the document. It presents this as the first part of a series on workflow features. The text describes the goal but not the configuration or API steps.",
+   "key_points": [
+    "Email or upload context such as sender, subject, and page count is often lost during document processing.",
+    "SAP Document AI Workflows can capture this metadata and store it in the document automatically.",
+    "This is the first post in a planned series."
+   ],
+   "technical_details": [
+    "SAP Document AI Workflows",
+    "Metadata fields named in the text: sender, subject line, page count"
+   ],
+   "why_it_matters": "Keeping source context with a document is useful for audit and routing. The post is too brief to show how it is achieved.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Contextual metadata from the email or upload channel is lost before the document is stored or processed.",
+   "teaching_angle": "Limited direct value. It can serve as a prompt to discuss where document metadata should live (document header versus extracted fields) and how to keep it when a document is reprocessed.",
+   "quality": 2
+  },
+  "40": {
+   "summary": "A promotional-style post listing five configuration mistakes that repeatedly break SAP BTP deployments made with cf deploy, such as typos in mta.yaml and missing XSUAA service bindings. It says the author built a free VS Code / SAP Business Application Studio extension that checks these on save. The five mistakes and the extension's checks are not listed in the text, so the post cannot be verified from what is provided.",
+   "key_points": [
+    "Failing cf deploy after a long wait is a costly feedback loop.",
+    "Two named examples: a typo in mta.yaml and a missing XSUAA binding.",
+    "The author offers a free VS Code / BAS extension that validates on save.",
+    "The five specific mistakes are promised but not shown in the text."
+   ],
+   "technical_details": [
+    "mta.yaml (MTA deployment descriptor)",
+    "cf deploy (Cloud Foundry CLI deployment)",
+    "XSUAA service binding",
+    "VS Code and SAP Business Application Studio extension"
+   ],
+   "why_it_matters": "Early validation of MTA and binding configuration saves deploy cycles. The post is useful only if the listed checks are shown in detail.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Deployment fails late in cf deploy because of descriptor or binding errors that could have been caught earlier.",
+   "teaching_angle": "Use the idea as a lab: have learners run an MTA build and validate the descriptor and XSUAA binding before deployment, then compare with an extension's checks. Ask what a schema or linting step can catch and what it cannot, such as runtime role-collection mistakes.",
+   "quality": 2
+  },
+  "15": {
+   "summary": "A user with access to an SAP Joule Studio developer practice system cannot see the Develop option, so they cannot create an agent. They have tried refreshing and logging in several times without success. They ask whether the incident will be resolved within a day and request help. The post gives no system version, role, error message, or entitlement details.",
+   "key_points": [
+    "Access to the Joule Studio developer practice system was granted.",
+    "The Develop option is missing, which blocks agent creation.",
+    "Refreshing and repeated logins did not help.",
+    "The user asks about incident turnaround time and requests support."
+   ],
+   "technical_details": [
+    "SAP Joule Studio",
+    "Developer practice system",
+    "Agent creation"
+   ],
+   "why_it_matters": "Access and entitlement problems block hands-on learning with new tools. The post does not contain enough detail to diagnose the cause.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Why the Develop option is missing in the Joule Studio practice system and how to enable agent creation.",
+   "teaching_angle": "Low teaching value. It is a reminder to check entitlements and role assignment for practice systems and to capture the exact screen and error details before raising an incident.",
+   "quality": 2
+  },
+  "49": {
+   "summary": "A detailed question about Persian (Jalali) default dates showing the wrong year in Fiori apps F0843 (Post Goods Receipt for Purchasing Document) and F1076 (Stock - Single Material) on S/4HANA 2025 when the user's SU3 date format is C. The author reports 0784/06/21 instead of 1405/09/12 (2026-12-03) and reproduced the issue in a standalone OpenUI5 test on SAPUI5 1.136.0. Their test suggests that formatting an internal value with the inherited Persian calendar and reading it as Gregorian causes the error, and that explicit Gregorian internal parsing and OData formatting keeps the Persian display. They ask for an SAP Note or supported fix and have not verified a change in the standard apps.",
+   "key_points": [
+    "Affected apps are F0843 and F1076 on S/4HANA 2025 with SU3 date format C (Iranian).",
+    "Observed wrong value is 0784/06/21 against expected 1405/09/12 (2026-12-03).",
+    "Standalone OpenUI5 reproduction on SAPUI5 1.136.0 reproduced the wrong year.",
+    "Root cause hypothesis: the Persian calendar is inherited for an internal value that is then read as Gregorian.",
+    "Proposed approach: Gregorian for internal parsing and OData formatting, Persian only for display.",
+    "No SAP Note, patch, or verified standard-app fix is cited."
+   ],
+   "technical_details": [
+    "SU3 date format setting C (Iranian date)",
+    "Fiori apps F0843 and F1076",
+    "SAPUI5 1.136.0",
+    "OpenUI5 date formatter with Persian calendar",
+    "Internal Gregorian parsing and OData date formatting"
+   ],
+   "why_it_matters": "The offset is consistent with the author's hypothesis: 1405 minus 621 gives 784, which matches a Persian year 1405 being treated as Gregorian internally and then rendered as Persian. A date that displays correctly but is sent to the backend with the wrong year can post wrong business documents, so this is a data-integrity issue, not just cosmetic. This is my inference from the numbers, not a statement in the post.",
+   "is_release_or_announcement": false,
+   "developer_problem": "With a Persian calendar display, the default date is parsed or sent as a Gregorian value with the wrong year, and the author needs a fix that keeps the Persian display while sending the correct date to the backend.",
+   "teaching_angle": "Use as a case study on calendar-aware formatting in UI5: separate the internal value (Gregorian, sent over OData) from the display format (calendar type on DateFormat), and show how an unexplicit calendar type leads to a silent year shift. Ask learners how they would test date round-trips in a UI5 unit test.",
+   "quality": 4
+  },
+  "51": {
+   "summary": "The poster calls a secured SQL-backed REST endpoint through an Action.Type.RestService.SendRequest action, passing a JWT as a Bearer token via a header built from #Application/#ClientData/JWTToken. The same token works in Postman, but the call returns 401 or a token-validation failure. The poster has tried the literal header, a dynamic binding and a hardcoded token, and asks whether the action supports JWT Bearer auth and whether custom headers are restricted. The post has no accepted answer or follow-up in the text, and it does not say which product defines this action schema.",
+   "key_points": [
+    "The same token works in Postman but fails through the action, so the difference is most likely in what the runtime actually sends, not in the token itself.",
+    "The token shown is an HS256-signed JWT (header alg HS256). Check its exp, nbf, aud and iss claims and confirm the backend's signing key or issuer config matches.",
+    "Dynamic binding of the header value is the likely failure point. Confirm the bound value is exactly the raw token and that the 'Bearer ' prefix is not duplicated (for example, 'Bearer Bearer ...') if the stored value already includes it.",
+    "The Target.Path value in the post, \"/api/data}\", has a stray closing brace. It may be a transcription error, but if it is in the real config the request URL is wrong and the failure may not be an auth problem.",
+    "Possible gateway or proxy behaviour: some layers strip or do not forward the Authorization header to the backend. Compare the request as received by the backend with the Postman request.",
+    "The post does not show the backend's 401 response body, the WWW-Authenticate header or any trace, so none of the proposed causes can be confirmed from the text."
+   ],
+   "technical_details": [
+    "Action type: Action.Type.RestService.SendRequest",
+    "Action result binding: ActionResult._Name = GetMaterialMaster",
+    "Target.Service = /DigiPRO/Services/MYSql.service; Target.Path = /api/data} (stray brace as written)",
+    "RequestProperties: Method GET, FetchCSRF false",
+    "Header expression: Authorization = Bearer {#Application/#ClientData/JWTToken}",
+    "Token header decodes to alg HS256, typ JWT (symmetric signing; backend must hold the same secret)",
+    "No product version, runtime release or error payload is given in the post"
+   ],
+   "why_it_matters": "Auth failures in client-side REST action frameworks are usually caused by the token value being different from what was expected (expired, wrong audience, prefix duplication) or by the header not reaching the backend. Working through these checks in order gives a faster diagnosis than guessing at schema features. The post itself adds little: it asks questions without giving an answer, and does not show the actual error or environment.",
+   "is_release_or_announcement": false,
+   "developer_problem": "How to get an externally issued JWT Bearer token to reach an SQL-backed REST service when calling it via Action.Type.RestService.SendRequest, where Postman succeeds but the action returns 401.",
+   "teaching_angle": "Use this as a debugging exercise rather than a feature walkthrough. Ask students to: (1) decode the JWT and check exp/aud/iss; (2) log or echo the exact header value the action builds; (3) compare with a Postman request captured in a proxy; (4) check whether the backend's auth config (ICF or gateway) forwards the Authorization header. It also shows that the same token can behave differently across clients, which is a good point for interview answers on HTTP authentication.",
+   "quality": 2
+  }
+ },
+ "digest": {
+  "headline": "A thin day for core ABAP: mostly teasers on clean core, RAP flavours and VALUE BASE, plus a useful Persian-calendar UI5 date bug and a clean-core PO integration pattern.",
+  "overview": "Today's material is mostly truncated community posts. Several ABAP-relevant titles (ATC clean core findings [44], RAP managed vs unmanaged [46], VALUE + BASE [41]) show only introductions, so their technical detail can't be confirmed. The clearest substance is in two Q&A items: the clean-core PO push to a third-party portal on S/4HANA Cloud Public Edition [17] and a Persian-calendar year shift in Fiori apps F0843 and F1076 [49].\n\nFor a trainer, the useful points are these. The RAP rule of thumb is managed for new tables and unmanaged for wrapping existing logic such as a BAPI [46]. Constructor expressions with FOR ... WHERE can filter rows silently [41]. Schema-valid or test-passing generated artefacts can still be semantically wrong [25, 42]. Treat all version and scenario claims in these posts as unverified until checked in the system or API Business Hub.",
+  "top_stories": [
+   {
+    "title": "Clean-core PO push from S/4HANA Cloud Public Edition: event-driven vs native SOAP",
+    "summary": "A Q&A post describes two ways to send Purchase Order data to a third-party portal without custom outbound HTTP from ABAP. Option 1 uses the PurchaseOrder.Created business event, SAP Event Mesh and an Integration Suite iFlow that fetches the PO via API_PURCHASEORDER_2. Option 2 uses the built-in OrderRequest_Out SOAP service with SAP_COM_0238, which only works if the portal accepts SAP's SOAP/XML format. The text is truncated.",
+    "why_it_matters": "It shows the Public Edition extensibility model: events and communication arrangements instead of in-app HTTP calls. The scenario IDs and the release/deprecation claims for the API versions should be verified in the API Business Hub before use.",
+    "priority": 1,
+    "refs": [
+     17
+    ]
+   },
+   {
+    "title": "Persian (Jalali) year shift in Fiori apps F0843 and F1076",
+    "summary": "On S/4HANA 2025 with SU3 date format C, the default date shows 0784/06/21 instead of 1405/09/12. The author reproduced it in OpenUI5 on SAPUI5 1.136.0. The suspected cause is a Persian-calendar value being read as Gregorian. 1405 minus 621 equals 784, which fits that explanation (my inference). No SAP Note is cited.",
+    "why_it_matters": "If the wrong year reaches the backend, wrong business documents can be posted. It is a good case for separating the internal Gregorian value from the display calendar.",
+    "priority": 1,
+    "refs": [
+     49
+    ]
+   },
+   {
+    "title": "RAP managed vs unmanaged decision rule",
+    "summary": "The post says to use managed for a new business object on new tables and unmanaged when existing logic such as a BAPI must be wrapped. A decision table and three mistakes are promised but not in the excerpt.",
+    "why_it_matters": "The choice is made early and is costly to reverse. Draft handling and save-sequence effects, which the excerpt doesn't show, should be covered when teaching it.",
+    "priority": 2,
+    "refs": [
+     46
+    ]
+   },
+   {
+    "title": "VALUE + BASE without LOOP, and the silent FOR ... WHERE filter",
+    "summary": "The post covers changing a field across an internal table using VALUE with BASE and warns that FOR combined with WHERE filters rows silently. It was tested on S/4HANA 2023. The excerpt has no code.",
+    "why_it_matters": "Silent row loss in constructor expressions is easy to miss in review. Verify the exact behaviour on a 2023 system.",
+    "priority": 2,
+    "refs": [
+     41
+    ]
+   },
+   {
+    "title": "First ATC run for ABAP Cloud clean core",
+    "summary": "The post promises ATC findings grouped by cause, with fixes and three common mistakes. The excerpt contains no check names, released APIs or code.",
+    "why_it_matters": "Clean core remediation is a common real task, but read the full post before relying on its fixes.",
+    "priority": 2,
+    "refs": [
+     44
+    ]
+   },
+   {
+    "title": "Generated artefacts pass checks but are semantically wrong",
+    "summary": "The Datasphere post shows that schema-valid CSN can still have wrong GROUP BY grain, SUM over strings or mixed currencies, and proposes compiling CDS with @sap/cds-compiler plus semantic checks. The Joule agent post reports 135 of 136 tests passing while manual testing found two business-logic bugs.",
+    "why_it_matters": "Both show that green structural checks or tests do not prove business correctness, which applies to AI-generated ABAP too.",
+    "priority": 3,
+    "refs": [
+     25,
+     42
+    ]
+   },
+   {
+    "title": "Agent-facing interfaces: MCP on SAP BTP",
+    "summary": "The post argues agents discover interfaces at run time and only have the interface description to go on. It places the SAP Integration Suite MCP Gateway as the entry point. It has no configuration or code.",
+    "why_it_matters": "Names, descriptions and error messages in APIs become part of the contract for agent callers.",
+    "priority": 3,
+    "refs": [
+     32
+    ]
+   }
+  ],
+  "releases": [],
+  "deep_dives": [
+   {
+    "title": "RAP managed vs unmanaged: choosing and defending the flavour",
+    "explanation": "The source gives a simple rule: managed for a new business object on new tables, unmanaged when existing logic such as a BAPI has to be wrapped [46]. The excerpt does not include behaviour definition code, so what follows is general RAP knowledge, not the post's content.\n\nIn a managed BO (`implementation type managed`), the RAP runtime does the CRUD and the save sequence on the persistence tables, and you add determinations, validations and actions. In an unmanaged BO (`implementation type unmanaged`), you implement the interaction and save phases yourself, typically calling a BAPI or function module in the save phase and buffering changes in the interaction phase.\n\nThe cost of getting this wrong is rework. Wrapping a BAPI in a managed BO usually means fighting the runtime's persistence. Using unmanaged for a greenfield table means writing and testing logic the framework would have provided. Draft handling is also different between the two, so check it before committing. Managed with unmanaged save is an intermediate option to consider when only the persistence step must reuse legacy code.\n\nIn a design review, ask three questions: do the tables exist and are they owned by legacy code, does the update logic have side effects outside your tables, and do you need draft. Answer those before the flavour.",
+    "key_concepts": [
+     "implementation type managed",
+     "implementation type unmanaged",
+     "BAPI wrapping",
+     "save sequence",
+     "draft handling"
+    ],
+    "refs": [
+     46
+    ]
+   },
+   {
+    "title": "Constructor expressions: VALUE, BASE and the silent FOR ... WHERE filter",
+    "explanation": "The post shows modifying a field across an internal table without LOOP ... ASSIGNING by using VALUE with BASE, tested on S/4HANA 2023, and warns that FOR combined with WHERE filters rows silently [41]. The excerpt has no code, so the examples below are general ABAP behaviour to verify.\n\nA `VALUE #( FOR wa IN itab WHERE ( cond ) ( ... ) )` builds a new table containing only rows meeting the condition. If the intent was to update some rows and keep all others, the result silently drops the rest, with no error or warning.\n\nUsing `BASE itab` before the FOR keeps existing rows and appends the generated ones. That means rows can be duplicated instead of modified. So neither form is a drop-in replacement for an in-place update, and a LOOP ... ASSIGNING or a REDUCE/conditional expression may be clearer.\n\nTeach it by predicting results on a small table first, then running it. Add a unit test that compares row counts before and after.",
+    "key_concepts": [
+     "VALUE #( BASE ... )",
+     "FOR ... IN ... WHERE",
+     "silent row filtering",
+     "LOOP ... ASSIGNING",
+     "row-count unit tests"
+    ],
+    "refs": [
+     41
+    ]
+   },
+   {
+    "title": "Calendar-aware dates in UI5: internal Gregorian, display Persian",
+    "explanation": "The question reports that on S/4HANA 2025 with SU3 date format C, F0843 and F1076 show 0784/06/21 instead of 1405/09/12 (2026-12-03) [49]. A standalone OpenUI5 test on SAPUI5 1.136.0 reproduced it. The author's hypothesis is that the Persian calendar is inherited for an internal value and then read as Gregorian.\n\nThe numbers support this: 1405 minus 621 is 784 (my inference, not stated in the post). A Persian year interpreted as a Gregorian year and then rendered back through the Persian calendar gives that kind of shift.\n\nThe author's proposed pattern is to parse internally and format for OData in Gregorian, and use the Persian calendar only for display. In UI5 terms that means setting the calendar type explicitly on the date format objects used for the model value and for the display. No SAP Note or verified standard fix is cited, so this is a workaround direction, not an SAP-confirmed solution.\n\nThe risk is data integrity: a display that looks right can still send the wrong year to the backend.",
+    "key_concepts": [
+     "SU3 date format C",
+     "calendar type on DateFormat",
+     "internal vs display value",
+     "OData date formatting",
+     "SAPUI5 1.136.0"
+    ],
+    "refs": [
+     49
+    ]
+   }
+  ],
+  "trending_problems": [
+   {
+    "theme": "Generated or passing artefacts that are still wrong",
+    "description": "Schema-valid CSN with wrong aggregation or currency handling [25], and an agent with 135 of 136 passing tests but two business-logic bugs [42].",
+    "teaching_tip": "Have trainees write semantic checks and acceptance scenarios from process rules, not just structural tests.",
+    "refs": [
+     25,
+     42
+    ]
+   },
+   {
+    "theme": "Calendar and date handling in UI",
+    "description": "Persian year shown wrongly in standard Fiori apps, with a risk of wrong dates sent to the backend [49].",
+    "teaching_tip": "Separate internal Gregorian values from display formatting and test round-trips.",
+    "refs": [
+     49
+    ]
+   },
+   {
+    "theme": "Clean-core extensibility",
+    "description": "The Public Edition PO push [17] and ATC clean core findings [44] both concern doing integration and remediation without unreleased or direct calls.",
+    "teaching_tip": "Map each step to artefacts: event, queue, iFlow, communication arrangement.",
+    "refs": [
+     17,
+     44
+    ]
+   },
+   {
+    "theme": "Auth header not reaching the backend",
+    "description": "A JWT that works in Postman fails through a client-side REST action with 401 [51]. No answer is given.",
+    "teaching_tip": "Capture the actual request, decode the JWT and check exp, aud, iss and a duplicated Bearer prefix.",
+    "refs": [
+     51
+    ]
+   }
+  ],
+  "post_drafts": [
+   {
+    "title": "VALUE FOR WHERE drops rows",
+    "text": "*Constructor expression trap*\n\nVALUE #( FOR wa IN itab WHERE ( cond ) ( ... ) ) builds a table with only the matching rows.\n\nIf you meant \"update some rows, keep the rest\", the others are gone. No error, no warning.\n\nAdding BASE itab keeps existing rows but can duplicate the ones you meant to change.\n\n*Takeaway:* test row counts before and after. Sometimes LOOP ... ASSIGNING is clearer.\n\nhttps://community.sap.com/t5/abap-blog-posts/modify-a-field-in-an-internal-table-without-a-loop-value-base-in-modern/ba-p/14537365"
+   },
+   {
+    "title": "Persian date bug in Fiori",
+    "text": "*Date shows 0784 instead of 1405*\n\nSU3 date format C, apps F0843 and F1076, S/4HANA 2025.\n\n1405 - 621 = 784. That suggests a Persian year read as Gregorian (my inference).\n\nThe author's direction: Gregorian for internal and OData values, Persian only for display.\n\nNo SAP Note cited yet.\n\n*Takeaway:* a correct-looking date can still be wrong in the backend.\n\nhttps://community.sap.com/t5/technology-q-a/persian-jalali-dates-show-the-wrong-year-in-fiori-apps-f0843-and-f1076/qaq-p/14540052"
+   },
+   {
+    "title": "RAP managed or unmanaged?",
+    "text": "*Rule of thumb*\n\nNew BO on new tables: *managed*.\nWrapping existing logic like a BAPI: *unmanaged*.\n\nBefore deciding also check: who owns the tables, side effects outside your tables, and whether you need draft.\n\nChanging flavour later means rework.\n\nhttps://community.sap.com/t5/technology-blog-posts-by-members/rap-managed-vs-unmanaged-how-to-choose-the-right-flavour/ba-p/14539827"
+   }
+  ],
+  "interview_questions": [
+   {
+    "question": "When would you choose a RAP unmanaged implementation over managed, and what do you give up?",
+    "answer": "Choose unmanaged when existing business logic, such as a BAPI, must be reused or wrapped, rather than when building a new business object on new tables [46]. In unmanaged you implement the interaction and save phases yourself, so you lose the runtime's built-in CRUD and persistence handling. Draft handling also differs, so check it before committing. A hybrid, managed with unmanaged save, can fit when only the persistence step must call legacy code. I would decide based on table ownership, side effects outside your own tables and draft need.",
+    "level": "Senior",
+    "refs": [
+     46
+    ]
+   },
+   {
+    "question": "What is the risk of VALUE #( FOR wa IN itab WHERE ( ... ) ( ... ) ) when you intend to modify a field in an internal table?",
+    "answer": "The expression builds a new table from the rows that satisfy the WHERE condition, so rows that fail it are dropped silently [41]. If the intent was to change some rows and keep all others, data is lost with no error. Adding BASE itab keeps the existing rows but appends the generated ones, which can duplicate the modified rows. Neither form is an in-place update. I would verify with a small table, assert row counts in a unit test, or use LOOP ... ASSIGNING when it is clearer.",
+    "level": "Mid-level",
+    "refs": [
+     41
+    ]
+   },
+   {
+    "question": "A Fiori app shows the year 0784 for a Persian-calendar user. How would you analyse and fix it?",
+    "answer": "First compare the displayed and expected values: 1405 minus 621 is 784, which suggests a Persian year being treated as Gregorian somewhere [49]. I would separate three layers: the internal model value, the value sent over OData, and the display format. Internal parsing and OData formatting should use an explicit Gregorian calendar type, and only the display format should use the Persian calendar. Then I would test the round trip: pick a date, check what is sent to the backend, and confirm the backend stores the right date. For standard apps I would search for an SAP Note rather than patch standard code, since none is cited in the post.",
+    "level": "Senior",
+    "refs": [
+     49
+    ]
+   }
+  ],
+  "class_idea": {
+   "title": "Silent errors in modern ABAP: constructor expressions and validating generated code",
+   "why_now": "Today's material flags silent row filtering in VALUE with FOR ... WHERE [41] and shows generated artefacts passing structural checks while being semantically wrong [25, 42].",
+   "outline": [
+    "Recap of VALUE, BASE, FOR and WHERE",
+    "Predict-then-run exercise on a small table",
+    "Where row loss and duplication happen",
+    "Writing ABAP Unit tests with row-count and content assertions",
+    "Why passing tests can still miss business rules",
+    "Writing acceptance scenarios from process knowledge",
+    "Review checklist for AI-generated ABAP"
+   ],
+   "exercise": "In ADT, create a class with three variants of a field update on an internal table: VALUE with FOR ... WHERE, the same with BASE, and LOOP ... ASSIGNING. Predict the resulting rows first, then write ABAP Unit tests asserting row count and content for each. Finally, add one business-rule test that a plain count assertion would miss.",
+   "refs": [
+    41,
+    25,
+    42
+   ]
+  },
+  "whatsapp_highlights": "Persian-calendar bug shows year 0784 in Fiori F0843/F1076 | VALUE ... FOR ... WHERE drops rows silently | RAP managed vs unmanaged: new tables vs wrapping a BAPI | Clean-core PO push from Public Edition via Event Mesh + iFlow"
+ }
+}
