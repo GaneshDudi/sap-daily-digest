@@ -1,1 +1,46 @@
-[]
+[
+ {
+  "key": "4e37d135dc77cba5",
+  "title": "SAP Inside Track Fortaleza 2026 – Much more than just technology: a commitment to society!",
+  "link": "https://community.sap.com/t5/fortaleza-blog-posts/sap-inside-track-fortaleza-2026-much-more-than-just-technology-a-commitment/ba-p/14540416",
+  "published": "2026-12-11T20:04:51+00:00",
+  "author": "MRobalinho",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "It is with great pleasure that the organizing team of SAP Inside Track Fortaleza announces the donation of the proceeds from ticket sales for the 2026 event to the Associação Estação da Luz, located in Eusébio, in the metropolitan region of Fortaleza."
+ },
+ {
+  "key": "996897da17c62497",
+  "title": "Beyond the 16 Days: Keeping the Conversation on Gender-Based Violence Alive at SAP",
+  "link": "https://community.sap.com/t5/blog-posts-about-sap-websites/beyond-the-16-days-keeping-the-conversation-on-gender-based-violence-alive/ba-p/14540407",
+  "published": "2026-12-11T18:29:17+00:00",
+  "author": "Beenzu_Muzyamba",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "10th December is the final day of the ' Orange the World ' campaign and I share my personal commitment to this cause and the importance of supporting it the other 349 days of the year."
+ },
+ {
+  "key": "94a46ef368550430",
+  "title": "Joule Studio Is Reaching Your Hands — Here Is What Partners Need to Know",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/joule-studio-is-reaching-your-hands-here-is-what-partners-need-to-know/ba-p/14540392",
+  "published": "2026-12-11T17:55:42+00:00",
+  "author": "StephanKoenig",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "We are excited to share that Joule Studio is now generally available — and partners are a core part of this journey. This post gives you an up-to-date picture of the rollout, the resources at your disposal, and how to stay connected as we move forward together."
+ },
+ {
+  "key": "6db238f40086831d",
+  "title": "F3191 - Custom Code Migration App On Prem, Destination for Usage Dropdown Empty",
+  "link": "https://community.sap.com/t5/technology-q-a/f3191-custom-code-migration-app-on-prem-destination-for-usage-dropdown/qaq-p/14540434",
+  "published": "2026-12-11T21:12:40+00:00",
+  "author": "ggunturu",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "We are setting up a Custom Code Analysis Project in our SAP S/4HANA 2023 OnPrem Development system using F3191 - Custom Code Migration App. \n Our requirement is: \n Location of Custom Code: Development system \n Usage Data Source: Production system \n We have configured an RFC destination from Development system to Production system. However, when creating the Custom Code Analysis Project, the Production RFC destination does not appear in the \"Destination for Usage\" dropdown. \n I have searched for documentation on this configuration but haven't found clear guidance. \n Could someone help clarify: \n Are there any specific prerequisites or configurations required for the Production RFC destination to appear? \n Does the RFC destination need to be configured in a particular way? \n Is there any SAP documentation or SAP Note that explains how to retrieve usage data from a remote Production system? \n Any guidance would be appreciated. \n Thanks, \n Gopi"
+ }
+]
