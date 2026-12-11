@@ -1,1 +1,266 @@
-[]
+[
+ {
+  "key": "46942aa0c770d3a8",
+  "title": "Showing job relationship coverage in the SAP SuccessFactors org chart",
+  "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-members/showing-job-relationship-coverage-in-the-sap-successfactors-org-chart/ba-p/14532885",
+  "published": "2026-12-11T05:41:25+00:00",
+  "author": "thomaswozniak_talensya",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Who holds each job relationship in a team, who has none, and which holders are inactive? A read-only org chart view built on the Employee Central OData API, with the techniques and numbers from our demo tenant."
+ },
+ {
+  "key": "76a66fddc47fc026",
+  "title": "The behavior for Down Payment Request in Project Billing",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/the-behavior-for-down-payment-request-in-project-billing/ba-p/14539817",
+  "published": "2026-12-11T05:39:21+00:00",
+  "author": "dianne_ji",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Sometimes we are confused about the behavior for Down Payment Request in Project Billing process. \n I tested in my internal system and documented the whole process and behaviors here. \n The process in help document : \n Down Payment items are created in the Plan Customer Projects app. Such billing items must have a due date set up and the Item Usage type Down Payment Request . To generate a billing document request for down payment: \n\n Select the billing element with a down payment item for which you want to create a billing document request. \n\n Choose Prepayments . The dialog window will indicate the type of prepayment and its amount or, if there is more than one prepayment item, the list of available prepayments is displayed. \n\n Choose Submit . This action creates a billing document request and displays a pop up with Create Billing Document link. This link opens up Create Billing Document app where you can create a billing document on selecting the generated billing document request. \n\n Once the billing document request is created, the column Down Payment Requested reflects the requested amount. \n\n When the amount of down payment is settled by the customer, the column Down Payment Requested gets cleared and the received amount is reflected in the column Down Payment Received . \n\n When a billing document for a billing element is created, the amount of down payment received is settled against the amount of corresponding billing document request, and the final invoice is released. As a result, the value of estimated actuals is not affected, and the value of down payment received is set to zero or reduced accordingly. \n Here is the detail screenshots for each step. \n In Customer Projects-->Billing tab, create 'Billing Due Dates' for Down Payment Request. \n\n In Manage Project Billing app, select the Billing Element, click Prepayment. \n\n Submit and Create Billing Document. \n\n Save and Post Billing Document for the invoice of Down Paypemnt Request. \n Here the associated Journal Entry is not cleared. \n\n Go back to \"Manage Project Billing\", we observe the value for Down Payment Request is displayed in column 'Down Payment Requested'. \n\n We go to \"Post Incoming Payments\" app to clear the down payment. \n\n Now the value for down payment flow to 'Down Payment Received'. \n\n Proceed to Prepare Billing for To Bill 100 on Time&Expenses. \n Submit to create Billing Document Request and Billing Document, Post Billing Document. \n Then go back to \"Manage Project Billing\", the 'Billed' is 100 and 'Down Payment Received' reduced from original 200 to 100."
+ },
+ {
+  "key": "7eead7fe50b7fca0",
+  "title": "Understanding Identifying & Non-Identifying Relationships During SAP PowerDesigner - erwin Migration",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/understanding-identifying-amp-non-identifying-relationships-during-sap/ba-p/14531503",
+  "published": "2026-12-11T05:26:22+00:00",
+  "author": "Writabrata_Chakraborti",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "SAP PowerDesigner provides an explicit Dependent checkbox to define whether a child entity depends on its parent for existence. erwin Data Modeler, on the other hand, provides Identifying and Non-Identifying relationship types to represent the dependency through the entity's key structure. Understanding how these concepts correspond is essential to preserving relationship semantics during migration."
+ },
+ {
+  "key": "a033c2ecfc21422b",
+  "title": "Autonomous Project Delivery: From Opportunity to Invoice",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/autonomous-project-delivery-from-opportunity-to-invoice/ba-p/14535801",
+  "published": "2026-12-11T05:25:22+00:00",
+  "author": "Icechan",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Winning a project is one thing. Delivering it profitably is another. Discover how SAP is bringing Autonomous Project Delivery to life through AI assistants, agents, and real customer co-innovation — reimagining the project lifecycle from opportunity to invoice."
+ },
+ {
+  "key": "7ae02c0b5974c0bc",
+  "title": "Extensibility in Advanced Variant Configuration (AVC): Five BAdIs for More Flexibility",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/extensibility-in-advanced-variant-configuration-avc-five-badis-for-more/ba-p/14535999",
+  "published": "2026-12-11T05:12:34+00:00",
+  "author": "florian_soe",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "SAP S/4HANA for advanced variant configuration (AVC) offers you a wide variety of features to manage your configurable products. Most of the time, the standard software does exactly what you need: It reads your master data, evaluates dependencies, and computes a valid configuration. Yet, in some cases, you might want to deviate from the conventional process, be it to make characteristic values appear only in particular cases, or to have a weight that has to be summed across the whole bill of materials (BOM). This is when to use the AVC BAdIs. \n A short coding example \n The following listing is taken from the example class"
+ },
+ {
+  "key": "6580917bdf590a53",
+  "title": "Strengthening SAP License Governance and Optimization Practices",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/strengthening-sap-license-governance-and-optimization-practices/ba-p/14539786",
+  "published": "2026-12-11T04:45:54+00:00",
+  "author": "mohammad_hanfi2",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Introduction \n As SAP landscapes evolve through cloud adoption, integrations, business expansion, and new digital initiatives, license-management activities become increasingly complex. Maintaining effective governance over SAP entitlements, consumption, renewals, and contractual obligations helps organizations maximize the value of their investments while reducing the risk of avoidable licensing, compliance, and commercial challenges. \n Establish a Centralized SAP License Repository \n Organizations should maintain a centralized inventory containing key licensing information, including: \n SAP products and subscriptions \n Contract references and entitlement details \n Applicable licensing metrics \n Renewal and maintenance dates \n Business and technical owners \n Procurement and commercial information \n A consolidated repository improves visibility across the SAP landscape and supports informed decision-making during renewals, audits, and future procurement activities. \n Perform Regular License Utilization Reviews \n SAP environments change continuously as users join, leave, change roles, or adopt new solutions. Periodic utilization reviews help organizations: \n Understand actual license consumption \n Reassign unused licenses \n Identify underutilized subscriptions \n Improve entitlement utilization \n Support budgeting and forecasting activities \n Reviews should be performed at predefined intervals and involve both business and technology stakeholders to ensure consumption trends are properly understood. \n Incorporate Digital Access into Governance Activities \n Organizations increasingly integrate SAP systems with non-SAP applications, automated workflows, and external platforms. As a result, Digital Access considerations should form part of the overall license-governance process. \n Good practices include: \n Maintaining an inventory of SAP-connected applications \n Understanding key transaction flows between systems \n Periodically assessing new integrations and business processes \n Documenting Digital Access reviews and decisions \n Tracking items requiring clarification from SAP or licensing specialists \n Integrating Digital Access assessments into routine governance activities helps organizations remain aware of evolving usage patterns and contractual considerations. \n Implement Structured Monitoring and Reporting \n Organizations should establish reporting mechanisms that provide ongoing visibility over: \n License allocations and consumption \n Subscription utilization trends \n Pending renewals \n Optimization opportunities \n Significant changes in usage patterns \n Management reporting should be supported by reliable data sources and reviewed regularly to facilitate proactive decision-making rather than reactive remediation activities. \n Define Clear Roles and Responsibilities \n Effective license governance requires clear accountability across key stakeholders, including: \n SAP application owners \n Technology administrators \n Procurement teams \n Contract-management teams \n Vendor-management functions \n Finance and budgeting teams \n Documented responsibilities help ensure that monitoring, optimization, procurement, and renewal activities are consistently performed and appropriately governed. \n Promote Continuous License Optimization \n License governance should extend beyond compliance and entitlement tracking. Organizations should periodically evaluate opportunities to: \n Reallocate unused licenses \n Retire obsolete subscriptions \n Consolidate overlapping capabilities \n Align future purchases with actual business demand \n Improve commercial efficiency across the SAP estate \n Regular optimization reviews can support both operational efficiency and long-term cost management objectives. \n Key Takeaway \n Organizations that maintain a centralized license inventory, perform regular utilization reviews, incorporate Digital Access considerations, establish clear accountability, and monitor licensing data through structured reporting are better positioned to manage SAP licensing effectively. Embedding these practices into routine governance activities can help improve visibility, support informed decisions, and reduce the likelihood of licensing-related issues being identified during internal reviews, vendor assessments, or compliance activities."
+ },
+ {
+  "key": "1bf94b46b9a3e68d",
+  "title": "Autonomous Asset Management: From Business to Asset Strategy",
+  "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-sap/autonomous-asset-management-from-business-to-asset-strategy/ba-p/14539620",
+  "published": "2026-12-10T21:16:18+00:00",
+  "author": "jennifer_scholze",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "What does it take to turn an asset warning into a coordinated maintenance response? See how SAP and two customers are developing AI agents to help offshore wind technicians troubleshoot failures and oil and gas teams capture better failure data when they close work orders."
+ },
+ {
+  "key": "18ff43ba3b246bc6",
+  "title": "Santa plans for his busiest night. Can your logistics system handle yours?",
+  "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-sap/santa-plans-for-his-busiest-night-can-your-logistics-system-handle-yours/ba-p/14539685",
+  "published": "2026-12-10T19:46:12+00:00",
+  "author": "Bill_King",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Let's take a moment to appreciate Santa Claus as a logistics professional."
+ },
+ {
+  "key": "d37e335c6af0baa0",
+  "title": "SAP Inside Track Paraguay – Asunción 2026 | los premios de Logali",
+  "link": "https://community.sap.com/t5/asunci%C3%B3n-blog-posts/sap-inside-track-paraguay-asunci%C3%B3n-2026-los-premios-de-logali/ba-p/14539689",
+  "published": "2026-12-10T19:39:34+00:00",
+  "author": "Zamichiei",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Todos conocemos a alguien que viene diciendo \"este año sí me pongo a estudiar\". Capaz que ese alguien somos nosotros. Después aparecen el trabajo, la familia, los gastos, y queda para el año que viene. \n En el SITPY Asunción 2026, Logali nos dio un gran empujón hacia nuestra capacitación."
+ },
+ {
+  "key": "9e16546eeccb5d0e",
+  "title": "SAP Inside Track Paraguay – Asunción 2026 | los premios de Axigma",
+  "link": "https://community.sap.com/t5/asunci%C3%B3n-blog-posts/sap-inside-track-paraguay-asunci%C3%B3n-2026-los-premios-de-axigma/ba-p/14539679",
+  "published": "2026-12-10T19:20:42+00:00",
+  "author": "Zamichiei",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "\"¿Está en la sala?\" \n Esa era la pregunta que aparecía en la pantalla con cada nombre sorteado. Si la persona estaba, subía a buscar su premio. Si no, se sorteaba de nuevo. Así que sí: en el SITPY, quedarse hasta el final tenía su recompensa."
+ },
+ {
+  "key": "0309c9c30d5a271e",
+  "title": "Meet Your Tricentis AI Expert for SAP Testing",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/meet-your-tricentis-ai-expert-for-sap-testing/ba-p/14539665",
+  "published": "2026-12-10T18:44:57+00:00",
+  "author": "Chandan_Gurav",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "You’ve got one testing question and a browser full of documentation tabs. Now you’re trying to work out which answer applies to your Tosca edition. A little help would be welcome. \n With Joule for Consultants, you can ask Tricentis AI Experts for guidance on the product you use. SAP Activate’s Self-Enable on Test Management and Tools task walks you through choosing an Expert, adding its documentation, and starting a conversation. \n Let’s meet the four Experts, then set one up using Tosca Cloud as the example."
+ },
+ {
+  "key": "adf22765157137be",
+  "title": "Feature in Focus: Cost Optimization, Invoice Accuracy, and Talent Quality",
+  "link": "https://community.sap.com/t5/spend-management-blog-posts-by-sap/feature-in-focus-cost-optimization-invoice-accuracy-and-talent-quality/ba-p/14539660",
+  "published": "2026-12-10T18:36:20+00:00",
+  "author": "KateMcCusker_",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Welcome to the fifth installment of our Feature in Focus series. In this edition, we showcase SAP Fieldglass features that help organizations with cost optimization, invoice accuracy, and talent quality. \n Each short video provides a practical walkthrough to help you unlock value from features you may not be using today. \n\n Invoice Adjustment Groups \n Invoice Adjustment Groups can be used by Buyers to consolidate tax and non-tax invoice adjustments, enabling region- or category-specific groupings that are automatically applied to an Invoice record. \n\n Projects \n This feature allows Buyers to group and monitor multiple Job Postings, Statements of Work (SOWs), and SOW Bids to track total spend across related documents using a Project budget. \n\n Show Lowest Submitted Bill and Rate Negotiation \n This feature helps organizations leverage bill rate visibility and rate negotiation features to streamline the hiring process and ensure competitive, transparent pricing for contingent workforce engagements. \n\n SOW Bid \n This feature allows Buyers to receive responses for SOW projects from multiple Suppliers. \n\n Interviews \n Buyers can choose to schedule interviews with Job Seekers to determine if they are a good fit for the position, and to learn more about the candidate’s history beyond what is shown on their Job Seeker record. \n\n Recommend Skills and Qualifications for Job Postings \n Learn how to leverage machine learning to suggest relevant Qualifications for a Job Posting from your Qualification Library. \n\n Skills-Based Matching of Potential Candidates \n This feature allows you to identify existing workers that can be potential candidates for your Job Posting. Potential Candidates are matched on Job Code and at least one matching Qualification. \n\n Qualifications and Flexible Assessment Scales \n Discover how Qualifications and Flexible Assessment Scales work together to give your hiring process the precision and consistency it needs. \n\n Check out the full Feature in Focus series \n Catch up on previous Feature in Focus topics and discover more SAP Fieldglass functionalities: \n Feature in Focus: Capabilities for Compliance and Scalability \n Feature in Focus: Reducing Cycle Times, Visibility and Analytics \n Feature in Focus: Process Efficiency and Automation \n Feature in Focus: User Experience"
+ },
+ {
+  "key": "4865eab842c6440b",
+  "title": "eSocial - Nota Técnica S-1.3 Nº 07/2026 - Fase 3 Concluída",
+  "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-sap/esocial-nota-t%C3%A9cnica-s-1-3-n%C2%BA-07-2026-fase-3-conclu%C3%ADda/ba-p/14539633",
+  "published": "2026-12-10T17:59:46+00:00",
+  "author": "AndersonMarques",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Olá, pessoal, \n Concluímos a Fase 3 das entregas referentes à Nota Técnica S-1.3 Nº 07/2026 do eSocial. Esta fase introduz o suporte ao salário-paternidade e demais melhorias exigidas pela NT, garantindo que seu sistema HCM Brasil esteja em conformidade com as obrigações legais. \n O que representa essa entrega? \n Com a Fase 3 concluída, o módulo HCM passa a: \n Suportar o salário-paternidade (paternity leave pay) com a inclusão de novos códigos de natureza de rubrica [4052, 4053, 9928, 9929] nas views de tabela V_T596G e V_T596J. \n Incluir novos códigos de motivos de afastamento para licença-paternidade [46, 47, 48, 49, 50, 51, 52 e 53] na view V_T7BREFDMEVENTS (Mapeamento de códigos para o eSocial). \n Gerar o evento S-1010 com os novos valores [23 - Salário-paternidade mensal, pago pelo empregador] e [24 - Salário-paternidade 13º salário, pago pelo empregador] para o campo codIncCP. \n Incluir o novo campo indSiafi no evento S-1000, destinado a órgãos da Administração Pública Federal que utilizam o SIAFI (Sistema Integrado de Administração Financeira). \n SAP Notes liberadas \n Aplique as SAP Notes na seguinte sequência: \n 3853827 - eSocial S-1.3 NT 07/2026 - New Absence Types \n 3857611 - eSocial S-1.3 NT 07/2026 - S-2230 - Absence Mapping \n 3858775 - eSocial S-1.3 NT 07/2026 - S-1010 - New nature codes for paternity wage types \n 3857609 - eSocial S-1.3 NT 07/2026 - S-1000 - New field indSiafi \n Principais mudanças realizadas \n Atualização e novos subtipos de ausência: O subtipo 0433 (Lic.Pat. - Solo - Aus.Mat / Sole Father – Mother's Absence) teve sua descrição atualizada para identificar claramente o cenário de pai solo por ausência da mãe. Dois novos tipos de ausência foram disponibilizados para empregados que são pai/responsável em arranjos de adoção ou tutela judicial — ambos com duração de até 120 dias e geração de rubricas conforme o subtipo 0433: \n 0435 - Lic.Pat. - Solo Ado./Jud. (Sole Father – Adoption/Judicial Custody) \n 0436 - Lic.Pat. - Res. Ado./Jud. (Responsible – Adoption/Judicial Custody) \n Novos tipos de afastamento: Inclusão dos códigos [46, 47, 48, 49, 50, 51, 52, 53] na view V_T7BREFDMEVENTS (Mapeamento de códigos para o eSocial) para mapeamento de licença-paternidade. \n Novas naturezas de rubrica: Inclusão dos códigos [4052, 4053, 9928, 9929] nas views V_T596G (Especificação rubricas salariais acumulação p/subaplicações) e V_T596J (Atribuição RubrsSals.a RubrsSals.acumulação) para rubricas de salário-paternidade. \n Novo método de BAdI para indSiafi: Para preencher o campo indSiafi no evento S-1000, utilize a BAdI eSocial - informações do empregador (HRPAYBR_EFD_EMPLOYER_INFO), especificamente o método Preencher Indicador de utilização do SIAFI (FILL_IND_SIAFI). \n Próximas entregas \n Esta é a terceira de quatro fases planejadas para a Nota Técnica S-1.3 Nº 07/2026: \n Fase 1 Concluída ✅ \n Fase 2 Concluída ✅ \n Fase 3 Concluída ✅ \n Fase 4 01 de fevereiro de 2027 \n Próximos passos \n Aplique as SAP Notes listadas acima e, em seguida, envie os eventos ao governo utilizando as novas funcionalidades. Recomendamos realizar testes em ambiente de qualidade antes da transmissão em produção. \n Para mais informações e documentação completa sobre este tema, acesse a página dedicada no Workzone: 👉 eSocial - Nota Técnica S-1.3 Nº 07/2026 \n Gostou deste conteúdo? Deixe seu like, compartilhe com colegas e registre dúvidas, experiências ou sugestões nos comentários! Siga a tag HCM Payroll Brazil na SAP Community para se manter sempre atualizado. \n Atenciosamente, \n Anderson Marques"
+ },
+ {
+  "key": "5e151759a452b138",
+  "title": "Update on SAP Trial Environments",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/update-on-sap-trial-environments/ba-p/14539603",
+  "published": "2026-12-10T16:01:29+00:00",
+  "author": "CarolinBoeke",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Dear Trials Community, \n We would like to share an update on the availability of our trial environments."
+ },
+ {
+  "key": "4a508e5088f1e353",
+  "title": "First and Last Day of Month in SuccessFactors Integration Center Using Only Calculated Fields",
+  "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-sap/first-and-last-day-of-month-in-successfactors-integration-center-using-only/ba-p/14539553",
+  "published": "2026-12-10T16:00:55+00:00",
+  "author": "SumitAG008",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Integration Center has no LAST_DAY() function and no way to get the first day of a source date's month. Here's how to calculate both inside a single IC integration using only standard Calculated Field operators and a \"binary month ladder\", shown on a real TOIL time account scenario, with a recipe you can reuse for any date field."
+ },
+ {
+  "key": "b972c65e5382fd91",
+  "title": "SAP Joule Studio developer practice system , develop option is missing.",
+  "link": "https://community.sap.com/t5/technology-q-a/sap-joule-studio-developer-practice-system-develop-option-is-missing/qaq-p/14539781",
+  "published": "2026-12-11T04:20:47+00:00",
+  "author": "Priyadarchini",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "I got the access to SAP Joule Studio developer practice system , but the develop option is missing. I am unable to do the agent creation. I have tried refreshing and multiple logins attempts. still not working. I am not sure whether the incident will be resolved in one day . Can anyone support?"
+ },
+ {
+  "key": "077fd508928c3f4f",
+  "title": "MMBE results in HANA",
+  "link": "https://community.sap.com/t5/technology-q-a/mmbe-results-in-hana/qaq-p/14539749",
+  "published": "2026-12-10T22:31:02+00:00",
+  "author": "shawn_young2425c5",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hello group. I'm noping to get some help with my MMBE results page. In the old version when I would search, the results could be narrowed by just my facility. The results page would show the description, plant, storage location, material, unrestricted stock, etc. I have been struggling foy years finding parts the hard way because HANA only shows description, language, material. I just get a list, have to keep cearching in another session to narrow the results to only my plant. If the results would come back with just my plant, I'd still have to do a second search for storage location. Our SAP \"super users\" are also no help with this situation"
+ },
+ {
+  "key": "e067c3e0cb6f903b",
+  "title": "Pushing Purchase Order Data to a Third-Party Portal in SAP S/4HANA Cloud Public Edition",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/pushing-purchase-order-data-to-a-third-party-portal-in-sap-s-4hana-cloud/qaq-p/14539673",
+  "published": "2026-12-10T19:10:35+00:00",
+  "author": "Krithika_B80",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Introduction \n A common integration requirement in SAP S/4HANA Cloud Public Edition procurement projects is the need to push Purchase Order (PO) data to an external system — a supplier portal, a contract management platform, a compliance system, or a custom third-party application — immediately after a PO is created. \n If you are coming from an SAP ECC or S/4HANA On-Premise background, your first instinct might be to look for a user exit, BAdI, or a custom ABAP class that fires an HTTP callout on PO save. In SAP S/4HANA Cloud Public Edition, that approach does not exist — and for good reason. \n This blog explains why , walks through all supported options , and helps you choose the right one for your scenario. \n Understanding the Clean-Core Constraint \n SAP S/4HANA Cloud Public Edition operates on a clean-core principle . The application core is locked — you cannot add custom ABAP code that makes direct outbound HTTP calls to external systems from within the SAP application tier. This is intentional: it ensures upgradability, security, and stability of the cloud system. \n This means: \n\n Custom Logic (Cloud BAdIs) can modify business object behaviour inside SAP — but cannot call external APIs \n\n Local event consumption handles events within the same SAP system — but cannot push data outside \n\n All outbound integration to external systems must go through approved, SAP-managed communication channels \n The good news: SAP provides multiple supported patterns. Here is a complete overview. \n Option 1 — Event-Driven Integration via SAP BTP (Recommended) \n When to use this \n Use this option when your organisation has an SAP BTP subscription with SAP Event Mesh and SAP Integration Suite (Cloud Integration), and the third-party portal exposes a REST or SOAP API. \n Architecture \n PO created in S/4HANA Cloud\n ↓\nEnterprise Event Enablement fires business event\nTopic: /sap/s4/beh/purchaseorder/v1/PurchaseOrder/Created/v1\n ↓\nSAP Event Mesh (BTP) — receives and buffers the event\n ↓\nSAP Integration Suite iFlow — triggered by Event Mesh message\nFetches full PO data via API_PURCHASEORDER_2 (OData V4)\nTransforms payload to portal's expected format\n ↓\nThird-Party Portal — receives PO data via its REST/SOAP/webhook API \n Why this is recommended \n This is the SAP-recommended clean-core approach for S/4HANA Cloud Public Edition integrations. It is near-real-time, typically firing within seconds of PO save. SAP Event Mesh buffers messages so they are not lost if the portal is temporarily unavailable, and SAP Integration Suite provides built-in retry and error handling. Because the iFlow handles payload transformation, the portal can receive data in any format it requires — REST/JSON, SOAP, or a custom schema. No modifications are made to the SAP core. \n Key configuration steps \n In S/4HANA Cloud: \n\n Open the Enterprise Event Enablement app \n\n Create a channel and activate the topic: /sap/s4/beh/purchaseorder/v1/PurchaseOrder/Created/v1 \n\n Create a Communication Arrangement using scenario SAP_COM_0092 pointing to your SAP Event Mesh instance on BTP \n In SAP BTP: \n\n Provision SAP Event Mesh and create a queue subscribed to the PurchaseOrder topic \n\n Build an integration flow in SAP Integration Suite with the following steps: \n\n Trigger on a new Event Mesh message (PurchaseOrder.Created event) \n\n Call the PO OData V4 API ( API_PURCHASEORDER_2 , communication scenario SAP_COM_0053 ) to fetch the full PO payload \n\n Transform the payload to the portal's required format \n\n Send via HTTP or SOAP to the third-party portal endpoint \n Note on the PO API \n The OData V4 Purchase Order API ( API_PURCHASEORDER_2 ) was released with SAP S/4HANA Cloud Public Edition 2302 and is the current recommended API. The older OData V2 API ( API_PURCHASEORDER_PROCESS_SRV ) is deprecated as of S/4HANA 2023. \n Option 2 — Native SOAP Outbound via Communication Arrangement (No BTP Required) \n When to use this \n Use this option when your organisation does not have SAP Event Mesh or Integration Suite, and the third-party portal can accept SAP's standard SOAP/XML format natively. \n Background: What is OrderRequest_Out? \n The SOAP outbound service OrderRequest_Out (Purchase Order – Send, Update, Cancel) is a built-in SAP outbound interface originally designed for buyer-to-supplier system integration — for example, sending a PO from a buyer's SAP system to a supplier's SAP system or to SAP Business Network. It fires automatically when a PO is created or changed, based on Output Management rules, and sends a structured SOAP/XML payload to a configured HTTPS endpoint — no BTP required. \n This service can be pointed at a third-party portal's endpoint, provided the portal meets the following conditions: \n\n It must accept HTTPS POST requests \n\n It must handle SAP's SOAP/XML format (OrderRequest_Out WSDL schema) \n\n It must respond with an HTTP acknowledgement \n If the portal only accepts REST/JSON, this approach will not work without a transformation layer in between. \n Architecture \n PO saved in \"Create Purchase Order – Advanced\"\n ↓\nOPD rule fires → Output Type: PO_OUT, Channel: EDI/XML\n ↓\nSAP picks up Communication Arrangement SAP_COM_0238\n ↓\nS/4HANA sends SOAP/XML (OrderRequest_Out) to portal endpoint\n ↓\nThird-party portal receives PO data \n The configuration is split into two parts: technical setup and output rules . \n Part 1 — Technical Setup: Register the Third-Party Portal \n Step 1 — Create a Communication User \n A Communication User is the technical identity SAP uses to authenticate when sending data out. Open the Maintain Communication Users app on the Fiori launchpad and choose New . Enter a User Name (e.g. PO_OUTBOUND_USER ) and a Description, then set a Password. Note the password down — the portal will need it for authentication. Choose Create . \n Step 2 — Create a Communication System \n A Communication System registers the third-party portal as a known external endpoint in SAP. Open the Communication Systems app and choose New . Enter a System ID (e.g. THIRD_PARTY_PORTAL ) and a System Name. Under Technical Data → General , enter the portal's Host Name (e.g. portal.company.com ). Under Users for Outbound Communication , choose + and assign the user created in Step 1. Choose Save . \n Step 3 — Create a Communication Arrangement \n The Communication Arrangement ties the outbound SOAP service to the registered portal. Open the Communication Arrangements app and choose New . In the Scenario field, select SAP_COM_0238 (Purchase Order Process Integration) and enter an Arrangement Name (e.g. PO_TO_THIRD_PARTY ). Choose Create . \n Under Common Data , select the Communication System created in Step 2. Scroll to Outbound Services and locate Purchase Order – Send, Update, Cancel (OrderRequest_Out) . Ensure the service is set to Active and enter the portal's full endpoint path (e.g. https://portal.company.com/api/purchaseorder/receive ). Choose Save . \n Part 2 — Output Rules: Tell SAP When to Fire the SOAP Message \n Output Parameter Determination (OPD) is the rule engine that decides when an output should be sent, to whom , and through which channel . It is configured in the Output Parameter Determination app using decision tables — no coding required. \n Open the Output Parameter Determination app and set Show Rules for = Purchase Order . Configure the following four determination steps in sequence. \n Step 4a — Output Type \n This step defines what type of output is generated and when. Set the Determination Step to Output Type , choose Edit , and add a new row. Set the Output Type to PO_OUT (the SOAP/EDI output type) and set the Dispatch Time to Immediately so the message fires as soon as the PO is saved. You can optionally add conditions such as Purchasing Organisation or Document Type to restrict the rule — leave these blank to apply to all POs. Choose Activate . \n Step 4b — Receiver \n This step defines who receives the output. Set the Determination Step to Receiver , choose Edit , and add a new row. Set the receiver to the Supplier (SAP reads the supplier directly from the PO) or to a fixed Communication System if you are sending all POs to a central portal regardless of supplier. Choose Activate . \n Step 4c — Channel \n This step defines how the output is transmitted. Set the Determination Step to Channel , choose Edit , and add a new row. Set the Channel to EDI or XML (the SOAP outbound channel) and link it to the Communication System created in Step 2. Choose Activate . \n Step 4d — Form Template \n This step is only needed if you need to send a formatted PDF document alongside the SOAP message. If you are sending structured SOAP/XML data only, skip this step entirely. \n Part 3 — Testing End to End \n Step 5 — Create a Test PO and Verify \n Open Create Purchase Order – Advanced , create a PO, and Save it. After saving, navigate to the Output section in the PO header by clicking the output icon or going to Display Header Details → Output . Verify that an output record was generated with Status = Sent and Channel = EDI/XML . Then check the portal side to confirm the SOAP/XML payload was received at the configured endpoint. \n Step 6 — Monitor and Troubleshoot \n If the output does not appear or shows a failed status, open the Message Monitoring for Integration Experts app and filter by Application Object = Purchase Order . Review failed messages. The most common root causes are: \n\n Wrong endpoint URL — re-verify the path entered in the Communication Arrangement under Outbound Services \n\n Authentication failure — re-check the username and password in the Communication System and confirm the portal accepts Basic Authentication \n\n Portal unreachable — confirm the portal endpoint is publicly accessible over HTTPS from SAP's cloud network \n\n Payload format mismatch — confirm the portal can parse SAP's OrderRequest_Out XML schema \n Option 3 — API Polling by the Third-Party Portal (No BTP Required) \n When to use this \n Use this option when \"immediately\" is flexible (minutes rather than seconds), the third-party portal has development capability to implement a polling client, and you want the simplest possible setup on the SAP side. \n How it works \n Instead of SAP pushing data out, the portal periodically calls S/4HANA Cloud's Purchase Order OData V4 API to fetch newly created POs. On the SAP side, the setup is minimal: create a Communication User , Communication System , and Communication Arrangement for scenario SAP_COM_0053 (Purchase Order — Read), then provide the portal development team with the API endpoint URL and credentials. \n The portal then calls the API on a schedule, filtering for POs created since the last run — for example, GET /API_PURCHASEORDER_2/PurchaseOrder?$filter=CreationDate gt <last_run_timestamp> . All processing logic sits on the portal side. \n The main limitation is that this is not truly real-time — the polling interval introduces latency. This approach is best suited for scenarios where a 5–15 minute window is acceptable and the portal team is comfortable owning the polling logic. \n What About Custom Logic (Cloud BAdIs)? \n A frequently asked question is whether a Cloud BAdI can be used to trigger the outbound push on PO save. The short answer is no — not for calling external systems. Cloud BAdIs in S/4HANA Cloud Public Edition can validate or enrich PO data within SAP, but they cannot make outbound HTTP calls to external portals. This is a deliberate clean-core restriction. \n However, if you have custom fields on the PO that need to be included in the outbound payload, you can enable those fields for API exposure in the Custom Fields app. The OData V4 API ( API_PURCHASEORDER_2 ) will then include them, and Option 1 (Integration Suite iFlow) can pick them up when fetching the full PO payload. \n Choosing the Right Option \n Before choosing, ask your third-party portal vendor two questions: \n 1. What inbound protocol does your portal support — SOAP, REST, or webhook? 2. Can you accept SAP's standard OrderRequest_Out SOAP/XML "
+ },
+ {
+  "key": "8f3263cb4c7ed097",
+  "title": "SAP Public Cloud – Edit Option Disabled for Alternative G/L Accounts",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/sap-public-cloud-edit-option-disabled-for-alternative-g-l-accounts/qaq-p/14539629",
+  "published": "2026-12-10T17:33:49+00:00",
+  "author": "-mario_2026",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Title: SAP Public Cloud – Edit Option Disabled for Alternative G/L Accounts \n Hi everyone, \n I'm facing an issue in SAP S/4HANA Public Cloud when managing alternative G/L accounts. \n In the Manage G/L Account Master Data app, the Edit option is disabled for all alternative charts of accounts, while it works correctly for YCOA. \n Additional information: \n\n I'm working in the Development environment. \n\n This is not related to account balances. \n\n The same functionality works correctly in another customer environment. \n Is there any specific configuration, authorization, or restriction that could explain this behaviour? \n Thanks in advance!"
+ },
+ {
+  "key": "70e7bdc952073ddd",
+  "title": "Unplanned Component Consumption – Consume Button Issue",
+  "link": "https://community.sap.com/t5/supply-chain-management-q-a/unplanned-component-consumption-consume-button-issue/qaq-p/14539498",
+  "published": "2026-12-10T13:19:09+00:00",
+  "author": "Pandidivya_Ganesh",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hi SAP Community, \n We are currently testing the new Unplanned Component Consumption functionality in POD 2.0 and have observed a difference in button behavior between planned and unplanned components: \n Planned BOM Components \n After consuming a planned component, the Consume button disappears, and only the Remove button remains. \n Unplanned Components \n After adding an unplanned component through the Add Component option in the Component Consumption List plugin and successfully consuming it, the Consume button continues to remain visible. Both Consume and Remove buttons are still available even after the component has been consumed. \n We would appreciate clarification on the following points: \n Is the continued availability of the Consume button for unplanned components after successful consumption an expected system behavior, and what is the functional reason behind this difference compared to planned BOM components? \n Is there any configuration or system setting that influences how the Consume button behaves for unplanned components, including whether it should disappear after consumption? \n Note: Highlighted the unplanned components in the screen print. \n We would also be interested to know whether other users have encountered similar behavior while testing this feature. \n\n Regards, \n Divya"
+ },
+ {
+  "key": "ee9a0c4701b609cb",
+  "title": "Work Instruction Approval Flow – Editing and Save Issues",
+  "link": "https://community.sap.com/t5/supply-chain-management-q-a/work-instruction-approval-flow-editing-and-save-issues/qaq-p/14539488",
+  "published": "2026-12-10T13:01:36+00:00",
+  "author": "Pandidivya_Ganesh",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hi SAP Community, \n We are currently evaluating the newly introduced Work Instruction Approval Flow functionality in SAP Digital Manufacturing and have encountered the following behaviors during testing. We would appreciate clarification on the following points: \n 1. Inability to Edit Approved Work Instructions \n Once a Work Instruction has been approved and reaches the Releasable status, it cannot be edited. No option is available to modify the content or resubmit it for approval. \n What is the recommended process for updating an already approved Work Instruction? \n Is there a provision to create a new version and route it through the approval flow again? \n\n 2. Inability to Save Changes in the Assignment Section \n Although the Edit button is enabled in the Assignment section and allows modifications, there is no Save option to confirm and store the updated assignments. \n Why does the Assignment section allow edits if the changes cannot be saved? Are any additional configurations or authorizations required to enable these actions? \n We would also be interested to know whether other users have observed similar behavior while working with the Work Instruction Approval Flow. \n\n Regards, \n Divya"
+ },
+ {
+  "key": "18d8f1ffc5b5bcbf",
+  "title": "SAP Business Data Cloud (BDC) - Catalog of Standard SAC Reports / Intelligent Applications",
+  "link": "https://community.sap.com/t5/technology-q-a/sap-business-data-cloud-bdc-catalog-of-standard-sac-reports-intelligent/qaq-p/14539452",
+  "published": "2026-12-10T11:58:24+00:00",
+  "author": "Nikita_Sakunde",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hi Experts, \n I am preparing a reporting catalog for SAP Business Data Cloud (BDC) and am looking for an official source that lists all standard SAP Analytics Cloud (SAC) reports, dashboards, and Intelligent Applications delivered with BDC. \n Specifically, I would like to identify: \n Standard \n SAC content available through BDC \n BDC Intelligent Applications (for example, Revenue Intelligence, Finance Intelligence, Spend Intelligence, etc.) \n Business process mapping (O2C, S2P, R2R) \n Documentation or catalogs that list the underlying SAC stories and dashboards \n I have already reviewed the SAC Content Network and SAP Help Portal content packages for SAP S/4HANA, but I am specifically looking for content delivered as part of SAP Business Data Cloud , not standalone SAP Datasphere content packages. \n In addition, I would like to review the actual SAC dashboard layouts/pages/KPIs delivered with BDC Intelligent Applications. For example, if there are standard O2C, S2P, or R2R applications in BDC, is there documentation, screenshots, demos, or catalogs that show the delivered SAC dashboards and story layouts? \n I am particularly interested in understanding whether BDC provides standard dashboard experiences (for example, Working Capital, Finance, Revenue, Procurement, etc.) and how they compare to SAP Datasphere-based content packages. \n Is there an official catalog, SAP Help page, SAP Note, or other documentation that provides the complete list and dashboard details?"
+ },
+ {
+  "key": "4a963dc9318d1bdc",
+  "title": "Moving to H4S4: how are you handling employee to Business Partner sync?",
+  "link": "https://community.sap.com/t5/mid-atlantic-discussions/moving-to-h4s4-how-are-you-handling-employee-to-business-partner-sync/m-p/14539767#M195",
+  "published": "2026-12-11T00:39:16+00:00",
+  "author": "Santosh_Ramdas_Shivane",
+  "tags": [],
+  "feed": "SAP Community discussions",
+  "kind": "discussion",
+  "text": "We're looking at the employee to Business Partner piece for an H4S4 move. For those who've done it, did you run the sync (HRALXSYNC) as a one-time load or on a schedule? Also curious how you dealt with employees that had missing or odd address data. It seemed to cause most of the errors in our test runs. Anything you'd check before the first full run?"
+ },
+ {
+  "key": "80bfb818db5b4214",
+  "title": "Fit-to-Standard Workshop: Same Session, New Perspective",
+  "link": "https://community.sap.com/t5/coffee-corner-discussions/fit-to-standard-workshop-same-session-new-perspective/m-p/14539583#M3484",
+  "published": "2026-12-10T15:34:10+00:00",
+  "author": "LSANDERS7",
+  "tags": [],
+  "feed": "SAP Community discussions",
+  "kind": "discussion",
+  "text": "Just wrapped up a live Fit-to-Standard workshop session, and this time it changed my perspective on how far the process has come. \n I sat in on this same session over the summer while I was preparing for my exam. This time I'd passed it, and I could connect what was on screen to what I've actually lived. \n I've been in Fit-to-Standard workshops from every seat: as a User, a Super User, a Subject Matter Expert, and a Functional Analyst, the one asking the questions. Those sessions are what first pulled me toward the SAP technical side. \n What stood out is the evolution. We used to run Fit-Gap analysis, documenting the \"As-Is\" process and designing the \"To-Be\". In SAP Activate, Fit-to-Standard starts with preconfigured best practices, and customizations are discouraged. That speaks to me because I remember constantly visiting the ABAP team for customizations. I also love that SAP Cloud ALM's Implementation area gives teams one clean space inside SAP, instead of a patchwork of separate tools that had to be constantly updated and audited for accuracy. \n Pairing that with my Project Management and Agile/Scrum background adds another layer. It's one thing to study a methodology and another to recognize it from past projects. \n If you're early in your SAP journey, don't just prepare for the exam. Come back to the content once you have some experience under your belt, because you'll see it differently. \n Well worth the time. Grateful for this community!"
+ }
+]
