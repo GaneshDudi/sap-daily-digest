@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-12-12",
+  "label": "Saturday, 12 December 2026",
+  "headline": "A thin day: abstracts only on RAP determinations vs validations, CAP handlers and AI agent memory, plus one open F3191 custom code question.",
+  "items": 11,
+  "deep": 4
+ },
+ {
   "date": "2026-12-11",
   "label": "Friday, 11 December 2026",
   "headline": "A thin day for core ABAP: mostly teasers on clean core, RAP flavours and VALUE BASE, plus a useful Persian-calendar UI5 date bug and a clean-core PO integration pattern.",

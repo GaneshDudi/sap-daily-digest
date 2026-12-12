@@ -1,0 +1,423 @@
+{
+ "items": [
+  {
+   "key": "4e37d135dc77cba5",
+   "title": "SAP Inside Track Fortaleza 2026 – Much more than just technology: a commitment to society!",
+   "link": "https://community.sap.com/t5/fortaleza-blog-posts/sap-inside-track-fortaleza-2026-much-more-than-just-technology-a-commitment/ba-p/14540416",
+   "published": "2026-12-11T20:04:51+00:00",
+   "author": "MRobalinho",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "It is with great pleasure that the organizing team of SAP Inside Track Fortaleza announces the donation of the proceeds from ticket sales for the 2026 event to the Associação Estação da Luz, located in Eusébio, in the metropolitan region of Fortaleza."
+  },
+  {
+   "key": "996897da17c62497",
+   "title": "Beyond the 16 Days: Keeping the Conversation on Gender-Based Violence Alive at SAP",
+   "link": "https://community.sap.com/t5/blog-posts-about-sap-websites/beyond-the-16-days-keeping-the-conversation-on-gender-based-violence-alive/ba-p/14540407",
+   "published": "2026-12-11T18:29:17+00:00",
+   "author": "Beenzu_Muzyamba",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "10th December is the final day of the ' Orange the World ' campaign and I share my personal commitment to this cause and the importance of supporting it the other 349 days of the year."
+  },
+  {
+   "key": "94a46ef368550430",
+   "title": "Joule Studio Is Reaching Your Hands — Here Is What Partners Need to Know",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/joule-studio-is-reaching-your-hands-here-is-what-partners-need-to-know/ba-p/14540392",
+   "published": "2026-12-11T17:55:42+00:00",
+   "author": "StephanKoenig",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "We are excited to share that Joule Studio is now generally available — and partners are a core part of this journey. This post gives you an up-to-date picture of the rollout, the resources at your disposal, and how to stay connected as we move forward together."
+  },
+  {
+   "key": "6db238f40086831d",
+   "title": "F3191 - Custom Code Migration App On Prem, Destination for Usage Dropdown Empty",
+   "link": "https://community.sap.com/t5/technology-q-a/f3191-custom-code-migration-app-on-prem-destination-for-usage-dropdown/qaq-p/14540434",
+   "published": "2026-12-11T21:12:40+00:00",
+   "author": "ggunturu",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "We are setting up a Custom Code Analysis Project in our SAP S/4HANA 2023 OnPrem Development system using F3191 - Custom Code Migration App. \n Our requirement is: \n Location of Custom Code: Development system \n Usage Data Source: Production system \n We have configured an RFC destination from Development system to Production system. However, when creating the Custom Code Analysis Project, the Production RFC destination does not appear in the \"Destination for Usage\" dropdown. \n I have searched for documentation on this configuration but haven't found clear guidance. \n Could someone help clarify: \n Are there any specific prerequisites or configurations required for the Production RFC destination to appear? \n Does the RFC destination need to be configured in a particular way? \n Is there any SAP documentation or SAP Note that explains how to retrieve usage data from a remote Production system? \n Any guidance would be appreciated. \n Thanks, \n Gopi"
+  },
+  {
+   "key": "72fbf112ab26fa2a",
+   "title": "SAP Business AI FinOps: Designing a Financial Dashboard - Part 1",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/sap-business-ai-finops-designing-a-financial-dashboard-part-1/ba-p/14522125",
+   "published": "2026-12-12T12:34:40+00:00",
+   "author": "rajarajeswari_kaliyaperum",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "\"We can only see a short distance ahead, but we can see plenty there that needs to be done.\" — Alan Turing, 1950 \n Seventy-five years later, enterprises can see plenty that AI needs to do. The harder question is: who pays for it, and how do you keep it under control? \n A board asks a CTO and a Finance Transformation lead three simple questions: 1️⃣ What value will AI deliver? 2️⃣ What will it cost? 3️⃣ How will consumption be controlled as adoption grows? \n The answer they uncover surprises them: SAP Business AI runs on two separate meters, the BTP agreement and AI Units , but the CFO still needs one bill . \n My new article follows their journey, from business case to AI spend. It covers the tools they used, the commercial terms they had to master, and a dashboard that brings it all together. \n Think of it as the unofficial \"Chapter 12\" of my book, Reinventing Enterprise with SAP Business AI . \n https://a.co/d/05oJ5BQf #SAP #SAPBusinessAI #FinOps #SAPBTP #Joule #AIAgents #EnterpriseAI"
+  },
+  {
+   "key": "f4f63c7ed715c8f9",
+   "title": "Publish amount from Comp Planning to multiple Pay Components in Employee Central",
+   "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-members/publish-amount-from-comp-planning-to-multiple-pay-components-in-employee/ba-p/14538170",
+   "published": "2026-12-12T06:08:13+00:00",
+   "author": "ajaykumar2",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "As per SAP standard, amount from Compensation Planning can be published to only one pay component which is marked \"Used for Comp Planning\". While from EC side it is possible to add multiple pay components to pay component group and that can be used for Compensation planning. When data is published from Comp planning to EC, entire new revised amount is posted to only one pay component. Later Compensation information is rectified via employee import option and which is a time consuming."
+  },
+  {
+   "key": "13eed3c576268c90",
+   "title": "Shared Memory Across AI Coding Agents with SAP Agent Memory Service",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/shared-memory-across-ai-coding-agents-with-sap-agent-memory-service/ba-p/14540464",
+   "published": "2026-12-12T06:03:35+00:00",
+   "author": "lalitmohan",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Switching between Claude Code, OpenCode, and Codex creates a context tax when memory stays trapped in isolated local files. See how to expose SAP Agent Memory Service on SAP HANA Cloud via an MCP bridge with XSUAA identity scoping so architectural decisions, root-cause fixes, and session context carry across every coding tool ."
+  },
+  {
+   "key": "f3aee88812636aff",
+   "title": "CAP service handlers: before, on and after in Node.js and when to use each",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/cap-service-handlers-before-on-and-after-in-node-js-and-when-to-use-each/ba-p/14540471",
+   "published": "2026-12-12T04:09:13+00:00",
+   "author": "ERPClimb",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "What the before, on and after phases of a CAP request are for, with Node.js examples and a quick decision rule."
+  },
+  {
+   "key": "334b6be6d1fe4efa",
+   "title": "RAP determinations vs validations: when each runs and what each is for",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/rap-determinations-vs-validations-when-each-runs-and-what-each-is-for/ba-p/14540470",
+   "published": "2026-12-12T04:07:43+00:00",
+   "author": "ERPClimb",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "A simple rule for choosing between RAP determinations and validations, with a small managed BO example."
+  },
+  {
+   "key": "aa7b7c08a6c34b37",
+   "title": "S/4HANA Cloud Private Edition (015) - 内部向けのロードバランサを作成(AWS ALB)",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/s-4hana-cloud-private-edition-015-%E5%86%85%E9%83%A8%E5%90%91%E3%81%91%E3%81%AE%E3%83%AD%E3%83%BC%E3%83%89%E3%83%90%E3%83%A9%E3%83%B3%E3%82%B5%E3%82%92%E4%BD%9C%E6%88%90-aws-alb/ba-p/14540456",
+   "published": "2026-12-12T01:12:40+00:00",
+   "author": "KevinYin",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "はじめに \n SAP S/4HANA Cloud Private Editionでは、現時点では追加費用なしでロードバランサを設置できます。ロードバランサを利用することで、バックエンドシステムの冗長化や、インターネット経由でのS/4HANAシステムへのアクセスを実現できます。 \n 以下は、ロードバランサ関連でよく利用されるSRテンプレートです。 \n\n SRテンプレート \n OSI参照モデルのレイヤ \n 用途 \n\n Create Hyperscaler LB for INBOUND traffic from an INTERNAL source (Azure/AWS/GCP) \n L7 \n (アプリケーション層) \n 内部向けのロードバランサを作成 \n\n Create Hyperscaler LB for INBOUND traffic from an EXTERNAL source (Azure/AWS/GCP) \n L7 \n (アプリケーション層) \n インターネット向けのロードバランサを作成 \n\n Create Hyperscaler TCP/Network LB for INBOUND (Azure/AWS/GCP) \n L4 \n (トランスポート層) \n 内部向け/インターネット向けのロードバランサを作成 \n\n Modify Hyperscaler Setup Parameters of an Existing LB (Azure/AWS/GCP) - \n 作成済みのロードバランサの設定を変更 \n\n Renew Hyperscaler SSL Certificate on LB (Azure/AWS/GCP) \n - \n ロードバランサに設定した証明書を更新 \n 今回はAWSを例に、内部向けのL7ロードバランサ(ALB)の作成を依頼する方法について紹介します。 \n ご利用のSRテンプレート: Create Hyperscaler LB for INBOUND traffic from an INTERNAL source (Azure/AWS/GCP) \n 内部向けロードバランサの作成(AWS ALB) \n ここでは、お客様ご利用のCloud PlatformがAWSであることを前提に、L7の内部向けロードバランサを作成する方法を紹介します。 \n 以下の構成を例として説明します。 \n 対象環境： 開発環境（非本番環境） \n 構成： AWS ALB → Web Dispatcher(1台) → S/4HANA \n お客様側でRISE用に払い出したゾーン： sap.demo.co.jp \n 通信の暗号化： すべての通信を暗号化 \n 証明書： AWS ACMで発行した証明書をAWS ALBで利用 \n\n SRを作成する際の主な設定項目について説明します。 \n Select Hyperscaler: AWS \n Primary/DR/Both Primary and DR?: Primary { Primary | Disaster Recovery | Primary and Disaster Recovery } \n 最初にPrimary側で設定と動作確認を実施し、その後、Disaster Recovery側でも作業を実施することをおすすめします。 \n FQDN/DNS Name: dev.sap.demo.co.jp \n 上記のFQDNは開発環境用のもので、お客様がロードバランサにアクセスする際のFQDNとなります。 \n Tier: NON-PROD { PROD | NON-PROD } \n Certificate: Certificate already exists in AWS account \n 証明書に関する選択肢は、以下の3つです。 \n\n 選択肢 \n 説明 \n 補足 \n\n Create a CSR \n RISE側でCSRを発行します。お客様はそのCSRを使用してCAに証明書の発行を依頼し、発行された証明書をRISE側に提供します。 \n\n Upload Certificate along with private key \n お客様側でCSRを作成し、CAに証明書の発行を依頼します。受領した証明書をPFXまたはP12形式でRISE側に提供します。 \n 既にWeb Dispatcherでワイルドカード証明書を利用している場合は、同じ証明書をロードバランサでも利用できます。 \n\n Certificate already exists in AWS account \n AWS ACMで指定したFQDNの証明書を作成し、AWSロードバランサで利用します。 \n DNS検証方式を利用する場合、AWS ACMの機能により証明書の更新を自動化できます。 \n Additional Comments: \n 今回は、AWS ACM上に必要な証明書が存在しないため、ワイルドカード証明書(*.sap.demo.co.jp)をDNS検証方式で作成してほしい旨を記載します。 \n DNS検証を利用する場合、RISE側から提供されるCNAMEレコードを72時間以内に、インターネットからアクセス可能なDNSサーバに追加する必要があります。 \n また、DNS検証方式の場合、DNSに追加したCNAMEレコードを削除しない限り、AWS ACMによって証明書が自動更新されます。 \n 証明書のDNS検証および自動更新の詳細については、以下のAWSドキュメントを参照してください。 \n AWS Certificate Manager DNS 検証 \n ACM パブリック証明書の更新 \n Load Balancer Port: 443 (HTTPS) \n Target Group Type: Instance Based { Instance Based | IP Address Based } \n ターゲットグループのタイプには、Instance BasedとIP Address Basedの2種類があります。特に理由がなければ、Instance Basedで問題ございません。各タイプの詳細については、以下のAWSドキュメントを参照してください。 \n AWS Application Load Balancer - ターゲットグループ \n Next Hop Server in Build Stage: No { Yes | No } \n システムがBuildフェーズである場合はYes、Live状態の場合はNoを選択してください。 \n Next Hop Servers: Web DispatcherのSIDを選択します。 \n 標準構成では、開発・検証環境用に1台、本番環境用に2台のWeb Dispatcherが配置されます。 \n 本番環境用のロードバランサを依頼する場合は、「＋」をクリックし、2台のWeb Dispatcherを両方とも追加してください。 \n Next Hop Server Port: 44380 \n 現時点での標準構成だとWeb Dispatcherのポートは下記のようになります。 \n 開発環境用ポート: 44380、検証環境用ポート: 44381 ※開発/検証環境用Web Dispatcher1台 \n 本番環境用ポート: 44380 ※本番環境用Web Dispatcher2台 \n Next Hop Server Protocol: HTTPS { HTTPS | HTTP } \n Add Additional Rulesにチェックを入れると、1つのSRで複数のルールを追加できます。 \n 例えば、開発環境と検証環境用のAWSロードバランサを、1つのSRでまとめて依頼する場合に利用できます。 \n\n まとめ \n 今回は、SAP S/4HANA Cloud Private Editionにおいて、AWSの内部向けロードバランサを作成する際のSRテンプレートと主な設定項目について紹介しました。 \n ロードバランサの作成を依頼する際は、以下のポイントを確認してください。 \n SRテンプレート： 利用するCloud Platformと通信元に応じて、適切なSRテンプレートを選択します。 \n Primary / DR： まずPrimary側で設定と動作確認を実施し、その後DR側にも展開することをおすすめします。 \n FQDN / DNS： お客様がアクセスするFQDNを正しく指定します。 \n Certificate： 証明書の準備状況に応じて、適切な証明書の取得・登録方法を選択します。 \n Target Group： Instance BasedまたはIP Address Basedから、構成に適したタイプを選択します。 \n Next Hop Servers： 接続先となるWeb DispatcherのSIDとポート番号を正しく指定します。 \n Add Additional Rules： 複数のルールが必要な場合は、1つのSRにまとめて依頼することも可能です。 \n SRの各設定項目の意味と選択肢を正しく理解することで、依頼内容の不備や設定の認識違いを防ぎ、ロードバランサの構築をスムーズに進めることができます。"
+  },
+  {
+   "key": "9e257bbbe49b6d9a",
+   "title": "Fixed amount condition contract with Multiple Materials",
+   "link": "https://community.sap.com/t5/technology-q-a/fixed-amount-condition-contract-with-multiple-materials/qaq-p/14540531",
+   "published": "2026-12-12T11:56:42+00:00",
+   "author": "kirankumardara",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi Experts, \n We have a requirement to do fixed amount settlement for multiple products using 0SF1 or relevant condition contract type without business volume. \n When we tried using 0SF1, even though we have maintained multiple materials in the condition records, system is considering the settlement material in the header data and distributing amount relevant only for one material that is maintained in the settlement data-settlement material field. attaching the screenshot of the condition records for reference. Our expectation is system should distribute amount against each material as per condition records maintained. \n We are unable to get the result, Could you please share configuration and other inputs where we are going wrong. \n @GauthierVictor @Lakshmipathi @HariBoyapati2"
+  }
+ ],
+ "triage": {
+  "0": {
+   "i": 0,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Announces that SAP Inside Track Fortaleza 2026 ticket proceeds will be donated to a local charity association."
+  },
+  "1": {
+   "i": 1,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Personal advocacy post on gender-based violence awareness tied to the Orange the World campaign."
+  },
+  "2": {
+   "i": 2,
+   "category": "AI & Joule",
+   "in_scope": false,
+   "importance": 3,
+   "one_liner": "Partner-focused GA announcement and rollout resources for Joule Studio, with little hands-on developer technical detail."
+  },
+  "3": {
+   "i": 3,
+   "category": "S/4HANA Development & Extensibility",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Troubleshooting an empty Usage Destination dropdown in F3191 custom code migration app when configuring prod usage data via RFC."
+  },
+  "4": {
+   "i": 4,
+   "category": "Analytics & Data",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Part 1 of a conceptual series on designing a financial dashboard to track and control SAP Business AI costs."
+  },
+  "5": {
+   "i": 5,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Explains a Compensation Planning to Employee Central publishing limitation and a workaround for multiple pay components."
+  },
+  "6": {
+   "i": 6,
+   "category": "AI & Joule",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Exposes SAP Agent Memory Service on HANA Cloud via an MCP bridge with XSUAA scoping to share memory across AI coding agents."
+  },
+  "7": {
+   "i": 7,
+   "category": "BTP & ABAP Cloud",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Explains before, on and after CAP request handler phases in Node.js with examples and a decision rule for choosing each."
+  },
+  "8": {
+   "i": 8,
+   "category": "RAP",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Practical guide to choosing between RAP determinations and validations, with a managed BO example and timing rules."
+  },
+  "9": {
+   "i": 9,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Japanese guide to creating an internal AWS ALB load balancer for S/4HANA Cloud Private Edition using SR templates."
+  },
+  "10": {
+   "i": 10,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Asks why condition contract 0SF1 distributes fixed amounts via header material instead of multiple maintained materials."
+  }
+ },
+ "deep": {
+  "6": {
+   "summary": "The post is a short abstract for a how-to on exposing SAP Agent Memory Service running on SAP HANA Cloud through an MCP bridge, so that memory shared across AI coding agents (Claude Code, OpenCode, Codex) stays consistent. It claims that XSUAA identity scoping controls access and that architectural decisions, root-cause fixes and session context carry across tools. The body of the post is not included in the text provided, so the actual setup steps, MCP server design and XSUAA configuration cannot be checked.",
+   "key_points": [
+    "Problem framed as memory trapped in per-tool local files, which causes context loss when switching between coding agents.",
+    "Proposed approach: expose SAP Agent Memory Service on SAP HANA Cloud via an MCP (Model Context Protocol) bridge.",
+    "Access is said to be scoped by XSUAA identity, so memory is per authenticated user.",
+    "Memory types named: architectural decisions, root-cause fixes, session context.",
+    "No code, manifests, scope names, or version details appear in the provided text."
+   ],
+   "technical_details": [
+    "SAP HANA Cloud (target runtime for the memory service)",
+    "SAP Agent Memory Service",
+    "MCP bridge (Model Context Protocol) between local coding agents and the service",
+    "XSUAA for identity scoping (OAuth-based authorization on BTP)",
+    "Agents named: Claude Code, OpenCode, Codex"
+   ],
+   "why_it_matters": "Relevant to developers who use AI coding agents on SAP projects and want shared, authorised context rather than per-tool files. It is tangential to core ABAP work, and the value depends entirely on the unseen steps.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use as a discussion topic on AI-assisted development: where should agent memory live, who may read it, and how does XSUAA scoping limit that. Students could map the MCP and XSUAA pieces onto BTP concepts they already know. Verify the full post before teaching the steps.",
+   "quality": 2
+  },
+  "8": {
+   "summary": "The post offers a simple rule for choosing between RAP determinations and validations, illustrated with a small managed business object example. The provided text is only a one-sentence abstract, so the example, the rule itself and any syntax are not visible to check. Based on the title, it addresses when each one runs and what each is for.",
+   "key_points": [
+    "Core question: when does each RAP behaviour type run, and what is it for.",
+    "Claims a simple decision rule exists for choosing between determination and validation.",
+    "Uses a small managed BO example; the example code is not in the provided text.",
+    "No annotations, syntax or release information appear in the text provided."
+   ],
+   "technical_details": [
+    "RAP (ABAP RESTful Application Programming Model)",
+    "Managed business object",
+    "Determinations and validations (RAP behaviour definition elements)",
+    "General RAP context, not from the post: determinations are declared with 'determination ... on modify' or 'on save' and validations with 'validation ... on save'"
+   ],
+   "why_it_matters": "The determination/validation distinction is a common source of confusion for developers new to RAP, so a clear rule is useful for interview prep and training. The provided text is too short to confirm that the post explains it well.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Choosing between a RAP determination and a RAP validation for a given piece of business logic, and knowing when each one is triggered.",
+   "teaching_angle": "Build a managed BO exercise: put a derived field fill in a determination and a consistency check in a validation, then show the trigger points (modify vs save) in ADT. Use it to test whether trainees can justify the choice. Read the full post first to confirm the rule matches the RAP documentation.",
+   "quality": 2
+  },
+  "7": {
+   "summary": "The post explains the before, on and after phases of a CAP request in Node.js and gives a quick decision rule for choosing among them. The provided text is only a one-sentence abstract, so the handler examples and the rule itself are not visible. It is a CAP (Cap Application Programming model) topic and is not ABAP-specific.",
+   "key_points": [
+    "Covers the three CAP request phases: before, on and after handlers.",
+    "Promises Node.js examples and a quick decision rule.",
+    "Examples and rule are not in the provided text, so their accuracy cannot be checked.",
+    "Not an ABAP topic; useful mainly as a cross-stack comparison with RAP or ABAP handler models."
+   ],
+   "technical_details": [
+    "CAP (SAP Cloud Application Programming Model) with Node.js runtime",
+    "Request handler phases: before, on, after",
+    "General CAP context, not from the post: handlers are registered on the service, e.g. srv.before('READ', 'Books', fn), srv.on(...), srv.after(...)"
+   ],
+   "why_it_matters": "Helpful for developers moving between ABAP RAP and CAP, since the phase model is conceptually close to RAP's behaviour phases. The post itself is too brief to judge depth.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Deciding which CAP handler phase (before, on or after) should contain a given piece of request logic.",
+   "teaching_angle": "Run a side-by-side exercise: map a RAP determination or validation to a CAP before or after handler, and discuss where each runs and what each may change. Use the post only after checking its examples against the CAP docs.",
+   "quality": 2
+  },
+  "3": {
+   "summary": "A user setting up a Custom Code Analysis project in S/4HANA 2023 on-premise using app F3191 (Custom Code Migration) cannot see their production RFC destination in the 'Destination for Usage' dropdown. The development system is the custom code location and production is the usage data source, and the RFC destination was already created. The user asks for prerequisites, the required RFC configuration, and any SAP Note or documentation. The post contains no answer, so it is a question only.",
+   "key_points": [
+    "Setup: Location of custom code = development system; usage data source = production system.",
+    "An RFC destination from dev to prod exists, but it does not appear in the 'Destination for Usage' dropdown of F3191.",
+    "The user has not found documentation or a SAP Note covering this.",
+    "Three open questions: prerequisites, RFC configuration requirements, and documentation or SAP Note.",
+    "No replies are included in the provided text."
+   ],
+   "technical_details": [
+    "SAP S/4HANA 2023 on-premise",
+    "Custom Code Migration app F3191 (Custom Code Analysis project)",
+    "RFC destination (dev to prod) and the 'Destination for Usage' dropdown",
+    "Usage data is the input that drives the usage-based custom code analysis",
+    "Not stated in the post: which RFC destination type or authorisations are needed, or which SAP Note applies. Check the app's documentation and SAP Notes rather than assuming."
+   ],
+   "why_it_matters": "Multi-system custom code analysis is a common migration task, and a missing destination blocks usage-based prioritisation. The question shows a realistic gap in the setup guidance.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Getting the production system's RFC destination to appear as a usage data source in the F3191 Custom Code Analysis project, which runs in development.",
+   "teaching_angle": "Good troubleshooting case for migration training: walk through how the app selects destinations, what the RFC destination must allow (trusted/technical user, authorisations for usage data reading), and how to check it with SM59 and the app's configuration. Confirm each step against current SAP documentation for S/4HANA 2023 before presenting it as fact.",
+   "quality": 2
+  }
+ },
+ "digest": {
+  "headline": "A thin day: abstracts only on RAP determinations vs validations, CAP handlers and AI agent memory, plus one open F3191 custom code question.",
+  "overview": "Four items were collected, and none has a full body. Three are short blog abstracts: RAP determinations vs validations (8), CAP before/on/after handlers (7), and shared AI agent memory through SAP Agent Memory Service and an MCP bridge (6). The fourth is an unanswered community question about the empty 'Destination for Usage' dropdown in custom code migration app F3191 on S/4HANA 2023 (3).\n\nThe material has no code, syntax or version details, so I can't verify any technical claim in the posts. The F3191 question is still a useful migration troubleshooting case. The RAP post is a reminder to teach the trigger-point difference between determinations and validations. Read the full posts before teaching from them.",
+  "top_stories": [
+   {
+    "title": "RAP determinations vs validations: decision rule post",
+    "summary": "A community post promises a simple rule for choosing between determinations and validations, using a small managed BO. Only the abstract is available, so the rule and example code can't be checked.",
+    "why_it_matters": "This is a frequent source of confusion in RAP training and interviews. The post is worth reading in full before you reuse its rule.",
+    "priority": 1,
+    "refs": [
+     8
+    ]
+   },
+   {
+    "title": "F3191 Custom Code Migration: production RFC destination missing in 'Destination for Usage'",
+    "summary": "On S/4HANA 2023 on-premise, the development system holds the custom code and production supplies usage data. An RFC destination from dev to prod exists but doesn't appear in the dropdown. The user asks about prerequisites, RFC configuration and an SAP Note. No answer is given.",
+    "why_it_matters": "A missing destination blocks usage-based prioritisation in custom code analysis, which is a common step in migration projects. The post doesn't say what the destination needs, so check the app documentation and SAP Notes.",
+    "priority": 2,
+    "refs": [
+     3
+    ]
+   },
+   {
+    "title": "CAP handlers and shared AI agent memory (both abstract-only)",
+    "summary": "One post covers the CAP before, on and after phases in Node.js. Another describes exposing SAP Agent Memory Service on SAP HANA Cloud through an MCP bridge, scoped by XSUAA, so Claude Code, OpenCode and Codex share context. Neither body was provided.",
+    "why_it_matters": "Both are outside core ABAP. The CAP phase model is a useful comparison with RAP phases. The agent memory post is relevant only if you use AI coding agents on SAP projects.",
+    "priority": 3,
+    "refs": [
+     7,
+     6
+    ]
+   }
+  ],
+  "releases": [],
+  "deep_dives": [
+   {
+    "title": "RAP determinations vs validations: trigger points and purpose",
+    "explanation": "The source post (8) is only an abstract, so this deep dive uses general RAP knowledge, not the post's content. A determination changes data. It is typically used to derive or default fields. A validation only checks consistency and reports errors. It must not change instance data.\n\nThe trigger points differ. A determination is declared as `determination ... on modify` or `on save`. A validation is declared as `validation ... on save`. These forms come from general RAP syntax, not from the post.\n\nA practical rule: if the logic computes or fills a value, use a determination. If it decides whether the data is acceptable, use a validation. Reading the full post will show whether its rule matches this.",
+    "key_concepts": [
+     "Determination: derives or changes data",
+     "Validation: checks consistency, no data change",
+     "on modify vs on save triggers",
+     "Managed business object"
+    ],
+    "refs": [
+     8
+    ]
+   },
+   {
+    "title": "F3191 custom code analysis: usage data from another system",
+    "explanation": "The question (3) describes a development system as the custom code location and production as the usage data source. The RFC destination exists but doesn't show in the 'Destination for Usage' dropdown of F3191. The post has no answer.\n\nThe post doesn't state the required destination type, authorisations or SAP Note. Don't assume them. A sensible check is SM59, to confirm the destination works, followed by the app's documentation and SAP Notes for S/4HANA 2023.\n\nThe case is useful for teaching because it separates two questions: whether the connection works, and whether the app accepts the destination as a usage source.",
+    "key_concepts": [
+     "F3191 Custom Code Migration app",
+     "Usage data as input to prioritisation",
+     "RFC destination (SM59)",
+     "Verify against SAP docs and Notes"
+    ],
+    "refs": [
+     3
+    ]
+   }
+  ],
+  "trending_problems": [
+   {
+    "theme": "Choosing between RAP determination and validation",
+    "description": "Developers need to decide which element to use for a piece of logic and when it triggers (8).",
+    "teaching_tip": "Give trainees five rules and have them classify each as determination or validation. Then show the trigger in ADT debugging.",
+    "refs": [
+     8
+    ]
+   },
+   {
+    "theme": "Custom code analysis setup across systems",
+    "description": "The production RFC destination is missing from the usage dropdown in F3191 on S/4HANA 2023 (3).",
+    "teaching_tip": "Teach a checklist: test the RFC in SM59, check the authorisations, then check the app's documentation and SAP Notes.",
+    "refs": [
+     3
+    ]
+   }
+  ],
+  "post_drafts": [
+   {
+    "title": "Determination or validation?",
+    "text": "*RAP quick check: determination or validation?*\n\n• Computes or fills a value → *determination*\n• Decides if data is acceptable → *validation*\n• Validations should not change data\n• Triggers: determinations `on modify` or `on save`, validations `on save`\n\nA community post covers this with a small managed BO. Only the abstract was visible to me, so check the rule against the RAP docs.\n\nhttps://community.sap.com/t5/technology-blog-posts-by-members/rap-determinations-vs-validations-when-each-runs-and-what-each-is-for/ba-p/14540470"
+   },
+   {
+    "title": "F3191 destination missing",
+    "text": "*Open question: F3191 'Destination for Usage' is empty*\n\nSetup: S/4HANA 2023 on-prem. Dev holds the custom code, prod supplies usage data.\nAn RFC destination dev→prod exists, but the dropdown doesn't list it.\n\nNo answer yet. If you have solved this, share which prerequisites or Note fixed it.\n\nhttps://community.sap.com/t5/technology-q-a/f3191-custom-code-migration-app-on-prem-destination-for-usage-dropdown/qaq-p/14540434"
+   }
+  ],
+  "interview_questions": [
+   {
+    "question": "How do you decide between a RAP determination and a validation?",
+    "answer": "A determination derives or changes data, such as defaulting a field or calculating a value. A validation checks whether the data is consistent and reports errors, and it should not modify instance data. Determinations can be declared `on modify` or `on save`. Validations are declared `on save`. If logic both computes and checks, split it into one determination and one validation. This keeps the responsibilities clear and avoids side effects during checks.",
+    "level": "Mid-level",
+    "refs": [
+     8
+    ]
+   },
+   {
+    "question": "A colleague says the production RFC destination doesn't appear in the F3191 'Destination for Usage' dropdown. How do you approach it?",
+    "answer": "First confirm the destination works in SM59, with a connection test and a suitable user. Then check the app's documentation and SAP Notes for S/4HANA 2023 on destination prerequisites. Don't assume the destination type or authorisations, because the community question doesn't state them. Then check that the user has the authorisations to read usage data in production. Finally, compare the destination's configuration with the one the app expects.",
+    "level": "Senior",
+    "refs": [
+     3
+    ]
+   },
+   {
+    "question": "How would you compare the CAP before/on/after handler model with RAP's behaviour phases?",
+    "answer": "CAP handlers are registered on the service, for example `srv.before`, `srv.on` and `srv.after`. They run in that order for a request. RAP uses declared behaviour elements, such as determinations and validations, with defined trigger points. Both models separate pre-processing, core processing and post-processing. The details differ, so check each framework's documentation. The CAP post (7) gives only an abstract, so its decision rule can't be assessed here.",
+    "level": "Architect",
+    "refs": [
+     7
+    ]
+   }
+  ],
+  "class_idea": {
+   "title": "RAP determinations vs validations in a managed BO",
+   "why_now": "A new community post (8) addresses this common confusion, but only its abstract is available.",
+   "outline": [
+    "Role of determinations and validations",
+    "Trigger points: on modify vs on save",
+    "Declaring both in the behaviour definition",
+    "Implementing in the behaviour pool",
+    "Debugging the trigger order in ADT",
+    "Classifying sample business rules"
+   ],
+   "exercise": "Build a managed BO with a derived field in a determination and a consistency check in a validation. Set breakpoints in ADT and record when each one runs.",
+   "refs": [
+    8
+   ]
+  },
+  "whatsapp_highlights": "RAP determinations vs validations: new post promises a simple decision rule (abstract only) | F3191 custom code app: prod RFC destination missing from 'Destination for Usage', no answer yet | CAP before/on/after handlers explained, useful RAP comparison | Shared AI agent memory via SAP Agent Memory Service and MCP (abstract only)"
+ }
+}

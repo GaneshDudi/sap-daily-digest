@@ -1,0 +1,141 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAP Community digest · Saturday, 12 December 2026</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F7F9;--surface:#FFFFFF;--ink:#16202A;--muted:#57636F;--rule:#D5DCE3;
+--blue:#0B5FAE;--amber:#8F5A00;--amber-bg:#FFF1D6;--chip:#E8EEF4;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0F1720;--surface:#16212C;
+--ink:#E6EDF3;--muted:#9AA7B4;--rule:#2A3744;--blue:#7DBBF7;--amber:#F2B955;--amber-bg:#2F2610;--chip:#1F2C39}}
+:root[data-theme="dark"]{--paper:#0F1720;--surface:#16212C;--ink:#E6EDF3;--muted:#9AA7B4;--rule:#2A3744;
+--blue:#7DBBF7;--amber:#F2B955;--amber-bg:#2F2610;--chip:#1F2C39}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4rem)}
+body{margin:0;background:var(--paper);color:var(--ink);
+font:1.0625rem/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+a{color:var(--blue)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+h1,h2,h3{font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif;line-height:1.25}
+header.mast{padding:3rem 0 1.5rem}
+.kicker{color:var(--muted);margin:0 0 .25rem;font-size:.95rem}
+h1{font-size:clamp(2rem,6vw,3rem);margin:0 0 1rem;font-weight:600;letter-spacing:-.01em}
+.lead{font-family:"IBM Plex Serif",Georgia,serif;font-size:1.3rem;line-height:1.45;margin:0 0 1rem}
+.stats{color:var(--muted);margin:0}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);
+border-bottom:1px solid var(--rule);overflow-x:auto;white-space:nowrap}
+nav.toc .wrap{display:flex;gap:1.25rem;padding-top:.7rem;padding-bottom:.7rem}
+nav.toc a{text-decoration:none;color:var(--ink);font-size:.95rem}
+nav.toc a:hover{color:var(--blue)}
+section{padding:2.25rem 0 .5rem}
+h2{font-size:1.6rem;margin:0 0 .35rem}
+.sub{color:var(--muted);margin:0 0 1.25rem}
+.story{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1.1rem 1.25rem;margin:0 0 1rem}
+.story h3{margin:.1rem 0 .5rem;font-size:1.2rem}
+.story p{margin:.5rem 0}
+.prio{display:inline-block;font-size:.8rem;font-weight:600;color:var(--amber);background:var(--amber-bg);
+border-radius:4px;padding:.1rem .45rem}
+.why{color:var(--ink)}.why strong{font-weight:600}
+.src{font-size:.9rem;color:var(--muted);margin-top:.6rem}
+.src a{display:inline-block;margin:0 .9rem .3rem 0}
+.plain{border-left:3px solid var(--rule);padding:.1rem 0 .1rem 1rem;margin:0 0 1.25rem}
+.plain h3{margin:0 0 .35rem;font-size:1.1rem}
+.plain p{margin:.35rem 0}
+.dive{margin:0 0 2rem}
+.dive h3{font-size:1.35rem;margin:0 0 .5rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0 0;padding:0;list-style:none}
+.chips li{background:var(--chip);border-radius:4px;padding:.15rem .5rem;font-size:.88rem}
+code{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.92em;background:var(--chip);
+padding:.05rem .3rem;border-radius:3px}
+.draft{background:var(--surface);border:1px solid var(--rule);border-radius:10px;margin:0 0 1.25rem;overflow:hidden}
+.draft-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem 1rem;
+border-bottom:1px solid var(--rule)}
+.draft-head h3{margin:0;font-size:1.05rem}
+.draft pre{margin:0;padding:1rem;white-space:pre-wrap;word-wrap:break-word;font:inherit;line-height:1.55}
+button.copy{font:inherit;font-size:.9rem;background:var(--blue);color:#fff;border:0;border-radius:6px;
+padding:.4rem .85rem;cursor:pointer;flex:none}
+:root[data-theme="dark"] button.copy{color:#0F1720}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.copy{color:#0F1720}}
+details{border-top:1px solid var(--rule);padding:.6rem 0}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600}
+summary .n{color:var(--muted);font-weight:400}
+.idx{list-style:none;margin:.6rem 0 0;padding:0}
+.idx li{padding:.45rem 0;border-top:1px dashed var(--rule)}
+.idx li:first-child{border-top:0}
+.kind{color:var(--muted);font-size:.85rem;margin-right:.4rem}
+.one{display:block;color:var(--muted);font-size:.93rem}
+.oos{opacity:.8}
+footer{color:var(--muted);font-size:.9rem;padding:3rem 0 2.5rem}
+.archive li{padding:.9rem 0;border-bottom:1px solid var(--rule);list-style:none}
+.archive{padding:0}.archive a{font-family:"IBM Plex Serif",Georgia,serif;font-size:1.2rem}
+.archive p{margin:.25rem 0 0;color:var(--muted)}
+.empty{color:var(--muted);font-style:italic}
+details.qa{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:.8rem 1.1rem;margin:0 0 .8rem}
+details.qa summary{font-weight:600;line-height:1.45}
+details.qa summary .prio{margin-right:.4rem}
+details.qa[open] summary{margin-bottom:.4rem}
+.outline{margin:.6rem 0;padding-left:1.4rem}.outline li{margin:.25rem 0}
+@media (prefers-reduced-motion:no-preference){.story,.dive{scroll-margin-top:4rem}}
+</style></head><body><header class="mast"><div class="wrap">
+<p class="kicker">SAP Community daily digest</p><h1>Saturday, 12 December 2026</h1>
+<p class="lead">A thin day: abstracts only on RAP determinations vs validations, CAP handlers and AI agent memory, plus one open F3191 custom code question.</p>
+<p class="stats">Screened 11 new items from the last day. 4 were technical, and 4 were read in full.</p>
+</div></header>
+<nav class="toc" aria-label="Sections"><div class="wrap">
+<a href="#overview">Overview</a><a href="#top">Top stories</a><a href="#releases">Releases</a>
+<a href="#dives">Deep dives</a><a href="#problems">Developer problems</a><a href="#interview">Interview questions</a><a href="#class">Class idea</a><a href="#drafts">Post drafts</a><a href="#all">Everything</a>
+</div></nav><main class="wrap"><section id="overview"><h2>The day in one minute</h2><p>Four items were collected, and none has a full body. Three are short blog abstracts: RAP determinations vs validations (8), CAP before/on/after handlers (7), and shared AI agent memory through SAP Agent Memory Service and an MCP bridge (6). The fourth is an unanswered community question about the empty &#x27;Destination for Usage&#x27; dropdown in custom code migration app F3191 on S/4HANA 2023 (3).</p><p>The material has no code, syntax or version details, so I can&#x27;t verify any technical claim in the posts. The F3191 question is still a useful migration troubleshooting case. The RAP post is a reminder to teach the trigger-point difference between determinations and validations. Read the full posts before teaching from them.</p></section><section id="top"><h2>Top stories</h2><p class="sub">Ranked by how much they matter to ABAP developers.</p><article class="story"><span class="prio">Priority 1</span>
+<h3>RAP determinations vs validations: decision rule post</h3><p>A community post promises a simple rule for choosing between determinations and validations, using a small managed BO. Only the abstract is available, so the rule and example code can&#x27;t be checked.</p>
+<p class="why"><strong>Why it matters:</strong> This is a frequent source of confusion in RAP training and interviews. The post is worth reading in full before you reuse its rule.</p><div class="src"><a href="https://community.sap.com/t5/technology-blog-posts-by-members/rap-determinations-vs-validations-when-each-runs-and-what-each-is-for/ba-p/14540470" title="RAP determinations vs validations: when each runs and what each is for">Blog: RAP determinations vs validations: when each runs and what e</a></div></article><article class="story"><span class="prio">Priority 2</span>
+<h3>F3191 Custom Code Migration: production RFC destination missing in &#x27;Destination for Usage&#x27;</h3><p>On S/4HANA 2023 on-premise, the development system holds the custom code and production supplies usage data. An RFC destination from dev to prod exists but doesn&#x27;t appear in the dropdown. The user asks about prerequisites, RFC configuration and an SAP Note. No answer is given.</p>
+<p class="why"><strong>Why it matters:</strong> A missing destination blocks usage-based prioritisation in custom code analysis, which is a common step in migration projects. The post doesn&#x27;t say what the destination needs, so check the app documentation and SAP Notes.</p><div class="src"><a href="https://community.sap.com/t5/technology-q-a/f3191-custom-code-migration-app-on-prem-destination-for-usage-dropdown/qaq-p/14540434" title="F3191 - Custom Code Migration App On Prem, Destination for Usage Dropdown Empty">Question: F3191 - Custom Code Migration App On Prem, Destination for U</a></div></article><article class="story"><span class="prio">Priority 3</span>
+<h3>CAP handlers and shared AI agent memory (both abstract-only)</h3><p>One post covers the CAP before, on and after phases in Node.js. Another describes exposing SAP Agent Memory Service on SAP HANA Cloud through an MCP bridge, scoped by XSUAA, so Claude Code, OpenCode and Codex share context. Neither body was provided.</p>
+<p class="why"><strong>Why it matters:</strong> Both are outside core ABAP. The CAP phase model is a useful comparison with RAP phases. The agent memory post is relevant only if you use AI coding agents on SAP projects.</p><div class="src"><a href="https://community.sap.com/t5/technology-blog-posts-by-members/cap-service-handlers-before-on-and-after-in-node-js-and-when-to-use-each/ba-p/14540471" title="CAP service handlers: before, on and after in Node.js and when to use each">Blog: CAP service handlers: before, on and after in Node.js and wh</a><a href="https://community.sap.com/t5/technology-blog-posts-by-sap/shared-memory-across-ai-coding-agents-with-sap-agent-memory-service/ba-p/14540464" title="Shared Memory Across AI Coding Agents with SAP Agent Memory Service">Blog: Shared Memory Across AI Coding Agents with SAP Agent Memory </a></div></article></section><section id="releases"><h2>Releases and announcements</h2><p class="empty">Nothing new was released or announced today.</p></section><section id="dives"><h2>Deep dives</h2><p class="sub">The most valuable technical posts, explained.</p><article class="dive"><h3>RAP determinations vs validations: trigger points and purpose</h3><p>The source post (8) is only an abstract, so this deep dive uses general RAP knowledge, not the post&#x27;s content. A determination changes data. It is typically used to derive or default fields. A validation only checks consistency and reports errors. It must not change instance data.</p><p>The trigger points differ. A determination is declared as <code>determination ... on modify</code> or <code>on save</code>. A validation is declared as <code>validation ... on save</code>. These forms come from general RAP syntax, not from the post.</p><p>A practical rule: if the logic computes or fills a value, use a determination. If it decides whether the data is acceptable, use a validation. Reading the full post will show whether its rule matches this.</p>
+<ul class="chips" aria-label="Key concepts"><li>Determination: derives or changes data</li><li>Validation: checks consistency, no data change</li><li>on modify vs on save triggers</li><li>Managed business object</li></ul><div class="src"><a href="https://community.sap.com/t5/technology-blog-posts-by-members/rap-determinations-vs-validations-when-each-runs-and-what-each-is-for/ba-p/14540470" title="RAP determinations vs validations: when each runs and what each is for">Blog: RAP determinations vs validations: when each runs and what e</a></div></article><article class="dive"><h3>F3191 custom code analysis: usage data from another system</h3><p>The question (3) describes a development system as the custom code location and production as the usage data source. The RFC destination exists but doesn&#x27;t show in the &#x27;Destination for Usage&#x27; dropdown of F3191. The post has no answer.</p><p>The post doesn&#x27;t state the required destination type, authorisations or SAP Note. Don&#x27;t assume them. A sensible check is SM59, to confirm the destination works, followed by the app&#x27;s documentation and SAP Notes for S/4HANA 2023.</p><p>The case is useful for teaching because it separates two questions: whether the connection works, and whether the app accepts the destination as a usage source.</p>
+<ul class="chips" aria-label="Key concepts"><li>F3191 Custom Code Migration app</li><li>Usage data as input to prioritisation</li><li>RFC destination (SM59)</li><li>Verify against SAP docs and Notes</li></ul><div class="src"><a href="https://community.sap.com/t5/technology-q-a/f3191-custom-code-migration-app-on-prem-destination-for-usage-dropdown/qaq-p/14540434" title="F3191 - Custom Code Migration App On Prem, Destination for Usage Dropdown Empty">Question: F3191 - Custom Code Migration App On Prem, Destination for U</a></div></article></section><section id="problems"><h2>What developers are struggling with</h2><p class="sub">Patterns from today's questions. Useful for classes and interview prep.</p><div class="plain"><h3>Choosing between RAP determination and validation</h3><p>Developers need to decide which element to use for a piece of logic and when it triggers (8).</p>
+<p><strong>Teaching tip:</strong> Give trainees five rules and have them classify each as determination or validation. Then show the trigger in ADT debugging.</p><div class="src"><a href="https://community.sap.com/t5/technology-blog-posts-by-members/rap-determinations-vs-validations-when-each-runs-and-what-each-is-for/ba-p/14540470" title="RAP determinations vs validations: when each runs and what each is for">Blog: RAP determinations vs validations: when each runs and what e</a></div></div><div class="plain"><h3>Custom code analysis setup across systems</h3><p>The production RFC destination is missing from the usage dropdown in F3191 on S/4HANA 2023 (3).</p>
+<p><strong>Teaching tip:</strong> Teach a checklist: test the RFC in SM59, check the authorisations, then check the app&#x27;s documentation and SAP Notes.</p><div class="src"><a href="https://community.sap.com/t5/technology-q-a/f3191-custom-code-migration-app-on-prem-destination-for-usage-dropdown/qaq-p/14540434" title="F3191 - Custom Code Migration App On Prem, Destination for Usage Dropdown Empty">Question: F3191 - Custom Code Migration App On Prem, Destination for U</a></div></div></section><section id="interview"><h2>Interview questions</h2><p class="sub">Grounded in today's material. Open each one to see a model answer.</p><details class="qa"><summary><span class="prio">Mid-level</span> How do you decide between a RAP determination and a validation?</summary>
+<p>A determination derives or changes data, such as defaulting a field or calculating a value. A validation checks whether the data is consistent and reports errors, and it should not modify instance data. Determinations can be declared <code>on modify</code> or <code>on save</code>. Validations are declared <code>on save</code>. If logic both computes and checks, split it into one determination and one validation. This keeps the responsibilities clear and avoids side effects during checks.</p><div class="src"><a href="https://community.sap.com/t5/technology-blog-posts-by-members/rap-determinations-vs-validations-when-each-runs-and-what-each-is-for/ba-p/14540470" title="RAP determinations vs validations: when each runs and what each is for">Blog: RAP determinations vs validations: when each runs and what e</a></div></details><details class="qa"><summary><span class="prio">Senior</span> A colleague says the production RFC destination doesn&#x27;t appear in the F3191 &#x27;Destination for Usage&#x27; dropdown. How do you approach it?</summary>
+<p>First confirm the destination works in SM59, with a connection test and a suitable user. Then check the app&#x27;s documentation and SAP Notes for S/4HANA 2023 on destination prerequisites. Don&#x27;t assume the destination type or authorisations, because the community question doesn&#x27;t state them. Then check that the user has the authorisations to read usage data in production. Finally, compare the destination&#x27;s configuration with the one the app expects.</p><div class="src"><a href="https://community.sap.com/t5/technology-q-a/f3191-custom-code-migration-app-on-prem-destination-for-usage-dropdown/qaq-p/14540434" title="F3191 - Custom Code Migration App On Prem, Destination for Usage Dropdown Empty">Question: F3191 - Custom Code Migration App On Prem, Destination for U</a></div></details><details class="qa"><summary><span class="prio">Architect</span> How would you compare the CAP before/on/after handler model with RAP&#x27;s behaviour phases?</summary>
+<p>CAP handlers are registered on the service, for example <code>srv.before</code>, <code>srv.on</code> and <code>srv.after</code>. They run in that order for a request. RAP uses declared behaviour elements, such as determinations and validations, with defined trigger points. Both models separate pre-processing, core processing and post-processing. The details differ, so check each framework&#x27;s documentation. The CAP post (7) gives only an abstract, so its decision rule can&#x27;t be assessed here.</p><div class="src"><a href="https://community.sap.com/t5/technology-blog-posts-by-members/cap-service-handlers-before-on-and-after-in-node-js-and-when-to-use-each/ba-p/14540471" title="CAP service handlers: before, on and after in Node.js and when to use each">Blog: CAP service handlers: before, on and after in Node.js and wh</a></div></details></section><section id="class"><h2>Class idea</h2><article class="story"><h3>RAP determinations vs validations in a managed BO</h3><p>A new community post (8) addresses this common confusion, but only its abstract is available.</p>
+<ol class="outline"><li>Role of determinations and validations</li><li>Trigger points: on modify vs on save</li><li>Declaring both in the behaviour definition</li><li>Implementing in the behaviour pool</li><li>Debugging the trigger order in ADT</li><li>Classifying sample business rules</li></ol><p><strong>Hands-on exercise:</strong> Build a managed BO with a derived field in a determination and a consistency check in a validation. Set breakpoints in ADT and record when each one runs.</p><div class="src"><a href="https://community.sap.com/t5/technology-blog-posts-by-members/rap-determinations-vs-validations-when-each-runs-and-what-each-is-for/ba-p/14540470" title="RAP determinations vs validations: when each runs and what each is for">Blog: RAP determinations vs validations: when each runs and what e</a></div></article></section><section id="drafts"><h2>Post drafts for your community</h2><p class="sub">Ready to copy into WhatsApp. Review before posting.</p><div class="draft"><div class="draft-head"><h3>Determination or validation?</h3>
+<button class="copy" type="button" data-target="draft0">Copy text</button></div>
+<pre id="draft0">*RAP quick check: determination or validation?*
+
+• Computes or fills a value → *determination*
+• Decides if data is acceptable → *validation*
+• Validations should not change data
+• Triggers: determinations `on modify` or `on save`, validations `on save`
+
+A community post covers this with a small managed BO. Only the abstract was visible to me, so check the rule against the RAP docs.
+
+https://community.sap.com/t5/technology-blog-posts-by-members/rap-determinations-vs-validations-when-each-runs-and-what-each-is-for/ba-p/14540470</pre></div><div class="draft"><div class="draft-head"><h3>F3191 destination missing</h3>
+<button class="copy" type="button" data-target="draft1">Copy text</button></div>
+<pre id="draft1">*Open question: F3191 &#x27;Destination for Usage&#x27; is empty*
+
+Setup: S/4HANA 2023 on-prem. Dev holds the custom code, prod supplies usage data.
+An RFC destination dev→prod exists, but the dropdown doesn&#x27;t list it.
+
+No answer yet. If you have solved this, share which prerequisites or Note fixed it.
+
+https://community.sap.com/t5/technology-q-a/f3191-custom-code-migration-app-on-prem-destination-for-usage-dropdown/qaq-p/14540434</pre></div></section><section id="all"><h2>Everything from today</h2><p class="sub">Every item collected, grouped by area. Items outside your focus areas are dimmed.</p><details><summary>Community, Events &amp; Careers <span class="n">(2)</span></summary><ul class="idx"><li class="oos"><span class="kind">Blog</span>
+<a href="https://community.sap.com/t5/fortaleza-blog-posts/sap-inside-track-fortaleza-2026-much-more-than-just-technology-a-commitment/ba-p/14540416">SAP Inside Track Fortaleza 2026 – Much more than just technology: a commitment to society!</a><span class="one">Announces that SAP Inside Track Fortaleza 2026 ticket proceeds will be donated to a local charity association.</span></li><li class="oos"><span class="kind">Blog</span>
+<a href="https://community.sap.com/t5/blog-posts-about-sap-websites/beyond-the-16-days-keeping-the-conversation-on-gender-based-violence-alive/ba-p/14540407">Beyond the 16 Days: Keeping the Conversation on Gender-Based Violence Alive at SAP</a><span class="one">Personal advocacy post on gender-based violence awareness tied to the Orange the World campaign.</span></li></ul></details><details><summary>AI &amp; Joule <span class="n">(2)</span></summary><ul class="idx"><li><span class="kind">Blog</span>
+<a href="https://community.sap.com/t5/technology-blog-posts-by-sap/shared-memory-across-ai-coding-agents-with-sap-agent-memory-service/ba-p/14540464">Shared Memory Across AI Coding Agents with SAP Agent Memory Service</a><span class="one">Exposes SAP Agent Memory Service on HANA Cloud via an MCP bridge with XSUAA scoping to share memory across AI coding agents.</span></li><li class="oos"><span class="kind">Blog</span>
+<a href="https://community.sap.com/t5/technology-blog-posts-by-sap/joule-studio-is-reaching-your-hands-here-is-what-partners-need-to-know/ba-p/14540392">Joule Studio Is Reaching Your Hands — Here Is What Partners Need to Know</a><span class="one">Partner-focused GA announcement and rollout resources for Joule Studio, with little hands-on developer technical detail.</span></li></ul></details><details><summary>Functional &amp; Business Processes <span class="n">(2)</span></summary><ul class="idx"><li class="oos"><span class="kind">Blog</span>
+<a href="https://community.sap.com/t5/human-capital-management-blog-posts-by-members/publish-amount-from-comp-planning-to-multiple-pay-components-in-employee/ba-p/14538170">Publish amount from Comp Planning to multiple Pay Components in Employee Central</a><span class="one">Explains a Compensation Planning to Employee Central publishing limitation and a workaround for multiple pay components.</span></li><li class="oos"><span class="kind">Question</span>
+<a href="https://community.sap.com/t5/technology-q-a/fixed-amount-condition-contract-with-multiple-materials/qaq-p/14540531">Fixed amount condition contract with Multiple Materials</a><span class="one">Asks why condition contract 0SF1 distributes fixed amounts via header material instead of multiple maintained materials.</span></li></ul></details><details><summary>S/4HANA Development &amp; Extensibility <span class="n">(1)</span></summary><ul class="idx"><li><span class="kind">Question</span>
+<a href="https://community.sap.com/t5/technology-q-a/f3191-custom-code-migration-app-on-prem-destination-for-usage-dropdown/qaq-p/14540434">F3191 - Custom Code Migration App On Prem, Destination for Usage Dropdown Empty</a><span class="one">Troubleshooting an empty Usage Destination dropdown in F3191 custom code migration app when configuring prod usage data via RFC.</span></li></ul></details><details><summary>Analytics &amp; Data <span class="n">(1)</span></summary><ul class="idx"><li class="oos"><span class="kind">Blog</span>
+<a href="https://community.sap.com/t5/technology-blog-posts-by-members/sap-business-ai-finops-designing-a-financial-dashboard-part-1/ba-p/14522125">SAP Business AI FinOps: Designing a Financial Dashboard - Part 1</a><span class="one">Part 1 of a conceptual series on designing a financial dashboard to track and control SAP Business AI costs.</span></li></ul></details><details><summary>BTP &amp; ABAP Cloud <span class="n">(1)</span></summary><ul class="idx"><li><span class="kind">Blog</span>
+<a href="https://community.sap.com/t5/technology-blog-posts-by-members/cap-service-handlers-before-on-and-after-in-node-js-and-when-to-use-each/ba-p/14540471">CAP service handlers: before, on and after in Node.js and when to use each</a><span class="one">Explains before, on and after CAP request handler phases in Node.js with examples and a decision rule for choosing each.</span></li></ul></details><details><summary>RAP <span class="n">(1)</span></summary><ul class="idx"><li><span class="kind">Blog</span>
+<a href="https://community.sap.com/t5/technology-blog-posts-by-members/rap-determinations-vs-validations-when-each-runs-and-what-each-is-for/ba-p/14540470">RAP determinations vs validations: when each runs and what each is for</a><span class="one">Practical guide to choosing between RAP determinations and validations, with a managed BO example and timing rules.</span></li></ul></details><details><summary>Security &amp; Basis <span class="n">(1)</span></summary><ul class="idx"><li class="oos"><span class="kind">Blog</span>
+<a href="https://community.sap.com/t5/technology-blog-posts-by-sap/s-4hana-cloud-private-edition-015-%E5%86%85%E9%83%A8%E5%90%91%E3%81%91%E3%81%AE%E3%83%AD%E3%83%BC%E3%83%89%E3%83%90%E3%83%A9%E3%83%B3%E3%82%B5%E3%82%92%E4%BD%9C%E6%88%90-aws-alb/ba-p/14540456">S/4HANA Cloud Private Edition (015) - 内部向けのロードバランサを作成(AWS ALB)</a><span class="one">Japanese guide to creating an internal AWS ALB load balancer for S/4HANA Cloud Private Edition using SR templates.</span></li></ul></details></section></main><footer><div class="wrap">Generated 12 Dec 2026, 21:15 IST. Summaries are written by Claude;
+check the original post before quoting or teaching from it. <a href="../index.html">All reports</a></div></footer><script>
+document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){
+var t=document.getElementById(b.dataset.target).innerText;
+navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy text'},2000)},
+function(){b.textContent='Select and copy manually'})})});
+</script></body></html>
