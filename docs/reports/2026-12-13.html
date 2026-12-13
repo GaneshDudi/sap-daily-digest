@@ -1,0 +1,156 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAP Community digest · Sunday, 13 December 2026</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F5F7F9;--surface:#FFFFFF;--ink:#16202A;--muted:#57636F;--rule:#D5DCE3;
+--blue:#0B5FAE;--amber:#8F5A00;--amber-bg:#FFF1D6;--chip:#E8EEF4;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0F1720;--surface:#16212C;
+--ink:#E6EDF3;--muted:#9AA7B4;--rule:#2A3744;--blue:#7DBBF7;--amber:#F2B955;--amber-bg:#2F2610;--chip:#1F2C39}}
+:root[data-theme="dark"]{--paper:#0F1720;--surface:#16212C;--ink:#E6EDF3;--muted:#9AA7B4;--rule:#2A3744;
+--blue:#7DBBF7;--amber:#F2B955;--amber-bg:#2F2610;--chip:#1F2C39}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4rem)}
+body{margin:0;background:var(--paper);color:var(--ink);
+font:1.0625rem/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+a{color:var(--blue)}a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+h1,h2,h3{font-family:"IBM Plex Serif",Georgia,"Times New Roman",serif;line-height:1.25}
+header.mast{padding:3rem 0 1.5rem}
+.kicker{color:var(--muted);margin:0 0 .25rem;font-size:.95rem}
+h1{font-size:clamp(2rem,6vw,3rem);margin:0 0 1rem;font-weight:600;letter-spacing:-.01em}
+.lead{font-family:"IBM Plex Serif",Georgia,serif;font-size:1.3rem;line-height:1.45;margin:0 0 1rem}
+.stats{color:var(--muted);margin:0}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);
+border-bottom:1px solid var(--rule);overflow-x:auto;white-space:nowrap}
+nav.toc .wrap{display:flex;gap:1.25rem;padding-top:.7rem;padding-bottom:.7rem}
+nav.toc a{text-decoration:none;color:var(--ink);font-size:.95rem}
+nav.toc a:hover{color:var(--blue)}
+section{padding:2.25rem 0 .5rem}
+h2{font-size:1.6rem;margin:0 0 .35rem}
+.sub{color:var(--muted);margin:0 0 1.25rem}
+.story{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:1.1rem 1.25rem;margin:0 0 1rem}
+.story h3{margin:.1rem 0 .5rem;font-size:1.2rem}
+.story p{margin:.5rem 0}
+.prio{display:inline-block;font-size:.8rem;font-weight:600;color:var(--amber);background:var(--amber-bg);
+border-radius:4px;padding:.1rem .45rem}
+.why{color:var(--ink)}.why strong{font-weight:600}
+.src{font-size:.9rem;color:var(--muted);margin-top:.6rem}
+.src a{display:inline-block;margin:0 .9rem .3rem 0}
+.plain{border-left:3px solid var(--rule);padding:.1rem 0 .1rem 1rem;margin:0 0 1.25rem}
+.plain h3{margin:0 0 .35rem;font-size:1.1rem}
+.plain p{margin:.35rem 0}
+.dive{margin:0 0 2rem}
+.dive h3{font-size:1.35rem;margin:0 0 .5rem}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0 0;padding:0;list-style:none}
+.chips li{background:var(--chip);border-radius:4px;padding:.15rem .5rem;font-size:.88rem}
+code{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:.92em;background:var(--chip);
+padding:.05rem .3rem;border-radius:3px}
+.draft{background:var(--surface);border:1px solid var(--rule);border-radius:10px;margin:0 0 1.25rem;overflow:hidden}
+.draft-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem 1rem;
+border-bottom:1px solid var(--rule)}
+.draft-head h3{margin:0;font-size:1.05rem}
+.draft pre{margin:0;padding:1rem;white-space:pre-wrap;word-wrap:break-word;font:inherit;line-height:1.55}
+button.copy{font:inherit;font-size:.9rem;background:var(--blue);color:#fff;border:0;border-radius:6px;
+padding:.4rem .85rem;cursor:pointer;flex:none}
+:root[data-theme="dark"] button.copy{color:#0F1720}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) button.copy{color:#0F1720}}
+details{border-top:1px solid var(--rule);padding:.6rem 0}
+details:last-of-type{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:600}
+summary .n{color:var(--muted);font-weight:400}
+.idx{list-style:none;margin:.6rem 0 0;padding:0}
+.idx li{padding:.45rem 0;border-top:1px dashed var(--rule)}
+.idx li:first-child{border-top:0}
+.kind{color:var(--muted);font-size:.85rem;margin-right:.4rem}
+.one{display:block;color:var(--muted);font-size:.93rem}
+.oos{opacity:.8}
+footer{color:var(--muted);font-size:.9rem;padding:3rem 0 2.5rem}
+.archive li{padding:.9rem 0;border-bottom:1px solid var(--rule);list-style:none}
+.archive{padding:0}.archive a{font-family:"IBM Plex Serif",Georgia,serif;font-size:1.2rem}
+.archive p{margin:.25rem 0 0;color:var(--muted)}
+.empty{color:var(--muted);font-style:italic}
+details.qa{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:.8rem 1.1rem;margin:0 0 .8rem}
+details.qa summary{font-weight:600;line-height:1.45}
+details.qa summary .prio{margin-right:.4rem}
+details.qa[open] summary{margin-bottom:.4rem}
+.outline{margin:.6rem 0;padding-left:1.4rem}.outline li{margin:.25rem 0}
+@media (prefers-reduced-motion:no-preference){.story,.dive{scroll-margin-top:4rem}}
+</style></head><body><header class="mast"><div class="wrap">
+<p class="kicker">SAP Community daily digest</p><h1>Sunday, 13 December 2026</h1>
+<p class="lead">A thin Sunday: only teasers on RAP draft actions, CAP validation and a Fiori missing-field trace, plus a Joule Studio lab fault.</p>
+<p class="stats">Screened 14 new items from the last day. 4 were technical, and 4 were read in full.</p>
+</div></header>
+<nav class="toc" aria-label="Sections"><div class="wrap">
+<a href="#overview">Overview</a><a href="#top">Top stories</a><a href="#releases">Releases</a>
+<a href="#dives">Deep dives</a><a href="#problems">Developer problems</a><a href="#interview">Interview questions</a><a href="#class">Class idea</a><a href="#drafts">Post drafts</a><a href="#all">Everything</a>
+</div></nav><main class="wrap"><section id="overview"><h2>The day in one minute</h2><p>Only four items were collected, and none has a full body. The posts on RAP draft handling [10], CAP input validation [9] and a missing Fiori field [2] contain only introductions. The fourth [7] is a certification Q&amp;A about the Joule Studio practice system failing to load the Agent Catalog.</p><p>The only technical claim worth following up is that validations assigned to the RAP Prepare draft action can run more than once [10]. The excerpt gives no reason or evidence, so check it in a test system before you teach it. The other items give topics to explore, not verified facts.</p></section><section id="top"><h2>Top stories</h2><p class="sub">Ranked by how much they matter to ABAP developers.</p><article class="story"><span class="prio">Priority 1</span>
+<h3>RAP draft actions: Prepare validations may run more than once</h3><p>A blog names the five draft actions of a draft-enabled RAP BO: Edit, Prepare, Activate, Discard and Resume. It claims validations assigned to Prepare can execute more than once. The excerpt contains no explanation.</p>
+<p class="why"><strong>Why it matters:</strong> If true, validations bound to Prepare must be idempotent and cheap. The claim is unverified here, so test it before you rely on it or teach it.</p><div class="src"><a href="https://community.sap.com/t5/technology-blog-posts-by-members/rap-draft-handling-what-edit-prepare-activate-discard-and-resume-actually/ba-p/14540777" title="RAP draft handling: what Edit, Prepare, Activate, Discard and Resume actually do">Blog: RAP draft handling: what Edit, Prepare, Activate, Discard an</a></div></article><article class="story"><span class="prio">Priority 2</span>
+<h3>CAP validation annotations: @mandatory, @assert.range, @assert.format, @assert.target</h3><p>A blog introduces four CAP model annotations for input validation. It says each checks something different and has documented edge cases. No syntax or examples are in the excerpt.</p>
+<p class="why"><strong>Why it matters:</strong> ABAP developers moving to CAP need to know what each annotation enforces. Details are missing, so use the official CAP documentation.</p><div class="src"><a href="https://community.sap.com/t5/technology-blog-posts-by-members/cap-input-validation-what-mandatory-assert-range-assert-format-and-assert/ba-p/14540778" title="CAP input validation: what @mandatory, @assert.range, @assert.format and @assert.target really check">Blog: CAP input validation: what @mandatory, @assert.range, @asser</a></div></article><article class="story"><span class="prio">Priority 3</span>
+<h3>Field in table but missing in Fiori app: five-step trace</h3><p>An author describes tracing a field that exists in a table but not in the Fiori app, on a 2023 system. Neither the steps nor the root cause are in the excerpt.</p>
+<p class="why"><strong>Why it matters:</strong> This is a common support issue. A layer-by-layer check is a sound approach, but the author&#x27;s method is unknown.</p><div class="src"><a href="https://community.sap.com/t5/technology-blog-posts-by-members/the-field-is-in-the-table-but-not-in-my-fiori-app-how-i-traced-where-it/ba-p/14540600" title="The field is in the table but not in my Fiori app: how I traced where it gets lost">Blog: The field is in the table but not in my Fiori app: how I tra</a></div></article><article class="story"><span class="prio">Priority 3</span>
+<h3>Joule Studio practice system: Agent Catalog fails to load</h3><p>A C_JSD candidate gets &quot;Failed to load agents&quot; in the practice system, which blocks Task 3. Refresh, cache clear, another browser and a support case did not help. Practice access lasts 24 hours.</p>
+<p class="why"><strong>Why it matters:</strong> It is a platform status report with no workaround. It is not core ABAP.</p><div class="src"><a href="https://community.sap.com/t5/sap-learning-q-a/certification-joule-studio-practice-system-agent-catalog-not-loading-task-3/qaq-p/14540586" title="Certification Joule Studio - Practice System - Agent Catalog Not Loading - Task 3 Blocked">Question: Certification Joule Studio - Practice System - Agent Catalog</a></div></article></section><section id="releases"><h2>Releases and announcements</h2><p class="empty">Nothing new was released or announced today.</p></section><section id="dives"><h2>Deep dives</h2><p class="sub">The most valuable technical posts, explained.</p><article class="dive"><h3>Testing the claim that RAP Prepare validations run repeatedly</h3><p>The blog [10] lists five draft actions on a draft-enabled RAP BO: Edit, Prepare, Activate, Discard and Resume. It says validations assigned to Prepare can run more than once. The excerpt does not say why, so treat this as a hypothesis to test.</p><p>A way to test it is to take a managed BO with draft and add a validation <code>on save</code> with a <code>validation ... { validation ... }</code> assignment to the <code>draft determine action Prepare</code> block. In the validation implementation, write a log line (for example to a trace table or the application log) with the key and a timestamp. Then open the object in the Fiori Elements preview, edit fields, trigger Prepare and Activate, and count the log entries.</p><p>If you see repeated runs, design the validations to be idempotent. They should only read data and report messages, and avoid expensive selects and side effects. Check the RAP draft documentation for the exact semantics before you teach a conclusion.</p>
+<ul class="chips" aria-label="Key concepts"><li>Draft actions: Edit, Prepare, Activate, Discard, Resume</li><li>draft determine action Prepare</li><li>Idempotent validations</li><li>Test by logging</li></ul><div class="src"><a href="https://community.sap.com/t5/technology-blog-posts-by-members/rap-draft-handling-what-edit-prepare-activate-discard-and-resume-actually/ba-p/14540777" title="RAP draft handling: what Edit, Prepare, Activate, Discard and Resume actually do">Blog: RAP draft handling: what Edit, Prepare, Activate, Discard an</a></div></article><article class="dive"><h3>Layer-by-layer tracing of a missing Fiori field</h3><p>The post [2] describes a field that is in the database table but not in the Fiori app. The excerpt does not include the five steps, so the following is a generic checklist, not the author&#x27;s method.</p><p>Work along the data path. Check whether the field is in the CDS view entity and in the projection view. Check whether the service definition exposes the entity and whether the service binding has been republished. Check the metadata annotations (for example <code>@UI.lineItem</code> or <code>@UI.selectionField</code>) and any metadata extensions. Check whether the app uses a field catalog or personalisation, and whether the UI cache needs clearing.</p><p>In ADT you can compare the <code>$metadata</code> document of the service with the CDS source to see which layer drops the field. Compare your list with the author&#x27;s steps when the full post is available.</p>
+<ul class="chips" aria-label="Key concepts"><li>CDS view entity and projection</li><li>Service definition and binding</li><li>UI annotations and metadata extensions</li><li>$metadata check</li></ul><div class="src"><a href="https://community.sap.com/t5/technology-blog-posts-by-members/the-field-is-in-the-table-but-not-in-my-fiori-app-how-i-traced-where-it/ba-p/14540600" title="The field is in the table but not in my Fiori app: how I traced where it gets lost">Blog: The field is in the table but not in my Fiori app: how I tra</a></div></article></section><section id="problems"><h2>What developers are struggling with</h2><p class="sub">Patterns from today's questions. Useful for classes and interview prep.</p><div class="plain"><h3>Draft validation behaviour in RAP</h3><p>A post says Prepare-bound validations can run more than once, and the cause is not shown in the excerpt.</p>
+<p><strong>Teaching tip:</strong> Have trainees log each validation call and compare it with the documentation.</p><div class="src"><a href="https://community.sap.com/t5/technology-blog-posts-by-members/rap-draft-handling-what-edit-prepare-activate-discard-and-resume-actually/ba-p/14540777" title="RAP draft handling: what Edit, Prepare, Activate, Discard and Resume actually do">Blog: RAP draft handling: what Edit, Prepare, Activate, Discard an</a></div></div><div class="plain"><h3>Missing fields between table and UI</h3><p>Fields that exist in the table do not show in the Fiori app, and the cause could sit in any layer.</p>
+<p><strong>Teaching tip:</strong> Teach a fixed order of checks: table, CDS, projection, service, annotations, UI.</p><div class="src"><a href="https://community.sap.com/t5/technology-blog-posts-by-members/the-field-is-in-the-table-but-not-in-my-fiori-app-how-i-traced-where-it/ba-p/14540600" title="The field is in the table but not in my Fiori app: how I traced where it gets lost">Blog: The field is in the table but not in my Fiori app: how I tra</a></div></div><div class="plain"><h3>Unstable timed lab environments</h3><p>The Joule Studio practice system blocks a task with a 24-hour access window.</p>
+<p><strong>Teaching tip:</strong> Prepare a fallback exercise and record the support path for your own labs.</p><div class="src"><a href="https://community.sap.com/t5/sap-learning-q-a/certification-joule-studio-practice-system-agent-catalog-not-loading-task-3/qaq-p/14540586" title="Certification Joule Studio - Practice System - Agent Catalog Not Loading - Task 3 Blocked">Question: Certification Joule Studio - Practice System - Agent Catalog</a></div></div></section><section id="interview"><h2>Interview questions</h2><p class="sub">Grounded in today's material. Open each one to see a model answer.</p><details class="qa"><summary><span class="prio">Senior</span> You have a RAP BO with draft and a validation assigned to the Prepare action. How would you check whether it runs more than once, and how would you design it?</summary>
+<p>I would add logging to the validation, for example a trace table entry with the BO key and a timestamp. Then I would use the Fiori Elements preview to edit data, trigger Prepare several times and then Activate, and count the calls. A community post claims Prepare validations can execute more than once, so I would confirm this against the RAP draft documentation instead of assuming it. Given that, I would make the validation idempotent. It should only read data and report messages through the <code>reported</code> structure, and it should avoid side effects. It should also avoid heavy selects, because it may be called repeatedly.</p><div class="src"><a href="https://community.sap.com/t5/technology-blog-posts-by-members/rap-draft-handling-what-edit-prepare-activate-discard-and-resume-actually/ba-p/14540777" title="RAP draft handling: what Edit, Prepare, Activate, Discard and Resume actually do">Blog: RAP draft handling: what Edit, Prepare, Activate, Discard an</a></div></details><details class="qa"><summary><span class="prio">Mid-level</span> List the draft actions of a draft-enabled RAP BO and say what they are for.</summary>
+<p>The five actions are Edit, Prepare, Activate, Discard and Resume. Edit creates a draft from an active instance. Discard removes the draft. Resume lets a user continue a draft they left earlier. Activate turns the draft into the active instance. Prepare runs the checks assigned to it before activation. I would add that the source blog is only a teaser, so exact runtime behaviour should be confirmed in the RAP documentation.</p><div class="src"><a href="https://community.sap.com/t5/technology-blog-posts-by-members/rap-draft-handling-what-edit-prepare-activate-discard-and-resume-actually/ba-p/14540777" title="RAP draft handling: what Edit, Prepare, Activate, Discard and Resume actually do">Blog: RAP draft handling: what Edit, Prepare, Activate, Discard an</a></div></details><details class="qa"><summary><span class="prio">Senior</span> A field exists in the table but does not appear in the Fiori app. How do you find where it is lost?</summary>
+<p>I work along the data path. First I check the CDS view entity, then the projection view, then whether the service definition exposes it and the service binding is published. Next I check UI annotations and metadata extensions, and then personalisation or caching in the app. In ADT I compare the service <code>$metadata</code> with the CDS source to find the layer that drops the field. This isolates the layer without guessing. The community post uses its own five-step trace, which is not shown in the excerpt.</p><div class="src"><a href="https://community.sap.com/t5/technology-blog-posts-by-members/the-field-is-in-the-table-but-not-in-my-fiori-app-how-i-traced-where-it/ba-p/14540600" title="The field is in the table but not in my Fiori app: how I traced where it gets lost">Blog: The field is in the table but not in my Fiori app: how I tra</a></div></details></section><section id="class"><h2>Class idea</h2><article class="story"><h3>Draft handling in RAP: what runs when</h3><p>A post claims Prepare-bound validations can run more than once [10]. Draft behaviour is often misunderstood, and a measured lab is better than an assumption.</p>
+<ol class="outline"><li>Draft actions: Edit, Prepare, Activate, Discard, Resume</li><li>Managed BO with draft and draft table</li><li>Validations and determinations on save and on Prepare</li><li>Logging each call to see the sequence</li><li>Designing idempotent validations</li><li>Compare results with the RAP documentation</li></ol><p><strong>Hands-on exercise:</strong> Build a managed RAP BO with draft. Add a validation assigned to Prepare that writes a log row per call. Run Edit, change fields, Prepare, Activate and Discard in the Fiori preview, then report how often the validation ran in each case.</p><div class="src"><a href="https://community.sap.com/t5/technology-blog-posts-by-members/rap-draft-handling-what-edit-prepare-activate-discard-and-resume-actually/ba-p/14540777" title="RAP draft handling: what Edit, Prepare, Activate, Discard and Resume actually do">Blog: RAP draft handling: what Edit, Prepare, Activate, Discard an</a></div></article></section><section id="drafts"><h2>Post drafts for your community</h2><p class="sub">Ready to copy into WhatsApp. Review before posting.</p><div class="draft"><div class="draft-head"><h3>RAP Prepare validations</h3>
+<button class="copy" type="button" data-target="draft0">Copy text</button></div>
+<pre id="draft0">*RAP draft tip to verify*
+
+A new community blog claims validations assigned to the *Prepare* draft action can run more than once.
+
+Draft actions: Edit, Prepare, Activate, Discard, Resume.
+
+The excerpt gives no explanation, so test it yourself:
+- log each validation call
+- trigger Prepare a few times
+- count the entries
+
+Keep Prepare validations *idempotent and cheap*.
+
+https://community.sap.com/t5/technology-blog-posts-by-members/rap-draft-handling-what-edit-prepare-activate-discard-and-resume-actually/ba-p/14540777</pre></div><div class="draft"><div class="draft-head"><h3>Missing field in Fiori</h3>
+<button class="copy" type="button" data-target="draft1">Copy text</button></div>
+<pre id="draft1">*Field is in the table but not in the app?*
+
+Check each layer in order:
+1. CDS view entity
+2. Projection view
+3. Service definition and binding
+4. UI annotations / metadata extension
+5. Cache
+
+Compare the service $metadata with your CDS source to see where it drops out.
+
+A community post covers this with a five-step trace:
+https://community.sap.com/t5/technology-blog-posts-by-members/the-field-is-in-the-table-but-not-in-my-fiori-app-how-i-traced-where-it/ba-p/14540600</pre></div></section><section id="all"><h2>Everything from today</h2><p class="sub">Every item collected, grouped by area. Items outside your focus areas are dimmed.</p><details><summary>Other <span class="n">(6)</span></summary><ul class="idx"><li class="oos"><span class="kind">Blog</span>
+<a href="https://community.sap.com/t5/technology-blog-posts-by-members/everything-about-sap-business-ai-finops/ba-p/14540526">Everything about SAP Business AI FinOps</a><span class="one">Introduction to SAP Business AI FinOps concepts, cost terminology, financial models and metrics for AI adoption; business and governance focus.</span></li><li class="oos"><span class="kind">Blog</span>
+<a href="https://community.sap.com/t5/artificial-intelligence-blogs-posts/an-overview-of-the-recent-developments-on-personal-information-opt-out/ba-p/14540599">An Overview of the Recent Developments on personal information Opt-out Mechanisms under CCPA</a><span class="one">Legal overview of recent CCPA personal information opt-out mechanism developments; not technical and not developer-relevant.</span></li><li class="oos"><span class="kind">Blog</span>
+<a href="https://community.sap.com/t5/supply-chain-management-blog-posts-by-sap/claude-for-manufacturing-when-two-ai-systems-learn-to-think-together-on-the/ba-p/14540589">Claude for Manufacturing: When Two AI Systems Learn to Think Together on the Shop Floor</a><span class="one">Marketing-style article on AI and manufacturing shop-floor coordination with macroeconomic framing; no developer content.</span></li><li class="oos"><span class="kind">Question</span>
+<a href="https://community.sap.com/t5/supply-chain-management-q-a/claude-for-manufacturing-when-two-ai-systems-learn-to-think-together-on-the/qaq-p/14540587">Claude for Manufacturing: When Two AI Systems Learn to Think Together on the Shop Floor</a><span class="one">Duplicate of the Claude for Manufacturing marketing article with a different excerpt; no developer content.</span></li><li class="oos"><span class="kind">Blog</span>
+<a href="https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/discover-your-value/ba-p/14540725">Discover your Value</a><span class="one">Blog post titled Discover your Value with no content in the excerpt; cannot be assessed as technical.</span></li><li class="oos"><span class="kind">Blog</span>
+<a href="https://community.sap.com/t5/technology-blog-posts-by-members/sap-business-ai-finops-part-2-designing-the-finops-dashboard/ba-p/14522125">SAP Business AI FinOps -Part 2: Designing the FinOps Dashboard</a><span class="one">Part 2 of SAP Business AI FinOps on designing a cost dashboard for finance and CTO stakeholders; business reporting, not development.</span></li></ul></details><details><summary>Security &amp; Basis <span class="n">(2)</span></summary><ul class="idx"><li class="oos"><span class="kind">Blog</span>
+<a href="https://community.sap.com/t5/technology-blog-posts-by-sap/s-4hana-cloud-private-edition-016-%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%8D%E3%83%83%E3%83%88%E5%90%91%E3%81%91%E3%81%AE%E3%83%AD%E3%83%BC%E3%83%89%E3%83%90%E3%83%A9%E3%83%B3%E3%82%B5%E3%82%92%E4%BD%9C%E6%88%90-aws-alb/ba-p/14540652">S/4HANA Cloud Private Edition (016) - インターネット向けのロードバランサを作成(AWS ALB)</a><span class="one">Infrastructure how-to for requesting an internet-facing AWS ALB load balancer for S/4HANA Cloud Private Edition via a service request template.</span></li><li class="oos"><span class="kind">Blog</span>
+<a href="https://community.sap.com/t5/crm-and-cx-blog-posts-by-sap/tenant-copy-vs-tenant-refresh-in-sap-sales-amp-service-cloud-version-2/ba-p/14540784">Tenant Copy vs. Tenant Refresh in SAP Sales &amp; Service Cloud Version 2</a><span class="one">Explains tenant copy versus tenant refresh lifecycle operations in SAP Sales and Service Cloud Version 2 for administrators.</span></li></ul></details><details><summary>Analytics &amp; Data <span class="n">(1)</span></summary><ul class="idx"><li class="oos"><span class="kind">Blog</span>
+<a href="https://community.sap.com/t5/technology-blog-posts-by-members/practical-machine-learning-with-sap-hana/ba-p/14540675">Practical Machine Learning with SAP HANA</a><span class="one">Learning guide on building predictive ML models with hana-ml, Python and SAP HANA, covering modelling, validation and scoring; data science focus rather than app development.</span></li></ul></details><details><summary>Fiori &amp; UI5 <span class="n">(1)</span></summary><ul class="idx"><li><span class="kind">Blog</span>
+<a href="https://community.sap.com/t5/technology-blog-posts-by-members/the-field-is-in-the-table-but-not-in-my-fiori-app-how-i-traced-where-it/ba-p/14540600">The field is in the table but not in my Fiori app: how I traced where it gets lost</a><span class="one">Five-step method for tracing why a table field never appears in a Fiori app on a 2023 system, following it through the stack.</span></li></ul></details><details><summary>Functional &amp; Business Processes <span class="n">(1)</span></summary><ul class="idx"><li class="oos"><span class="kind">Question</span>
+<a href="https://community.sap.com/t5/human-capital-management-q-a/facing-an-issue-with-stockcomprating-as-it-is-not-editable-on-stock/qaq-p/14540657">Facing an issue with stockCompRating as it is not editable on Stock Template</a><span class="one">SuccessFactors LTI stock template question about field-based permissions and rating configuration; functional HR setup, not development.</span></li></ul></details><details><summary>AI &amp; Joule <span class="n">(1)</span></summary><ul class="idx"><li><span class="kind">Question</span>
+<a href="https://community.sap.com/t5/sap-learning-q-a/certification-joule-studio-practice-system-agent-catalog-not-loading-task-3/qaq-p/14540586">Certification Joule Studio - Practice System - Agent Catalog Not Loading - Task 3 Blocked</a><span class="one">Joule Studio certification practice system error where the agent catalog fails to load, blocking an agent extension task.</span></li></ul></details><details><summary>BTP &amp; ABAP Cloud <span class="n">(1)</span></summary><ul class="idx"><li><span class="kind">Blog</span>
+<a href="https://community.sap.com/t5/technology-blog-posts-by-members/cap-input-validation-what-mandatory-assert-range-assert-format-and-assert/ba-p/14540778">CAP input validation: what @mandatory, @assert.range, @assert.format and @assert.target really check</a><span class="one">Explains what CAP model annotations @mandatory, @assert.range, @assert.format and @assert.target actually validate, and their limits.</span></li></ul></details><details><summary>RAP <span class="n">(1)</span></summary><ul class="idx"><li><span class="kind">Blog</span>
+<a href="https://community.sap.com/t5/technology-blog-posts-by-members/rap-draft-handling-what-edit-prepare-activate-discard-and-resume-actually/ba-p/14540777">RAP draft handling: what Edit, Prepare, Activate, Discard and Resume actually do</a><span class="one">Explains what RAP draft actions Edit, Prepare, Activate, Discard and Resume do, and why Prepare validations can run multiple times.</span></li></ul></details></section></main><footer><div class="wrap">Generated 13 Dec 2026, 20:09 IST. Summaries are written by Claude;
+check the original post before quoting or teaching from it. <a href="../index.html">All reports</a></div></footer><script>
+document.querySelectorAll('button.copy').forEach(function(b){b.addEventListener('click',function(){
+var t=document.getElementById(b.dataset.target).innerText;
+navigator.clipboard.writeText(t).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy text'},2000)},
+function(){b.textContent='Select and copy manually'})})});
+</script></body></html>

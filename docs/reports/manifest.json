@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-12-13",
+  "label": "Sunday, 13 December 2026",
+  "headline": "A thin Sunday: only teasers on RAP draft actions, CAP validation and a Fiori missing-field trace, plus a Joule Studio lab fault.",
+  "items": 14,
+  "deep": 4
+ },
+ {
   "date": "2026-12-12",
   "label": "Saturday, 12 December 2026",
   "headline": "A thin day: abstracts only on RAP determinations vs validations, CAP handlers and AI agent memory, plus one open F3191 custom code question.",
