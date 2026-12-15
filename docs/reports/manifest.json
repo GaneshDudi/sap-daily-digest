@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-12-16",
+  "label": "Wednesday, 16 December 2026",
+  "headline": "Thin day for core ABAP: a RAP feature control abstract, a Gateway alias user-context trap, and an EWM PPF locking dump.",
+  "items": 94,
+  "deep": 10
+ },
+ {
   "date": "2026-12-14",
   "label": "Monday, 14 December 2026",
   "headline": "RAP draft handling gets a solid walkthrough, an ACDOCA reversal BAdI gap surfaces, and several Joule Studio practice-system reports pile up.",
