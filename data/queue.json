@@ -262,5 +262,181 @@
   "feed": "SAP Community discussions",
   "kind": "discussion",
   "text": "Hello all, I am starting a LI group alongside @Marssel700 (SAP Inside Track and Events - Dallas TX) for the events in Dallas. There will be new events coming up in 2027 and I am excited to include you if interested. DM me on linked in so i can add you to it. Looking forward to seeing you in 2027."
+ },
+ {
+  "key": "0c607e19d201af92",
+  "title": "From \"Intelligent Enterprise\" to \"Autonomous Enterprise\": The Evolution of SAP’s Vision",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/from-quot-intelligent-enterprise-quot-to-quot-autonomous-enterprise-quot/ba-p/14537137",
+  "published": "2026-12-17T05:33:56+00:00",
+  "author": "RahulJoshi_18",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "From \"Intelligent Enterprise\" to \"Autonomous Enterprise\": The Evolution of SAP's Vision \n Over the past few years, one phrase was talked about in almost every SAP strategic conversation: the \"Intelligent Enterprise.\" At SAP Sapphire this year, that phrase gave way to a new one, the \"Autonomous Enterprise.\" And this was not just a product or terminology update; it signals a meaningful change in direction in SAP's approach to enterprise software, with important and wider implications for the company's long-term digital transformation roadmaps. \n When I first heard the new phrase, I assumed it was mainly a change in messaging. Looking more closely at the announcements and thinking back to the projects I have worked on, I now see it as a change in what the software is expected to do. In this blog, I share what changed, what it could look like in real business processes, and why I think it matters. \n The starting point \n SAP introduced the Intelligent Enterprise in 2018, which was framed as the combination of three elements: an intelligent suite of applications, a digital platform, and intelligent technologies such as machine learning. The objective was to help organizations identify patterns, bring out insights more quickly, and improve the quality of human decision-making. \n The defining characteristic of that model was augmentation. The Intelligent Enterprise delivered better analytics, sharper recommendations, and more reliable forecasts, but the human factor involved remained responsible for both the decision and its execution. The software functioned as a highly capable assistant rather than an independent decision maker. \n On the projects I have worked on, this was exactly how it played out. A report or an ML proposal would point to the problem, but a user still had to open the transaction, check the details and post the correction. The insight came faster, but the work itself remained manual. \n The current direction \n At Sapphire in May 2026, CEO Christian Klein articulated a vision in which agents run the business so that people can concentrate on higher-value work. The change in emphasis is significant. Intelligent software supports human action; autonomous software takes action on its own. \n SAP defines the Autonomous Enterprise as an organization that is able to continuously sense what is occurring across its operations and reason over those signals using business context and established rules and then act on them. That definition captures the main essence of the transition that happened: the previous model recommended, whereas the new model executes. \n Take invoice processing, for example. According to SAP estimates, up to a quarter of invoices hit exceptions such as price or quantity mismatches or missing PO references. In the Intelligent Enterprise model, ML-based matching flagged these and proposed resolutions for an AP clerk to review. In the autonomous model, SAP's Invoice Validation and Exception Handling Agent is designed to resolve exceptions itself or guide users through options, with changes such as releasing an invoice still able to require a clerk's approval. The clerk's role changes from processing every exception to supervising the agent and handling the cases it can't resolve. Same is the case with supply chain delays. Previously an alert showed a late delivery and suggested alternate suppliers. But now an agent checks stock and alternate sources, reschedules the order under pre-approved rules, updates the delivery date, and tells customer service. \n The underlying architecture \n What distinguishes this announcement from a simple rebrand is the architecture SAP has placed behind the vision. At the core of this strategy is the SAP Business AI Platform, which brings together SAP Business Technology Platform, SAP Business Data Cloud, and SAP's AI capabilities, which are intended to give agents a common data and governance layer. Supporting this is the SAP Knowledge Graph, a semantic layer designed to map the relationships between business entities, workflows, and operational systems which SAP positions as necessary for agents to operate reliably. \n From my experience, this context layer addresses a real gap. An agent that sees a value without knowing which order, contract or business rule it relates to cannot act on it safely, so the quality of this layer will matter as much as the agents themselves. \n Complementing the platform is the SAP Autonomous Suite, which deploys more than 50 domain-specific Joule Assistants and over 200 specialized AI agents. These agents are designed to execute operational workflows directly, not just surface recommendations. For organizations building their own capabilities, Joule Studio provides an AI-native environment for developing agents and orchestrated workflows using no-code, pro-code, or AI frameworks. How many are generally available, and how mature they are, is still to be seen or assessed. \n Why this matters \n It is important to recognize that this represents the goals and vision of a long-term strategy rather than an abrupt pivot. SAP has invested for years in Joule, agents, and its data layers, and the Autonomous Enterprise brings that work together under one narrative. The core decision makes good sense and is well founded. I find this direction credible mainly because of where I've seen projects lose time like invoice exceptions, manual reconciliations or chasing approvals. These are rule-heavy, high-volume tasks that already run on SAP's process logic, so they're the natural place for agents to start. SAP's principal advantage lies in its deep understanding of how businesses operate at the process level, and that process knowledge is precisely what lends credibility to the idea of delegating meaningful work to AI. \n At the same time, autonomy also raises the stakes considerably. Entrusting software to manage functions such as supply chain, invoicing, or the general ledger demands a high degree of confidence. SAP has addressed this directly, emphasizing that human judgment remains embedded in decisions requiring accountability, that exceptions are routed to people, and that every AI-driven action is auditable and traceable. These are not peripheral features; they are what separate a compelling demonstration from a system capable of withstanding audit and regulatory scrutiny. These controls will likely decide whether customers adopt this in regulated processes or not. \n In practical terms organizations need system in place that can resolve and handle things on its own. A system that cannot answer those questions clearly will struggle to move beyond a pilot. \n Concluding thoughts \n The distinction is straightforward. The Intelligent Enterprise was concerned with knowing; the Autonomous Enterprise is concerned with acting. This marks a clear increase in ambition and in risk, and the coming years will determine how much of the vision is production-ready and how much remains aspirational. For teams planning their next steps, my suggestion is to start small, with one well-defined process, clear rules and clear ownership."
+ },
+ {
+  "key": "79352ea5dc0d4897",
+  "title": "Connecting AI Agents to SAP Business One with the Service Layer and MCP",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/connecting-ai-agents-to-sap-business-one-with-the-service-layer-and-mcp/ba-p/14541301",
+  "published": "2026-12-17T05:31:31+00:00",
+  "author": "NeeshuChaudhary",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "A practical guide to connecting AI agents to SAP Business One safely: a thin MCP server in front of the Service Layer, narrow C# tools, and the guardrails partners need before an agent touches ERP data."
+ },
+ {
+  "key": "1323e0dfc505cc3e",
+  "title": "SAP's Long Game: From R/3 to the Autonomous Enterprise",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/sap-s-long-game-from-r-3-to-the-autonomous-enterprise/ba-p/14537141",
+  "published": "2026-12-17T05:12:30+00:00",
+  "author": "AbhinavChaudhary",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "For five decades, SAP has moved its core product onto every new computing model, from R/3 to the cloud to HANA, and kept customers with it. Agentic AI is the next move, but this time the question isn't what SAP can build. It's whether its customers trust the new technology and are ready to work differently, and so capture the efficiency and productivity gains that SAP's Autonomous Enterprise vision promises."
+ },
+ {
+  "key": "64c1965aa55e7e52",
+  "title": "The Evolution of Quality Engineering: Beyond Traditional Testing",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/the-evolution-of-quality-engineering-beyond-traditional-testing/ba-p/14543710",
+  "published": "2026-12-17T04:38:59+00:00",
+  "author": "jyotichalikar",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "In an era where technology is evolving at an unprecedented pace, Quality Engineering is undergoing a significant transformation. The focus is no longer limited to executing test cases, identifying defects, and validating expected outcomes. It is increasingly about engineering quality through intelligent automation, AI-driven approaches, performance optimization, continuous validation, and effective quality governance."
+ },
+ {
+  "key": "9697ed5643b8e6ce",
+  "title": "Real-Time HANA Cloud Changes with SAP Advanced Event Mesh, Micro-Integrations",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/real-time-hana-cloud-changes-with-sap-advanced-event-mesh-micro/ba-p/14542785",
+  "published": "2026-12-17T01:25:51+00:00",
+  "author": "gayathri_narayana",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Real time Data as the Foundation for Trustworthy Agentic AI \n Most agentic AI conversations focus on the agent itself - the model, the prompt, the tools. What gets often overlooked is how does the agent get its information? \n Today, most agentic architectures are built on a familiar pattern: poll an API, wait for a timer, check if something changed. By the time a batch job runs, the exception has already cost you - can be a missed SLA, a lost order or even worse, a downstream outage. The agent acted but, it acted too late and on stale data. By the time an agent polls the business system and gets a response, the business moment may have already passed. You're making autonomous decisions on yesterday's reality. \n With Event-Driven Architecture (EDA) , agents don't ask \"did anything change?\", the business tells agents the moment something happens. A payment fails in S/4HANA and the agent knows in seconds. A supplier misses a delivery window and the agent knows. Not after the next poll but the moment it happens. \n And, because events are published once and agents subscribe, there is no custom wiring per agent. No polling storms hitting your core systems. One clean event backbone. And, exceptions are absorbed before they become lost orders, outages, or SLA breaches. \n EDA doesn't just make agentic AI faster. It makes it trustworthy. Because an agent acts on real-time and reliable signals. \n Right Decisions with the Right Context \n That's the bar for agentic AI in the enterprise - not just fast decisions but informed ones. Not just reactive agents, but agents that understand the business moment they're operating in. \n SAP Integration Suite with Advanced Event Mesh sits at the center, continuously sensing , detecting and capturing business events the moment business state changes. \n Sensing an event isn't enough. An agent that acts on a raw event without understanding why it matters is just automation, not intelligence. Beneath the event mesh sits a powerful knowledge layer: event streams feeding into RAG and multi-model contextualization, grounded in data products, knowledge graphs, and vector embeddings. \n This is what lets agents reason and respond , not just react. They're not just seeing that an order flagged. They're understanding customer history, risk profile, current inventory position, and contract obligations, all in the same moment, contextualized . \n Enterprises run purpose-built agents with each focussing on a different dimension of the business, but all drawing from the same event backbone and contextual foundation. This means multiple agents can act simultaneously and coherently with each responding within its own role, aligned to the same business reality. No conflicting actions. No duplicated effort. Specialization without fragmentation. \n Where HANA Cloud Fits In : A Bidirectional Data Hub \n SAP HANA Cloud is often the system of record at the heart of this picture. The challenge is making it a live participant in the event mesh. It is not just a database you query, but a source and destination for real-time business signals. \n This requires two distinct integration patterns, and SAP Advanced Event Mesh Micro-Integrations make both possible: \n Direction Pattern Use Case \n Inbound 3rd party apps → AEM → HANA Cloud Replicate Shopify orders, Salesforce customers, Snowflake records into HANA Cloud in real time \n Outbound HANA Cloud → AEM → Agents & consumers Stream HANA Cloud table changes to downstream agents, analytics, and applications as they happen \n Scenario 1: Inbound — Replicating Third-Party Data into HANA Cloud \n HANA Cloud instance acts as your analytical and operational backbone. But the data it needs to reason over doesn't all originate there. Customer profiles live in CRM systems. Orders come from e-commerce platforms and ERPs. Inventory signals flow from supply chain platforms. Without a real-time bridge, that data arrives in batches, many hours late, incomplete, and already stale by the time an agent tries to use it. \n What Is a Micro-Integration? \n Micro-Integrations are lightweight, fully managed connectors in SAP Integration Suite, Advanced Event Mesh that bind external systems directly to your event broker with no custom wiring and no polling . SAP adds new connectors frequently; the current ecosystem includes Shopify, Snowflake, MongoDB, Azure Service Bus, Amazon SNS/SQS, Google Pub/Sub, IBM MQ , and more. \n Architecture \n Shopify or other 3rd party\n │ (order placed, customer updated, record changed)\n ▼\n Source Micro-Integration\n │ (publishes JSON event to AEM topic)\n ▼\n AEM Event Broker Topic\n │\n ▼\n SAP HANA Database Target Micro-Integration\n │ (consumes event, writes row into HANA Cloud)\n ▼\n SAP HANA Cloud Table \n How It Works \n A source Micro-Integration connects to the third-party system (e.g., Shopify) and listens for change events like a new order, a customer record update, a product change. \n Each change is published as a structured JSON event to a configured AEM topic on the event broker. \n A SAP HANA Database target Micro-Integration subscribes to that topic via an AEM queue, consumes the JSON messages, and writes each one as a row into the target HANA Cloud table. \n HANA Cloud receives the data the moment it changes in the source system with no polling interval, no batch window. \n You can find more details on configuring this here - https://help.pubsub.em.services.cloud.sap/Micro-Integrations/Managed/mi-details/saphanadb.htm \n Scenario 2: Outbound — Streaming HANA Cloud Changes to Agents and Consumers \n SAP HANA Cloud is often the system of record at the heart of this picture as the source of truth for inventory, financials, customer data, and operational state. If your agents are reasoning about the business, a significant portion of the signals they need to sense originate here. \n HANA Cloud, by default, doesn't broadcast its changes. Without a real-time event backbone, agents are back to polling. That's exactly the problem the SAP HANA Database CDC Micro-Integration in Advanced Event Mesh solves. \n The SAP HANA Database CDC mirco-integration is fully managed and can be configured it via the AEM console. \n The Micro-Integration captures row-level inserts, updates, and deletes from a designated table in an SAP HANA Cloud instance and publishes each change as a structured JSON event to a topic on an event broker service. Each event carries the full row content (or primary key only for deletes, if configured with PRIMARY_KEY_ONLY), plus a cdc_operation header that indicates whether the event represents a create, update, delete, or snapshot-read operation. The underlying capture mechanism uses a toolkit of SQL procedures installed by a database administrator. This toolkit generates the capture schema, change tables (named CDC_<schema>_<table> by convention), and database triggers on each monitored table. The Micro-Integration reads from these change tables and records its own read progress in a CDC_CONTROL table — it never alters the source tables themselves \n Architecture \n SAP HANA Cloud Table\n │ (INSERT / UPDATE / DELETE)\n ▼\n Database Triggers ──► Change Table (CDC_<schema>_<table>)\n │\n ▼\n CDC_CONTROL Table ◄──► Micro-Integration (reads changes)\n │\n ▼\n AEM Event Broker Topic ──► Downstream consumers \n Details on the configuration can be found here - https://help.pubsub.em.services.cloud.sap/Micro-Integrations/Managed/mi-details/saphanadb-cdc.htm \n Why This Architecture Is Powerful \n Zero-polling \n Fan-out at scale where one HANA change fans out to many consumers via AEM subscriptions, without hitting HANA again. \n Row-level routing \n Fully managed \n Clean separation where DBA owns the capture setup; integration architects own topic design; source applications are untouched. \n Summary \n The gap between AI potential and enterprise reality is often not the model , it's the data signal. Agents that reason on stale, polled data will make stale decisions. Agents that reason on real-time, event-driven signals can act in the actual business moment. \n With SAP Advanced Event Mesh Micro-Integrations, SAP HANA Cloud becomes a true real-time data hub receiving customer and order data from third-party platforms like Shopify the moment it changes, and broadcasting its own state changes to agents and consumers the instant they occur. No polling. No custom wiring. \n That's the foundation for Event-Driven Agents and, it's available today on SAP Integration Suite with Advanced Event Mesh."
+ },
+ {
+  "key": "065eafd7b536db32",
+  "title": "SAP Crystal Report 2025- Patches",
+  "link": "https://community.sap.com/t5/technology-q-a/sap-crystal-report-2025-patches/qaq-p/14543685",
+  "published": "2026-12-17T01:24:20+00:00",
+  "author": "r-t_2026",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "A vulnerability, CVE-2026-114938, has been identified as affecting OpenJDK Java 17 and later versions. We understand that OpenJDK 17 was installed as part of the SAP Crystal Reports 2025 installation package. Could you please confirm \n whether SAP Crystal Reports 2025 is affected by this vulnerability? Could you also advise whether SAP will be releasing any patches or updates to address the vulnerability? Thanks."
+ },
+ {
+  "key": "dbada89463f1af77",
+  "title": "SAP Crystal Reports for Visual Studio SP41",
+  "link": "https://community.sap.com/t5/technology-q-a/sap-crystal-reports-for-visual-studio-sp41/qaq-p/14543575",
+  "published": "2026-12-16T19:19:41+00:00",
+  "author": "bassemyehia",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "When installed after SP40, it removed Crystal Report from VS Enterprise 18.13.1"
+ },
+ {
+  "key": "319f846888db9cee",
+  "title": "Business Place-Wise FI Document Numbering (BKPF-BELNR) in SAP S/4HANA 2021",
+  "link": "https://community.sap.com/t5/financial-management-q-a/business-place-wise-fi-document-numbering-bkpf-belnr-in-sap-s-4hana-2021/qaq-p/14543461",
+  "published": "2026-12-16T18:03:03+00:00",
+  "author": "AbhishekDharsandia",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hello SAP Community, \n I am working on a requirement in SAP S/4HANA 2021 and would like to know whether it is technically possible to implement Business Place-Wise FI Accounting Document Numbering while retaining the same FI document type. \n 1. Current Scenario \n\n Company Code: 1000 \n\n Document Type: ZC \n\n Business Place: BKPF-BUPLA \n\n FI Document Number: BKPF-BELNR \n Currently, the FI document number range is common across all business places within the company code and fiscal year. \n Business-place-wise reference number assignment is already implemented. However, the new requirement is specifically for the actual FI accounting document number (BKPF-BELNR), not the reference number (BKPF-XBLNR) or Official Document Numbering (ODN). \n 2. Business Requirement \n We need separate FI document number ranges for each Business Place. \n Business Place From Number To Number \n 1001 10010001 10019999 \n 1002 10020001 10029999 \n 1104 11040001 11049999 \n 1105 11050001 11059999 \n 1106 11060001 11069999 \n Requirements: \n\n Separate number range for each Business Place. \n\n Applicable only to document type ZC. \n\n Separate number series for each fiscal year. \n\n Number series should restart from the configured starting number in every new fiscal year. \n\n Existing numbering for all other FI document types must remain unchanged. \n 3. Transaction-Wise Expected Behaviour \n The solution should support the following transactions: \n Transaction Scenario \n FB60 Park and Direct Post \n FB60 Post previously parked document \n MIR7 Park Invoice \n MIRO Direct Post \n MIRO Post parked invoice \n MIR4 Display only \n FB08 FI Document Reversal \n MR8M MM Invoice Cancellation \n Important numbering requirements: \n\n When an invoice is parked, the business-place-wise FI document number should be allocated at parking time. \n\n When the parked document is subsequently posted, the same document number must be retained. A new number should not be generated. \n\n For direct posting, the next available number should be assigned. \n\n For FB08 and MR8M, the reversal/cancellation document should receive a new number from the corresponding Business Place number range. \n\n Previously assigned document numbers must never be reused. \n 4. Technical Approach Under Consideration \n I am evaluating a custom solution involving: \n\n Custom configuration table for Company Code, Business Place, Document Type and Fiscal Year. \n\n Custom SNRO number range object. \n\n Central ABAP class for number allocation and validation. \n\n Integration with standard FI document number assignment. \n However, I understand that creating a custom SNRO object alone does not automatically assign its number to BKPF-BELNR. \n 5. Questions for SAP Experts \n\n Is there any SAP-supported enhancement/BAdI/user exit in S/4HANA 2021 to determine the FI document number dynamically based on BKPF-BUPLA? \n\n Can a custom SNRO number range be integrated with standard FI document number assignment? \n\n Is it possible to retain the same FI document number when a parked document is subsequently posted? \n\n How can this requirement be handled consistently across FB60, MIR7, MIRO, FB08 and MR8M? \n\n Is there any standard SAP solution or recommended technical approach for achieving this requirement without changing the document type? \n I would appreciate guidance from SAP FI and ABAP experts, especially from anyone who has implemented a similar requirement. \n System Version: SAP S/4HANA 2021 \n Area: SAP FI / ABAP / Number Range Management \n Thank you."
+ },
+ {
+  "key": "bd87ea0f3d52a86c",
+  "title": "C_ADBTP (2511) Practical Assessment – Subdomain & Directory Naming Criteria (Case 5000470338)",
+  "link": "https://community.sap.com/t5/sap-learning-q-a/c-adbtp-2511-practical-assessment-subdomain-amp-directory-naming-criteria/qaq-p/14543437",
+  "published": "2026-12-16T16:34:25+00:00",
+  "author": "Srivatsa_Palani",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hello everyone, I recently completed the C_ADBTP (Version 2511) practical assessment and received a 0% score, even though I followed all steps in the official C_ADBTP_EN_2511 task instructions. I have an open ticket (Case 5000470338) and wanted to check if anyone else has run into this or if an SAP Learning moderator could help route the case to the assessment team for a closer look. From the feedback shared on my support case, there seems to be a mismatch between the published task guide and what the automated evaluator checked: 1. Subdomain format: • Task Instructions (Page 2, Task 1): Ask to create subdomains btpops####-am-pa-prod and btpops####-eu-hcm-dev (replacing #### with the global account number). • Evaluator check: My case feedback noted the expected values as am-pa-prod and eu-hcm-dev without the btpops####- prefix. 2. Directory Name vs. Description: • Task Instructions: Specify creating a directory named Shared Services with the description Shared Accounts. • Evaluator check: The case feedback listed Shared Accounts (the description) as the expected directory name. Has anyone else seen this behavior on C_ADBTP (2511)? If someone from the SAP Learning / Certification team sees this, could you please help review Case 5000470338 with the assessment engineering team so we can confirm whether the evaluation script needs an adjustment before I use my remaining attempt?"
+ },
+ {
+  "key": "6dafe0a79c4c524a",
+  "title": "Bank G/L account when we create payment file",
+  "link": "https://community.sap.com/t5/financial-management-q-a/bank-g-l-account-when-we-create-payment-file/qaq-p/14543360",
+  "published": "2026-12-16T15:16:33+00:00",
+  "author": "olivia_johanssondf9466",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hi, \n We would like to know whether it is possible to configure SAP S/4HANA Public Cloud so that we can process supplier payments without using electronic bank statements or bank subaccounts (clearing accounts). \n Our requirement is that when we create a payment file, the payment posting should be made directly to the main bank G/L account? \n In other words, once the payment file is created, we want the supplier invoice to be cleared, with the corresponding accounting entry posted directly to the main bank G/L account. \n We do not want to use a separate bank subaccount (clearing account), which is normally used in the standard process until the payment is confirmed through an electronic bank statement. \n Is there a way to achieve this through configuration in SAP S/4HANA Public Cloud? \n /Olivia"
+ },
+ {
+  "key": "2393f7a2e5d4f0da",
+  "title": "Service and Asset Manager Inspection Lot Usage Decisions",
+  "link": "https://community.sap.com/t5/supply-chain-management-q-a/service-and-asset-manager-inspection-lot-usage-decisions/qaq-p/14543242",
+  "published": "2026-12-16T12:50:01+00:00",
+  "author": "BobN",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Can anyone tell me if it is possible to enter usage decision for inspection lots (from calibration order) in older versions of SAM app (2405 for Windows)? (I see it functioning in the App Store Demo version 2511 iOS I think but it is not available in our system) \n We have successfully added configuration to add individual Characteristic (Inspection) Results and the char valuation but have not been able to enter a usage decision. \n If possible, can you share required configuration for OMDO objects ... (I have searched but unsuccessful in finding this so far)? \n Thanks, \n Bob"
+ },
+ {
+  "key": "2a7cb45c5cb784c1",
+  "title": "coloring a matrix with 8 fields",
+  "link": "https://community.sap.com/t5/technology-q-a/coloring-a-matrix-with-8-fields/qaq-p/14543192",
+  "published": "2026-12-16T12:14:52+00:00",
+  "author": "stefanie_joosa12835",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "I have a matrix with 8 fields. Every field is colored depending on the value of 4 KPIs. \n\n if one of the 4 defined KPIs for the field reached the threshold value red, the field turns red, if one of the 4 defined KPIs of the field reaches the threshold value for yellow, the field is yellow otherwise it stays green. The field only contains text, see enclosed pics. How can this be set up? Moreover it would be great if you can click on one of the field and you can see a detailed table with the relevant calculation lines for the KPIs in bold \n\n Thanks a lot for your help"
+ },
+ {
+  "key": "14f8c5c3b45efffd",
+  "title": "Enhance Advanced Returns Management with Custom Logic",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/enhance-advanced-returns-management-with-custom-logic/qaq-p/14543186",
+  "published": "2026-12-16T12:01:11+00:00",
+  "author": "punarvasu",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hi Team, \n We are working on the Advanced Returns Management. We want to incorporate the custom logic before the goods receipt. \n Could you please suggest what Fiori Apps can we use for this, \n 1. Manage Customer Returns V1/V2 or VA01 GUI \n 2. To Post Goods Receipt in outbound delivery, this is the place where we write custom logic to do some validation before receipt. Manage Outbound Deliveries App or which app should i use. \n When I click on std. returns delivery in Mange customer returns app, it is navigating me to classic VL02N transaction."
+ },
+ {
+  "key": "1ab23ccc0c295d12",
+  "title": "SmartRecruiters to EC: which hire data do you still map by hand?",
+  "link": "https://community.sap.com/t5/mid-atlantic-discussions/smartrecruiters-to-ec-which-hire-data-do-you-still-map-by-hand/m-p/14543684#M200",
+  "published": "2026-12-17T01:19:47+00:00",
+  "author": "Santosh_Ramdas_Shivane",
+  "tags": [],
+  "feed": "SAP Community discussions",
+  "kind": "discussion",
+  "text": "More projects are moving from Recruiting to SmartRecruiters, and the handoff into Employee Central is where I see the most questions. Some fields come across cleanly, but others, like background information or custom fields from the application, seem to need extra work. For those who've done it, which data did you have to handle outside the standard integration? Did you use Integration Center, or something else? I'd also like to hear what tripped you up during testing with internal hires."
+ },
+ {
+  "key": "122a7cff84ecf5ed",
+  "title": "Edgar Firme Tome",
+  "link": "https://community.sap.com/t5/welcome-corner-discussions/edgar-firme-tome/m-p/14543439#M10863",
+  "published": "2026-12-16T16:35:56+00:00",
+  "author": "Edgart2027",
+  "tags": [],
+  "feed": "SAP Community discussions",
+  "kind": "discussion",
+  "text": "Profissional de TI com anos de experiencia e hoje estou iniciando como analista de governança de identidades em um projeto SAP, espero aprender me qualificar e me tornar um especialista em Security SAP."
+ },
+ {
+  "key": "ec47e8ec740bebd1",
+  "title": "Introduction: Ayanda Nheke – PPP Consulting | South Africa",
+  "link": "https://community.sap.com/t5/welcome-corner-discussions/introduction-ayanda-nheke-ppp-consulting-south-africa/m-p/14543193#M10862",
+  "published": "2026-12-16T12:16:16+00:00",
+  "author": "PPP385",
+  "tags": [],
+  "feed": "SAP Community discussions",
+  "kind": "discussion",
+  "text": "Greetings SAP Community, \n My name is Ayanda Brian Nheke, Director and CEO of Pusha Phanda Poi Consulting (Pty) Ltd, trading as PPP Consulting, based in Sebokeng, Gauteng, South Africa. \n PPP Consulting is a professional services and skills development company specialising in: \n\n Skills Development and Training \n\n Enterprise and Entrepreneurship Development \n\n Project Management \n\n Events Management \n\n Community Development \n\n Youth and Women Empowerment \n Our organisation is committed to empowering communities through skills development, entrepreneurship and sustainable economic opportunities. \n I have recently joined the SAP Community and am interested in learning more about SAP Business Network, supplier registration, procurement opportunities, digital transformation and how small businesses can participate in the global business ecosystem. \n I look forward to connecting with other professionals, learning from experienced SAP members and exploring opportunities for collaboration. \n I would particularly appreciate guidance on how small South African consulting and training companies can position themselves within the SAP Business Network. \n Thank you for welcoming me to the community. \n Kind regards, \n Ayanda Brian Nheke \n Director & CEO \n Pusha Phanda Poi Consulting (Pty) Ltd \n PPP Consulting \n Sebokeng, Gauteng, South Africa"
  }
 ]
