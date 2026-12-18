@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-12-18",
+  "label": "Friday, 18 December 2026",
+  "headline": "Quiet day for core ABAP: two performance posts to verify, an unanswered SE16N sign issue, and a Crystal Reports installer bug on Visual Studio 2026.",
+  "items": 72,
+  "deep": 20
+ },
+ {
   "date": "2026-12-17",
   "label": "Thursday, 17 December 2026",
   "headline": "A thin day for core ABAP: MCP-fronted agents, AEM error handling and a returns-validation question lead, and most posts show only intros.",
