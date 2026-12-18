@@ -548,5 +548,60 @@
   "feed": "SAP Community blog posts",
   "kind": "blog",
   "text": "<redacted>"
+ },
+ {
+  "key": "5930159d107e1326",
+  "title": "SAP Business One Sales & Inventory App: Software development with Agentic AI:Codex, GitHub and Servi",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/sap-business-one-sales-amp-inventory-app-software-development-with-agentic/ba-p/14544405",
+  "published": "2026-12-18T00:18:36+00:00",
+  "author": "fmroque10",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Software development with Agentic AI: An advanced programmer working under the direction of a human financial software engineer. Result of automating the development of reporting software for SAP Business One using Agentic AI—specifically, GitHub Copilot (Codex) running within Docker. Result of automating the development of reporting software for SAP Business One using Agentic AI—specifically, GitHub Copilot (Codex) running within Docker."
+ },
+ {
+  "key": "6bbbf165e5caf0cc",
+  "title": "AI-powered SAP Basis operations on SAP BTP – Part 3: security review, audit trail and the PostgreSQL",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/ai-powered-sap-basis-operations-on-sap-btp-part-3-security-review-audit/ba-p/14544003",
+  "published": "2026-12-17T21:09:46+00:00",
+  "author": "jayachandrnb25",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Before an AI assistant is allowed near production SAP systems, one question must be answered: who asked what, on which system, and can it be proven? This part presents a line-by-line security review of the application, a fail-closed audit trail for every AI request, and the PostgreSQL layer on SAP BTP that supports it, with read-only access to SAP and no business data stored."
+ },
+ {
+  "key": "dd2e5481b34da4b2",
+  "title": "Do Rules Help AI Assistants Write Better ABAP? I Measured It.",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/do-rules-help-ai-assistants-write-better-abap-i-measured-it/ba-p/14541886",
+  "published": "2026-12-17T21:09:03+00:00",
+  "author": "serhatmercan",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "I gave an AI assistant six ABAP tasks with no rules, with a full rule set and with a short rule file. All code passed the tests, but without rules three tasks had defects that only a reviewer would find."
+ },
+ {
+  "key": "9d304684a625fd10",
+  "title": "Introducing Federated SPARQL to Third-Party Endpoints in SAP HANA Cloud Knowledge Graph Engine",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/introducing-federated-sparql-to-third-party-endpoints-in-sap-hana-cloud/ba-p/14543657",
+  "published": "2026-12-17T21:08:29+00:00",
+  "author": "yashikasomani",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "With QRC4 2026, we're extending the SAP HANA Cloud Knowledge Graph Engine's federation capabilities to authenticated, third-party SPARQL endpoints. That means enterprise graph databases like AWS Neptune, Stardog, GraphDB, and Virtuoso can now be queried directly from within SAP HANA Cloud -- using the same SPARQL SERVICE syntax you already know, with no custom connectors and no data migration."
+ },
+ {
+  "key": "7ad7f2804eb43d97",
+  "title": "Date showing 31/12/1969 in RRP3",
+  "link": "https://community.sap.com/t5/supply-chain-management-q-a/date-showing-31-12-1969-in-rrp3/qaq-p/14544401",
+  "published": "2026-12-18T00:02:35+00:00",
+  "author": "ramesh_ananthaiah",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hello All, \n We are uploading stock via BAPI \"BAPI_STSRVAPS_SAVEMULTI2\". \n While validating the stock in /SAPAPO/RRP3 - >> we are seeing a weird date as 31/12/1969 . Pls can you tell us how to fix this issue? \n #SAPAPO"
  }
 ]
