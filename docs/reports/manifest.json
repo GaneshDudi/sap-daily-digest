@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-12-19",
+  "label": "Saturday, 19 December 2026",
+  "headline": "A thin Saturday: a secondary table keys post for ABAP, Screen Personas SP21 APIs and sap.html for UI5, with most CPI posts showing only intros.",
+  "items": 48,
+  "deep": 11
+ },
+ {
   "date": "2026-12-18",
   "label": "Friday, 18 December 2026",
   "headline": "Quiet day for core ABAP: two performance posts to verify, an unanswered SE16N sign issue, and a Crystal Reports installer bug on Visual Studio 2026.",

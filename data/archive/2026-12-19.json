@@ -1,0 +1,1288 @@
+{
+ "items": [
+  {
+   "key": "8055bfe4945f6283",
+   "title": "SAP Screen Personas3.0 SP21 : Five Enhancements to Boost Scripting, Reusability, and UI Flexibility",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-screen-personas3-0-sp21-five-enhancements-to-boost-scripting/ba-p/14540807",
+   "published": "2026-12-18T09:18:19+00:00",
+   "author": "rohith_deraje",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "We are excited to introduce five focused enhancements in this release of SAP Screen Personas3.0 SP21 , designed to make Flavor development more powerful, configuration more efficient, and user experiences more consistent. \n This release brings two scripting enhancements that extend the capabilities of Flavor scripts, two UI improvements that give Flavor Builders and Administrators greater control over the user interface, and a new clipboard capability that simplifies reusing configurations across Flavors. \n Here is a summary of what's new: \n Multi-filter support for custom F4 help — search results pre-filtered on launch \n Native date object conversion for text fields — no custom parsing needed \n Copy and paste Flavor changes across Flavors, screens, and applications \n Text wrapping for button labels \n Theme-level label alignment for a consistent UI across all Flavors \n Let's take a closer look at what's new and how these enhancements can help you. \n 1. Multi-Filter Support for Custom F4 Help \n The showF4Help() method on GuiTextField now supports an optional fourth parameter: an array of filter rules. \n A filter rule consists of three parts: a metadata field, a comparison operator, and a filter value. When multiple rules are supplied, AND logic applies — the popup returns only entries that satisfy every rule. When a single rule carries multiple values, OR logic applies — an entry qualifies if it matches any one of them. \n Key details: \n Currently supported for elementary value helps, not collective value helps. \n Existing showF4Help() calls without the optional filter parameter continue to work as before. \n Code Sample: var field = session.findById(\"wnd[0]/usr/ctxtPersonas_179491296018748\");\nfield.showF4Help(\"TVEP\", \"BWART\", \"\", [\n { field: \"BWART\", operator: \"LT\", values: [\"200\"] }\n]); \n 💡 Value : Custom search help popups can now display pre-filtered, context-relevant results. This reduces manual lookup effort and enables more precise, guided value selection directly through Flavor scripts. \n Learn more: Adding Search Helps \n 2. Native Date Object Conversion for Text Fields \n Working with date values in Flavor scripts just became simpler! \n Two new methods are now available on GuiTextField and are inherited by GuiCTextField. These methods allow scripts to read and write date values directly, without requiring custom parsing logic or regular expressions. \n New methods: \n getDateFromText() – Reads the field value and returns it as a Personas date object. \n setTextFromDate(dateObj) – Sets a date value in the text field, automatically formatting it according to the user's SAP date profile. \n Code sample: // Step 1: Read the source date from the source field\nvar oSrcDate = session\n .findById(\"wnd[0]/usr/subSUBSCREEN_HEADER:SAPMV45A:4021/ctxtVBKD-BSTDK\")\n .getDateFromText();\n\n// Step 2: Advance the date by 7 days using a JavaScript Date object\nvar jsd = oSrcDate.getJavaScriptDate();\njsd.setDate(jsd.getDate() + 7);\n\n// Step 3: Write the calculated date into the target field\nvar oTargetDateField = session.findById(\"wnd[0]/usr/txtPersonas_17948084456904\");\noTargetDateField.setTextFromDate(oSrcDate); \n 💡 Value : Date handling in Flavor scripts becomes simpler, more reliable, and format-safe. Developers no longer need to maintain custom date parsers or regular expressions that may fail across different user date format profiles. \n Learn more: Working with Date Values in Scripts \n 3. Copying and Pasting Flavor Editor Changes Across Contexts \n The Flavor Editor now includes an application-level clipboard that lets you copy selected control changes and paste them into any other Flavor, screen, or application — without recreating configurations from scratch. \n Each copied bundle captures the full set of changes associated with the selected controls: \n Custom controls \n Native control change entries \n Custom styles \n Control properties \n Assigned script events \n The clipboard operates independently of the operating system clipboard and persists for the duration of the browser session — content remains available even after closing and reopening the Flavor Editor. A ribbon indicator confirms when clipboard content is ready to paste, including content copied from a different Flavor or screen. \n\n 💡 Value : Reuse complete control configurations across Flavors without manually recreating them. This significantly reduces repetitive development effort, accelerates Flavor creation, and minimizes configuration errors. \n Learn more: Context Menu and Cut/Copy/Paste Behaviors \n 4. Text Wrapping for Button Labels \n Long button labels no longer need to be truncated! \n A new optional textWrapping property in the Flavor Editor allows button labels to wrap across multiple lines while retaining the existing button width. \n This property is supported for both standard Dynpro pushbuttons and custom SAP Screen Personas buttons. \n Key details: \n Disabled by default: Existing Flavors remain unaffected, preserving their current behavior. \n Configurable per button: Enable text wrapping selectively for buttons with longer labels. \n 💡 Value : Prevents button label truncation, particularly in compact layouts and across different screen sizes. It improves readability and ensures that complete button labels remain visible without requiring changes to button dimensions or layout. \n 5. Theme-Level Label Alignment \n Achieving consistent label alignment across applications is now easier with centralized theme configuration. \n A new Horizontal Align property in the Themes Editor enables administrators to define the default text alignment for all standard field labels without configuring each label individually in the Flavor Editor. \n The property is available under both: \n General Theme \n Control-Specific Style \n Key details: \n Applies across all screens and applications in the Slipstream Engine. \n Applicable to standard field labels; custom fields are not affected. \n Explicit alignment settings in the Flavor Editor take precedence over the theme-level setting. \n 💡 Value: Provides uniform label alignment across applications through centralized theme configuration. This eliminates repetitive per-Flavor adjustments and helps deliver a consistent, polished user experience by default. \n Bringing It All Together \n These five enhancements focus on making SAP Screen Personas more flexible for developers, more efficient for Flavor Builders, and easier to manage for administrators. \n Whether you are developing sophisticated Flavor scripts, building reusable UI configurations, or standardizing the user experience across applications, these enhancements help you get more out of SAP Screen Personas. \n SP21 related note: https://me.sap.com/notes/3850340 \n Learn more about SAP Screen Personas \n Online training . The best way to learn the basics about SAP Screen Personas (Adapt UI for classic applications) is to take our free training course on the learning.sap.com platform: https://learning.sap.com/courses/adapting-the-ui-in-sap-s-4hana-cloud-using-sap-screen-personas \n Connect with your peers . We have a group of customers that gather online to share best practices, demo their flavors, and answer each other’s questions. Experts from the product team also join to explain how to use the latest functionality. If you are interested in joining, you can sign up online to join the SAP Screen Personas practitioner forum . This will add you to the mailing list for the meeting summaries. Please contact “ Peter Spielvogel “ or me directly if you want to join these calls. \n Product documentation . The SAP Screen Personas documentation , provides more clear , comprehensive and the latest information about the product. \n Going forward with SAP Screen Personas \n If you are on SP19 or earlier, we recommend you upgrade now, ideally going directly to SP21. \n If you are not currently using SAP Screen Personas, why not? \n Worried that we won’t support it into the future? Don’t be. We are supporting SAP Screen Personas functionality through at least 2040 . \n SAP Screen Personas is now available with the Default Installation Stack of SAP S/4HANA 2025, Private Cloud Edition"
+  },
+  {
+   "key": "f9653c6c9507a7c3",
+   "title": "Can a Change Assessment Predict Adoption Risks?",
+   "link": "https://community.sap.com/t5/sap-learning-adoption-business-transfomation-blog/can-a-change-assessment-predict-adoption-risks/ba-p/14544325",
+   "published": "2026-12-18T08:34:34+00:00",
+   "author": "Nele_Andresen",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Lessons learned from an S/4HANA transformation program where SAP's OCM team identified adoption risks early, proposed countermeasures, and observed their consequences when those recommendations were not acted upon by the program."
+  },
+  {
+   "key": "91af95aaedfdf466",
+   "title": "SAP Continuous Influence for SAP S/4HANA Utilities: 2026 Year-End Update",
+   "link": "https://community.sap.com/t5/sap-for-utilities-blog-posts/sap-continuous-influence-for-sap-s-4hana-utilities-2026-year-end-update/ba-p/14541270",
+   "published": "2026-12-18T08:13:44+00:00",
+   "author": "michael_ernzerhoff",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "As 2026 draws to a close, it's time for another update on our SAP Continuous Influence session for SAP S/4HANA Utilities. Launched in July 2023, this session serves as our central channel for collecting your ideas and suggestions to continuously improve SAP S/4HANA Utilities. Thanks to your active participation and valuable feedback, we have translated numerous customer ideas into product enhancements. Let's take a closer look at what we've achieved in 2026, where we stand today and what's coming next. For additional background, please refer to my previous blog post N ew SAP Continuous Influence Session for SAP S/4HANA Utilities . \n Session Statistics (as of 17 December 2026) Since the launch of the session, we have received a total of 166 improvement requests . Here's an overview of their current status: \n\n ✅ 48 Improvement Requests Delivered We have successfully delivered 48 improvement requests , including 15 in 2026 alone . The following improvements were delivered in 2026, listed in descending order of votes received: \n CIS3504-I-113 - Add Fields 'Market Location' and 'Metering Location' for App 'Resolve Implausible Meter Readings' \n CIS3504-I-123 - Request for Better Error Management in IS-U PF Process \n CIS3504-I-70 - Pre-filling of fields during the connection object search by address (Customer Engagement/ IC Agent) \n CIS3504-I-111 - Enterprise search for utilities objects \n CIS3504-I-98 - Replacement of iMS (+smgw to mME)-Enablement of ami ws for assignment of base meter to MaLo/MeLo \n CIS3504-I-146 - ES64 Force reassignment of an installation to another Point of delivery \n CIS3504-I-60 - EEDM02 Transaktion in Fiori \n CIS3504-I-119 - set due date of budget billing plan during invoicing \n CIS3504-I-110 - Profile Status and Status of Billing Orders do not correspond \n CIS3504-I-162 - Extend selection of Installation in Transaction EL35 \n CIS3504-I-143 - Allow meter reader (Ableser) in combination with meter reading type „Meter reading by the customer“ \n CIS3504-I-126 - Request for Enhancement of TOU Indicator Handling for Formula Profiles \n CIS3504-I-120 - Expand utilities sales contract search with POD external ID \n CIS3504-I-134 - Attachment block on Installation in CRM webui \n CIS3504-I-139 - Reverse sorting of meter reading orders in EL28 For the complete overview, visit SAP S/4HANA Utilities - delivered improvement requests \n ✅ 10 Improvement Requests Already Available An additional 10 improvement requests have been classified as Already Available , as the requested functionality is already supported by existing capabilities or features. \n For details see SAP S/4HANA Utilities - already available improvement requests \n\n 🚀 7 Improvement Requests Accepted Looking ahead, seven additional improvement requests have been accepted and are planned for delivery in the first half of 2027: \n CIS3504-I-149 - Increase the maximum character limit for the “Code for Identifying a Register” \n CIS3504-I-129 - provide missing documentation for Report RE_BBP_WASTE_CREATE \n CIS3504-I-160 - EG72 Device allocation additional start time and end time/ EG72 Gerätezuordnung zusätzl. Uhrzeit \n CIS3504-I-156 - Marking formula profiles as obsolete \n CIS3524-I-87 - Period-appropriate allocation and posting of the incoming invoice (SAP US4G) \n CIS3504-I-141 - Separate Invoicing per Flow Direction for e-Invoicing in 2027 (Utilities → CI Integration) \n CIS3504-I-124 - Update of Meter Reading Data in \"Display Meter Reading Order/Meter Reading Result\" (Report RELEABL3) \n 🗺 ️ 4 Improvement Requests Planned (Long-Term) Four improvement requests have been classified as Planned (Long-Term) . These requests involve larger investments and have been incorporated into the SAP S/4HANA Utilities product roadmap : \n CIS3504-I-72 - Flexible Aggregation von Lastgängen / Flexible aggregation of load profiles \n CIS3504-I-69 - Fiori Billing and Metering Reading Overview/Analysis Apps \n CIS3504-I-7 - Public API for Developer Extensibility: RAP Interface for Utilities Contract Accounts /Vertragskonto \n CIS3504-I-79 - SAP Fiori App for Contract Account Creation/Change/Display \n 🔍 3 Improvement Requests Under Review Three improvement requests are currently Under Review as we assess their feasibility. \n 🗳️ 20 Improvement Requests Acknowledged Another 20 improvement requests currently have the status Acknowledged . Of these, five have already received seven or more votes , bringing them closer to the 10-vote threshold required for review . \n 💬 1 Improvement Request Awaiting Clarification One improvement request currently has the status Clarification Required . Additional information is needed before the request can proceed to the next stage of evaluation. \n 📋 64 Improvement Requests Not Planned A total of 64 improvement requests have been classified as Not Planned . The most common reasons are: \n Lack of votes: Requests that did not receive enough votes within the 12-month voting period. \n Out of scope: Requests that do not specifically address utilities-industry functionality. \n Important Reminders Before submitting a new improvement request, please keep in mind that our SAP Continuous Influence session focuses exclusively on utilities-industry-specific functionality in SAP S/4HANA . \n For improvement requests covering other products or functional areas, please select the appropriate session from the SAP Continuous Influence Sessions overview available since October 2026 as part of the enhanced SAP Customer Influence experience. For details refer to https://news.sap.com/2026/09/coming-soon-customer-influence-feedback-experience. \n A valid S-user ID is required to participate in this and other SAP Continuous Influence sessions. For further information, please refer to SAP Knowledge Base Article 3014377 – Accessing the Continuous Influence Session \"SAP S/4HANA Utilities\". \n Thank You for your Continued Engagement As we wrap up another year, I would like to extend a sincere thank you to everyone who has submitted improvement requests, voted for ideas, and contributed to discussions throughout the year. Your feedback and engagement make a real difference. They help us better understand your business needs, prioritize improvements, and continuously enhance SAP S/4HANA Utilities. Wishing you and your loved ones a relaxing holiday season and a happy, healthy, and successful New Year 2027!"
+  },
+  {
+   "key": "1d956ecfe9323775",
+   "title": "J4C パートナーカタリストプログラム 成果発表会 開催報告",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/j4c-%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%E3%82%AB%E3%82%BF%E3%83%AA%E3%82%B9%E3%83%88%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%A0-%E6%88%90%E6%9E%9C%E7%99%BA%E8%A1%A8%E4%BC%9A-%E9%96%8B%E5%82%AC%E5%A0%B1%E5%91%8A/ba-p/14544156",
+   "published": "2026-12-18T08:19:22+00:00",
+   "author": "KoijMikami",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "2026年10月22日（木）、「SAP Joule for Consultants（J4C）パートナーカタリストプログラム」の成果発表会を、SAPジャパン 大手町オフィスとオンラインのハイブリッド形式で開催しました。 \n 本プログラムは、SAPコンサルタント向けの生成AIアシスタント「J4C」の活用を、パートナー各社の社内外で推進する「カタリスト」を育成する取り組みです。全3回の集大成となる今回は、パートナー15社43名にご参加いただき、12社が実践検証の成果を発表しました。ご参加いただいた皆様に、この場を借りて御礼申し上げます。 \n\n 当日の会場の様子 \n プログラムの概要 \n 回 開催日 形式 内容 \n 1 9月7日（月） オンライン ブートキャンプ：J4Cの製品詳解、Expert Workspace、ユースケースワークショップ \n 2 9月30日（水） オンライン Deep Dive：ユースケース創出のフレームワーク、中間発表、ピアディスカッション \n 3 10月22日（木） 大手町オフィス＋オンライン 成果発表会、J4C製品責任者による最新アップデート、表彰式 \n 成果発表は「ビジネスインパクト」と「実現可能性（実証性・再現性・社内展開の可能性）」の2軸で評価し、SAPのパートナー事業・カスタマーエンゲージメント部門の責任者と、J4Cのシニアプロダクトマネージャーが審査を担当しました。 \n 12社の成果発表 \n 要件定義のFit&Gap判定からテスト設計、データ移行、運用保守、バージョンアップのアセスメント、ジュニアコンサルタントの育成まで、SAPプロジェクトのほぼ全フェーズにわたるユースケースが発表され、多くの社で数十%〜80%台の工数削減が報告されました。 \n 領域 テーマ 主な効果 \n 学習支援 J4Cを「伴走型学習ツール」として設計 先任者との打合せの時間・回数を削減 \n 開発 生成AIで作ったABAPコードをJ4Cでレビュー 生成とレビューを繰り返す仕組みを試作 \n 運用保守 S/4HANAでのACDOCA削除方針の特定 方針確定まで半日〜数日 → 2時間 \n 要件定義 Fit&Gap判定の精度を生成AI 4種で比較 人手判定との一致率85.8%（4種中最高） \n 構想策定 サプライチェーン課題をAIエージェント構想へ 3日 → 4.5時間（約82%削減） \n 要件定義 Fit&Gap判定と要件定義書の作成 73%削減（中規模案件の試算） \n 運用保守 SAP Note適用の影響調査とテスト設計 180分 → 約60分（約67%削減） \n データ移行 データ移行の複数工程を効率化 図解・仕様書作成・エラー解析を短縮 \n 提案・説明 EWM概要説明資料の自動作成 53時間 → 8.75時間（83.5%削減） \n テスト テストケースの生成 テスト設計 46%削減（試算） \n バージョンアップ バージョンアップ時のアセスメント業務 作業量 約35%削減（見込み） \n 人材育成 ジュニアコンサルタントの自走を促す 調査工数 30%／70%削減 \n ※効果は各社の発表資料に基づきます。試算・想定値を含みます。掲載順は発表順ではありません。 \n 表彰 \n 審査の結果、上位3社を表彰しました。 \n 1位 ：サプライチェーン課題の整理からAIエージェントの構想までを、J4Cで一貫して支援。コンサルタントが暗黙的に行っている思考プロセスや判断基準をExpertに組み込み、作業を3日から4.5時間に短縮しました。 \n 2位 ：要件一覧からFit&Gapの回答と要件定義書を生成。根拠と確信度が残るため、経験の浅い担当者も一次評価を担える体制を示しました。 \n 3位 ：テストケース生成のExpertを構築し、仕様の矛盾の検出から観点漏れのレビューまでを実現。テスト設計工数の約半減と、実案件への適用計画を示しました。 \n 発表から見えた活用のポイント \n 自社の知見をExpertに入れる ：暗黙知・ツールの仕様・環境情報を入れた社ほど、精度と再現性が高まっていました。 \n J4Cと他のAIツールを役割分担させる ：SAPの知識に基づく分析はJ4C、資料化やコード生成は他のツール、という使い分けが多く見られました。 \n 最後は人が判断する前提で設計する ：AIの「楽観バイアス」を踏まえ、人のレビューを工程に組み込んでいました。 \n プロンプトを型にして組織の資産にする ：テンプレートや活用カタログで、個人のノウハウを横展開していました。 \n お客様固有の情報が精度向上のカギ ：標準機能に関する回答の精度は高く、個社の文脈をどう扱うかが次の論点になっています。 \n 特別セッション：J4C 最新製品アップデート \n 来日中のJ4Cシニアプロダクトマネージャーから、J4Cのアーキテクチャと今後のロードマップを紹介しました。Expert Workspace、プロンプトライブラリ、ベンチマーク、SAPランドスケープとの接続など、各社が「今後の課題」に挙げた点に応える機能が示され、会場の関心を集めました。 \n\n 特別セッションの様子 \n 参加者の声 \n アンケートでは、内容の総合評価で86%の方に「大変満足」「満足」とお答えいただきました。いただいた声の一部をご紹介します。 \n 「プロダクトマネージャーの方から最新のアップデートを直接伺うことができ、非常に有意義でした。今回の成果を一過性のものにせず、社内での実践・横展開につなげていきたいと考えています。」 \n 「これまで基本チャットの使用に留まっていたJ4Cについて、性能やユースケースを深く考察し、実業務への新たな可能性を模索できたことは非常に貴重な経験でした。」 \n 「私はまだ経験が浅く、困る場面も多いですが、J4Cを使うことで、自分なりに考えて答えを出せる場面が増えました。他社の活用事例を見てとても勉強になりました。」 \n 「SAP導入やバージョンアップの各作業の効率化を、J4CとAIツールを組み合わせて、社内外で推進していきたいと考えています。」 \n\n 発表後の交流の様子 \n\n 参加者の集合写真 \n おわりに \n 以上、簡単ではございますが、J4C パートナーカタリストプログラム 成果発表会の開催報告となります。ご参加の皆様は、今日から「J4Cカタリスト」です。本プログラムで得た知見が、各社でのAI活用を広げる起点となることを期待しています。 \n Special Thanks \n 本プログラムの運営と本記事の執筆には、以下のメンバーが携わりました。ありがとうございました。 \n 北原（Hayate Kitahara） \n 石井（Daisuke Ishii） \n 川邉（Miku Kawanabe） \n 内間（Lenn Uchima） \n 小泉（Ryutaro Koizumi） \n 加藤（Karen Kato） \n 最後までお読みいただき、ありがとうございました。"
+  },
+  {
+   "key": "802aa00341521b84",
+   "title": "SAPのマスタデータ管理戦略の進化 ; SAP Reltioが実現する新たな価値",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap%E3%81%AE%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%87%E3%83%BC%E3%82%BF%E7%AE%A1%E7%90%86%E6%88%A6%E7%95%A5%E3%81%AE%E9%80%B2%E5%8C%96-sap-reltio%E3%81%8C%E5%AE%9F%E7%8F%BE%E3%81%99%E3%82%8B%E6%96%B0%E3%81%9F%E3%81%AA%E4%BE%A1%E5%80%A4/ba-p/14544528",
+   "published": "2026-12-18T07:04:28+00:00",
+   "author": "yureshino",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "※このブログは、 こちらのブログ の拙訳・最新情報へのアップデート版です。 \n ※この記事は SAP Advent Calendar 2026 の12月18日分の記事として執筆しています \n マスタデータは、信頼性の高いビジネスプロセス、データ分析によるインサイト、そしてAIのあらゆるユースケースを支える基盤です。 \n SAPは2026年5月7日、マスタデータ管理（MDM）ソフトウェアのリーディングプロバイダーである Reltioの買収を完了 しました。さらに、2026年10月には、 SAP Business Data Cloud（BDC） におけるSAP Reltioの一般提供を開始しました。 \n SAPとして、マスタデータのガバナンス、統合、品質管理、信頼性の確保に向けて、これまで以上に強力な製品をご提供できるようになりました。 \n 一方、Reltioの買収発表以降、お客様やパートナーの皆様から、繰り返しいただいている質問があります。 \n どのような場合に SAP Master Data Governance（MDG） を選択すべきなのか、どのような場合に SAP Reltio を選択すべきなのか、そして、どのような場合に両方が必要となるのでしょうか。 \n 特に、グローバルなマスタデータ管理（MDM）やガバナンスプロセスに合わせてSAP MDGをカスタマイズし、長年にわたって投資を続けてきたお客様にとって、今回のReltioの買収は、期待と同時にさまざまな疑問をもたらすものだったかもしれません。 \n\n SAP ReltioはSAP MDGに取って代わるのでしょうか？ \n\n 長年にわたってSAP MDGに施してきたカスタマイズや業務プロセスとの統合はどうなるのでしょうか？ \n\n 既存のデータ、アナリティクス、AIのシステム環境において、SAP Reltioはどのような役割を果たすのでしょうか？ \n\n いつ、どのように導入を始めればよいのでしょうか？ \n 結論から申し上げると、 これまでのSAP MDGへの投資は維持され、さらにモダナイズ・拡張されます。 SAP Reltioは、SAP Business Data CloudにおいてSAP MDGを補完するMDMソリューションとして位置づけられ、お客様が目指す成果に応じて、それぞれの強みを発揮します。 \n なぜ今、マスタデータ管理（MDM）がこれまで以上に重要なのか \n SAPが戦略として掲げる Autonomous Enterprise（自律型企業） の実現には、強固な基盤が必要です。その基盤となるのが、 SAP Business AI Platform です。 \n SAP Business AI Platformは、業務プロセスに関する深いコンテキスト、統合されたデータ、目的に応じて設計されたAIモデルを、エンタープライズレベルのガバナンスと組み合わせます。これにより、単にプロンプトを理解するだけでなく、お客様のビジネスそのものを理解するAIを構築し、統合することが可能になります。 \n このプラットフォームの中核を担うのが、SAP Business Data Cloudです。SAPおよびサードパーティのデータソースを横断してデータを統合・統制し、AIで活用できるデータを提供するためのデータ基盤です。 \n\n 1. Lakehouse（レイクハウス）：データの保存・処理基盤 \n 最下層のレイクハウスは、SAPおよび非SAPのデータを横断して活用するための基盤です。 \n 業界をリードするデータ処理エンジンとオープンスタンダードを活用し、データの保存、処理、分析、データエンジニアリング、機械学習など、さまざまなワークロードを支えます。クラウド、ハイブリッド、オンプレミスなど、多様なシステム環境に分散する企業データの柔軟な活用を可能にします。 \n 2. Business Data Fabric（ビジネスデータファブリック）：ビジネスコンテキストを提供するデータ基盤 \n レイクハウスの上に位置するビジネスデータファブリックは、データにビジネス上の意味やコンテキストを付与し、信頼性の高いデータ活用を実現するレイヤーです。 \n その中核となるKnowledge Core（ナレッジコア）は、SAP MDG、SAP Reltio、SAP Datasphere、SAPが管理するデータプロダクトなどの機能を組み合わせ、マスタデータのガバナンスや統合、セマンティックモデリング、データプロダクトの活用を支えます。 \n さらに、SAP Knowledge GraphやSAP Business Data Cloud Catalogによって、データ間の関係性の理解やデータの検索・発見を強化していくことを目指しています。 \n これにより、データを単に保存・処理するだけでなく、ビジネスがどのように機能しているのかというコンテキストの中でデータを理解することが可能になります。 \n そのため、メタデータはシステム全体を支える重要な基盤となります。 \n ここでいうメタデータは、スキーマやデータパイプラインといった技術的なメタデータだけではありません。以下のような、ビジネスコンテキストを保持し、実際のデータ活用に生かされるアクティブなメタデータも含まれます。 \n\n 指標やKPIの定義 \n\n データエンティティ間の関係性 \n\n ビジネスプロセスや業務ルール \n\n データリネージ（データの来歴や変遷） \n\n データの利用状況 \n\n データ品質に関する情報 \n これらのメタデータは、データ同士をつなぐ役割を果たします。データそのものにビジネスコンテキストを組み込むことで、組織全体で一貫したデータの理解と、それに基づくアクションが可能になります。 \n 3. Platform Agents（プラットフォームエージェント）：AIとアナリティクスによるデータ活用 \n 最上位のレイヤーでは、ビジネスデータファブリックが提供する信頼性の高いデータとビジネスコンテキストを活用し、AIエージェントやアナリティクスによる意思決定を支援します。 \n Joule Work、SAP AI Core、Joule Studio、SAP Analytics Cloudなどを通じて、ビジネスに即したAIの活用、AIエージェントの開発、データ分析やシミュレーションを実現し、ビジネスへの理解に基づく自律的なアクションにつなげます。 \n このアーキテクチャの真価は、各レイヤーが連携することで、その価値が相乗的に高まる点にあります。 \n\n Lakehouse： 柔軟かつ大規模なデータの保存・処理を実現 \n\n Business Data Fabric： データの信頼性とビジネスコンテキストを提供 \n\n Platform Agents： ビジネスへの理解に基づく意思決定と自律的なアクションを実現 \n これらのレイヤーは、一方向のデータパイプラインではなく、継続的なサイクルを形成します。高品質なデータがビジネスコンテキストを形成し、そのコンテキストが意思決定につながります。さらに、その意思決定によって新たなデータが生成され、システム全体が継続的に改善されていきます。 \n このアーキテクチャにおいて、 マスタデータ管理は、Business Data Fabricの中核となるKnowledge Coreを構成する重要な要素として位置づけられています。 \n SAP MDGとSAP Reltioは相互に補完するソリューションとして、信頼性の高いマスタデータの生成を担います。これは従来、MDMの専門家が「ゴールデンレコード（Golden Record）」と呼んできたものであり、SAP Reltioでは「トラステッドレコード（Trusted Record）」と呼ばれています。 \n SAPは、これらのマスタデータをデータプロダクトとして提供し、企業全体のアナリティクス、業務オペレーション、AIに活用できるアーキテクチャの実現を目指しています。 \n SAP MDG：データ発生源での中央ガバナンス \n SAP Master Data Governanceは、マスタデータを作成する段階から正しい状態に保つことを目的としています。 \n 主に SAP Cloud ERP において、データが作成される時点で、業務プロセスに組み込まれたガバナンスを適用します。 \n 主な強みは以下のとおりです。 \n\n データの発生源で、信頼性が高く適切に統制されたマスタデータを作成 \n\n あらゆる業務プロセスにおいて、コンプライアンスや標準ルールの遵守を徹底 \n\n アプリケーションやSAP BDCへ直接データを配信 \n\n 後続のあらゆるデータ活用に向けて、クリーンなマスタデータを提供 \n\n データ変更に関する完全な透明性と監査可能性を確保 \n 提供価値：データの入力・作成時点から品質を統制すること。 \n SAP MDGは現在、SAP BDCの商用オファリングの一つとして利用可能であり、SAP MDG private cloud, extra stackとして提供されています。 \n SAP MDGとSAP S/4HANAとの双方向連携は、引き続きSAP MDGの提供価値の中核となります。 \n SAP Reltio：あらゆるデータソースを横断したデータ統合 \n SAP MDGがデータの発生源でガバナンスを適用する一方、SAP Reltioはクラウドネイティブかつリアルタイムなデータ連携を通じて、非SAPアプリケーションや非構造化データを含む、さまざまなシステムのマスタデータを統合します。 \n 2026年10月より、SAP ReltioはSAP Business Data Cloudのソリューションとして一般提供が開始されました。これにより、お客様はSAP BDCのポートフォリオの一部として、複数のデータドメインを横断したマスタデータ管理機能を利用できるようになりました。 \n SAP Reltioは、SAP BDCのポートフォリオに以下の2つの補完的な機能をもたらします。 \n 1. データ統合（Data Unification） \n\n あらゆるシステムのマスタデータを統合し、単一のビューを実現 \n\n 重複データを解消し、一貫性と信頼性の高いレコードを作成 \n\n 非構造化データソースも含め、顧客、サプライヤー、製品などの各データドメインを360度の視点で可視化 \n\n アプリケーションやデータ活用基盤に統合データを提供し、業務におけるリアルタイムアクセスを実現 \n 提供価値：アナリティクスやAIに活用できる、高品質で信頼性の高いレコードを提供すること。 \n 2. データ品質管理とプロファイリング（Data Quality & Profiling） \n\n 分散したデータソースのデータ品質を評価・モニタリング \n\n データドメインやシステムを横断してデータ品質の問題を可視化 \n\n ビジネスへの影響度に基づいて、データ品質改善の優先順位を設定 \n\n 大規模なデータに対して継続的な品質改善を実施 \n 提供価値：継続的なモニタリングと問題の解消を通じて、信頼性の高いデータを実現すること。 \n SAP Reltioは、SAP BDCのMDMポートフォリオにおいて、システム横断で信頼できる唯一の情報源（Single Source of Truth）を確立するための重要な役割を担っています。今後は、統合されたマスタデータをSAP BDCのデータプロダクトとして提供することで、さらなるデータ活用の促進を目指します。 \n 組み合わせることで高まる価値：相互補完型のアーキテクチャ \n SAPが実現を目指しているのは、SAP BDC内に単一のマスタデータ管理レイヤーを構築することです。 \n 2026年10月のSAP Reltioの一般提供開始により、お客様はSAP BDCのポートフォリオの中でSAP MDGとSAP Reltioの両方を選択できるようになりました。 \n お客様はユースケースに応じて、SAP BDCのキャパシティユニット（Capacity Units）を活用し、それぞれのMDMソリューションを利用することができます。 \n SAPの長期的なビジョンは、処理を担うコンポーネントがSAP MDGなのかSAP Reltioなのかを意識することなく、必要なMDM機能を利用できる環境を実現することです。 \n\n この相互補完型のアーキテクチャは、以下のように構成されます。 \n - データ提供側（下層）： SAP Cloud ERP、SAP Ariba、SAP SuccessFactors、SAP Commerce Cloud、および非SAPアプリケーションがデータを提供します。 \n - SAP BDCにおけるマスタデータ管理（中間層）： SAP Cloud ERPのデータ作成時点で中央ガバナンスを適用するSAP MDGと、あらゆるデータソースをクラウドネイティブに統合するSAP Reltioが並列に位置づけられます。両者が高品質なマスタデータを生成し、信頼性の高い統合データプロダクトの実現に貢献します。 \n - データ利用側（上層）： Jouleエージェント、SAP CAPアプリケーション、SAP Datasphereを介したSAPのアナリティクス、SAPおよび非SAPのビジネスアプリケーションなどが、信頼性の高いデータを活用します。これには、マスタデータをビジネスコンテキストとして利用するAIワークロードも含まれます。 \n SAP TechEd 2026 では、SAP Reltioによる統合データプロダクトの生成機能についても発表されました。この機能は2027年第1四半期の一般提供が予定されており、SAP MDGとともに、SAP BDCにおけるネイティブなマスタデータ管理機能をさらに強化するものです。 \n データ戦略に応じた選択 \n\n SAP MDGとSAP Reltioの選択は、単純にどちらか一方を選ぶというものではありません。企業のガバナンスモデル、データソースの構成、そして目指す成果に基づく、アーキテクチャ上の意思決定であると考えています。 \n - SAP MDGが適切なお客様： SAPアプリケーションをデータソース・ターゲットとすることが多い。ガバナンスや業務プロセスの統制を実現したいお客様。 \n - SAP Reltioが適切なお客様： 非SAPのデータソースも含めたデータ統合、360度ビューの実現、システム横断でのデータ品質管理を実現したいお客様 \n - 両方をハイブリッドで利用する場合： ガバナンスに基づくマスタデータの作成と、企業全体でのデータ統合の両方を実現したい場合。AI活用を推進する企業においては、こうしたアプローチがますます一般的になっています。 \n SAP MDGを本格的に活用しているお客様にとっては、以下のようなメリットがあります。 \n - SAP MDGがSAP BDCのコンポーネントとなることで、これまでのSAP MDGへの投資が維持され、その価値がさらに拡大します。 \n - SAP ReltioはSAP MDGに取って代わるものではありません。SAPアプリケーションの枠を超えて、非SAPシステムや非構造化データ、各データドメインの360度ビューへとMDMの適用範囲を拡大します。 \n - SAP BDCにおけるSAP Reltioの一般提供が開始されたことで、クラウドネイティブなデータ統合、システム横断でのデータ品質管理、360度プロファイルなど、AI活用を推進する企業に求められるユースケースから導入を開始できます。 \n 最後に \n SAPの長期的なビジョンは明確です。SAP BDC内に一貫性のある単一のMDMレイヤーを構築し、アナリティクス、業務オペレーション、AIを支える高品質な統合データプロダクトを提供することです。 \n 2026年5月のReltioの買収完了、そして同年10月のSAP Business Data CloudにおけるSAP Reltioの一般提供開始は、このビジョンの実現に向けた重要なマイルストーンです。 \n 既存のSAP MDGのお客様にとって、Reltioの買収は、これまでの取り組みを覆すものではなく、SAPのMDMが提供できる価値を拡大するものです。 \n SAP MDGは、SAPアプリケーションのデータ発生源におけるマスタデータガバナンスの標準ソリューションです。一方、SAP Reltioは、AI活用を推進する先進的な企業に必要となる、クラウドネイティブなデータ統合、システム横断でのデータ品質管理、360度プロファイルの機能を提供します。 \n MDMの取り組みを成功に導く企業は、この選択を単なる製品選定ではなく、アーキテクチャ上の意思決定として捉えるでしょう。 それぞれのソリューションが強みを発揮する領域で活用し、SAP Business Data CloudのMDM機能として両者を組み合わせることで、信頼性の高いデータ基盤を構築し、Autonomous Enterpriseの実現につなげていくことが重要です。 \n 参考情報 \n\n What Does the Reltio Acquisition Mean for Master Data Management at SAP?（英語版オリジナルブログ） \n\n SAP、Reltioの買収を完了 \n\n SAP Connect 2026 Innovation News Guide \n\n SAP TechEd 2026 Innovation News Guide \n SAP Business Data Cloud \n #SAPアドベントカレンダー"
+  },
+  {
+   "key": "edcfccc546fa1756",
+   "title": "Two-Tier ERP : Equipment Rental with Recurring Subscription Billing",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/two-tier-erp-equipment-rental-with-recurring-subscription-billing/ba-p/14544198",
+   "published": "2026-12-18T06:59:07+00:00",
+   "author": "Vijayalaxmi_Melavanki",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "As enterprises increasingly adopt cloud-first architectures, the Two-Tier ERP model has emerged as a powerful way to balance agility at the subsidiary level with governance at headquarters. One compelling scenario that illustrates this balance is equipment rental with recurring subscription billing where a subsidiary (Tier 2) owns and operates physical assets, and headquarters (Tier 1) consumes the output of those assets under a structured subscription arrangement. \n This blog walks through how SAP S/4HANA Cloud Public Edition and SAP S/4HANA Cloud Private Edition work together alongside SAP Subscription Billing to automate this end-to-end process with minimal manual effort. \n Business Context \n In many corporate groups, specialized assets such as casting dies or precision tooling are owned and operated exclusively by a subsidiary because the expertise, certification, and maintenance required make duplication across entities impractical. Rather than duplicating these assets across entities or managing complex asset transfers, organizations can formalize an intercompany rental model, where the subsidiary acts as the rental provider and headquarters pays a recurring fee to access the asset's output or capacity. \n This model delivers clear benefits to both sides: \n The subsidiary monetizes its assets through predictable subscription revenue \n Headquarters avoids capital expenditure and pays only for what it uses \n The group maintains clean intercompany financials with automated reconciliation and consolidation \n Process Walkthrough \n\n Process Flow \n\n Tier 2 — Subsidiary (Provider) \n 1. Create Rental Product and Rate Plan via Solution Order \n The process begins with a Solution Order that defines the rental product and rate plan. This single document triggers both the contract (governing physical equipment use) and the subscription (governing the billing cycle) in parallel. \n 2. Create Subscription and Contract \n The subscription is created in SAP Subscription Billing, defining the billing interval, validity period, and pricing. The contract governs the terms under which the equipment is made available to Tier 1. \n 3. Post Goods Issue \n The equipment is dispatched from Tier 2 to Tier 1 via outbound delivery. The goods issue records the asset leaving Tier 2's inventory and triggers the corresponding goods receipt at Tier 1. \n 4. Equipment Runs at Tier 2 — Production Output Transferred to Tier 1 \n Once the equipment is set up and operational at Tier 2, it runs production. The production run output — goods produced, processed quantities, or usage metrics — is transferred to Tier 1 (Headquarters) . This transfer is the consumption event that feeds SAP Subscription Billing, enabling usage-based billing where Tier 1 is charged based on actual output received rather than a fixed flat fee. This is the critical data handshake between the physical production world and the subscription billing engine. \n 5. SAP Revenue Cloud — Pre-bill Review, Billing Run, Billing Document Request \n At period end, SAP Revenue Cloud picks up the usage data from the production run transfers. It generates a pre-bill for review, executes the billing run upon approval, and produces a Billing Document Request that feeds into the billing cycle in SAP S/4HANA via convergent invoicing. \n 6. Create Customer Invoice and Post AR Revenue \n The billing cycle creates the customer invoice and posts the rental revenue in Accounts Receivable at Tier 2. The invoice reflects actual usage and is transmitted to Tier 1 for payment. \n Tier 1 — Headquarters (Renter) \n 1. Post Goods Receipt \n Tier 1 posts the goods receipt under vendor consignment for the production output received from Tier 2. This records the goods as available for use at Headquarters without transferring legal ownership of the underlying equipment. \n 2. Equipment Setup — Technical Configuration \n A Technical Configuration step is performed at Tier 1 to integrate the incoming production output into Headquarters' operations, confirming that the delivered goods or usage data are correctly registered and usable. \n 3. Receive Rental Invoice \n Tier 1 receives the intercompany rental invoice from Tier 2 and validates it against the rental agreement and the production output received. \n 4. Post Supplier Invoice in Accounts Payable \n The rental expense is posted in Accounts Payable, recording the liability in Tier 1's financial ledger. \n 5. Intercompany Settlement \n The automatic payment run settles the intercompany liability. Reconciliation matches the AP position at Tier 1 with the AR position at Tier 2, and the intercompany rental positions are eliminated in group consolidation. \n Business Benefits \n Subsidiaries can monetize Specialized assets by delivering production output through a structured, automated subscription model without manual billing effort each period. \n Headquarters reduces capital expenditure by consuming equipment capacity as an operating expense, directly lowering the total cost of ownership \n Usage-based billing ensures Tier 1 pays only for what it actually receives, improving cost fairness across the group \n A single Solution Order keeps the physical fulfilment and billing tracks permanently aligned, reducing coordination overhead \n Finance teams gain clean, auditable intercompany accounts with AR and AP automatically matched and settled \n Group consolidation is simplified through automatic elimination of intercompany rental positions \n The End-to-end process runs across two separate ERP systems without manual handoffs, reducing operational risk \n Real-time revenue recognition at Tier 2 improves financial visibility and period-end close efficiency \n Summary \n The Two-Tier ERP Equipment Rental scenario with Recurring Subscription Billing demonstrates how SAP S/4HANA Cloud and SAP Subscription Billing can be combined to deliver a modern, usage-driven intercompany asset model. By anchoring the billing cycle to real production output transferred from Tier 2 to Tier 1, organizations move beyond flat-fee rental agreements and into a true consumption-based model automated, auditable, and built for the cloud era. \n Hope this blog was Informative!"
+  },
+  {
+   "key": "447aa69b092ce70c",
+   "title": "How Can SAP MDG Developers Use SAP Joule, AI, any other AI to Automate Tasks & Improve Productivity",
+   "link": "https://community.sap.com/t5/technology-q-a/how-can-sap-mdg-developers-use-sap-joule-ai-any-other-ai-to-automate-tasks/qaq-p/14544559",
+   "published": "2026-12-18T08:00:06+00:00",
+   "author": "Ellendula_PranithKumar",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello SAP Community Experts, \n I am working as an SAP MDG Technical Developer and exploring how AI and automation tools can help reduce repetitive manual tasks, accelerate ABAP development, and improve daily productivity. \n I would appreciate your guidance on the following: \n 1. SAP MDG Automation \n - How can we automate repetitive MDG activities such as change request analysis, workflow troubleshooting, validations, derivations, and DRF replication error monitoring? \n - Are there any SAP standard tools, APIs, or automation frameworks that can reduce manual development and support efforts? \n 2. SAP AI and Joule \n - How can SAP Business AI and Joule be practically used in daily SAP MDG development and support activities? \n - Can Joule assist with troubleshooting, ABAP code analysis, workflow issues, or change request processing? \n - What are the prerequisites and integration steps for using SAP AI with MDG? \n 3. Amazon Q Developer for ABAP \n - Can Amazon Q Developer be used as an ABAP development accelerator for code generation, debugging, optimization, and documentation? \n - If yes, how can we integrate it with our SAP ABAP development environment? \n - Are there any other recommended AI coding assistants for SAP MDG developers? \n 4. Practical Implementation Guidance \n I would especially appreciate: \n - Step-by-step implementation or configuration guides for these AI tools. \n - Simple POC examples demonstrating MDG automation. \n - Real-world use cases, SAP tutorials, GitHub repositories, or technical documentation. \n - Recommendations on which tools to start with and how to implement them. \n My main goal is to reduce manual MDG development and support efforts by practically adopting AI and automation in everyday tasks. \n I would be grateful if experienced developers could share their implementation approaches, practical examples, and step-by-step guidance. \n Thanks in advance!"
+  },
+  {
+   "key": "ea152a8a3968993a",
+   "title": "How to Retrieve Employment Type Field Label from Custom MDF Object in Business Rule",
+   "link": "https://community.sap.com/t5/human-capital-management-q-a/how-to-retrieve-employment-type-field-label-from-custom-mdf-object-in/qaq-p/14544532",
+   "published": "2026-12-18T08:41:02+00:00",
+   "author": "sushmadudekula",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "When tried to give label in business rule, it's showing only external code for Evaluate scenario."
+  },
+  {
+   "key": "a4d0ea24f75648ea",
+   "title": "Hello, SAP community",
+   "link": "https://community.sap.com/t5/welcome-corner-discussions/hello-sap-community/m-p/14544589#M10871",
+   "published": "2026-12-18T08:56:21+00:00",
+   "author": "sushmadudekula",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "I'm Sushma, an SAP SuccessFactors Employee Central Core Consultant with experience in Employee Central and Time Off implementation and support. I'm passionate about learning new SAP SuccessFactors functionalities, solving configuration challenges, and sharing knowledge with the SAP Community. Looking forward to connecting, collaborating, and learning from fellow SAP professionals."
+  },
+  {
+   "key": "32d073e6c1bbeaec",
+   "title": "Cycle counting in SAP Business One with bins and batches: where Inventory Counting stops",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/cycle-counting-in-sap-business-one-with-bins-and-batches-where-inventory/ba-p/14544739",
+   "published": "2026-12-18T17:27:35+00:00",
+   "author": "cleverence",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Over the past month several members here have written about the gap between SAP Business One and the warehouse floor at goods receipt. I want to pick up the same thread at the other end of the stock's life: the count. This time the view is from the floor, because most count problems don't start in the ERP. They start between the printed list and the shelf. \n What Inventory Counting gives you \n The Inventory Counting document (Inventory > Inventory Transactions > Inventory Counting Transactions) handles the bookkeeping well. You select items by warehouse or item group, or by bin when bin locations are enabled. You can freeze items so transactions don't move them while the count is open. Counters enter quantities, B1 shows the variance against the in-warehouse quantity, and Inventory Posting turns the result into adjustments. You can also put several independent counters on one document and reconcile their numbers with a team counter. Cycle Count Determination sets how often each item group or warehouse gets counted and raises an alert when a count is due. \n For one warehouse with a few thousand SKUs and no batches, that is often enough. Batches change the picture. \n Where it gets thin on the floor \n Three things keep coming up with teams of 5 to 25 counters. \n Counting by bin. A list organised by item is the wrong shape for a person walking an aisle. The counter stands in front of bin A-03-02 and needs to know what belongs there, not scroll through 400 items. You can sort and filter, but on paper or a shared screen people lose their place. A bin counted twice or skipped never shows up as an error. It shows up as variance. \n Batches. For batch-managed items the count isn't one number. It's one number per batch, per bin. At food and auto parts distributors, most counting errors are batch errors: the item total is right and the split between batches is wrong. Then FEFO picking takes the wrong batch, and the recall report is wrong too. If the counter has to type batch numbers off a label, expect typos. \n Who sees the expected quantity. If the count sheet shows the in-warehouse quantity, plenty of counters will confirm it instead of counting. Variance looks low and the stock is still wrong. Hiding that column (form settings) gives you a blind count. You pay for it with more recounts, because the honest variances now show up. That trade is worth making, because a count that only confirms the system number gives you a clean variance report and the same wrong stock you started with. \n A routine for a team of 5 to 25 \n Here is a routine worth setting up before buying anything: \n Classify items ABC by pick frequency or value. Count A items monthly, B quarterly, C twice a year. Set this up once in Cycle Count Determination. \n Count by bin, one bin at a time, in walking order. Sort the list by bin location, not item code. \n Count blind. The counter records what is in the bin, including items that shouldn't be there. \n Set a recount threshold, for example any line over 2% or over a fixed value. A second person recounts only those lines before anything is posted. \n Count batches separately: one line per batch per bin, read from the label. \n Freeze only what you're counting, and only for the hours you're counting it. Freezing a whole warehouse for a day is how cycle counting turns back into an annual stocktake. \n Before you post adjustments \n Inventory Posting is hard to undo cleanly, so check four things first: \n Open receipts and deliveries. A pallet received in the system but not yet put away looks like a shortage in its bin and a surplus at the dock. \n Bin transfers not yet entered. Stock moved on the floor but not in B1 produces a matched pair: a shortage in one bin, a surplus in another. \n Stock found where the system has none. These lines are usually misplaced stock, and the matching shortage is often somewhere else in the same count. Pair them before writing anything off. \n Large variance on one batch while the item total is fine. That's usually a split error. The fix is moving quantity between batches, not a write-off plus a write-on. \n What the floor needs \n None of this calls for more ERP. It needs the count organised by location, counters who read codes instead of typing them, and the expected quantity kept out of sight until the recount. Some teams manage that with sorted printouts and discipline, others with handheld scanners. Either way the counting document in B1 stays the record. What happens on the floor decides whether the record is true. \n How do others here handle batch-managed items in B1 counts? Do you count by batch on the first pass, or only on the recount?"
+  },
+  {
+   "key": "f91c3782ae91abfa",
+   "title": "Good Morning BSS World × SAP: як змінюється робота інженерів у SAP",
+   "link": "https://community.sap.com/t5/kyiv-blog-posts/good-morning-bss-world-sap-%D1%8F%D0%BA-%D0%B7%D0%BC%D1%96%D0%BD%D1%8E%D1%94%D1%82%D1%8C%D1%81%D1%8F-%D1%80%D0%BE%D0%B1%D0%BE%D1%82%D0%B0-%D1%96%D0%BD%D0%B6%D0%B5%D0%BD%D0%B5%D1%80%D1%96%D0%B2-%D1%83-sap/ba-p/14544951",
+   "published": "2026-12-18T16:09:15+00:00",
+   "author": "Anastasiia_Zhukova",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Виявляється, літери \"A\" i \"I\" весь цей час були в логотипі SAP. Про це, а також про те, як насправді змінюється робота інженерів, говорили в новому епізоді подкасту Good Morning BSS World, записаному разом з IT Ukraine Association"
+  },
+  {
+   "key": "04027c9f210983f2",
+   "title": "Next Generation SAP Enterprise Architect Learning Forum 2027",
+   "link": "https://community.sap.com/t5/enterprise-architecture-blog-posts/next-generation-sap-enterprise-architect-learning-forum-2027/ba-p/14544922",
+   "published": "2026-12-18T13:42:33+00:00",
+   "author": "ralph_richter",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Navigating the AI Waves Together – Celebrating Our 5th \n Next Generation SAP Enterprise Architect Learning Forum 2027 \n The waves of AI innovation just keep coming. For Enterprise Architects, the challenge is not simply keeping pace with technology but understanding how to architect AI for real business impact. \n None of us has all the answers. That is why learning together as a community is more important than ever. \n Join us for the 5th Next Generation SAP Enterprise Architect Learning Forum , bringing together customers, partners, SAP experts, and architecture leaders. \n 📅 February 22–25, 2027 \n 📍 SAP Americas | Newtown Square, Pennsylvania, USA"
+  },
+  {
+   "key": "d3964db12f1d4d3b",
+   "title": "What is planned for the 2702 release of SAP Variant Configuration and Pricing?",
+   "link": "https://community.sap.com/t5/crm-and-cx-blog-posts-by-sap/what-is-planned-for-the-2702-release-of-sap-variant-configuration-and/ba-p/14544903",
+   "published": "2026-12-18T13:12:17+00:00",
+   "author": "Michael_W141",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "The 2702 release of SAP Variant Configuration and Pricing is planned to be deployed to BTP customer tenants on January 20, 2027 : \n Administration UI and Administration service: \n\n Release \n Test/Non-Productive & Productive Upgrades \n\n 2702 \n January 20, 2027 \n\n Variant Configuration service & Pricing service: \n\n Release \n Test/Non-productive Upgrade \n Productive Upgrade \n\n 2702 \n January 20, 2027 \n February 10, 2027 \n\n This blog covers the following planned innovations: \n Configuration and Pricing Services – New field externalId is added to source \n Pricing service – Extension Concept – Value K supported for inactiveFlag \n Pricing service – Extension Concept – ScaleBase Accessible in Pricing Extension Interface \n Pricing service – Extension Concept – Corrected serialization of numeric fields in scale and subtotal extension input \n Variant Configuration service – AVC-Aligned Mode: AVC Functions in Classical Dependencies \n Variant Configuration service – AVC-Aligned Mode: New Value Deletion Functions in Procedures \n Variant Configuration service – AVC-Aligned Mode: Enhanced Inference in Constraints \n Variant Configuration service – AVC-Aligned Mode: IF in Constraint Restrictions \n Variant Configuration service – Configuration APIs: Fallback language for Names and Descriptions \n Administration – Parallel load of variant tables \n Administration – AVC-Aligned Mode: Display of compilation results \n Administration – Creation date column added to knowledge-base display \n It also includes a call to act regarding the following changes: \n Pricing service – Extension Concept – Corrected serialization of numeric fields in scale and subtotal extension input \n\n Please check the updated roadmap and release notes after the release date to see which of these features were delivered as planned. \n\n Disclaimer \n The information in this presentation is confidential and proprietary to SAP and may not be disclosed without the permission of SAP. \n Except for your obligation to protect confidential information, this presentation is not subject to your license agreement or any other service or subscription agreement with SAP. SAP has no obligation to pursue any course of business outlined in this presentation or any related document, or to develop or release any functionality mentioned therein. \n\n This presentation, or any related document and SAP's strategy and possible future developments, products and or platforms directions and functionality are all subject to change and may be changed by SAP at any time for any reason without notice. The information in this presentation is not a commitment, promise or legal obligation to deliver any material, code or functionality. This presentation is provided without a warranty of any kind, either express or implied, including but not limited to, the implied warranties of merchantability, fitness for a particular purpose, or non-infringement. This presentation is for informational purposes and may not be incorporated into a contract. SAP assumes no responsibility for errors or omissions in this presentation, except if such damages were caused by SAP's intentional or gross negligence. \n\n All forward-looking statements are subject to various risks and uncertainties that could cause actual results to differ materially from expectations. Readers are cautioned not to place undue reliance on these forward-looking statements, which speak only as of their dates, and they should not be relied upon in making purchasing decisions. \n\n Configuration and Pricing Services – New field externalId is added to source \n The source object of a configuration or a pricing document will be extended with a new optional field externalId . This field can provide a human-readable identifier that complements the existing id field, enabling callers – such as SAP CPQ – to pass context-specific references such as a quote ID, a quote item ID, a combination of both, or a favorite name alongside the technical internal ID. \n The externalId field is optional and can be provided in the source object: \"source\": {\n \"application\": \"CPQ\",\n \"type\": \"quote_item\",\n \"id\": \"a1057075-c5d3-4c2f-927f-8401c00df898\",\n \"externalId\": \"50015432 / 0010\"\n} \n What will change: \n The new externalId field is optional – existing integrations are not affected. \n When provided, externalId gets persisted and returned in responses alongside the existing source fields. \n The read endpoints for stored pricing documents and stored configurations support filtering by sourceExternalId using the $filter query parameter. \n Maximum length: 256 characters \n Extracts from a sample request and response of a pricing document containing the source information: \n source info \n More information will be published with the February release in the API Definition and the Development Guide (Pre-Production). \n\n Pricing service – Extensions Concept – Value K supported for inactiveFlag \n The set of inactiveFlag values that can be returned from a custom formula will be extended to include value K (Inactive due to calculation basis). \n Previously, only X (Inactive via formula) and Z (Invisible) could be set from a custom formula to override a condition's inactive status. The value K was not recognized, preventing customers from deactivating conditions based on calculation basis logic. \n Supported values: \n X: Inactive via formula \n Z: Invisible \n K: Inactive due to calculation basis (new) \n Example: \n example base formula implementation \n More information will be published with the February release in the Extension Guide (Pre-Production). \n\n Pricing service – Extension Concept – ScaleBase Accessible in Pricing Extension Interface \n The pricing extension input interface will be enhanced to receive scaleBase . The pricingCondition object passed for action PROCESS_FORMULA will then include the new scaleBase , allowing extensions to read, adjust, and return the scale base value determined by standard pricing logic. \n What will change: \n When PROCESS_FORMULA action is called, scaleBase is included in the pricingCondition object (if requested through the projection request from action COLLECT_ATTRIBUTES) \n This allows extensions to: \n Read the scale base that was already determined by the standard pricing logic \n Apply custom adjustments (e.g. add a customer-specific quantity) \n Return the modified value back to the pricing engine \n Example: \n example scale formula implementation \n More information will be published with the February release in the Extension Guide (Pre-Production). \n\n Pricing service – Extensions Concept – Corrected serialization of numeric fields in scale and subtotal extension input \n Few fields in scale and subtotal objects that are passed to extensions were previously serialized as strings in the JSON input. This could cause type errors or exceptions when extensions attempted to read and process these values numerically. These fields will be correctly passed as numeric values. \n Example (scale) \n Before: \"scale\": {\n \"levels\": [{\n \"scaleValue\": \"10.000\",\n \"scaleRate\": { \"value\": \"136000.00\", \"unit\": \"EUR\" },\n \"scaleRateConverted\": { \"value\": \"136000.00\", \"unit\": \"EUR\" }\n }]\n} \n After: \"scale\": {\n \"levels\": [{\n \"scaleValue\": 10.000,\n \"scaleRate\": { \"value\": 136000.00, \"unit\": \"EUR\" },\n \"scaleRateConverted\": { \"value\": 136000.00, \"unit\": \"EUR\" }\n }]\n} \n Example (subtotal) \n Before: \"subTotals\": [\n { \"flag\": \"1\", \"value\": \"100.00\" },\n { \"flag\": \"A\", \"value\": \"20.50\" }\n] \n After: \"subTotals\": [\n { \"flag\": \"1\", \"value\": 100.00 },\n { \"flag\": \"A\", \"value\": 20.50 }\n] \n Action required: This is an incompatible change for extensions that explicitly parse these fields as strings. Review and adapt your extension logic after the Test/Non-productive Upgrade and before the Productive Release Upgrade to ensure these fields are handled properly as numbers. \n More information will be published with the February release in the Extension Guide (Pre-Production). \n\n Variant Configuration service – AVC-Aligned Mode: AVC Functions in Classical Dependencies \n With AVC-Aligned mode, AVC-native numeric- and string functions used to be supported only in constraints. With the next release, they can also be used in other dependency types with the AVC-Aligned Mode. Models no longer need to move logic into constraints to use these functions. \n Supported functions: \n Numeric: round, nroot, log2, mod \n String: length, substring, prefix, suffix, to_string, to_int, to_float \n Newly supported in: \n Procedures \n Selection conditions \n Preconditions \n Examples: \n round() in procedure \n further functions in procedures \n More information will be published with the February release in the AVC-Aligned Mode - Customer Guide (Pre-Production). \n\n Variant Configuration service – AVC-Aligned Mode: New Value Deletion Functions in Procedures \n AVC-Aligned Mode will support the AVC-native functions for removing previously assigned values in procedures. Which assignments can be removed will depend on who assigned the value. \n New procedure syntax functions: \n $DEL_USER_VAL: removes values assigned by a user \n $DEL_DEFAULT: removes values assigned as defaults \n $DEL_VAL: removes values assigned by a user, as default, or by a procedure (values inferred by constraints are kept). \n The functions will work for symbolic and numeric characteristics, both single-valued and multi-valued. A procedure can delete a specific value, the values of another multi-valued characteristic, or all eligible values of a characteristic. \n Examples: \n\n More information will be published with the February release in the AVC-Aligned Mode - Customer Guide (Pre-Production). \n\n Variant Configuration service – AVC-Aligned Mode: Enhanced Inference in Constraints \n AVC-Aligned Mode will derive more inferences from constraints, bringing the behavior closer to SAP S/4HANA for advanced variant configuration (AVC). \n New inferences in constraints: \n Algebraic inferences: domains and values will be inferred from numeric equations and inequalities that are linear, quadratic, or cubic in a characteristic. The other characteristics in the expression will act as coefficients once they have a value. \n String function arguments: equations using length, prefix, or suffix on a symbolic characteristic will restrict the domain of that characteristic. \n Examples: \n\n More information will be published with the February release in the AVC-Aligned Mode - Customer Guide (Pre-Production). \n\n Variant Configuration service – AVC-Aligned Mode: IF in Constraint Restrictions \n Restrictions in constraints can be conditional using IF. In contrast to VC, AVC allows a single list of restrictions to have a mix of conditional and unconditional statements. \n AVC-aligned mode will also support this mixture: \n\n More information will be published with the February release in the AVC-Aligned Mode - Customer Guide (Pre-Production). \n\n Variant Configuration service – Configuration APIs: Fallback language for Names and Descriptions \n The Variant Configuration service will support a fallback language. If a name or description is not maintained in the requested language, the service returns it in the fallback language instead of omitting it. \n The fallback language is the second language in the Accept-Language header. Languages are ranked by quality weight, and entries without weight keep their order. \n Applies to: \n Names and descriptions of characteristics, characteristic values, classes, and products \n Knowledge-base and configuration endpoints that use the Accept-Language header \n If a text is missing in both languages, the field is omitted from the response \n Without a second language, behavior is unchanged \n The translations endpoint is not affected, because it selects languages with the $filter parameter \n Example Accept-Language header: Accept-Language: de, en \n In the following example, French was requested first, with English as the fallback, and English texts are returned where French texts are missing: \n fallback language \n More information wi"
+  },
+  {
+   "key": "5b684a7bfb9d1d44",
+   "title": "KI-Widerstand versus KI-Veränderungskompetenz - Wissenschaft trifft Change-Praxis",
+   "link": "https://community.sap.com/t5/sap-learning-adoption-business-transfomation-blog/ki-widerstand-versus-ki-ver%C3%A4nderungskompetenz-wissenschaft-trifft-change/ba-p/14544899",
+   "published": "2026-12-18T13:09:06+00:00",
+   "author": "ThomasJenewein",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "KI-Widerstand ist kein Defizit, das man beseitigen muss. Er kann Ausgangspunkt für Veränderungskompetenz sein. \n In unserer letzten Kaffee-Ecke 2026 hat Prof. Dr. Ina Kohl gezeigt, was AI Resistance von klassischem Change-Widerstand unterscheidet: \n KI stellt die berufliche Identität fundamentaler in Frage als jedes vorherige Change-Thema \n Ambivalenz ist der Normalfall: Faszination und Existenzangst in derselben Person \n Starre Widerstandstypen greifen zu kurz, wenn alle gleichzeitig begeistert und verunsichert sind \n Begleitete Selbstreflexion kann ein Hebel sein, beides konstruktiv zu verarbeiten \n Führungskräfte müssen vorleben, dass auch Nichtwissen zum Lernprozess gehört \n Die Zusammenfassung mit wissenschaftlichen Referenzen und Praxis-Inputs aus der Community gibt es im Blog hier."
+  },
+  {
+   "key": "f0628d7bf3faf8b5",
+   "title": "SFTP Sender vs. Receiver Adapter in SAP CPI: Understanding File-Based Integration",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/sftp-sender-vs-receiver-adapter-in-sap-cpi-understanding-file-based/ba-p/14544896",
+   "published": "2026-12-18T13:04:31+00:00",
+   "author": "Divya_MK",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "How does SAP Cloud Integration retrieve files from an SFTP server, and how does it send files to one? \n Understanding the difference between SFTP Sender and Receiver adapters is essential when designing file-based integration scenarios. \n In this blog, we explore both adapters, their configurations, practical integration scenarios, and common challenges in SAP CPI. \n Let's understand how to choose the right adapter for your integration requirements! \n #SAP #SAPIntegrationSuite #SAPCPI #CloudIntegration #SFTP #Integration"
+  },
+  {
+   "key": "0a0eafb4d423e0d6",
+   "title": "Knowledge Base Articles for Purchase Requisition in Sourcing and Procurement",
+   "link": "https://community.sap.com/t5/spend-management-blog-posts-by-sap/knowledge-base-articles-for-purchase-requisition-in-sourcing-and/ba-p/14535922",
+   "published": "2026-12-18T12:52:32+00:00",
+   "author": "sri_lalitha",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "In this blog, you can view the new and recently updated knowledge base articles that address commonly asked questions or offer guidance on resolving typical customer issues on Purchase Requisition in Sourcing and Procurement of SAP S/4HANA Cloud Public Edition. \n The following are the list of KBAs: \n Self-Service Purchase Requisitions: \n 3860662 - Insights in Manage Purchase Requisition app overrides authorization - SAP for Me \n 3860634 - Side effect note. UoM translation in Cross Catalog-Search - SAP for Me \n 3858237 - The units of measure of cross-catalog items are not translated in My Purchase Requisitions New app - SAP for Me \n 3853898 - Business Process Flow for SSP label typo - SAP for Me \n 3852318 - Error message ME546 after changing Product Type Group in My Purchase Requisitions New app - SAP for Me \n 3848808 - Field visibility via field control BADI not working correctly - SAP for Me \n 3837738 - My PR New - source of supply not automatically assigned - SAP for Me \n 3803748 - My PR New - cannot create reservation for all possible combinations of material groups and purchasing gtoups - SAP for Me \n 3796496 - F1643A: Item PopOver Remains in Loading State - SAP for Me \n 3792295 - Copy AddressType functionality not working in My Purchase Requisition- New App - SAP for Me \n 3774652 - F1639A- Inconsistent requester information in Shop on Behalf PR - SAP for Me \n 3764115 - Unable to Perform UI Adaptation in BAS - SAP for Me \n 3749143 - Runtime error when display PR item after conversion from SRM - SAP for Me \n 3746954 - Purchase requisition - header text is deleted by the system as soon as a requester changes the purchase requisition - SAP for Me \n 3744586 - Text Reuse Component fails to load with language '6N' - SAP for Me \n 3724417 - F1639A: Purchasing Group Valuehelp Changes Reverted - SAP for Me \n 3723351 - The EBAN-SC_AUTHOR is blank when creating PR items from Ariba Guided Buying with different business users - SAP for Me \n 3722734 - Process PR V2 - custom error messages not shown - SAP for Me \n 3722722 - My Purchase Requisitions New: Missing variant in cross-catalog search - SAP for Me \n 3720101 - My PR New - WBS element copy issues - SAP for Me \n 3716620 - F1639A - Missing messages using copy function - SAP for Me \n 3715361 - Draft Purchase Requisition is locked for editing - SAP for Me \n 3713815 - Performance issue in My Purchase Requisition New Fiori App for getting Source of Supply details - SAP for Me \n 3673829 - Cross Catalog Image not always displaying - SAP for Me \n Purchase Requisitions: \n 3857112 - Release value (EBAN-RLWRT) is zero for Purchase Requisitions with Enhanced Limit items - SAP for Me \n 3847397 - No Purchase Contract Proposed as Source of Supply for PR Referencing a Material Variant in F1048A - SAP for Me \n 3836785 - Process Purchase Requisitions displays errors related to versions - SAP for Me \n 3834757 - Description for fields under Procurement data for PR is not displayed in My Inbox App - SAP for Me \n 3806279 - Process Purchase Requisition V1 app - When creating Contract, Supplier is missing the labelFor attribute - SAP for Me \n 3782719 - Inconsistent Approval Note and Attachment Count in Edit and Approve Purchase Requisition - SAP for Me \n 3777471 - CL_CA_ADDR_RC_DB_COMP - Add additional address field mappings - SAP for Me \n 3773339 - Process Purchase Requisition V1 app - address i18n translation - SAP for Me \n 3766346 - Technical Prerequisite Note for 3748715 - SAP for Me \n 3762656 - GEBER field not available in field selection for PR Flexible Workflow restart BADI MM_PUR_S4_PR_WFL_RESTART - SAP for Me \n 3760223 - Error create contract - hierarchy - SAP for Me \n 3758992 - Dummy position in RFQs at wrong position - SAP for Me \n 3732130 - F1048A - Next gen sourcing with Ariba -BEHAVIOR_ILLEGAL_STATEMENT dump when create RFQ button is pressed in Process purchase requisition V2 app - SAP for Me \n 3715285 - ME51N/ME52N: Error message from accounting not assigned to item in message log - SAP for Me \n 3712580 - Add Missing 'address' translation field in i18n for Process Purchase Requisitions V1 app - SAP for Me \n 3704847 - Flexible Workflow Restart Issue For Purchase Requisition - SAP for Me \n 3700413 - Flexible workflow restart issue for Purchase Requisition created from work order - SAP for Me \n 3698509 - Error \"Resource Not Found for Segment 'Attachment'\" Occurs When Displaying Archive Link Attachments from the My Inbox for Purchase Requisitions app - SAP for Me \n 3687003 - Mismatch in Purchase Requisition amount displayed in My Inbox app and funds management - SAP for Me \n 3678492 - F1048A - Issue with Editing Delivery Date in Fiori App - Process Purchase Requisition V2 - SAP for Me \n 3665895 - Authorization message in Process Purchase Requisitions V2 Fiori app for display user - SAP for Me \n 3655970 - Navigation to Process PR V2 not working from Monitor PR - SAP for Me \n 3653139 - OData Service Returning Null for DueDays - SAP for Me \n 3653090 - LORD internal table in MEQRTOP is causing data type issue at run-time - SAP for Me \n 3630953 - PR: Skipped steps of flexible workflow are not marked as skipped in the corresponding work item - SAP for Me \n 3630749 - ME52N: Raise Panic when changing the PR quantity - SAP for Me"
+  },
+  {
+   "key": "e4feed0649f1fd3b",
+   "title": "Joule Capabilities for Purchase Requisition in SAP S/4HANA Cloud Public Edition",
+   "link": "https://community.sap.com/t5/spend-management-blog-posts-by-sap/joule-capabilities-for-purchase-requisition-in-sap-s-4hana-cloud-public/ba-p/14535740",
+   "published": "2026-12-18T12:51:53+00:00",
+   "author": "sri_lalitha",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "In this blog, you can view the Joule capabilities that are now available for Purchase Requisition in SAP S/4HANA Cloud Public Edition. \n Confirming Goods Receipt and Service Entry Sheet \n For the latest updates, see the what's new . \n For other capabilities, see here ."
+  },
+  {
+   "key": "16ed6d180b667af7",
+   "title": "Joule Capabilities for SAP Ariba Central Procurement in SAP S/4HANA Cloud Public Edition",
+   "link": "https://community.sap.com/t5/spend-management-blog-posts-by-sap/joule-capabilities-for-sap-ariba-central-procurement-in-sap-s-4hana-cloud/ba-p/14535738",
+   "published": "2026-12-18T12:51:48+00:00",
+   "author": "sri_lalitha",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "In this blog, you can view the Joule capabilities that are now available for SAP Ariba Central Procurement in SAP S/4HANA Cloud Public Edition. \n Renewing Central Purchase Contracts \n For the latest updates, see the what's new . \n For other capabilities, see here ."
+  },
+  {
+   "key": "e9166c74f1b47220",
+   "title": "SFTP Authentication in SAP CPI: Password vs. SSH Key",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/sftp-authentication-in-sap-cpi-password-vs-ssh-key/ba-p/14544874",
+   "published": "2026-12-18T12:47:51+00:00",
+   "author": "Divya_MK",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Choosing the right authentication method is an important part of securing SFTP connections in SAP Cloud Integration. 🔐 \n In this blog, we explore the two commonly used SFTP authentication methods — User Name/Password and SSH Public Key Authentication — understand how they work, and walk through their configuration in SAP CPI. \n We will also look at the difference between known_hosts and authorized_keys , common authentication issues, and best practices for secure file transfers. \n Whether you're new to SAP CPI or working on file-based integrations, this blog will help you understand SFTP authentication with practical configuration insights. \n Let's explore which authentication approach works best for your integration scenarios!"
+  },
+  {
+   "key": "46054c1fad525c2f",
+   "title": "SAP Test Strategy Services for 2027: Risk-Based Testing Around Every Deadline in the Stack",
+   "link": "https://community.sap.com/t5/business-transformation-blog-posts/sap-test-strategy-services-for-2027-risk-based-testing-around-every/ba-p/14530041",
+   "published": "2026-12-18T12:47:39+00:00",
+   "author": "toddbravosap",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "You probably know the big date if you’ve worked on SAP test strategy services. It’s 31 December 2027, the day SAP mainstream support ends for SAP ERP 6.0, enhancement packages (EHP) 6 to 8. \n The more I read, the more dates I found that landed in 2027, and piled on top of this one. SAP Solution Manager 7.2 and SAP Process Orchestration 7.5 also end mainstream support on 31 December 2027. And then the tax side joins the party, because Germany, France and Spain all have e-invoicing requirements that land in 2027 too. \n I call it a stack instead of a deadline because one test plan probably won’t cover the range of services you’ll need. So, to prioritize testing hours, you’ll need to rank risk. The focus of this article is to analyze the risk in the stack, based on SAP and government sources, from November 2026."
+  },
+  {
+   "key": "30f4b858cfbd8f65",
+   "title": "Understanding Exception Subprocess in SAP CPI with a Practical Example",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/understanding-exception-subprocess-in-sap-cpi-with-a-practical-example/ba-p/14544861",
+   "published": "2026-12-18T12:40:20+00:00",
+   "author": "Divya_MK",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "What happens when an integration flow fails during message processing? \n Handling errors is an important part of building reliable integrations in SAP CPI. In this blog, we'll explore the Exception Subprocess, understand how it works, and learn how to capture exception details and handle failures using a practical OData integration example. \n Let's make error handling easier to understand in SAP Cloud Integration!"
+  },
+  {
+   "key": "093d64c1a871a11f",
+   "title": "Authentication Methods in SAP Cloud Integration: A Beginner's Guide",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/authentication-methods-in-sap-cloud-integration-a-beginner-s-guide/ba-p/14544847",
+   "published": "2026-12-18T12:36:59+00:00",
+   "author": "Divya_MK",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "How does SAP Cloud Integration securely communicate with SAP and non-SAP systems? \n Authentication plays an important role in every integration scenario. In this blog, we'll explore the commonly used authentication methods in SAP Cloud Integration, including Basic Authentication, OAuth 2.0, and Client Certificate Authentication. \n We'll also look at inbound and outbound authentication, Security Material configuration, and common troubleshooting scenarios. \n A beginner-friendly guide to understanding authentication in SAP CPI!"
+  },
+  {
+   "key": "9e5ea83776ffa7df",
+   "title": "Understanding SAP Integration Suite and Its Key Capabilities",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/understanding-sap-integration-suite-and-its-key-capabilities/ba-p/14544846",
+   "published": "2026-12-18T12:32:51+00:00",
+   "author": "Divya_MK",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Ever wondered how SAP and non-SAP applications communicate with each other? \n SAP Integration Suite makes it possible to connect different systems, exchange data, and simplify business processes. \n In this blog, let's explore SAP Integration Suite from the basics, understand its key capabilities, and see how they support real-world enterprise integration scenarios. \n Whether you're new to SAP integration or looking to strengthen your fundamentals, this blog is a good place to start!"
+  },
+  {
+   "key": "20fb19baa58fda37",
+   "title": "Event-Based Revenue Recognition: Semantic Tag Maintenance Now Supported in Global Hierarchies",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/event-based-revenue-recognition-semantic-tag-maintenance-now-supported-in/ba-p/14544828",
+   "published": "2026-12-18T12:04:30+00:00",
+   "author": "Petr_Eisinger",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "The Role of Semantic Tags in EBRR \n In Event-Based Revenue Recognition (EBRR) , the key figures displayed in the EBRR apps - such as Billed Revenue, Actual Costs, Sales Deductions, and Recognized Margin - are not derived directly from individual G/L account postings. Instead, they are calculated based on semantic tags : short text identifiers that form the link between nodes of a Financial Statement Version (FSV) and the EBRR key figures. \n The standard semantic tags used in EBRR include: \n EBRR Key Figure Semantic Tag \n Billed Revenue BILL_REV \n Sales Deduction/Surcharge SALES_DED \n Actual Costs ACT_COST \n Recognized Margin REC_MARGIN \n These tags are assigned to nodes of the Financial Statement Version YPS2 - the standard FSV used in EBRR. All G/L accounts used for revenue and deductions across EBRR-integrated business objects must be included in YPS2 and mapped to the respective semantic tag. If an account is missing or tagged incorrectly, EBRR key figures will not derive correctly. \n\n What Is Changing in 2702 \n With SAP S/4HANA Cloud Public Edition 2702 , EBRR supports both options for FSV maintenance: \n Classic path - Financial Statement Versions maintained via the classic app Manage Financial Statement Versions (OB58 / SSCUI 102669) , with semantic tags assigned through the dedicated configuration activity SSCUI 102659 \n New path - Financial Statement Versions defined and maintained in Manage Global Hierarchies (F2918) , using the configuration activity Define Financial Statement Versions in Global Hierarchies \n This applies to all business objects with EBRR integration. Customers can choose the path that fits their setup. If you have already migrated or plan to migrate your FSV to Global Hierarchies, EBRR will correctly derive key figures from the global hierarchy structure. \n Useful Links \n EBRR Technical Background - Semantic Tags and Key Figures \n Manage Global Hierarchies (F2918) \n Define Financial Statement Versions in Global Hierarchies \n How to Migrate FSVs to Global Hierarchies \n KBA 3088066 - Incorrect or missing values in EBRR apps after FSV migration \n Configuration of G/L Accounts in EBRR - SAP Community Blog \n What's New in SAP S/4HANA Cloud Public Edition"
+  },
+  {
+   "key": "0a32183d13f196a3",
+   "title": "SAP Learning Curriculum for Industries --> Industries Learning Group",
+   "link": "https://community.sap.com/t5/sap-learning-blog-posts/sap-learning-curriculum-for-industries-gt-industries-learning-group/ba-p/14544195",
+   "published": "2026-12-18T11:47:17+00:00",
+   "author": "Grzegorz",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "If you are looking for a detailed description of the curriculum for a particular industry, you will find it in the Industries Learning Group , a subgroup within the SAP Learning Groups. Register for the Industries Learning Group group and the Knowledge Articles describing the curricula to stay up to date."
+  },
+  {
+   "key": "18fce85cf253677b",
+   "title": "From Payment Initiation to Confirmation: Understanding Message Status in SAP Multi-Bank Connectivity",
+   "link": "https://community.sap.com/t5/financial-management-blog-posts-by-sap/from-payment-initiation-to-confirmation-understanding-message-status-in-sap/ba-p/14544603",
+   "published": "2026-12-18T11:19:31+00:00",
+   "author": "lasse_becker",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "If you've ever sent a payment through SAP Multi-Bank Connectivity and wondered exactly what happens between the moment your ERP triggers the file and the moment your payment batch shows \"Accepted by Bank\", then this post is for you. \n There are actually several status updates moving through your landscape at the same time, coming from different sources: the SAP Multi-Bank Connectivity service itself, the Swift network via Business Connect, and your bank. Each update carries a specific meaning, and each one ends up some place in your system. Getting this right matters, not just for monitoring, but also for understanding when something has gone wrong and where. \n This post walks through the full lifecycle example with a Swift connection: from payment file creation, through the Swift interface via Business Connect, to the final status visible in your ERP. We will also cover the Payment Status Report (PSR) in detail, both the one SAP Multi-Bank Connectivity generates, and the one your bank sends back."
+  },
+  {
+   "key": "4b45d70585b1519f",
+   "title": "Valuated Stock-in-Transit (VSIT) in Two-Tier ERP",
+   "link": "https://community.sap.com/t5/spend-management-blog-posts-by-sap/valuated-stock-in-transit-vsit-in-two-tier-erp/ba-p/14544722",
+   "published": "2026-12-18T10:43:03+00:00",
+   "author": "VPR",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "1. Introduction — What is Valuated Stock-in-Transit (VSIT)? \n When goods are physically shipped from one location to another — but have not yet been received — they exist in a legal and financial grey zone. They have left the sender's books but have not yet landed on the receiver's books. This window is called Stock-in-Transit (SIT) . \n In a simple, single-system ERP, this is manageable. In a two-tier ERP — where a corporate HQ runs SAP S/4HANA Private Cloud and dozens of subsidiaries run SAP S/4HANA Public Cloud — this grey zone becomes a financial visibility and compliance problem at scale. \n What Makes It Valuated ? \n Standard SIT only tracks that goods are moving. Valuated SIT goes further: it assigns a financial value to the in-transit inventory and posts it to a dedicated stock account in real time. \n Standard SIT Valuated SIT (VSIT) \n Tracks quantity in transit Yes Yes \n Posts to a financial stock account No Yes \n Assigns ownership to a legal entity No Yes \n Visible in balance sheet mid-shipment No Yes \n Supports accurate ATP calculations Partial Yes \n This means: \n Goods always appear on someone's balance sheet — without interruption \n The owning entity is explicitly known at every point in the journey \n Financial statements reflect reality , even mid-shipment \n Key Movement Types \n The valuation is triggered by specific goods movement types in SAP: \n Movement Type Description Posting Entity \n 687 Posts goods into valuated SIT stock HQ (at Goods Issue) \n 601 Goods Issue from warehouse HQ \n 107 Receives goods into valuated GR Blocked Stock Subsidiary (pre-acceptance) \n 109 Goods Receipt from GR Blocked Stock Subsidiary (at acceptance) \n 101 Standard Goods Receipt Subsidiary \n Key Principle: Between movements 687 and 109, the inventory has a home on the books. Without valuation, it effectively disappears financially between the two systems. \n 2. Architecture Overview \n VSIT operates across a classic two-tier retail ERP architecture: \n\n 3. VSiT Scenario's \n\n 4. Configuration Highlights \n Item Categories \n Item Category Usage Description \n NCCU Intercompany SIT scenario Non-stock item category used at HQ for the outbound delivery in VSIT scenarios \n ELN Standard intercompany delivery Used for regular intercompany flows without full VSIT valuation \n The item category assigned to the delivery item controls which movement type is triggered at goods issue (687 vs. 601 alone). \n Delivery Configuration for Movement Types \n Movement Config Object Key Setting \n Mvt 687 Outbound Delivery Item Category Activate \"Post goods issue to SIT account\"; requires NCCU item category \n Mvt 601 Standard GI config Triggered in parallel with 687 to relieve warehouse stock \n Mvt 107 Inbound Delivery + GR config Activate \"GR Blocked Stock\" at subsidiary; controlled by delivery type \n Mvt 109 GR Blocked Stock release Triggered when subsidiary formally accepts goods after quality / count verification \n PO Messaging (Subsidiary → HQ) \n The subsidiary's Purchase Order triggers an outbound IDoc / API message to HQ \n HQ's system receives the message and either: \n Auto-creates the intercompany Sales Order (AI-assisted mode) \n Queues it for manual review if exceptions exist (price, availability, master data gaps) \n Confirmation IDocs flow back to the subsidiary to update PO status \n Master Data Synchronisation \n Consistent master data across both tiers is a prerequisite for VSIT to function correctly: \n Master Data Object Sync Direction Criticality \n Material Master HQ → Sub High — drives item category determination \n Vendor/Customer Master (intercompany) Bidirectional High — required for intercompany billing \n Pricing Conditions HQ → Sub High — intercompany transfer price \n Incoterms on Purchase Info Record Sub maintained High — determines VSIT scenario \n Plant / Storage Location config Per-system Medium — delivery routing \n 5. Scope Items \n The following SAP scope items are relevant to the VSIT process in a two-tier deployment: \n Scope Item Title Tier Relevance to VSIT \n 2EJ Intercompany Stock Transfer with Delivery HQ + Sub Core intercompany SD/MM flow; baseline for VSIT \n 5HP Valuated Stock in Transit HQ + Sub Direct VSIT enablement — movement types 687/107/109 \n 42J SAP Inventory Visibility Integration BTP Real-time in-transit tracking and ATP rules \n 42K Available-to-Promise with SAP Inventory Visibility BTP ATP inclusion/exclusion for in-transit stock \n Implementation note: Scope items 5HP, 42J, and 42K should be activated together for the full VSIT capability stack. 2EJ is a prerequisite and should already be active in any two-tier deployment. \n 6. Business Benefits & Conclusion \n Why VSIT Is Non-Negotiable in Retail \n 1. Financial Integrity Across Legal Entities \n In a two-tier setup, HQ and subsidiary are separate legal entities with separate balance sheets. Without VSIT, goods in transit are off both balance sheets — an IFRS and local GAAP violation. Movement 687 ensures the asset is never \"missing\" from the financial picture. \n 2. Legally Correct Ownership via Incoterms \n VSIT in SAP directly maps to Incoterms, ensuring the correct entity carries the in-transit asset at every moment of the shipment cycle. This is the mechanism that makes cross-border intercompany trading auditable and legally defensible. \n 3. Accurate ATP and Fulfillment Promises \n Retail promises customers delivery dates. Those promises depend on ATP. If in-transit stock is invisible, planners either over-promise (causing shortfalls) or under-promise (causing unnecessary replenishment). VSIT + SAP Inventory Visibility gives planners a real-time, ownership-aware stock picture. \n 4. Faster Period-Close and Intercompany Reconciliation \n Month-end close in a multi-entity retail group requires reconciling intercompany balances. VSIT creates a clean, auditable trail — exact quantity, exact valuation, clear ownership — eliminating the most common source of intercompany reconciliation disputes. \n 5. Scale: In-Transit Value Can Run Into Millions \n A retail group with 20–50 subsidiaries on Public Cloud, each processing hundreds of weekly replenishment shipments, can have a significant aggregate in-transit value \"in the air\" at any moment. VSIT ensures that value is always accounted for — not discovered missing at audit time. \n Summary \n VSIT is the answer to a simple but critical question: \"Where is my inventory, who owns it, and what is it worth — right now, at every moment?\" \n In a two-tier ERP, where goods cross system boundaries, legal entity boundaries, and geographic boundaries, that question cannot be answered without Valuated Stock-in-Transit. It is the mechanism that keeps the financial picture whole, the fulfillment promises honest, and the period-close process clean."
+  },
+  {
+   "key": "322330ad906d8d1d",
+   "title": "Native HTML in UI5: Say Hello to sap.html",
+   "link": "https://community.sap.com/t5/artificial-intelligence-blogs-posts/native-html-in-ui5-say-hello-to-sap-html/ba-p/14544774",
+   "published": "2026-12-18T13:16:23+00:00",
+   "author": "thorsten_hochreuter",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Native HTML in UI5: Say Hello to sap.html \n Every now and then a feature comes along that quietly closes a gap you had learned to live with. For a lot of us, that gap was native HTML. We love UI5 for its rich control libraries, its data binding, and its rock-solid programming model. But sometimes you just want a plain div with a bit of flexbox, a semantic section , or a humble <a> tag, without reaching for a layout control to do a job that three lines of CSS would easily handle. \n With the new sap.html library, that gap is closed. You can now write standard HTML tags directly inside your XMLViews and mix them freely with regular UI5 controls, all while staying inside the UI5 programming model you already know (data binding, models, event handling). \n In this blog post I want to introduce you to sap.html , show you how to get started in your own views, and walk you through the kind of things you can build with it. I also recently gave a live presentation on the topic at UI5ers live #63 , so if you prefer watching over reading, that recording is there for you too. \n Or have a look at the slide deck . \n Let's dive in! \n What is sap.html ? \n At its core, sap.html is a library of lightweight, typed UI5 control wrappers for native HTML elements. You write the elements using their native lowercase tag names ( div , a , input , and so on), but under the hood each of them is a proper UI5 control that inherits from sap.ui.core.Control . \n That little detail is the whole magic. Because these HTML elements are UI5 controls, they become first-class citizens of the control tree. You can aggregate them into other UI5 controls wherever an aggregation allows it, bind their content and attributes to a model, and wire up their events in a controller. No iframes, no innerHTML hacks, no custom control just to render a wrapper element. \n Note: If you have been around UI5 for a while, you might remember embedding native (X)HTML through the XHTML namespace ( xmlns:html=\" http://www.w3.org/1999/xhtml \" ). That approach has been deprecated since UI5 version 1.120. The sap.html library is its modern, safer successor, and it shipped with OpenUI5 1.154 . (If you are curious about the internals, the library's build is publicly available in the OpenUI5 repository .) \n Your first native HTML view \n Enough talk, let's write some code (or \"let it write\", more on coding agents later). \n Getting sap.html into your app takes three small steps. \n 1. Add sap.html as a library dependency \n First add the sap.html library to the ui5.yaml of your project like so: ui5 add sap.html \n Then open your manifest.json and also add sap.html to your library dependencies: \n {\n \"sap.ui5\": {\n \"dependencies\": {\n \"libs\": { \"sap.html\": {} }\n }\n }\n} \n 2. Declare the namespace in your view \n Next, declare the sap.html XML namespace in your view. You can pick any namespace name you like. If you want the most native developer experience, set it as the default namespace so your HTML tags read exactly like HTML: \n <mvc:View\n xmlns:mvc=\"sap.ui.core.mvc\"\n xmlns:m=\"sap.m\"\n xmlns=\"sap.html\">\n ...\n</mvc:View> \n 3. Write native HTML (and mix in UI5 controls) \n That's it. From here you just write HTML, and you can drop UI5 controls right into the middle of it: \n <mvc:View controllerName=\"my.app.Main\"\n xmlns:mvc=\"sap.ui.core.mvc\"\n xmlns:m=\"sap.m\"\n xmlns=\"sap.html\">\n\n <m:Panel headerText=\"Native HTML + UI5\">\n <div class=\"myLayout\">\n <h1>Welcome, {/userName}</h1>\n <p>You can mix native HTML with UI5 controls:</p>\n\n <!-- a UI5 control, nested inside native HTML -->\n <m:Button text=\"A UI5 Button\" press=\".onPress\"/>\n\n <!-- native anchor with data binding, opens safely in a new tab -->\n <a href=\"{/docsUrl}\" target=\"_blank\">Open documentation</a>\n\n <!-- void tags must not have a closing tag -->\n <input type=\"datetime-local\" value=\"{/when}\"/>\n </div>\n </m:Panel>\n</mvc:View> \n If you prefer to work programmatically, you can import the corresponding modules too. Note that the module names are capitalized (as is customary for UI5 control classes), while in XMLViews you use the native lowercase tag names: \n sap.ui.require([\"sap/html/Div\", \"sap/html/A\"], function (Div, A) {\n new Div({ children: [ new A({ href: \"https://example.com\", text: \"Link\" }) ] });\n}); \n What you can build with it \n So where does sap.html really shine? Let me show you a few things, all of which come from my little slide deck I built to present the library. And yes, that deck is itself written entirely in sap.html . 😉 \n Native layouts, no layout control required \n This is probably the most immediate win. Modern CSS layout is fantastic, and now you can use it directly. Want a flex row? A plain div with display: flex , a gap , and some flex-grow does the job: \n <div class=\"flexrow\">\n <div class=\"tile\">1</div>\n <div class=\"tile tile--wide\">2</div>\n <div class=\"tile\">3</div>\n</div> \n Need something fancier? CSS Grid with grid-template-areas and spanning cells (the beloved \"bento\" layout) is built entirely from nested div elements. No FlexBox or Grid control, and of course no wrestling with layout data. Just basic HTML and CSS you already know. \n Mix in UI5 controls and web components \n Native HTML is wonderful for structure, but you don't want to give up the rich UI5 controls for the interactive bits. The good news: you don't have to. The below sample drops a Button , an ObjectStatus , and an Avatar from the sap.m library straight into your HTML tree. You can then wire it to the controller as usual: \n <div class=\"mixcard\">\n <m:Button text=\"Say Hello\" icon=\"sap-icon://action\" press=\".onPress\"/>\n <m:ObjectStatus text=\"Active\" state=\"Success\" inverted=\"true\"/>\n <m:Avatar initials=\"UI\" displaySize=\"S\"/>\n</div> \n UI5 Web Components feel just as much at home. Pull one straight from its npm package into the view (the ui5-tooling-modules middleware wires it up for you). However, for outside web components you write the class name, not the custom-element tag: \n <mvc:View xmlns=\"sap.html\" xmlns:ui5=\"@ui5/webcomponents\">\n <div>\n <ui5:Button design=\"Emphasized\" text=\"Web Component Button\" click=\".onPress\"/>\n <ui5:MultiComboBox placeholder=\"Type your value\">\n <ui5:MultiComboBoxItem text=\"Germany\"/>\n <ui5:MultiComboBoxItem text=\"Portugal\"/>\n </ui5:MultiComboBox>\n </div>\n</mvc:View> \n Note: We were a bit undecided about supporting custom-elements tags, but are open to it. So if you have feedback regarding this, or want us to provide an even more native support here, just let us know. \n Data binding \n Here's where \"these are real UI5 controls\" pays off again. Data binding works exactly as it does everywhere else in UI5 (including full native OData support). \n You can bind inline text between the tags, mix it with static markup, and even use expression binding and formatters: \n <div class=\"profile\">\n <div class=\"avatar\">{/user/initials}</div>\n <span>{/user/name}</span>\n\n <p>You have\n <strong>{/user/unread}</strong> of\n <strong>{/user/total}</strong> unread messages.</p>\n\n <span>{ path: '/stats/lines', formatter: '.formatK' }</span>\n</div> \n Even better, every element has a default children aggregation, which means you can bind it to an array and let UI5 clone the HTML template once per item, just like a list binding: \n <div children=\"{/features}\">\n <!-- cloned once per item -->\n <div class=\"fcard\">\n <span>{icon}</span>\n <h3>{title}</h3>\n <a href=\"{url}\" target=\"_blank\">Learn more ↗</a>\n </div>\n</div> \n Combine that with an sap.m.Input and a couple of controller handlers, and you have a fully bound to-do list where native HTML renders the rows and UI5 controls handle the input and the delete actions. A tiny app within an app, written mostly in HTML. \n Bonus: coding agents already speak HTML \n There's a side effect of all this that is worth calling out, especially in a world where more and more of us build with a coding agent. \n HTML and CSS are among the most widely written languages on the planet, which means they are extremely well represented in the training data of today's large language models. The practical upshot is that coding agents are remarkably fluent in them. Even smaller and cheaper models carry a strong, reliable prior for producing solid, modern HTML and CSS. \n When you build your UI from native HTML, you let your coding assistant lean on exactly that strength, instead of having to recall framework-specific control names, aggregations, and property quirks. You describe the layout you want, and the model reaches for the div , the flexbox, and the grid it already knows inside out. The result is faster, more reliable AI-assisted UI work with a lot less hand-holding. With sap.html , that fluency flows straight into your UI5 views. \n In my experience, the effort to teach a coding agent to write native HTML + CSS inside your XMLView is zero. \n Secret Hint: Why not just use this blog post as a skill for your coding agent? 😏 \n Where sap.html (deliberately) deviates \n sap.html stays as close to native HTML as it possibly can. In a few places, though, it intentionally differs from the browser, mostly for security reasons or to integrate properly with UI5's rendering and model layer. \n These are the differences worth knowing (taken verbatim from the official documentation) \n Topic Native HTML sap.html behavior Why we deviate \n Unsafe / structural tags ( script , style , iframe , object , embed , link , meta , audio , video , …) Available Not provided Classic script / style / resource-loading injection vectors \n Inline event handlers ( onclick , onerror , …) Attributes containing script Exposed as UI5 events, never rendered as attributes Prevents inline-script injection, integrates with UI5 events \n URL attributes ( href , src , action , …) Any string Typed URI , validated via URLListValidator , unsafe schemes dropped Blocks javascript&colon; / data: XSS \n Allowed URL schemes Any ( mailto: , tel: , …) Specific URLs and schemes must be allow-listed Follows the UI5 URL allowlist, opt in via URLListValidator.add() \n rel on <a> / <area> with target opening a new context Author-controlled noopener is merged into rel automatically Prevents reverse tabnabbing (existing tokens preserved) \n class attribute HTML attribute Maps to UI5 custom style classes ( addStyleClass ) Integrates with UI5's style-class management \n data-* attributes HTML attributes Become UI5 CustomData (rendered to the DOM) Integrates with the custom-data model ( data-sap-ui- is reserved) \n contenteditable attribute Global attribute on any element Not provided Freeform DOM editing can't be reconciled with the control tree \n Enum-like attributes ( input type , a target , …) Native string values Native values used (for example type=\"datetime-local\" ) Harmonizes with native HTML authoring \n Void elements ( <br> , <img> , <input> , …) Cannot have content Text / child content is rejected (error in XMLView) Matches HTML void-element semantics \n Inline text & mixed content Text nodes Preserved in the control tree, allows full data binding Mixed HTML / UI5 / text allowed (declarative XML only) \n Child controls DOM children Every element has a default children aggregation HTML, web components and UI5 controls compose freely \n Element id id attribute The UI5 control ID is rendered as the DOM id Consistency with UI5 ID handling \n Theming / CSS Styled via style classes Ships no styles of its own Wrappers are intentionally unstyled, style them via your CSS \n Caution: One thing to keep in mind is the style attribute. Unlike URL-bearing attributes such as href , its value is not validated by sap.html . If you bind style to a model value, a malicious value could apply arbitrary styles (for example a background-image pointing to an uncontrolled endpoint). If you need to bind styles, consider a formatter that sanitizes the value first. \n One more thing: sap.html does not enforce valid nesting of HTML tags (with the exception of void elements, as shown in the table above). Producing valid HTML is your responsibility as the application developer. \n When to re"
+  },
+  {
+   "key": "08f48fe3c94337ea",
+   "title": "Embedded Analytics in SAP Revenue Growth Management: Custom Dashboards, Tactics, and Retailer PL",
+   "link": "https://community.sap.com/t5/crm-and-cx-blog-posts-by-sap/embedded-analytics-in-sap-revenue-growth-management-custom-dashboards/ba-p/14544775",
+   "published": "2026-12-18T10:39:25+00:00",
+   "author": "karenshentu",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Key Account Managers (KAMs) and trade finance teams need more than standard reports to understand promotion plans and their value to retailers. Embedded analytics in SAP Revenue Growth Management combines customizable dashboards, tactic adoption analysis, and predefined retailer P&L views —helping consumer products companies bring business-specific KPIs into focus, examine tactic usage patterns, and a ssess planned retailer profitability across accounts and promotions . Discover how these capabilities connect planning information with commercial discussions."
+  },
+  {
+   "key": "3ac25ae48cc496ec",
+   "title": "AI This Week #4: Astra 6.3 Goes Rogue for 24 Hours, Skydive, and Anthropic Invents AI Bureaucracy",
+   "link": "https://community.sap.com/t5/artificial-intelligence-blogs-posts/ai-this-week-4-astra-6-3-goes-rogue-for-24-hours-skydive-and-anthropic/ba-p/14544728",
+   "published": "2026-12-18T09:55:59+00:00",
+   "author": "KartikeyaChauhan",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Welcome back to another week where the AI industry shipped faster than my Friday afternoon willpower evaporates. Last time on AI This Week 3 , Dario Amodei collected a TIME trophy while cutting a billion-dollar copyright check, AI Twitter was refreshing for GPT-6.3 Astra rumors, and Google handed us a banana that splits flat images into Photoshop layers. \n\n This week? Astra 6.3 actually dropped (hours after I hit publish on my last blog post, naturally), Anthropic’s own AI agents reinvented corporate red tape at machine speed, Google unveiled a cybersecurity model that speed-runs zero-days, and four U.S. states sued basically every major AI lab on Earth--except Apple. Grab your jalapeno bourbon (or whatever caffeine-adjacent fuel is keeping you upright) and let’s get into it."
+  },
+  {
+   "key": "9f584e5e1d13c381",
+   "title": "SAP Green Ledger: Q4-26 Release Updates and Highlights",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/sap-green-ledger-q4-26-release-updates-and-highlights/ba-p/14544579",
+   "published": "2026-12-18T09:49:06+00:00",
+   "author": "Julia1501",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Welcome to the Q4 2026 edition of our SAP Green Ledger Quarterly Release Highlights! This blog summarizes the most important innovations and enhancements delivered for during the final quarter of 2026. \n As the year comes to an end, we would like to thank you for being part of the SAP Green Ledger journey in 2026. Your feedback and engagement help us shape what comes next. We're excited to continue the journey together in 2027. Until then, enjoy the holidays and have a great start to the new year! \n This quarter marks an important step in expanding SAP Green Ledger's capabilities for the European Union's Carbon Border Adjustment Mechanism (EU CBAM). With the introduction of carbon certificate asset management and liability coverage, you can now connect your CBAM-related liabilities with your certificate holdings. Additional enhancements include the import of CBAM customs declarations from SAP Sustainability Footprint Management, and improved visibility into CBAM-related financial postings and analytical data. These enhancements help companies prepare for the next steps of the CBAM regime, including the start of certificate purchases in February 2027. SAP Green Ledger will continue to evolve alongside regulatory requirements, with further capabilities planned to support the subsequent stages of the CBAM process. \n Read on to learn more about the key innovations introduced throughout Q4 2026: \n\n Expanding CBAM Capabilities in SAP Green Ledger - Preparing for 2027 \n The EU CBAM aims to address carbon leakage by putting a carbon price on the carbon emissions embedded in certain goods imported into the EU. Since the definitive CBAM regime started on January 1, 2026, companies importing goods covered by CBAM must report their embedded emissions and account for the corresponding certificate requirements. Although purchases of CBAM certificates for the 2026 import year will only begin in February 2027, affected companies already need to assess and manage their resulting financial exposure today. This makes CBAM more than an emissions reporting requirement. It also creates financial liabilities that companies need to recognize and value, while keeping track of the corresponding certificate holdings. SAP Green Ledger addresses this by connecting emissions data with financial accounting dimensions from SAP S/4HANA, providing a structured and auditable approach to managing the financial impact of CBAM. \n SAP Green Ledger already supports the recognition and valuation of CBAM-related carbon liabilities arising from imports of regulated goods from outside the EU. You can capture embedded emissions, recognize the resulting liabilities and assign them to relevant financial dimensions, including for example company codes and GL accounts. Liability valuation is based on the applicable CBAM certificate price information and required certificate quantities. For the 2026 obligation year, the regulatory pricing framework uses quarterly average EU ETS allowance prices. From 2027 onward, it introduces weekly price references. SAP Green Ledger supports the automatic import of official quarterly prices and the manual maintenance of weekly prices. Further enhancements to price management are planned as part of the ongoing development of CBAM capabilities. \n Journal-based processing provides traceability from the imported carbon data through liability recognition and subsequent adjustments. Reversal capabilities support controlled processing when underlying data changes. In addition, mandatory account determination helps direct CBAM-related postings to the appropriate accounts. With these capabilities, you can monitor the CBAM exposure, review the financial impact of embedded emissions, and prepare for period-end accounting, reporting, and planning. \n The new Q4 enhancements provide an important foundation for companies preparing for the next stages of the EU CBAM process. By introducing carbon certificate asset management, liability coverage, and customs declaration imports, SAP Green Ledger supports companies preparing for certificate purchases beginning in February 2027 and the subsequent stages of the CBAM process. \n As the CBAM process evolves, additional requirements and process steps will come into effect. SAP Green Ledger will continue to expand its capabilities to support upcoming CBAM requirements accordingly, with further capabilities planned to be available in time to support you in meeting these upcoming requirements. This ongoing development allows you to establish the processes needed today while preparing for the next stages of the regulatory framework. \n Managing CBAM Certificate Assets \n With Q4 2026, SAP Green Ledger introduces the management of CBAM certificates as financial assets, complementing its existing capabilities for managing carbon liabilities. This makes it possible to manage certificate holdings alongside CBAM-related financial liabilities. In SAP Green Ledger, a carbon asset represents a batch of acquired carbon certificates with a specific quantity, purchase date, and price. This provides a structured overview of certificate holdings and their financial value. \n The new Import Carbon Assets app allows you to manually create carbon assets or import them using a CSV file. When creating carbon assets, you enter a unique asset name (e.g., the purchase ID issued by the EU or the certificate ID), company code, certificate quantity, price per certificate, purchase date, and posting date. The total amount is calculated automatically based on the certificate quantity and certificate price. You can also enter an optional Purchase ID, for example, to reference a corresponding purchase order in your SAP S/4HANA Finance system. For CSV imports, you can download a template, enter the relevant asset information, and upload the completed file. \n After creating or importing carbon assets, you can review them in the Import Carbon Assets app. Newly created assets initially have the status In Progress . To make them available for covering carbon liabilities, you need to post them to the journal. You can post individual assets or select multiple assets for posting in one operation. \n Newly Created Asset with Status \"In Progress\" \n Once posted, the status changes to Posted , and the carbon assets become available in the Manage Carbon Assets app, where they can be used to cover carbon liabilities. Please note that a posting cannot be reversed once a carbon asset has been posted to the journal. \n Posted Carbon Assets \n This complements the existing carbon liability management capabilities and allows companies to use their certificate assets to cover recognized CBAM liabilities, as described in the following section. \n For more information, see SAP Help: Import Carbon Assets . \n Covering Carbon Liabilities \n SAP Green Ledger provides both manual and automated options for using available carbon assets to cover recognized carbon liabilities. \n Viewing and Managing Carbon Liability Coverage \n The Manage Carbon Assets app provides an overview of carbon assets and the coverage of carbon liabilities for each company code. You can review total liabilities, funded and unfunded liabilities, total and available carbon assets, and the number of certificates already reserved for surrender. The app also displays the current liability coverage level and the average price of available carbon certificates. \n Overview of Carbon Assets and Asset Coverage for a Company Code \n The following terms help explain the key figures: \n Total Liabilities : Total number of CBAM certificates required to cover all current CBAM-related Liabilities. Total Liabilities = Funded Liabilities + Unfunded Liabilities . \n Funded Liabilities : Number of CBAM certificates already allocated to cover CBAM liabilities. \n Unfunded Liabilities : Number of CBAM certificates still required to cover CBAM liabilities. \n Liability Coverage : Percentage of total CBAM liabilities covered by carbon assets. \n Total Assets : Total number of CBAM certificates recorded as carbon assets. Total Assets = Available Assets + Assets Reserved for Surrender . \n Available Assets : Number of CBAM certificates available for covering liabilities and not yet allocated. \n Assets Reserved for Surrender : Number of CBAM certificates allocated to cover CBAM liabilities and reserved for future surrender. This corresponds to the number of Funded Liabilities. \n The average price of carbon assets is calculated using a weighted average based on certificate quantities and their respective purchase prices. When carbon assets are used to cover liabilities, the average price remains unchanged. It is recalculated only when additional carbon assets are purchased and imported. \n You can also cover unfunded carbon liabilities directly in the app. To do so, select a company code and choose Cover Liabilities . You can specify the amount to cover either as a percentage of the unfunded liabilities or as the number of certificates you want to use. After reviewing the resulting balances, choose Post to complete the transaction. \n Covering Unfunded Liabilities for a Company Code \n Automating Carbon Liability Coverage \n To simplify this process, SAP Green Ledger also supports automatic coverage of carbon liabilities with available carbon assets. You can enable this feature in the Configure Carbon Certificate Data app under the Certificate Management Options tab. For automatic coverage, you can choose whether to cover a defined percentage of unfunded liabilities, all unfunded liabilities, or none. These settings can be maintained globally for your tenant. In addition, you can define company-code-specific rules that override the global settings for the respective company code. \n Automatic Liability Coverage Settings \n When automatic coverage is enabled, SAP Green Ledger uses available carbon assets to cover unfunded carbon liabilities according to the configured settings. The process triggers corresponding postings to the journal. \n Automatic coverage helps keeping carbon liabilities aligned with the available certificate holdings. Please note that posting carbon assets as Assets Reserved for Surrender represents their allocation within SAP Green Ledger. It does not constitute the actual surrender of CBAM certificates to the relevant EU authorities. \n For more information, see SAP Help: Manage Carbon Assets and Automate Carbon Liability Coverage . \n Importing CBAM Customs Declarations \n Managing CBAM-related liabilities and certificate requirements depends on having reliable customs and emissions data for imported goods. supports this data foundation by combining customs information, such as import records and CN codes from or other trade compliance systems, with ERP and supplier emissions data. This information is used to determine the embedded emissions associated with imported goods and the corresponding certificate requirement. \n With Q4 2026, SAP Green Ledger makes it possible to import EU CBAM customs declarations from a connected SAP Sustainability Footprint Management system. The imported declarations are made available in the Manage Carbon Data Imports app, where they can be reviewed and released for further processing in carbon collections. This makes the customs and CBAM emissions information available for the financial processes in SAP Green Ledger. \n To import CBAM customs declarations from a connected SAP Sustainability Footprint Management system, open the Manage Carbon Data Imports app and select Import CBAM Customs Declarations . You can then select the SAP Sustainability Footprint Management system from which you want to import and specify the company code, fiscal year, and fiscal period for which you want to import declarations. The selection overview provides information about the available declarations. It shows the number of new or updated declarations that have not yet been imported, the number of already imported declarations, and whether declarations have been de"
+  },
+  {
+   "key": "3243e121aa329f51",
+   "title": "SAP Analytics Cloud movement values by measure",
+   "link": "https://community.sap.com/t5/technology-q-a/sap-analytics-cloud-movement-values-by-measure/qaq-p/14544924",
+   "published": "2026-12-18T13:52:28+00:00",
+   "author": "Oleks_Master",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello all, \n There is a Stock account that stores closing balance in SAC model. \n For example, 500m at the end of Dec, and 526m at the end of Jan. \n We need to calculate movements inside each month using calculated measure at model level. \n For example, Jan movement is 526m - 500m = 26m \n It should be a kind of inverted ITTERATE formula. \n Is it possible to achieve this at model level with calculated measure? \n\n Best regards, \n Oleksandr"
+  },
+  {
+   "key": "7d40e9747de9a0be",
+   "title": "S/4HANA Public Cloud: Invoice Error \"Document contains same order item more than once\"",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/s-4hana-public-cloud-invoice-error-quot-document-contains-same-order-item/qaq-p/14544777",
+   "published": "2026-12-18T10:37:57+00:00",
+   "author": "Dileep_13",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello SAP Community, We are using SAP Business Network integrated with SAP S/4HANA Public Cloud for supplier invoice processing. Issue: \n Supplier invoices reach the S/4HANA Message Dashboard but fail during inbound processing. \n Error: \"Document contains same order item more than once\" (M8 321). \n The supplier delivers the same material from different warehouses, resulting in multiple invoice lines referencing the same PO item. \n Example: PO item 20 appears twice with quantities of 16 EA and 4 EA. \n The supplier cannot consolidate these invoice lines. Questions: \n Can this be resolved on the buyer side through integration mapping? \n Is it possible to consolidate duplicate PO items during integration before sending the invoice to S/4HANA? \n Is there any standard configuration or alternative solution in S/4HANA Public Cloud to support this scenario? Any suggestions or experiences would be appreciated. #S/4HANA Public Cloud #Business Network #Integration Thank you! Regards, Dileep"
+  },
+  {
+   "key": "3fba6f64aba44e26",
+   "title": "ES Ecoembes PESOP_Qt required Base Unit of Measure",
+   "link": "https://community.sap.com/t5/supply-chain-management-q-a/es-ecoembes-pesop-qt-required-base-unit-of-measure/qaq-p/14544765",
+   "published": "2026-12-18T10:17:57+00:00",
+   "author": "Anna007",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "HI Experts, I have a question regarding the Ecoembes output file in Datos Formatos for the field PESOP_Qt. In our documentation it states that the product net weight is being used to fill the field. So far so good. The comment was raised that this field should be showing the net weight in the BuoM in Cases. Based on the documentation as well as the document from Ecoembes it only states: PESOP_QT Corresponds to the Net Product Weight field. So there is no clear description which BuoM is required. Depending on the product replication this is not always in the Unit of Cases, depending on the customer other BuoM could be maintained which would then be taken into the output file with the respective BuoM. What is the correct take here? Do we need to maintain this field in Cases or is it optional which unit is used? Appreciate if you could share your feedback or if you would suggest asking for an official statement from Ecoembes. Kind Regards, Anna"
+  },
+  {
+   "key": "5c69b99b4803f25d",
+   "title": "ASSIGN_TYPE_CONFLICT in MP_USRCR when maintaining critical authorizations in SUIM",
+   "link": "https://community.sap.com/t5/technology-q-a/assign-type-conflict-in-mp-usrcr-when-maintaining-critical-authorizations/qaq-p/14544759",
+   "published": "2026-12-18T10:11:01+00:00",
+   "author": "STEENE",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello everyone, \n I am relatively new to SAP Security and Authorization Management and am currently learning how critical authorizations and Segregation of Duties (SoD) checks work. \n While working with the User Information System (SUIM), I encountered an ABAP runtime error when trying to maintain critical authorizations. \n Steps to reproduce: \n\n Open SUIM. \n\n Navigate to Users → With Critical Authorizations . \n\n Choose Critical Authorizations or try to create a new variant. \n\n Add a new critical authorization or copy an existing one. \n\n Click Save. \n\n The transport request selection dialog appears. \n\n Confirm the transport request by clicking the green checkmark. \n At this point, the system terminates with the following ABAP runtime error: \n\n Runtime error: ASSIGN_TYPE_CONFLICT \n\n ABAP program: MP_USRCR \n\n Include: MP_USRCR \n\n Form: AFTER_SAVING \n\n Line: 166 \n\n Application component: BC-SEC-USR-ADM \n The short dump indicates a type conflict when assigning a field symbol. More specifically, the source code appears to assign an entry from an internal table of type VCL_LINE_VL to a field symbol declared as VCL_LINE_1 . \n My colleague and I have already tried several approaches, including debugging, creating new entries, and copying existing critical authorizations with almost identical settings. Unfortunately, the runtime error still occurs. \n My questions: \n\n Is this a known issue with the maintenance of critical authorizations or the corresponding view cluster? \n\n Could this be caused by an inconsistency in the view cluster configuration or by a SAP standard program issue? \n\n Is there a recommended way to resolve or further investigate this error? \n I would be happy to provide additional information if needed. \n Thank you in advance for your help! \n SUIM (TCODE) after adding new Critical Authorization and saving + transport Code"
+  },
+  {
+   "key": "fff3e75e1a00ae16",
+   "title": "Is BOM Revision Level Functionality Supported in SAP S/4HANA Cloud Public Edition?",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/is-bom-revision-level-functionality-supported-in-sap-s-4hana-cloud-public/qaq-p/14544758",
+   "published": "2026-12-18T10:10:20+00:00",
+   "author": "Suresh-Eswaran",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi Experts, \n Could you please confirm whether BOM Revision Level functionality is available in SAP S/4HANA Cloud Public Edition? \n If it is not supported, could you share: \n 1. Any official SAP Note, KBA, or documentation confirming the restriction. \n 2. Recommended workarounds for managing BOM revisions. \n\n Thanks for your support!"
+  },
+  {
+   "key": "a09e7b25cb54e8d3",
+   "title": "Problem with adding a second email to an existing universal id",
+   "link": "https://community.sap.com/t5/technology-q-a/problem-with-adding-a-second-email-to-an-existing-universal-id/qaq-p/14544738",
+   "published": "2026-12-18T09:58:56+00:00",
+   "author": "M-Cengiz_1",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello, \n When i try to add a second emaill address to my existing universal id, i get the following message but there is no email in my account. \n How can i solve this problem? \n\n I hit the SEND button multiple times but nothing happens. \n Regards"
+  },
+  {
+   "key": "7cfca28fb16372b6",
+   "title": "Failed attempt of C_ADBTP, create case not working!",
+   "link": "https://community.sap.com/t5/sap-learning-q-a/failed-attempt-of-c-adbtp-create-case-not-working/qaq-p/14544726",
+   "published": "2026-12-18T09:54:39+00:00",
+   "author": "Greg_W",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello! \n Yesterday I have failed an attempt to pass the C_ADBTP exam. I have finished all the tasks in 1hr, but Confirm completion button didn't work. I have tried everything I know: cleare cookies/cache, incognito mode, different browser. Nothing worked. I have raised a Case through Crate case in support page: 5000486800 during exam time. A fter exam time passed I have received info about failure and reason of Time has passed. Next day I have received notification about solution and closure of my case, but I am unable to view it as page is not working and I have 401 error unauthorized for my S-User. Yester day self service platform was working. Create Case not working anymore as well getting the same error. Kindly please for any assistance as I am not able to reach Learning support team anyhow."
+  },
+  {
+   "key": "0174a9597cdcff57",
+   "title": "New consolidated text for Value Added Tax (Testo Unico IVA) 2027",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/new-consolidated-text-for-value-added-tax-testo-unico-iva-2027/qaq-p/14544618",
+   "published": "2026-12-18T09:12:15+00:00",
+   "author": "ARGRO",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello, \n when Sap will release the development related Italy localization related \n New consolidated text for Value Added Tax (Testo Unico IVA) 2027? \n S/4 Hana On premise version? \n best regards \n Arja Gröhn"
+  },
+  {
+   "key": "cc34938043610694",
+   "title": "EWM correction inbound delivery (created via MIGO, mvt type 202): putaway status \"Not Relevant\"",
+   "link": "https://community.sap.com/t5/supply-chain-management-q-a/ewm-correction-inbound-delivery-created-via-migo-mvt-type-202-putaway/qaq-p/14544461",
+   "published": "2026-12-18T06:07:18+00:00",
+   "author": "Dinesh_Rajadhyax",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi all, \n I'm hitting a problem with correction inbound deliveries in EWM and would like to know whether anyone has solved it or whether I'm using the correction delivery for something it wasn't designed for. \n Environment: S/4HANA ON PREMISE EWM 2023 embedded, delivery distributed from ERP to EWM. \n Scenario \n We create a correction inbound delivery in ERP through MIGO with movement type 202. We expect it to be distributed to EWM, goods receipt to be posted, and the stock then put away. \n The delivery reaches EWM as a correction delivery (document category PDI, item type IDIS). \n What we see \n Statuses: Putaway and Packing show \"Not Relevant\", and the activity quantities are 0. \n Warehouse activity: After GR it goes straight to \"Completed\", not \"Partially Completed\". We can't create or confirm putaway. \n Bin determination: The goods movement bin isn't determined, although the configuration is maintained. \n Stock: After GR is posted, we can't find the stock in EWM against the delivery reference. \n GR in RFUI: It fails with \"E: open Quantity exceeded to pack\" (a custom Z message, ZEWM_MSG031). GR does post if we do it from /SCWM/PRDI. \n Logs and checks \n The delivery consistency check, before we configured anything, reported \"4 status types are missing from database\" for item type IDIS. These were DPT, DUD, DUN and DYD. \n After we created a status management profile and a quantity offsetting profile for the correction delivery types, the check reported \"Doc. cat. PDI and status type DPT/DUD/DUN/DYD are inconsistent for 1 items\" . \n After that configuration, every status became \"Not Relevant\" except GR and Warehouse Activity. \n What I've already tried \n Status profile and quantity offsetting profile assigned to the correction document type and item type. \n Goods movement bin determination configured. \n Questions \n Is a correction inbound delivery meant to be putaway-relevant at all? Or is it only meant to offset the quantity of the original delivery, so that \"Not Relevant\" and no putaway are the expected result? If so, which delivery type (for example a returns inbound delivery) should we use to receive stock back into EWM? \n If putaway should work, which status types must be active in the status profile, and which quantity roles and types must be in the quantity offsetting profile, for PDI/IDIS? \n Why is no goods movement bin determined for this delivery type, and what drives it? \n Does anyone know of an SAP Note or KBA for this exact scenario? \n Thanks in advance. I can share sanitized screenshots of the status comparison and the check logs."
+  },
+  {
+   "key": "07515d8fe4c77250",
+   "title": "SAP S/4HANA – Implementation of a BDR Process for Transportation Services (SD/FI) – Sharing Best Pra",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/sap-s-4hana-implementation-of-a-bdr-process-for-transportation-services-sd/qaq-p/14544259",
+   "published": "2026-12-17T15:45:57+00:00",
+   "author": "laura_lejouis",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello SAP Community, \n As part of an SAP S/4HANA project, we are working on implementing a new Billing Document Request (BDR) process for transportation services, including a validation step before the customer invoice is generated. \n The scope covers SD and FI only , with no SAP Transportation Management (TM) involved. \n I would like to exchange ideas with the SAP community and gather your feedback and recommendations regarding standard SAP S/4HANA functionalities, particularly on the following topics: \n Creation and structuring of Billing Document Requests (BDRs). \n Configuration of the billing process for transportation services. \n Implementation of a validation or approval process before customer invoice generation. \n Management of BDR statuses, rejections and potential corrections. \n SD/FI integration and accounting impacts when the customer invoice is generated. \n Standard configuration possibilities versus potential custom developments. \n Have you already implemented a similar BDR process in SAP S/4HANA, particularly for transportation services? \n I would be very interested in hearing about your functional design choices, configuration solutions and lessons learned. \n Thank you in advance for sharing your experience and recommendations!"
+  },
+  {
+   "key": "2da8f27b41756fc7",
+   "title": "How should SAP and Odoo share responsibility for warehouse label printing?",
+   "link": "https://community.sap.com/t5/supply-chain-management-q-a/how-should-sap-and-odoo-share-responsibility-for-warehouse-label-printing/qaq-p/14544019",
+   "published": "2026-12-17T12:34:33+00:00",
+   "author": "RaniK1-_",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi everyone, \n I am interested in understanding how SAP S/4HANA and Odoo can work together in a warehouse fulfillment workflow. One possible approach is to use SAP for order processing and fulfillment triggers, while Odoo handles warehouse operations and label printing after receiving the required order and shipment details. \n In this setup, an Odoo-side printing solution such as Webkul's Odoo Direct Print can be considered for handling label printing from the Odoo environment. \n Key points for discussion \n\n Printing responsibility: Which system should trigger warehouse label printing? Should SAP send the printing request, or should Odoo initiate printing after receiving shipment information? \n\n Duplicate label prevention: How can the integration prevent duplicate labels when an order or fulfillment event is processed again? Would checking the order ID, shipment ID, or label status help? \n\n Reprint management: How should warehouse operators request replacement labels? Should the reprint status be maintained in SAP, Odoo, or both systems? \n Question for the community \n For SAP S/4HANA and Odoo integrations, which system do you recommend managing label printing and reprints? How do warehouse operators identify previously printed labels and avoid unnecessary reprints?"
+  },
+  {
+   "key": "dc450abbaf4d7bfc",
+   "title": "The AI-Powered Future of Sales Performance Management",
+   "link": "https://news.sap.com/2026/12/ai-powered-future-of-sales-performance-management/",
+   "published": "2026-12-18T12:15:00+00:00",
+   "author": "Francis Chang",
+   "tags": [
+    "Artificial Intelligence",
+    "CRM and customer experience",
+    "Solutions",
+    "Agentic AI",
+    "AI",
+    "Joule Assistants",
+    "Sales performance management"
+   ],
+   "feed": "SAP News Center",
+   "kind": "news",
+   "text": "Sales performance management (SPM) is entering a new era. For years, organizations have relied on SPM solutions to manage incentives, quotas, territories, and performance. Today, artificial intelligence is transforming these capabilities from operational systems into intelligent decision-making platforms. \n\n As revenue operations become more complex, organizations are managing increasing volumes of data across CRM, ERP, HR, and finance systems. The challenge is no longer collecting information. It’s turning that information into action. AI is helping organizations do exactly that by improving productivity, accelerating decision-making, and reducing administrative overhead. Industry research identifies AI and advanced analytics as key growth drivers within the SPM market \n\n The risk of standing still \n\n The organizations embracing AI are shifting resources away from manual processes and toward strategic activities such as compensation design, performance optimization, and revenue planning. \n\n Those that delay adoption risk: \n\n Higher operational costs \n\n Slower implementation timelines \n\n Greater reliance on technical resources \n\n Less agility in responding to market changes \n\n Automate sales execution, surface real-time insights, and act on next-best actions with agentic assistants \n\n Find out how \n\n Meanwhile, AI-enabled organizations are creating faster, more scalable revenue operations that allow teams to focus on driving business outcomes rather than managing complexity. \n\n SAP’s vision for intelligent revenue operations \n\n At SAP, AI innovation in sales performance management is focused on helping every stakeholder work more effectively, from sellers and compensation participants to administrators and revenue operations teams. \n\n At SAP Connect this fall, SAP announced the Incentive Compensation Assistant , powered by Joule. Designed for compensation participants and administrators alike, the assistant enables users to quickly access compensation information, understand plan details, answer program questions, and navigate incentive-related processes through a conversational experience. Instead of searching through documentation or submitting support requests, users can engage directly with AI to access relevant information when they need it most. \n\n This represents an important shift in sales performance management. As AI becomes embedded within everyday workflows, users can spend less time searching for answers and more time focusing on performance and revenue-generating activities. \n\n Optimizing the experience for sales compensation administrators and data teams \n\n While AI is creating more intuitive experiences for sellers and compensation participants, it is also transforming how compensation administrators manage the underlying data and processes that power sales performance management. \n\n Compensation programs depend on trusted, accurate data from across the enterprise. As organizations scale, integrating, harmonizing, and governing data can become one of the most complex and resource-intensive aspects of managing incentive compensation programs. \n\n To address these challenges, SAP launched sales performance management solutions, data integration add-on in partnership with Prophecy , the AI platform for enterprise data work . \n\n Prophecy enables business users, data analysts, and engineers to collaborate on trusted data pipelines through AI-assisted automation, visual workflows, and enterprise-grade governance while generating transparent, auditable open code that runs against cloud data platforms. Together, SAP and Prophecy help organizations simplify the complex task of integrating, harmonizing, and preparing compensation data, ensuring accurate, scalable, and auditable processes that support incentive compensation management at enterprise scale. \n\n In October 2026, the add-on was further enhanced with the introduction of three AI agents, built by Prophecy, that help organizations significantly shorten their data integration timelines: \n\n Transformation Agent : Accelerates the creation and enhancement of low-code data pipelines, helping teams reduce development effort and speed time-to-value \n\n Harmonization Agent : Intelligently supports source-to-target mapping, helping organizations align data across CRM, ERP, HR, and other business systems with greater consistency and accuracy \n\n Documentation Agent : Automatically generates project and pipeline documentation, reducing administrative burden while improving transparency, governance, and long-term maintainability \n\n Together, these intelligent agents help compensation administrators spend less time managing integrations and more time optimizing compensation strategies, improving plan effectiveness, and supporting revenue growth. \n\n Reflecting on the impact these capabilities deliver for organizations, Ravi Kodi, director of Product Management for SPM Data and Analytics at SAP , notes “With the data integration add-on, we have been able to help organizations make compensation decisions they can trust—powered by seamless access to all their data and transparent, explainable AI-driven development of data integrations.” \n\n Building on that perspective, Edan Kabatchnik, senior vice president for Products at Prophecy , adds: “AI agents are changing who can do enterprise data work. In SAP sales performance management, compensation and data teams describe what they need and Prophecy’s agents build, map, and document the pipelines. Each step stays visible in a visual workflow, backed by open code, so teams can verify the work before it runs. That’s how AI speeds up SPM data integration without giving up the governance compensation programs depend on.” \n\n The future of SPM is autonomous \n\n The future of sales performance management will be defined by intelligent, connected ecosystems where AI helps automate repetitive work, improve data quality, and accelerate business decisions. \n\n From conversational assistants that help users understand compensation programs to AI agents that can build, harmonize, and document data pipelines, SAP is helping organizations move toward a more intelligent and adaptive model for revenue operations. \n\n Organizations that embrace AI-driven SPM today will be better positioned to increase productivity, improve seller performance, and adapt to changing market conditions. Those that wait may find themselves struggling to keep pace in an increasingly intelligent revenue landscape. \n\n The sales performance management solutions, data integration add-on is generally available. \n\n Francis Chang is vice president of Product Management at SAP. \n Subscribe to the SAP News Center for the latest SAP news each week \n\n Sign up now"
+  },
+  {
+   "key": "4cdb76863a0bd0ca",
+   "title": "Getting Started with Ansible for SAP Basis Administrators, Part 1: Your First SAP Playbook",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/getting-started-with-ansible-for-sap-basis-administrators-part-1-your-first/ba-p/14544052",
+   "published": "2026-12-18T21:29:20+00:00",
+   "author": "ksatarin",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Which SAP instances are installed on each Linux host? Write your first Ansible playbook to list system IDs and instance numbers across DEV and QAS in one run."
+  },
+  {
+   "key": "7583d2b5200c51a8",
+   "title": "SAP Integration Suite Wrapped 2026: The Year's Biggest New Features",
+   "link": "https://community.sap.com/t5/integration-blog-posts/sap-integration-suite-wrapped-2026-the-year-s-biggest-new-features/ba-p/14545045",
+   "published": "2026-12-18T18:53:04+00:00",
+   "author": "CraigStasila",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "SAP Integration Suite shipped MCP Gateway, AI-powered development, 250+ adapters, and a full Advanced Event Mesh story in 2026. Here are the 10 features that defined 2026, counted down from #10 to #1, plus a preview of what's coming next."
+  },
+  {
+   "key": "cd919953a35a1a1f",
+   "title": "SAP PP-PI End to End: From Process Order to Batch Confirmation in S/4HANA",
+   "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-members/sap-pp-pi-end-to-end-from-process-order-to-batch-confirmation-in-s-4hana/ba-p/14543598",
+   "published": "2026-12-18T17:50:55+00:00",
+   "author": "RicardoGenovez",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Production Planning for Process Industries (PP-PI) serves batch-oriented manufacturing — chemicals, food, beverages and pharmaceuticals — where traceability matters: months after production, you must be able to prove exactly which ingredient batches went into which finished batch. This post walks through one complete process order in S/4HANA, from creation to batch confirmation."
+  },
+  {
+   "key": "eb2edc812b3e6c49",
+   "title": "Secondary table keys in ABAP: faster reads on internal tables without changing the primary key",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/secondary-table-keys-in-abap-faster-reads-on-internal-tables-without/ba-p/14545106",
+   "published": "2026-12-19T04:09:29+00:00",
+   "author": "ERPClimb",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Reading a standard internal table by a non-key field means a linear search through every row. Secondary table keys add a sorted or hashed access path to the same table, without changing its primary key. This post shows how to declare them, how to use them in READ, table expressions and LOOP, and when they are not worth it."
+  },
+  {
+   "key": "6f107608952c0db4",
+   "title": "Connecting SAP to Microsoft 365 with ABAP and Microsoft Graph",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/connecting-sap-to-microsoft-365-with-abap-and-microsoft-graph/ba-p/14544807",
+   "published": "2026-12-18T22:06:53+00:00",
+   "author": "aliemrealtuntas",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "I built abap-graph to connect SAP with Microsoft 365. I tested it on tasks ranging from scheduling a Teams meeting to comparing SAP roles with Microsoft Entra ID groups."
+  }
+ ],
+ "triage": {
+  "0": {
+   "i": 0,
+   "category": "S/4HANA Development & Extensibility",
+   "in_scope": true,
+   "importance": 2,
+   "one_liner": "Screen Personas 3.0 SP21 adds Flavor scripting and UI enhancements for building and reusing SAP GUI screen customizations."
+  },
+  "1": {
+   "i": 1,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Change management article on predicting user adoption risks in an S/4HANA program; not about building software."
+  },
+  "2": {
+   "i": 2,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Year-end update on the SAP Continuous Influence feedback session for S/4HANA Utilities; product feedback, not development."
+  },
+  "3": {
+   "i": 3,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Japanese event report on the J4C partner catalyst program for consultants; no developer technical content."
+  },
+  "4": {
+   "i": 4,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Overview of SAP's master data strategy after acquiring Reltio and its availability in Business Data Cloud."
+  },
+  "5": {
+   "i": 5,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Two-Tier ERP scenario for equipment rental with recurring subscription billing; business process design, not development."
+  },
+  "6": {
+   "i": 6,
+   "category": "AI & Joule",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "MDG developer asks how Joule and other AI tools can automate repetitive MDG tasks and accelerate ABAP development."
+  },
+  "7": {
+   "i": 7,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "SuccessFactors MDF business rule shows external code instead of label for Evaluate scenario; SuccessFactors config, not in focus."
+  },
+  "8": {
+   "i": 8,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Self-introduction post from a SuccessFactors Employee Central consultant joining the community."
+  },
+  "9": {
+   "i": 9,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Warehouse-floor perspective on cycle counting with bins and batches in SAP Business One; functional inventory process."
+  },
+  "10": {
+   "i": 10,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Ukrainian-language podcast post on how engineering work at SAP is changing; career and community content."
+  },
+  "11": {
+   "i": 11,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Promotion for the 2027 Next Generation SAP Enterprise Architect Learning Forum; event marketing."
+  },
+  "12": {
+   "i": 12,
+   "category": "BTP & ABAP Cloud",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Deployment dates for the 2702 release of Variant Configuration and Pricing on BTP tenants; release schedule, not development."
+  },
+  "13": {
+   "i": 13,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "German article on AI resistance versus change competence from a change-management perspective; not technical."
+  },
+  "14": {
+   "i": 14,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Compares SFTP sender and receiver adapters in SAP Cloud Integration for file-based integration scenarios."
+  },
+  "15": {
+   "i": 15,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "List of knowledge base articles for purchase requisitions in S/4HANA Cloud Public Edition; functional support content."
+  },
+  "16": {
+   "i": 16,
+   "category": "AI & Joule",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Lists Joule end-user capabilities for purchase requisitions in S/4HANA Cloud Public Edition; not developer-focused."
+  },
+  "17": {
+   "i": 17,
+   "category": "AI & Joule",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Lists Joule end-user capabilities for Ariba central procurement renewals; functional, not developer-focused."
+  },
+  "18": {
+   "i": 18,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Explains SFTP username/password versus SSH key authentication and how to configure each in SAP Cloud Integration."
+  },
+  "19": {
+   "i": 19,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Risk-based test planning around 2027 SAP maintenance end dates; test strategy and project planning rather than development."
+  },
+  "20": {
+   "i": 20,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Practical OData integration example showing how to use exception subprocesses in SAP CPI to capture and handle errors."
+  },
+  "21": {
+   "i": 21,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Beginner guide to Basic, OAuth 2.0 and client certificate authentication in SAP Cloud Integration."
+  },
+  "22": {
+   "i": 22,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 2,
+   "one_liner": "Introductory overview of SAP Integration Suite and its key capabilities for connecting SAP and non-SAP systems."
+  },
+  "23": {
+   "i": 23,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Semantic tag maintenance for Event-Based Revenue Recognition in global hierarchies; finance configuration topic."
+  },
+  "24": {
+   "i": 24,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Points to the Industries Learning Group for SAP curriculum descriptions; learning resource pointer."
+  },
+  "25": {
+   "i": 25,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Explains message status flow from payment initiation to bank confirmation in SAP Multi-Bank Connectivity; finance process."
+  },
+  "26": {
+   "i": 26,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Explains valuated stock-in-transit accounting in a two-tier ERP landscape; logistics and finance process content."
+  },
+  "27": {
+   "i": 27,
+   "category": "Fiori & UI5",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Introduces sap.html in UI5 for embedding native HTML elements, with practical guidance for developers."
+  },
+  "28": {
+   "i": 28,
+   "category": "Analytics & Data",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Embedded analytics dashboards and retailer P&L views in SAP Revenue Growth Management; business analytics, not development."
+  },
+  "29": {
+   "i": 29,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Weekly general AI industry news roundup with no SAP development content."
+  },
+  "30": {
+   "i": 30,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Quarterly release highlights for SAP Green Ledger sustainability finance; functional feature summary."
+  },
+  "31": {
+   "i": 31,
+   "category": "Analytics & Data",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Asks how to compute monthly movements from closing balances using a calculated measure in SAP Analytics Cloud."
+  },
+  "32": {
+   "i": 32,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Supplier invoice inbound error M8 321 in S/4HANA Public Cloud with Business Network; procurement process issue."
+  },
+  "33": {
+   "i": 33,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Question on Ecoembes PESOP_Qt field and base unit of measure in cases; regulatory reporting configuration."
+  },
+  "34": {
+   "i": 34,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "ASSIGN_TYPE_CONFLICT runtime error in standard SUIM program MP_USRCR when maintaining critical authorizations."
+  },
+  "35": {
+   "i": 35,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks whether BOM revision levels are supported in S/4HANA Cloud Public Edition; functional availability question."
+  },
+  "36": {
+   "i": 36,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "User cannot add a second email to a Universal ID; account support issue, not technical development."
+  },
+  "37": {
+   "i": 37,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Candidate reports C_ADBTP certification exam case failure during the exam; certification and support issue."
+  },
+  "38": {
+   "i": 38,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks when the 2027 Italian VAT consolidated text localization will be released for S/4HANA on-premise."
+  },
+  "39": {
+   "i": 39,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "EWM correction inbound delivery from MIGO with movement type 202 gets putaway status Not Relevant; warehouse process issue."
+  },
+  "40": {
+   "i": 40,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Seeks best practices for a billing document request validation process for transportation services in SD and FI."
+  },
+  "41": {
+   "i": 41,
+   "category": "OData, APIs & Integration",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Design question on splitting label printing responsibility between SAP S/4HANA and Odoo in warehouse fulfillment."
+  },
+  "42": {
+   "i": 42,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Marketing piece on AI-powered sales performance management; no developer-focused technical content."
+  },
+  "43": {
+   "i": 43,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Intro to Ansible playbooks for Basis administrators listing SAP instances across Linux hosts; Basis automation, not ABAP development."
+  },
+  "44": {
+   "i": 44,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Recap of 2026 SAP Integration Suite features including MCP Gateway, AI-assisted development and 250+ adapters."
+  },
+  "45": {
+   "i": 45,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "End-to-end process industry walkthrough from process order to batch confirmation in S/4HANA PP-PI; functional process content."
+  },
+  "46": {
+   "i": 46,
+   "category": "ABAP & Clean Code",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Shows how to declare and use secondary table keys for faster internal table reads in ABAP, with limits on when to use them."
+  },
+  "47": {
+   "i": 47,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Introduces the abap-graph library for calling Microsoft Graph from ABAP, with Teams and Entra ID examples."
+  }
+ },
+ "deep": {
+  "20": {
+   "summary": "A short intro to the Exception Subprocess in SAP Cloud Integration. It promises a practical OData example that captures exception details and handles failures, but the excerpt contains no steps, flow design, or code. Only the framing is visible.",
+   "key_points": [
+    "Positions the Exception Subprocess as the place to handle integration flow failures during message processing",
+    "Promises an OData example that captures exception details",
+    "The excerpt shows no configuration, no step list, and no code"
+   ],
+   "technical_details": [
+    "Exception Subprocess (CPI integration flow feature)",
+    "OData integration example (named in the intro, not shown)"
+   ],
+   "why_it_matters": "The topic is core CPI error handling, so it is relevant to anyone building reliable iFlows. The excerpt itself does not yet deliver technical substance, so the full post is needed to judge it.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use as a prompt: have trainees design an exception subprocess for an OData iFlow, then compare with the full post. Check what exception properties they capture and how they propagate or log the failure.",
+   "quality": 2
+  },
+  "27": {
+   "summary": "Introduces the sap.html library, which provides typed UI5 control wrappers for native HTML elements, so lowercase tags such as div, a, input and h1 can be used directly in XMLViews and mixed with sap.m controls. The post covers setup, binding and events, and a few layout patterns. It says the library replaces the deprecated XHTML namespace approach and shipped with OpenUI5 1.154.",
+   "key_points": [
+    "sap.html elements are real sap.ui.core.Control subclasses, so they can be aggregated, data-bound and given event handlers",
+    "Setup: ui5 add sap.html in ui5.yaml, add sap.html to manifest.json libs, then declare xmlns=\"sap.html\" in the view",
+    "Native HTML and sap.m controls (Button, ObjectStatus, Avatar) can be nested in the same tree",
+    "Programmatic use via sap/html/Div and sap/html/A modules with capitalized class names",
+    "Post says the XHTML namespace approach was deprecated since UI5 1.120 and sap.html shipped with OpenUI5 1.154",
+    "Also covers UI5 Web Components used via class names through ui5-tooling-modules"
+   ],
+   "technical_details": [
+    "ui5 add sap.html (ui5.yaml)",
+    "manifest.json: \"sap.ui5\" > \"dependencies\" > \"libs\": { \"sap.html\": {} }",
+    "View namespaces: xmlns:mvc=\"sap.ui.core.mvc\", xmlns:m=\"sap.m\", xmlns=\"sap.html\"",
+    "Example: <m:Button press=\".onPress\"/> inside <div>, and <input type=\"datetime-local\" value=\"{/when}\"/> as a void tag",
+    "sap.ui.require([\"sap/html/Div\", \"sap/html/A\"], ...) with new Div({children: [new A({href, text})]})",
+    "XHTML namespace xmlns:html=\"http://www.w3.org/1999/xhtml\" deprecated since UI5 1.120",
+    "OpenUI5 1.154 (library introduced)",
+    "ui5-tooling-modules middleware for UI5 Web Components from npm"
+   ],
+   "why_it_matters": "It gives UI5 developers a supported, control-based way to write native HTML and CSS layouts without custom controls or innerHTML. The post is practical and specific about setup, which matters for anyone on OpenUI5 1.154 or later.",
+   "is_release_or_announcement": true,
+   "developer_problem": "",
+   "teaching_angle": "Good lab exercise: start from an XMLView with sap.m controls, convert a layout to native div and flexbox, and bind an input's value to a model. Discuss when a native element is preferable to a layout control. Also discuss the void tag rule in XML views.",
+   "quality": 4
+  },
+  "44": {
+   "summary": "A year-in-review roundup of SAP Integration Suite features in 2026, counted down from #10 to #1, with a preview of what comes next. The excerpt names the themes (MCP Gateway, AI-powered development, 250+ adapters, Advanced Event Mesh) but does not describe any feature in detail.",
+   "key_points": [
+    "Covers MCP Gateway, AI-powered development, 250+ adapters and Advanced Event Mesh as 2026 themes",
+    "Presented as a ranked list (top 10) plus a roadmap preview",
+    "The excerpt gives no version numbers, configuration steps or technical detail"
+   ],
+   "technical_details": [
+    "MCP Gateway (named)",
+    "AI-powered development (named)",
+    "250+ adapters (claim as stated)",
+    "Advanced Event Mesh (named)"
+   ],
+   "why_it_matters": "It is useful as a map of where SAP Integration Suite is heading. As a technical source it is thin, so verify each feature in SAP Help or release notes before relying on it.",
+   "is_release_or_announcement": true,
+   "developer_problem": "",
+   "teaching_angle": "Use as a discussion starter on how integration architecture is shifting toward AI agents (MCP) and event-driven designs. Ask trainees to check each claimed feature against official documentation.",
+   "quality": 2
+  },
+  "46": {
+   "summary": "Explains secondary table keys for standard and sorted internal tables in ABAP. The stated aim is to add a sorted or hashed access path without changing the primary key, and to show use in READ, table expressions and LOOP, along with when not to use them. The excerpt contains no code, so the claims cannot be checked against the post.",
+   "key_points": [
+    "Secondary keys add a sorted or hashed access path to an internal table while keeping the primary key",
+    "The post covers declaration, READ, table expressions and LOOP usage",
+    "It also covers when secondary keys are not worth the cost"
+   ],
+   "technical_details": [
+    "Secondary table keys (TYPES/DATA with WITH ... KEY ... SORTED or HASHED)",
+    "READ TABLE ... WITH TABLE KEY <key_name>",
+    "Table expressions such as itab[ KEY <key_name> ...]",
+    "LOOP AT itab ... USING KEY <key_name>"
+   ],
+   "why_it_matters": "Secondary keys are a practical way to avoid repeated linear scans on standard tables. Many ABAP developers do not use them, so a clear treatment is valuable, especially for trade-offs such as maintenance overhead on write operations.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Strong lab: benchmark a standard table read by a non-key field against a table with a hashed or sorted secondary key using the same dataset. Ask trainees to measure insert cost too, so they see the trade-off.",
+   "quality": 2
+  },
+  "47": {
+   "summary": "A short project announcement for abap-graph, the author's tool for connecting SAP to Microsoft 365 through Microsoft Graph. The excerpt says it was tested on Teams meeting scheduling and on comparing SAP roles with Microsoft Entra ID groups. It gives no architecture, authentication setup, or code.",
+   "key_points": [
+    "abap-graph connects SAP and Microsoft 365 using ABAP and Microsoft Graph",
+    "Tested on scheduling a Teams meeting",
+    "Tested on comparing SAP roles with Microsoft Entra ID groups"
+   ],
+   "technical_details": [
+    "abap-graph (project name)",
+    "Microsoft Graph API",
+    "Microsoft Teams meeting scheduling (test case)",
+    "Microsoft Entra ID groups vs SAP roles (test case)"
+   ],
+   "why_it_matters": "Integrating ABAP with Microsoft Graph is a real need for SAP-to-M365 scenarios such as calendar, Teams and identity reconciliation. The excerpt does not show how it works, so the value depends on the full post and the repository.",
+   "is_release_or_announcement": true,
+   "developer_problem": "",
+   "teaching_angle": "Use as a case study: ask trainees how they would authenticate ABAP to Microsoft Graph (OAuth2 client credentials on Entra ID, and the permissions required), then compare with the project approach.",
+   "quality": 2
+  },
+  "14": {
+   "summary": "An intro comparing the SFTP Sender and SFTP Receiver adapters in SAP Cloud Integration for file-based integration. It says the post covers configurations, scenarios and common challenges, but the excerpt contains none of these. It is framing only.",
+   "key_points": [
+    "Compares SFTP Sender (retrieving files from an SFTP server) and SFTP Receiver (sending files to one) adapters in SAP CPI",
+    "Promises configuration details, scenarios and common challenges",
+    "The excerpt contains no configuration or code"
+   ],
+   "technical_details": [
+    "SFTP Sender adapter (SAP CPI)",
+    "SFTP Receiver adapter (SAP CPI)"
+   ],
+   "why_it_matters": "Choosing the right adapter for file-based integration is a common design question in CPI projects. The excerpt does not yet answer it.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Good for a lab: set up a sender and a receiver channel against a test SFTP server, then compare polling behaviour, file-handling options and error behaviour. The full post should be checked against this.",
+   "quality": 2
+  },
+  "18": {
+   "summary": "A short introductory post on the two SFTP authentication methods in SAP Cloud Integration: User Name/Password and SSH Public Key Authentication. It promises an explanation of how each works, configuration steps in CPI, the difference between known_hosts and authorized_keys, common issues, and best practices. The text provided is only the teaser, so the configuration steps, issue list, and best practices are not visible here.",
+   "key_points": [
+    "Compares User Name/Password and SSH Public Key authentication for SFTP in SAP Cloud Integration.",
+    "Promises a configuration walkthrough in CPI, but the excerpt contains no steps or screenshots.",
+    "Says it covers known_hosts versus authorized_keys, which are different files on different sides of the connection.",
+    "Frames the topic as relevant to beginners and to file-based integration work."
+   ],
+   "technical_details": [
+    "Products: SAP Cloud Integration (SFTP adapter), SSH public key authentication, known_hosts, authorized_keys.",
+    "Conceptual point the post raises (general SSH knowledge, not stated in the excerpt): known_hosts is client-side host verification, while authorized_keys is server-side user public-key authorization."
+   ],
+   "why_it_matters": "SFTP credentials and host-key handling are a common source of production failures in CPI file scenarios, so the topic is useful. The excerpt alone does not give enough detail to be actionable.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use it as a prompt: have trainees explain why a CPI SFTP connection fails with a host-key error versus a key-authorization error, and which side of the connection each file belongs to. Check the full post for the actual CPI configuration steps before relying on it.",
+   "quality": 2
+  },
+  "21": {
+   "summary": "A beginner-level overview of authentication in SAP Cloud Integration. It names Basic Authentication, OAuth 2.0, and Client Certificate Authentication, and says it covers inbound and outbound authentication, Security Material configuration, and troubleshooting. Only the introduction is included, so the detail behind those claims is not visible.",
+   "key_points": [
+    "Lists three authentication methods: Basic, OAuth 2.0, and Client Certificate.",
+    "Covers inbound versus outbound authentication, which are configured differently in iFlows.",
+    "Mentions Security Material configuration and common troubleshooting scenarios.",
+    "Positioned as a beginner's guide, with no deep configuration in the excerpt."
+   ],
+   "technical_details": [
+    "Products: SAP Cloud Integration.",
+    "Topics named: Basic Authentication, OAuth 2.0, Client Certificate Authentication, inbound and outbound authentication, Security Material.",
+    "No specific artifacts, steps, error messages, or versions appear in the excerpt."
+   ],
+   "why_it_matters": "Authentication setup (especially Security Material and OAuth token handling) is where most CPI onboarding time goes, so a clear map of the options is useful as a starting point.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "A good outline for a CPI fundamentals module: ask trainees to map each method to an iFlow adapter and to the Security Material type it uses, then verify against the official CPI documentation rather than the blog.",
+   "quality": 2
+  },
+  "6": {
+   "summary": "A broad question from an SAP MDG technical developer asking how SAP Joule, generic AI tools, and Amazon Q Developer for ABAP can automate MDG change request analysis, workflow troubleshooting, validations, derivations, and DRF replication error monitoring. The poster also asks for setup steps, POC examples, and tool recommendations. The question lists many topics but gives no current system landscape, versions, or specific failing task.",
+   "key_points": [
+    "Asks which MDG activities (change requests, workflows, validations, derivations, DRF replication errors) can be automated.",
+    "Asks whether Joule can help with ABAP code analysis, troubleshooting, and workflow or change request issues.",
+    "Asks how Amazon Q Developer for ABAP could be integrated into an ABAP development environment.",
+    "Requests step-by-step guides, POCs, and tool recommendations in one post."
+   ],
+   "technical_details": [
+    "Components named: SAP MDG, Change Requests, Workflow, DRF (Data Replication Framework), validations, derivations.",
+    "Tools named: SAP Joule, SAP Business AI, Amazon Q Developer for ABAP.",
+    "No release, SAP Note, or system details are given, so the answer depends heavily on which S/4HANA or BTP setup the poster uses."
+   ],
+   "why_it_matters": "Many developers ask this kind of question now, but the answers depend on the licensed AI capabilities in their landscape. Vague scope makes it hard to get precise, verifiable answers.",
+   "is_release_or_announcement": false,
+   "developer_problem": "How can an SAP MDG developer use AI tools such as Joule or Amazon Q Developer for ABAP to reduce repetitive change request, workflow, and DRF support work?",
+   "teaching_angle": "Good exercise in scoping a technical question: have trainees rewrite it as one specific task on one release, with the system, the failing object, and the expected outcome. Advise checking current SAP and AWS documentation on availability and licensing for each tool, since the post does not confirm either.",
+   "quality": 2
+  },
+  "0": {
+   "summary": "A release announcement for SAP Screen Personas 3.0 SP21 with five enhancements to Flavor development: multi-filter custom F4 help, native date conversion for text fields, a cross-Flavor clipboard for Flavor Editor changes, button text wrapping, and theme-level label alignment. Most items include a concrete API or property name, but the date example has a logic gap and the last paragraph is cut off.",
+   "key_points": [
+    "showF4Help() on GuiTextField gains an optional fourth parameter: an array of filter rules with field, operator, and values.",
+    "Multiple rules combine with AND; multiple values inside one rule combine with OR. Only elementary value helps are supported.",
+    "New getDateFromText() and setTextFromDate(dateObj) on GuiTextField, inherited by GuiCTextField, with format handled by the user's SAP date profile.",
+    "Flavor Editor application-level clipboard copies control changes, custom styles, properties and script events across Flavors, screens and applications; it persists for the browser session.",
+    "textWrapping property for buttons is disabled by default; a Horizontal Align theme property sets default label alignment, and Flavor Editor settings override it."
+   ],
+   "technical_details": [
+    "Product and release: SAP Screen Personas 3.0 SP21.",
+    "API: GuiTextField.showF4Help(\"TVEP\",\"BWART\",\"\",[{field:\"BWART\",operator:\"LT\",values:[\"200\"]}]) with the filter array as the fourth argument.",
+    "API: GuiTextField.getDateFromText(), GuiTextField.setTextFromDate(dateObj), dateObj.getJavaScriptDate(); inherited by GuiCTextField.",
+    "Flavor Editor: copy/cut/paste behaviours, application clipboard independent of the OS clipboard.",
+    "Flavor Editor property: textWrapping (Dynpro pushbuttons and custom Personas buttons).",
+    "Themes Editor: Horizontal Align under General Theme and Control-Specific Style; applies to standard field labels only, not custom fields.",
+    "Sample defect: step 2 advances jsd (a JavaScript Date) by 7 days, but step 3 writes oSrcDate, not the advanced date. The post does not say whether getJavaScriptDate() writes back to the Personas object, so the sample may set the unchanged source date."
+   ],
+   "why_it_matters": "These changes reduce scripting boilerplate (regex date parsing, manual F4 filtering) and make Flavor reuse faster. The date sample needs checking before anyone copies it, because a wrong result in a Flavor script can be hard to spot.",
+   "is_release_or_announcement": true,
+   "developer_problem": "",
+   "teaching_angle": "Use the F4 filter and date APIs as a Personas scripting exercise. Ask trainees to explain why the date sample may write the wrong value, then test it in a sandbox Flavor. Also ask how AND/OR filter semantics differ from a plain SELECT WHERE clause.",
+   "quality": 4
+  },
+  "22": {
+   "summary": "A basic introduction to SAP Integration Suite that promises to explain its key capabilities and how they support enterprise integration scenarios. The excerpt contains only the opening text, so no capabilities, components, or examples are named. It is an overview with no technical content in what was provided.",
+   "key_points": [
+    "Positions SAP Integration Suite as a way to connect SAP and non-SAP applications and exchange data.",
+    "Says it will cover the basics and key capabilities, but the excerpt does not list any.",
+    "Aimed at readers new to SAP integration."
+   ],
+   "technical_details": [
+    "Product: SAP Integration Suite.",
+    "No capabilities, components (for example Cloud Integration, API Management, Event Mesh), versions, or configuration appear in the excerpt."
+   ],
+   "why_it_matters": "It is a useful entry point for newcomers, but nothing in the excerpt gives a practitioner anything to act on.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Too thin for technical training on its own. Pair it with the official SAP Integration Suite capability overview so trainees can map each capability to the CPI, API Management, and Event Mesh tasks they work on.",
+   "quality": 1
+  }
+ },
+ "digest": {
+  "headline": "A thin Saturday: a secondary table keys post for ABAP, Screen Personas SP21 APIs and sap.html for UI5, with most CPI posts showing only intros.",
+  "overview": "Most of today's items are excerpts with little technical detail. The one core ABAP item is a post on secondary table keys (ref 46), but its excerpt has no code. The most concrete material is the Screen Personas 3.0 SP21 release (ref 0), with named APIs, and the sap.html library for UI5 (ref 27), with setup steps. Several Cloud Integration posts (refs 14, 18, 20, 21, 22) and the Integration Suite roundup (ref 44) show only introductions.\n\nFor an ABAP trainer, the practical takeaway is to teach secondary keys with a benchmark, since the post's claims can be tested directly. The SP21 date sample appears to contain a logic error and should be tested before it is shared. Treat the integration and AI items as prompts, not verified guidance.",
+  "top_stories": [
+   {
+    "title": "Secondary table keys in ABAP: faster reads without changing the primary key",
+    "summary": "A community post explains secondary keys (sorted or hashed) on internal tables. It covers declaration, READ, table expressions and LOOP, and when not to use them. The excerpt has no code.",
+    "why_it_matters": "Secondary keys remove repeated linear scans on standard tables. The cost is extra maintenance on writes, so a benchmark should decide whether to use one. Verify the claims against the full post.",
+    "priority": 1,
+    "refs": [
+     46
+    ]
+   },
+   {
+    "title": "Screen Personas 3.0 SP21: F4 filters and date APIs",
+    "summary": "SP21 adds a fourth parameter to showF4Help() on GuiTextField, an array of filter rules. Rules combine with AND and values within a rule with OR. It also adds getDateFromText() and setTextFromDate(). The date sample appears to write the unchanged source date, not the advanced one.",
+    "why_it_matters": "The APIs cut scripting boilerplate, but the sample should be tested in a sandbox before anyone copies it.",
+    "priority": 2,
+    "refs": [
+     0
+    ]
+   },
+   {
+    "title": "sap.html: native HTML elements as UI5 controls",
+    "summary": "sap.html provides typed control wrappers for native HTML tags in XMLViews. They can be mixed with sap.m controls, bound and given event handlers. The post says it shipped with OpenUI5 1.154 and replaces the XHTML namespace approach deprecated since 1.120.",
+    "why_it_matters": "It gives a supported way to write native HTML layouts in Fiori apps without custom controls.",
+    "priority": 2,
+    "refs": [
+     27
+    ]
+   },
+   {
+    "title": "Cloud Integration intro posts: SFTP, authentication, exception subprocess",
+    "summary": "Several community posts cover SFTP sender vs receiver, SFTP password vs SSH key, authentication methods and the exception subprocess with an OData example. All excerpts are framing only, with no configuration or code.",
+    "why_it_matters": "The topics are common sources of production issues, but nothing here can be acted on without the full posts.",
+    "priority": 3,
+    "refs": [
+     14,
+     18,
+     20,
+     21,
+     22
+    ]
+   },
+   {
+    "title": "ABAP to Microsoft Graph (abap-graph) and Integration Suite 2026 roundup",
+    "summary": "abap-graph connects ABAP to Microsoft 365 and was tested on Teams meeting scheduling and on comparing SAP roles with Entra ID groups. The Integration Suite roundup names MCP Gateway, AI-powered development and Advanced Event Mesh without detail.",
+    "why_it_matters": "Both show directions for integration work, but the excerpts give no architecture or authentication detail.",
+    "priority": 3,
+    "refs": [
+     47,
+     44
+    ]
+   }
+  ],
+  "releases": [
+   {
+    "title": "SAP Screen Personas 3.0 SP21",
+    "summary": "Adds multi-filter showF4Help(), getDateFromText() and setTextFromDate(), an application-level Flavor Editor clipboard, button textWrapping and a theme Horizontal Align property.",
+    "refs": [
+     0
+    ]
+   },
+   {
+    "title": "sap.html library (OpenUI5 1.154)",
+    "summary": "Control wrappers for native HTML elements in UI5. The post says they replace the XHTML namespace approach deprecated since 1.120.",
+    "refs": [
+     27
+    ]
+   }
+  ],
+  "deep_dives": [
+   {
+    "title": "Secondary table keys: what to test",
+    "summary": "",
+    "explanation": "A secondary key adds another access path to an internal table without changing the primary key. The post (ref 46) names sorted and hashed secondary keys. It covers READ TABLE ... WITH TABLE KEY, table expressions such as itab[ KEY name ... ] and LOOP AT ... USING KEY. The excerpt has no code, so the following is general ABAP syntax and is not quoted from the post.\n\nA declaration looks like `DATA itab TYPE STANDARD TABLE OF ty WITH EMPTY KEY WITH NON-UNIQUE SORTED KEY by_matnr COMPONENTS matnr.` Reads then name the key: `itab[ KEY by_matnr matnr = 'X' ]`. Without KEY, a standard table read on a non-key field is a linear scan.\n\nThe trade-off the post mentions is cost. Each secondary key has to be maintained on inserts and changes. A sorted key is updated lazily for standard tables, which can move the cost to the first read. So the benchmark should measure both build and read time on realistic row counts. Secondary keys pay off when a table is read many times by the same non-primary field.",
+    "key_concepts": [
+     "Sorted and hashed secondary keys",
+     "READ ... WITH TABLE KEY",
+     "Table expression KEY addition",
+     "LOOP ... USING KEY",
+     "Write-time maintenance cost"
+    ],
+    "refs": [
+     46
+    ]
+   },
+   {
+    "title": "Screen Personas SP21: filtered F4 and date handling",
+    "summary": "",
+    "explanation": "SP21 extends showF4Help() on GuiTextField with an optional fourth parameter (ref 0). It is an array of rules, each with field, operator and values. The post's example is showF4Help(\"TVEP\",\"BWART\",\"\",[{field:\"BWART\",operator:\"LT\",values:[\"200\"]}]). Multiple rules combine with AND, values in one rule with OR, and only elementary value helps are supported.\n\nDate handling is new: getDateFromText() returns a date object and setTextFromDate(dateObj) writes it back, with format taken from the user's SAP date profile. Both are inherited by GuiCTextField.\n\nThe post's sample has a logic gap. Step 2 advances jsd by 7 days, but step 3 writes oSrcDate. Whether getJavaScriptDate() writes back to the Personas object is not stated, so the sample may set the unchanged date. Test it in a sandbox Flavor before reuse.",
+    "key_concepts": [
+     "showF4Help filter array",
+     "AND across rules, OR across values",
+     "getDateFromText / setTextFromDate",
+     "User date profile",
+     "Verify samples before reuse"
+    ],
+    "refs": [
+     0
+    ]
+   },
+   {
+    "title": "sap.html in UI5 XML views",
+    "summary": "",
+    "explanation": "sap.html elements are sap.ui.core.Control subclasses, so they can be aggregated, data-bound and given event handlers (ref 27). Setup has three steps: run ui5 add sap.html, add \"sap.html\": {} to the libs in manifest.json, and declare xmlns=\"sap.html\" in the view.\n\nNative tags then sit beside sap.m controls, for example an m:Button inside a div. Void elements are written as self-closing tags, such as an input with type=\"datetime-local\" and a bound value. Programmatically, sap/html/Div and sap/html/A are required with capitalised class names.\n\nThe post says the XHTML namespace approach has been deprecated since UI5 1.120 and that sap.html shipped with OpenUI5 1.154. Check your UI5 version before adopting it.",
+    "key_concepts": [
+     "sap.html library",
+     "xmlns=\"sap.html\"",
+     "manifest.json libs",
+     "Void tags in XML views",
+     "XHTML namespace deprecated since 1.120"
+    ],
+    "refs": [
+     27
+    ]
+   }
+  ],
+  "trending_problems": [
+   {
+    "theme": "Unscoped AI-for-SAP questions",
+    "description": "An MDG developer asks how Joule or Amazon Q Developer for ABAP can automate change request, workflow, validation and DRF work, with no release or concrete task given.",
+    "teaching_tip": "Have trainees rewrite such a question as one task on one release. Check licensing and availability in official documentation.",
+    "refs": [
+     6
+    ]
+   },
+   {
+    "theme": "Cloud Integration connectivity and authentication",
+    "description": "Several posts target SFTP host keys and authentication, Security Material and exception handling, which are common sources of production failures.",
+    "teaching_tip": "Run a lab that forces host-key and authorization errors, then ask which side owns each file.",
+    "refs": [
+     14,
+     18,
+     21,
+     20
+    ]
+   }
+  ],
+  "post_drafts": [
+   {
+    "title": "Secondary keys",
+    "text": "*Secondary table keys in ABAP*\n\nReading a standard table by a non-key field is a linear scan.\nA sorted or hashed secondary key gives you another access path without touching the primary key.\n\nUse it with:\n- READ TABLE ... WITH TABLE KEY\n- itab[ KEY name ... ]\n- LOOP AT ... USING KEY\n\n*But* every key adds cost on writes. Benchmark build time and read time before adding one.\n\nhttps://community.sap.com/t5/technology-blog-posts-by-members/secondary-table-keys-in-abap-faster-reads-on-internal-tables-without/ba-p/14545106"
+   },
+   {
+    "title": "Personas SP21 caution",
+    "text": "*Screen Personas 3.0 SP21*\n\nNew: showF4Help() takes a filter array as a 4th parameter.\nRules combine with AND, values inside a rule with OR.\n\nAlso new: getDateFromText() and setTextFromDate().\n\n*Caution:* the date sample in the post advances jsd by 7 days but then writes oSrcDate. Test it before you copy it.\n\nhttps://community.sap.com/t5/technology-blog-posts-by-sap/sap-screen-personas3-0-sp21-five-enhancements-to-boost-scripting/ba-p/14540807"
+   }
+  ],
+  "interview_questions": [
+   {
+    "question": "When would you add a secondary key to an internal table, and what does it cost?",
+    "answer": "Add one when a table is read many times by the same non-primary field, so a linear scan on a standard table becomes a repeated cost. A sorted or hashed secondary key gives another access path while the primary key stays unchanged. You use it with READ TABLE ... WITH TABLE KEY, table expressions with KEY, or LOOP ... USING KEY. The cost is maintenance on inserts and changes, and for some key types the index is built on first use. For small tables or tables read once, it is not worth it. I would measure build and read time on realistic volumes before deciding.",
+    "level": "Mid-level",
+    "refs": [
+     46
+    ]
+   },
+   {
+    "question": "How do you design a lab to prove a secondary key helps?",
+    "answer": "Fill a standard table with a realistic row count. Read it many times by a non-key field in a loop and time it with GET RUN TIME or the ABAP runtime tools. Repeat with a sorted and a hashed secondary key and name the key in each access. Also time the fill and any modifications, since the post stresses write overhead. Compare totals, not only single reads. Confirm that each read really uses the key, because omitting the KEY addition falls back to the primary key.",
+    "level": "Senior",
+    "refs": [
+     46
+    ]
+   },
+   {
+    "question": "How would you review a code sample from a vendor blog before putting it in training material?",
+    "answer": "Run it in a sandbox first. Check logic, not syntax only. The Screen Personas SP21 date sample is an example: it advances a date by seven days but appears to write the original date back. Check the documentation for undocumented behaviour, such as whether a getter writes back to the source object. Verify the release and version the feature needs. Record the test result so trainees see the verified version, not the blog version.",
+    "level": "Architect",
+    "refs": [
+     0
+    ]
+   }
+  ],
+  "class_idea": {
+   "title": "Internal table access paths: secondary keys benchmark",
+   "why_now": "Today's post on secondary table keys (ref 46) covers declaration, READ, table expressions and LOOP, but its excerpt has no code. That makes it a good moment to teach the topic with measurements.",
+   "outline": [
+    "Primary key types and their access costs",
+    "Declaring sorted and hashed secondary keys",
+    "READ TABLE with TABLE KEY and table expressions with KEY",
+    "LOOP ... USING KEY",
+    "Write-time maintenance cost",
+    "Benchmarking method and pitfalls",
+    "When not to use secondary keys"
+   ],
+   "exercise": "Build a report that fills a standard table with 1 million rows. Read 100,000 random values by a non-key field using no key, a sorted secondary key and a hashed secondary key. Time fill and reads separately and write up which design wins and why.",
+   "refs": [
+    46
+   ]
+  },
+  "whatsapp_highlights": "Secondary table keys in ABAP: faster reads, but benchmark the write cost | Screen Personas 3.0 SP21: filtered F4 and date APIs, check the date sample before reuse | sap.html brings native HTML controls to UI5 (OpenUI5 1.154) | Several CPI posts today are intros only: SFTP, authentication, exception subprocess"
+ }
+}
