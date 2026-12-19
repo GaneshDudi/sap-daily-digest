@@ -1,1 +1,24 @@
-[]
+[
+ {
+  "key": "8e0411cefb8dc878",
+  "title": "SAP European Export Intelligence: How SAP TM Decides Which Freight Order Gets an Export Declaration",
+  "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-sap/sap-european-export-intelligence-how-sap-tm-decides-which-freight-order/ba-p/14545120",
+  "published": "2026-12-19T08:33:04+00:00",
+  "author": "AtulGokhale",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Every shipment leaving the European Union needs an export declaration — but in a multi-leg SAP TM transport chain, only one Freight Order gets to trigger it. Understanding which one, and why, is the difference between a compliant export process and a declaration that never gets filed."
+ },
+ {
+  "key": "821ee52cc0342c81",
+  "title": "S4 Public Cloud不支持MTS模式下MRP的md04向下追溯，有何推荐的替代解决方案",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/s4-public-cloud%E4%B8%8D%E6%94%AF%E6%8C%81mts%E6%A8%A1%E5%BC%8F%E4%B8%8Bmrp%E7%9A%84md04%E5%90%91%E4%B8%8B%E8%BF%BD%E6%BA%AF-%E6%9C%89%E4%BD%95%E6%8E%A8%E8%8D%90%E7%9A%84%E6%9B%BF%E4%BB%A3%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88/qaq-p/14545118",
+  "published": "2026-12-19T08:16:03+00:00",
+  "author": "JuliaLu",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "SAP S/4HANA Cloud Public Edition does not support downward MRP traceability in MD04 for make-to-stock (MTS) scenarios. What alternative solutions would you recommend? \n S4 Public Cloud不支持MTS模式下MRP的md04向下追溯，有何推荐的替代解决方案？感谢。"
+ }
+]
