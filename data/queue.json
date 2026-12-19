@@ -512,5 +512,27 @@
   "feed": "SAP Community blog posts",
   "kind": "blog",
   "text": "Production Planning for Process Industries (PP-PI) serves batch-oriented manufacturing — chemicals, food, beverages and pharmaceuticals — where traceability matters: months after production, you must be able to prove exactly which ingredient batches went into which finished batch. This post walks through one complete process order in S/4HANA, from creation to batch confirmation."
+ },
+ {
+  "key": "eb2edc812b3e6c49",
+  "title": "Secondary table keys in ABAP: faster reads on internal tables without changing the primary key",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/secondary-table-keys-in-abap-faster-reads-on-internal-tables-without/ba-p/14545106",
+  "published": "2026-12-19T04:09:29+00:00",
+  "author": "ERPClimb",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Reading a standard internal table by a non-key field means a linear search through every row. Secondary table keys add a sorted or hashed access path to the same table, without changing its primary key. This post shows how to declare them, how to use them in READ, table expressions and LOOP, and when they are not worth it."
+ },
+ {
+  "key": "6f107608952c0db4",
+  "title": "Connecting SAP to Microsoft 365 with ABAP and Microsoft Graph",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/connecting-sap-to-microsoft-365-with-abap-and-microsoft-graph/ba-p/14544807",
+  "published": "2026-12-18T22:06:53+00:00",
+  "author": "aliemrealtuntas",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "I built abap-graph to connect SAP with Microsoft 365. I tested it on tasks ranging from scheduling a Teams meeting to comparing SAP roles with Microsoft Entra ID groups."
  }
 ]
