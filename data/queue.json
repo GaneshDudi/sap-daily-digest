@@ -42,5 +42,60 @@
   "feed": "SAP Community questions",
   "kind": "question",
   "text": "Hi, ALL, \n I'm trying to write a software that will use both unixODBC and SQL Anywhere. \n My main development platform is Gentoo Linux where everything builds correctly an I can run my program without issues. \n\n Recently I tried to build it on Debian. \n I installed all necessary dependencies, but when building I got errors: \n\n [code] \n CXX libdbloader_la-dbloader.lo \n In file included from /usr/include/sql.h:19, \n from /usr/include/sqlext.h:43, \n from ../../libdbloader/dbloader.cpp:35: \n /usr/include/sqltypes.h:60:2: error: #error \"unixODBC needs to know the size of a `long int' to continue!!!\" \n 60 | #error \"unixODBC needs to know the size of a `long int' to continue!!!\" \n | ^~~~~ \n /usr/include/sql.h:50:9: warning: \"SQL_NTSL\" redefined \n 50 | #define SQL_NTSL (-3L) \n | ^~~~~~~~ \n In file included from /opt/sqlanywhere17/sdk/include/unixodbc.h:17, \n from /usr/include/sqltypes.h:56: \n /opt/sqlanywhere17/sdk/include/odbc.h:468:9: note: this is the location of the previous definition \n 468 | #define SQL_NTSL -3L \n | ^~~~~~~~ \n /usr/include/sql.h:295:9: warning: \"SQL_PC_NON_PSEUDO\" redefined \n 295 | #define SQL_PC_NON_PSEUDO 1 \n | ^~~~~~~~~~~~~~~~~ \n /opt/sqlanywhere17/sdk/include/odbc.h:3254:9: note: this is the location of the previous definition \n 3254 | #define SQL_PC_NON_PSEUDO SQL_PC_NOT_PSEUDO \n | ^~~~~~~~~~~~~~~~~ \n /usr/include/sqlext.h:52:9: warning: \"SQL_SPEC_MINOR\" redefined \n 52 | #define SQL_SPEC_MINOR 52 /* Minor version of specification */ \n | ^~~~~~~~~~~~~~ \n /opt/sqlanywhere17/sdk/include/odbc.h:472:9: note: this is the location of the previous definition \n 472 | #define SQL_SPEC_MINOR 51 \n | ^~~~~~~~~~~~~~ \n /usr/include/sqlext.h:53:9: warning: \"SQL_SPEC_STRING\" redefined \n 53 | #define SQL_SPEC_STRING \"03.52\" /* String constant for version */ \n | ^~~~~~~~~~~~~~~ \n /opt/sqlanywhere17/sdk/include/odbc.h:473:9: note: this is the location of the previous definition \n 473 | #define SQL_SPEC_STRING \"03.51\" \n | ^~~~~~~~~~~~~~~ \n /usr/include/sqlext.h:196:9: warning: \"SQL_OPT_TRACE_FILE_DEFAULT\" redefined \n 196 | #define SQL_OPT_TRACE_FILE_DEFAULT \"/tmp/SQL.LOG\" \n | ^~~~~~~~~~~~~~~~~~~~~~~~~~ \n /opt/sqlanywhere17/sdk/include/odbc.h:993:9: note: this is the location of the previous definition \n 993 | #define SQL_OPT_TRACE_FILE_DEFAULT \"\\\\SQL.LOG\" \n | ^~~~~~~~~~~~~~~~~~~~~~~~~~ \n /usr/include/sqlext.h:256:9: warning: \"SQL_ATTR_ASYNC_ENABLE\" redefined \n 256 | #define SQL_ATTR_ASYNC_ENABLE 4 \n | ^~~~~~~~~~~~~~~~~~~~~ \n /opt/sqlanywhere17/sdk/include/odbc.h:877:9: note: this is the location of the previous definition \n 877 | #define SQL_ATTR_ASYNC_ENABLE SQL_ASYNC_ENABLE \n | ^~~~~~~~~~~~~~~~~~~~~ \n /usr/include/sqlext.h:563:9: warning: \"SQL_C_BOOKMARK\" redefined \n 563 | #define SQL_C_BOOKMARK SQL_C_ULONG /* BOOKMARK */ \n | ^~~~~~~~~~~~~~ \n /opt/sqlanywhere17/sdk/include/odbc.h:238:17: note: this is the location of the previous definition \n 238 | #define SQL_C_BOOKMARK SQL_C_UBIGINT \n | ^~~~~~~~~~~~~~ \n /usr/include/sqlext.h:755:9: warning: \"SQL_FUNC_EXISTS\" redefined \n 755 | #define SQL_FUNC_EXISTS(pfExists, uwAPI) ((*(((UWORD*) (pfExists)) + ((uwAPI) >> 4)) & (1 << ((uwAPI) & 0x000F)) ) ? SQL_TRUE : SQL_FALSE ) \n | ^~~~~~~~~~~~~~~ \n /opt/sqlanywhere17/sdk/include/odbc.h:1206:9: note: this is the location of the previous definition \n 1206 | #define SQL_FUNC_EXISTS(pfExists, uwAPI) \\ \n | ^~~~~~~~~~~~~~~ \n /usr/include/sqltypes.h:179:25: error: conflicting declaration 'typedef long int SQLINTEGER' \n 179 | typedef long SQLINTEGER; \n | ^~~~~~~~~~ \n /opt/sqlanywhere17/sdk/include/odbc.h:313:33: note: previous declaration as 'typedef int SQLINTEGER' \n 313 | typedef int SQLINTEGER; \n | ^~~~~~~~~~ \n /usr/include/sqltypes.h:180:25: error: conflicting declaration 'typedef long unsigned int SQLUINTEGER' \n 180 | typedef unsigned long SQLUINTEGER; \n | ^~~~~~~~~~~ \n /opt/sqlanywhere17/sdk/include/odbc.h:314:33: note: previous declaration as 'typedef unsigned int SQLUINTEGER' \n 314 | typedef unsigned int SQLUINTEGER; \n | ^~~~~~~~~~~ \n /usr/include/sqltypes.h:273:33: error: conflicting declaration 'typedef long int SLONG' \n 273 | typedef signed long SLONG; \n | ^~~~~ \n /opt/sqlanywhere17/sdk/include/odbc.h:294:33: note: previous declaration as 'typedef int SLONG' \n 294 | typedef signed int SLONG; \n | ^~~~~ \n [/code] \n\n I don't want to use SAP ODBC DM - I want to use unixODBC one, but I'm confused on how to do that. \n\n Does anyone successfully build the program that utilizes both and using unixODBC to connect? \n\n I can post my code and what I have in configure.ac/Makefile... \n\n Thank you for any pointers."
+ },
+ {
+  "key": "4cc238c954d54bee",
+  "title": "Bring Instant Clarity to SAP Cloud Integration with iFlowScope v1.0.2, your Companion for SAP CPI",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/bring-instant-clarity-to-sap-cloud-integration-with-iflowscope-v1-0-2-your/ba-p/14536393",
+  "published": "2026-12-20T20:10:51+00:00",
+  "author": "smavachee",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Meet iFlowScope 1.0.2, a free, read-only Chrome extension for SAP Cloud Integration on DEV / QAS / PRE. See why a run failed right under Deploy, follow one order across every iFlow, generate documentation in one click, watch tenant health and certificates, and build XSDs in XSD Studio. No CPI keys, zero data collection."
+ },
+ {
+  "key": "01958a1113453ee0",
+  "title": "iFlowScope v1.0.1: Step-by-Step Setup, Non-Prod Guardrails & AI Plugin Configuration Guide",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/iflowscope-v1-0-1-step-by-step-setup-non-prod-guardrails-amp-ai-plugin/ba-p/14536408",
+  "published": "2026-12-20T20:09:59+00:00",
+  "author": "smavachee",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "The hands-on companion to the iFlowScope launch post: install in two minutes, understand the non-production guardrail, switch on Developer features and service keys on DEV, and enable the optional AI Plugin."
+ },
+ {
+  "key": "c9ea1144c104acf6",
+  "title": "From Sample to Schema in Minutes: XSD Studio in iFlowScope v1.0.1 for SAP Cloud Integration",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/from-sample-to-schema-in-minutes-xsd-studio-in-iflowscope-v1-0-1-for-sap/ba-p/14536411",
+  "published": "2026-12-20T20:09:36+00:00",
+  "author": "smavachee",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "iFlowScope for SAP CPI – Integration Suite Monitor & Debugger Part 3 of the iFlowScope series: XSD Studio turns an XML, JSON, CSV, Excel, flat-file, WSDL or OData sample into an XSD, reshape it by drag and drop, validate and auto-repair it before export, and compare versions for breaking changes – all in your browser, nothing uploaded."
+ },
+ {
+  "key": "6c36d946495f8ec8",
+  "title": "See the Whole Flow, Ship the Docs: Process Tracking and One-Click Documentation in iFlowScope",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/see-the-whole-flow-ship-the-docs-process-tracking-and-one-click/ba-p/14536438",
+  "published": "2026-12-20T20:07:54+00:00",
+  "author": "smavachee",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Follow one order across every iFlow it touched – across ProcessDirect and JMS, with a hop graph and timeline – and generate technical specifications, package documentation, mapping docs and a 20-sheet Excel inventory in one click. A walkthrough on a demo tenant."
+ },
+ {
+  "key": "7e65dd5153985e4c",
+  "title": "Consolidating Your Daily SAP ABAP Diagnostics with CoreScope v1.0.3, your Companion for SAP ABAP",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/consolidating-your-daily-sap-abap-diagnostics-with-corescope-v1-0-3-your/ba-p/14545376",
+  "published": "2026-12-20T19:29:52+00:00",
+  "author": "smavachee",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "CoreScope v1.0.1: Step-by-Step Setup, Non-Prod Guardrails & AI Plugin Configuration Guide CoreScope v1.0.3 takes you from a finding straight to the line in SAP, flags what is risky before you release a transport, and checks for passwords and personal data before code goes to an AI tool. It is a free, read-only browser extension for ABAP developers."
  }
 ]
