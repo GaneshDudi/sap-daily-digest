@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-12-20",
+  "label": "Sunday, 20 December 2026",
+  "headline": "Quiet Sunday: one useful RAP post on alternative keys with UUID primary keys, plus a Joule agent extensibility intro with no usable detail.",
+  "items": 6,
+  "deep": 2
+ },
+ {
   "date": "2026-12-19",
   "label": "Saturday, 19 December 2026",
   "headline": "A thin Saturday: a secondary table keys post for ABAP, Screen Personas SP21 APIs and sap.html for UI5, with most CPI posts showing only intros.",

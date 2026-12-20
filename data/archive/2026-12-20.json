@@ -1,0 +1,271 @@
+{
+ "items": [
+  {
+   "key": "8e0411cefb8dc878",
+   "title": "SAP European Export Intelligence: How SAP TM Decides Which Freight Order Gets an Export Declaration",
+   "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-sap/sap-european-export-intelligence-how-sap-tm-decides-which-freight-order/ba-p/14545120",
+   "published": "2026-12-19T08:33:04+00:00",
+   "author": "AtulGokhale",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Every shipment leaving the European Union needs an export declaration — but in a multi-leg SAP TM transport chain, only one Freight Order gets to trigger it. Understanding which one, and why, is the difference between a compliant export process and a declaration that never gets filed."
+  },
+  {
+   "key": "821ee52cc0342c81",
+   "title": "S4 Public Cloud不支持MTS模式下MRP的md04向下追溯，有何推荐的替代解决方案",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/s4-public-cloud%E4%B8%8D%E6%94%AF%E6%8C%81mts%E6%A8%A1%E5%BC%8F%E4%B8%8Bmrp%E7%9A%84md04%E5%90%91%E4%B8%8B%E8%BF%BD%E6%BA%AF-%E6%9C%89%E4%BD%95%E6%8E%A8%E8%8D%90%E7%9A%84%E6%9B%BF%E4%BB%A3%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88/qaq-p/14545118",
+   "published": "2026-12-19T08:16:03+00:00",
+   "author": "JuliaLu",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "SAP S/4HANA Cloud Public Edition does not support downward MRP traceability in MD04 for make-to-stock (MTS) scenarios. What alternative solutions would you recommend? \n S4 Public Cloud不支持MTS模式下MRP的md04向下追溯，有何推荐的替代解决方案？感谢。"
+  },
+  {
+   "key": "cec7730869b98537",
+   "title": "How to use a alternative (semantic) key in RAP business object",
+   "link": "https://community.sap.com/t5/abap-blog-posts/how-to-use-a-alternative-semantic-key-in-rap-business-object/ba-p/14545156",
+   "published": "2026-12-19T13:00:32+00:00",
+   "author": "Andre_Fischer",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "When using UUID based keys in RAP business objects you might have the need to perform an EML READ using fields that are being used as semantic key field(s), e.g. to check the data in the buffer for duplicates before that data is persisted in the active or draft tables. \n This is possible and works out of the box in a managed RAP business object. Here the developer can define a user defined key based on semantic key fields in addition to the primary key that is based on the layout of the underlying CDS data model, in this case a UUID based key. \n For the user defined key the developer can define a key function that takes the field(s) of the user defined key as a parameter and returns all instances of the entity that are a match this alternative key."
+  },
+  {
+   "key": "17ecf417b7a5f227",
+   "title": "Extending SAP-Standard Joule Agents: An Introduction to Agent Extensibility",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/extending-sap-standard-joule-agents-an-introduction-to-agent-extensibility/ba-p/14545167",
+   "published": "2026-12-19T18:35:33+00:00",
+   "author": "Chandrashekar_Upadrasta",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Here we discuss SAP's agent extensibility framework, which agents support it, and how it works at runtime."
+  },
+  {
+   "key": "8c3ecb47ffcd4558",
+   "title": "SAP Cloud ERP (S/4HANA Cloud Public Edition) 2608 亮点前瞻：重估实际成本率 (Revaluate Actual Cost Rates)",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/sap-cloud-erp-s-4hana-cloud-public-edition-2608-%E4%BA%AE%E7%82%B9%E5%89%8D%E7%9E%BB-%E9%87%8D%E4%BC%B0%E5%AE%9E%E9%99%85%E6%88%90%E6%9C%AC%E7%8E%87-revaluate/ba-p/14545264",
+   "published": "2026-12-20T05:52:52+00:00",
+   "author": "LynetteSun",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "业务背景 \n 在2608版本之后，SAP S/4HAHA Cloud Public Edition 系统支持重估实际成本率。如果客户决定活动类型的成本重估需单独执行，SAP S/4HAHA Cloud Public Edition 系统支持通过运行后台作业的方式，将活动类型的实际价格重估到生产订单，使其被包含在订单结算中后续纳入实际成本核算。请注意更改相关系统配置需向SAP提交incident完成。 \n SAP S/4HAHA Cloud Public Edition 系统支持重估实际成本率之后，客户可以在生产订单层面查看活动类型实际价格重估后的结果，这有助于客户执行更准确的生产成本差异分析。 \n\n 系统配置 \n 激活实际成本 \n Activate Actual Costing (需提交SAP incident更新该配置) \n\n ***由于SAP S/4HANA Cloud Public Edition系统在缺省情况下不支持客户登陆后台GUI，所以上图仅供参考。 \n ***IMG配置路径：控制 > 产品成本控制 > 实际成本核算/物料分类帐 > 实际成本核算 > 激活实际成本核算 (Controlling > Product Cost Controlling > Actual Costing/Material Ledger > Actual Costing > Activate Actual Costing) \n\n 由于SAP S/4HAHA Cloud Public Edition 系统并不开放“激活实际成本 (Activate Actual Costing)”的自定义配置权限，缺省情况下，数量结构配置设置中的更新活动消耗 (Update of Activity Consumption in the Quantity Structure) 为 “ 2 - 与价格确定相关的活动更 新 “，所以需要向SAP提交incident申请更新该参数为 ” 1 - 活动更新与价格确定无关 “。 \n 在提交SAP incident 申请将数量结构配置设置中的更新活动消耗从“ 2 - 与价格确定相关的活动更 新 “改为” 1 - 活动更新与价格确定无关 “之前，请确保所有与活动类型相关的在制品数量均已完全清除，否则，活动类型的在制品差异将保留在在制品重估科目 (WPA/PRA) 中。 \n 在系统切换为” 1 - 活动更新与价格确定无关 “之后，活动类型的在制品差异会在订单级别确定，并在订单结算之后传入实际成本核算。 \n\n 功能演示 \n 主数据设置 \n 系统应用：管理活动类型 (F1605A) \n 在系统中维护活动类型主数据，将「活动类型实际价格标识」设置为 5（实际价格，自动根据计划作业）。该标识是启用后续实际成本率重估的必要前提。只有将其设置为5，系统才会在重估时自动依据实际发生成本计算并更新活动类型的实际单价，从而支持生产订单层面的精确成本差异分析。 \n\n 系统应用：管理成本率 – 计划 (F3162) \n 维护各活动类型的计划成本率（计划价格）。计划成本率既是系统计算实际成本率的参考基准，也是生产订单中活动消耗预估成本的依据。此步骤须在执行实际成本率计算前完成，确保计划数据完整可用。 \n\n 系统应用：管理物料评估 (F2680) \n 维护生产相关的物料评估相关主数据（如价格控制和价格确定等参数），确保物料分类账（Material Ledger）中的基础数据准确完整。正确的物料评估参数设置是后续实际成本率计算和重估过程中物料消耗价值核算的基础。 \n\n 计算实际成本率 \n 系统应用：实际成本率计算 - 成本中心（新版本） (F9080) \n 基于成本中心的实际发生成本和实际作业量，运行系统应用计算出各活动类型的实际单位价格（实际成本率）。该步骤生成的实际成本率将作为下一步重估的价格依据，因此必须在重估执行前先完成此计算。备注：当前2608版本也支持使用传统应用「实际成本率计算 – 成本中心 (KSII)」执行该步骤。 \n\n 重估实际成本率 \n 系统应用：计划产品成本核算作业 (F3683) \n 作业模板：运行实际成本率的重估 - 订单和产品成本收集器 \n 通过选择作业模板「运行实际成本率的重估 - 订单和产品成本收集器」，以后台作业方式将上一步骤中计算所得的活动类型实际价格重新过账至相关生产订单，产生价格重估差异凭证（业务交易类型：RKLN）。重估完成后，订单中的实际成本差异将纳入后续的订单结算，最终归入物料分类账实际成本核算，实现生产订单层面准确的成本差异分析与追踪。 \n\n 前提和限制 \n 本篇博客描述内容的前提是客户系统已经激活范围项目33Q (实际成本核算)。 \n 请确保重估业务所需使用的业务交易类型RKLN在过账期间允许过账。 \n 成本要素类别为 43的科目不能作为记账科目用于计提基于百分比的间接费用 (Overhead)。 \n\n 总结 \n 基于前文内容，我们已经知道如何在SAP S/4HANA Cloud Public Edition系统中执行实际成本率的重估。接下来我们汇总整个业务流程中的凭证流，希望能更清楚地说明其过账逻辑： \n\n 更多计算活动类型实际价格的内容请参考 SAP Help Portal 运行实际成本率计算 - 成本中心 。 \n 更多重估活动类型实际成本率的内容请参考 SAP Help Portal 按实际成本率运行重估 - 订单和 PCC 。"
+  },
+  {
+   "key": "7c0db57314653131",
+   "title": "We Went Live Almost a Year Ago. The AI Project Didn't End There - Building AI Judgment, Together I",
+   "link": "https://community.sap.com/t5/artificial-intelligence-blogs-posts/we-went-live-almost-a-year-ago-the-ai-project-didn-t-end-there-building-ai/ba-p/14545254",
+   "published": "2026-12-20T05:10:05+00:00",
+   "author": "eamarce23",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Our story starts with a single line. It's a thin line on a technical drawing of a car, and it goes from a label to a part, so whoever reads the drawing knows which number belongs to which piece. It's called a leader line. \n\n For a person it's pretty obvious that the line is just a pointer, but our model read some of those lines as the number 1 😅 \n Hi, my name is Edgar Martinez! My team and I put that model into production close to a year ago. I'm a solution architect and developer from Mexico, and I've been building enterprise software for 17 years. These days I work a lot with SAP BTP, CAP and SAP Build, and I'm also building pilots of custom agents for SAP Joule. A few months of using ChatGPT were enough for me to know I had to start learning GenAI seriously, and since then I've been taking courses, reading a lot and building agents of my own. \n Back to the model, it reads the characters on those drawings, and what it reads feeds a catalog that car dealers use. If an illustration is wrong in that catalog, hundreds or thousands of calls can come in from dealers, all asking about the same thing. That's why people still review what the model reads. And to be honest, we still can't say its training is over, even though the project is already live 🙂 \n If you've spent years building enterprise software, you probably know that's not how a project is supposed to go once it's live, and I thought the same. For most of my career, go-live has been the finish line of a project. Then we put this model into production, and I'd say go-live turned out to be closer to a starting line. \n I think this is a fundamental shift for those of us moving from software into AI, because with a model in the middle, a big part of the work moves to after go-live. \n That's why I'm starting this series, Building AI Judgment, Together . AI is a field people build entire careers in, so I won't pretend to teach a class on it. What I'd like is to share what I've lived and what I'm learning, and to find out, together with you, which of the mental models we bring from software projects we need to change. In the next posts I'll go back to earlier moments of a project. We'll look at whether a use case needs a model at all, when a workflow is enough and when we need an agent, how we check that the system does its job, and what SAP offers for this today. This first one is about the work that comes after go-live. I'll use our model as the example, and then look at how each part applies when we build with GenAI. \n Where my projects used to end \n Before this model, my projects followed a plan that you probably know, or some variation of it, and maybe you've written it a few times yourself 😄 Depending on the size of the project it takes weeks or months, usually in sprints with Scrum or SAP Activate (or even waterfall from time to time, when the project calls for it) . Roughly speaking, in a typical SAP BTP extension project we gather the requirements, model the entities in CDS, write the service handlers, build the Fiori app, test it and deploy it. Then we go live, stay around for a few weeks of hypercare, and the project moves into maintenance mode. \n If you've maintained software for years, you'll tell me there's always work after go-live, and you're right! There are change requests, upgrades and the odd bug. But by then we already know how the system behaves , because the same input gives the same output. If something breaks, we reproduce it, write a test and fix it. It's similar when we work in sprints, because a story that passed its acceptance criteria stays done until somebody changes the code. All in all, we could see the work after go-live as a much smaller effort than the build. \n The lines that looked like numbers \n Now, our model is part of a project for an automotive company. It took us around three months to build it and get to a fairly stable version. The training set was small, because that was what we had available. \n When we reviewed the results, we found the leader lines that the model had read as a 1, and also a second error, where it read some real 1s as a 7. So we knew how the model behaved with drawings like the ones it had already seen, but we couldn't say the same for a vehicle line it hadn't seen yet. And this is a model with a pretty narrow job, it only reads the characters on a drawing. \n Same question, two answers \n From my work and studies with GenAI, an LLM also surprises us with inputs it hasn't seen, and it goes one step further, because it can answer the same input in two ways. To see the difference, I like to take a BTP extension, our model and an LLM, and give each one the same input twice (in our model's case, almost the same input). \n\n The same input, twice \n What comes back \n\n A BTP extension \n The same output, every time \n\n Our model, with a drawing that comes back almost identical \n Usually the same reading, but now and then it misses a number it had already found \n\n An LLM, with a question \n Possibly two answers that are similar, but not the same \n In our model's case, the drawings come back every week with small changes (a part removed, changed or added), and a number the model found one week can go missing the next. With an LLM, the answer can vary even when we ask exactly the same question, because the model picks each next word by sampling from probabilities. I see it all the time with coding tools and with the personal agents I've built. \n So on go-live day, the code around the model is still as predictable as before, but for the model itself I can no longer say that we already know how it behaves. The same input can give a different output, and inputs we never tested keep arriving. We can build a golden dataset and our evals beforehand, for sure (a golden dataset is a set of example inputs paired with the outputs we expect, and evals are the checks that compare what the system returns against them). But how the model actually behaves with real inputs is something we find out afterwards, and I think that's where a big part of the work is. \n What keeps happening after go-live \n People still review the output \n In our case, human review never went away. Today about one in ten illustrations still goes to a person. The system flags the ones where its confidence is low or where it couldn't detect the numbers, and those are the ones we review, plus a small random sample of the rest. \n With GenAI, part of that checking becomes the evals I mentioned above. On SAP BTP, the closest thing I've found is custom evaluation in SAP AI Core. The tutorial Custom Evaluation for Generative AI uses it to compare models and prompts. Evals were my favorite part of the course I took, so they get their own post later in this series 🙂 \n Somebody reads the failures \n One of our engineers and one of our key users sit down and look at where the model fails, and at first they did that almost daily. \n Hamel Husain describes the GenAI version in Your AI Product Needs Evals , where he reads the outputs and often starts by labeling each example as good or bad. If you already have a GenAI feature running, you might try the same with a few of its outputs. \n We kept changing it \n For about a month and a half after go-live we kept training. Every two weeks we gathered what we had found, labeled it and trained again. We did more rounds when a new vehicle line arrived, so we've done about six rounds so far. \n With GenAI we usually don't train the LLM ourselves (it comes already trained by a provider), so we change what sits around it, like the prompt, the context we retrieve, the tools it can call and the checks we write in our own code. Sometimes the change comes from outside, when the provider deprecates the model we use. \n New inputs keep coming \n A new vehicle line brought drawings our model had never seen, and when its data arrived we trained again. That worked pretty well, and the model generalizes better now. \n With a GenAI feature, I think the new inputs come from the users. Before go-live we mostly test the cases we thought of, and once real users arrive, they bring inputs nobody planned for. \n What I'd put in the next plan \n None of that work fits in a few weeks of hypercare, whether it's reviewing the output, reading the failures, making changes or handling new inputs. On our project it all sits inside the support agreement, together with the maintenance of the rest of the system, and the same two people do it, our engineer and our key user. Luckily, the agreement included enough hours, and on the user side it worked because processing the catalogs is the work they already do all the time. If it hadn't been that way, this work would have come with new costs. So that continuous improvement loop is definitely something to take into account whenever we are working with AI projects. \n So for the next AI project I'd put these in the plan from day one: \n A phase for the work after go-live, with an owner and a budget. \n Logging of inputs, outputs and versions from the first deployment, because otherwise there's nothing to read when things go wrong. \n A small eval set before go-live, knowing that it will change along the way. \n Business people in the review loop, because they can tell a plausible answer from a correct one. \n Time to collect and label new data. For a trained model like ours, that data goes into retraining. With GenAI, real cases labeled by people who know the business become new eval cases. \n Building is the first part of the road \n I think building an AI system (including agents) is the first part of the road. Joule Studio, SAP's environment for building and extending agents, is going to help us a lot with that part. SAP calls the new way of working intent-based development , where we describe the outcome we want in natural language and Joule Studio turns it into a working agent, application or workflow. Building the system is important, but it isn't the end of the road, and I think it's good to know early that a lot of other work comes with it 🙂 \n That other work is the part I'm still practicing and learning, so if you're an expert in the AI field, I'd really appreciate your comments, additions and corrections. I'd like those of us coming from software to end up as full-fledged AI solution builders, and that will surely go faster with your help 😀 \n Close to a year later \n Our model has improved a lot, but if another new vehicle line arrives, there's still a chance we'll need to train it again. Those drawings will have their own thin lines pointing from labels to parts, and we'll keep improving the model. \n Now I'd love to hear how it went for you. If you already have a model or a GenAI feature in production, where did the work after go-live end up? Maybe it went into the project plan, or into a support agreement like ours, or it landed on someone's desk with no budget at all. I ask because on our project the hours happened to be there, and next time I'd rather plan for them. \n Thanks for reading this first part! If you'd like to talk about any of it, I'm happy to do that in the comments 🙂"
+  }
+ ],
+ "triage": {
+  "0": {
+   "i": 0,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Explains how SAP TM selects which freight order in a multi-leg chain triggers the EU export declaration; logistics process, not development."
+  },
+  "1": {
+   "i": 1,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Asks for alternatives to MD04 downward MRP traceability for make-to-stock in S/4HANA Cloud Public Edition; a functional MRP question."
+  },
+  "2": {
+   "i": 2,
+   "category": "RAP",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "How-to for using alternative semantic keys in RAP business objects with EML READ to detect duplicates in buffer before persistence."
+  },
+  "3": {
+   "i": 3,
+   "category": "AI & Joule",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Introduces the agent extensibility framework for SAP-standard Joule agents, covering supported agents and how extensions work at runtime."
+  },
+  "4": {
+   "i": 4,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Preview of 2608 revaluation of actual activity-type costs to production orders; costing configuration and business process content."
+  },
+  "5": {
+   "i": 5,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Narrative about an AI project reading leader lines on technical drawings; a story and community piece, not SAP development content."
+  }
+ },
+ "deep": {
+  "2": {
+   "summary": "The post explains why a RAP business object with UUID-based keys may need EML READ access by semantic (business) key fields, such as checking the buffer for duplicates before data is saved to the active or draft tables. It claims this works out of the box in a managed RAP business object. The developer declares a user-defined (alternative) key on the semantic key fields alongside the primary UUID key derived from the CDS data model. For that alternative key, the developer defines a key function that takes the key fields as parameters and returns all matching entity instances.",
+   "key_points": [
+    "Primary key in a managed RAP BO is UUID-based, derived from the underlying CDS data model.",
+    "Semantic key fields can be declared as a user-defined (alternative) key in addition to the primary key.",
+    "An EML READ can be done on the alternative key fields, e.g. to detect duplicates in the buffer before persistence to active or draft tables.",
+    "A key function takes the alternative key field(s) as parameters and returns all matching entity instances.",
+    "The post says this works out of the box in managed RAP BOs."
+   ],
+   "technical_details": [
+    "Managed RAP business object (BDEF) with UUID-based primary key",
+    "User-defined / alternative key built on semantic key fields",
+    "EML READ against the alternative key fields",
+    "Key function that accepts the alternative key field(s) and returns matching instances",
+    "Active and draft tables as persistence targets for duplicate checks"
+   ],
+   "why_it_matters": "Duplicate detection on business keys is a common requirement in RAP apps that use UUID keys, and the post names the right concept: an alternative key plus a key function for EML access. Without this, developers often do ad-hoc SELECTs or check only the database, missing unsaved buffer data in the same transaction.",
+   "is_release_or_announcement": false,
+   "developer_problem": "How do I read a RAP business object by its semantic key fields when the primary key is a UUID, including unsaved buffer data before persistence?",
+   "teaching_angle": "Use this as a prompt: have trainees build a managed BO with a UUID key and a unique business key, then declare the alternative key and key function and test EML READ with the semantic key in a draft and non-draft scenario. Ask them to explain why a buffer read differs from a SELECT on the active table. The post itself lacks code, so trainees must check the official RAP documentation for exact BDEF syntax and the release where this is supported.",
+   "quality": 2
+  },
+  "3": {
+   "summary": "The post is a very short introduction stating that it covers SAP's agent extensibility framework, which agents support it, and how it works at runtime. The text provided contains only this one-sentence description. No framework details, supported agents, or runtime mechanics are actually given in the material.",
+   "key_points": [
+    "Announces coverage of SAP's agent extensibility framework for Joule agents.",
+    "Says it covers which SAP-standard agents support extensibility.",
+    "Says it covers how extensibility works at runtime.",
+    "The provided text has no concrete technical content to verify."
+   ],
+   "technical_details": [
+    "No APIs, objects, configuration steps, or versions are named in the provided text"
+   ],
+   "why_it_matters": "The topic (extending SAP-standard Joule agents) is relevant to developers building on SAP AI capabilities. However, the text supplied cannot be used to learn anything concrete about it, so its value depends on the full article, which was not provided.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Not usable as a teaching source from this excerpt. If the full article is available, use it to show trainees how a standard agent is extended, which parts are fixed by SAP, and what runs at runtime. Verify every claim against SAP's official Joule documentation before teaching it.",
+   "quality": 1
+  }
+ },
+ "digest": {
+  "headline": "Quiet Sunday: one useful RAP post on alternative keys with UUID primary keys, plus a Joule agent extensibility intro with no usable detail.",
+  "overview": "Only two items came in. Ref 2 is a RAP blog on reading a managed business object by its semantic key when the primary key is a UUID. It proposes a user-defined (alternative) key with a key function, so an EML READ can find instances in the transactional buffer, for example to detect duplicates before data reaches the active or draft tables. The post has no code, so the exact BDEF syntax and release support must be checked in the official documentation.\n\nRef 3 announces an introduction to extending SAP-standard Joule agents. The excerpt contains no APIs, objects, steps or versions, so nothing technical can be taken from it. Only the RAP post is usable for teaching today. The Joule item should wait until the full article is available.",
+  "top_stories": [
+   {
+    "title": "RAP: alternative (semantic) key and key function for EML READ on UUID-keyed BOs",
+    "summary": "In a managed RAP BO the primary key is UUID-based and derived from the CDS data model. The post says you can declare a user-defined (alternative) key on the semantic key fields. You then define a key function that takes those fields as parameters and returns all matching entity instances. With that in place, an EML READ on the semantic key works, for example to check the buffer for duplicates before data is persisted to the active or draft tables. The post says this works out of the box in managed BOs.",
+    "why_it_matters": "Duplicate checks on business keys are routine when the technical key is a UUID. Reading through EML sees unsaved data in the same transaction, which a plain SELECT on the database table does not. The post has no code, so verify the BDEF syntax and release availability against the official docs before teaching it.",
+    "priority": 1,
+    "refs": [
+     2
+    ]
+   },
+   {
+    "title": "Joule agent extensibility: introduction without technical content",
+    "summary": "The post says it covers SAP's agent extensibility framework, which SAP-standard agents support it, and how it works at runtime. The material provided contains only that description. It names no APIs, objects, configuration steps or versions.",
+    "why_it_matters": "Extending standard Joule agents may matter to developers working on SAP AI, but nothing can be verified or taught from this excerpt. Read the full article and SAP's Joule documentation before relying on it.",
+    "priority": 3,
+    "refs": [
+     3
+    ]
+   }
+  ],
+  "releases": [],
+  "deep_dives": [
+   {
+    "title": "Alternative key and key function in a managed RAP BO",
+    "explanation": "A managed RAP BO with a UUID primary key, derived from the underlying CDS data model, identifies instances technically. Business logic often needs to find an instance by its semantic key, such as a customer number plus a code. Ref 2 says you declare these fields as a user-defined (alternative) key in addition to the primary key.\n\nFor that alternative key you define a key function. It takes the alternative key field(s) as parameters and returns all matching entity instances. The post says this then works out of the box in a managed BO. With it, an EML READ can address the entity by the semantic fields instead of the UUID.\n\nThe post's main use case is duplicate detection. A READ through EML checks the transactional buffer before the data is persisted to the active or draft tables. A direct SELECT on the database only sees what is already stored, so it misses records created earlier in the same transaction. The post does not show code. The exact BDEF keywords and the release in which this is available must be taken from the official RAP documentation, and I have not inferred them here.",
+    "key_concepts": [
+     "UUID primary key in managed RAP BO",
+     "User-defined (alternative) key on semantic fields",
+     "Key function with key fields as parameters",
+     "EML READ on the alternative key",
+     "Buffer read versus database SELECT",
+     "Active and draft persistence"
+    ],
+    "refs": [
+     2
+    ]
+   },
+   {
+    "title": "Why a buffer read differs from a SELECT for duplicate checks",
+    "explanation": "The post's central argument (ref 2) is that duplicates must be detected before data reaches the active or draft tables. In a RAP transaction, instances can exist in the buffer and not yet in the database. A SELECT on the active table cannot see them, so two new instances with the same business key in one request could both pass a database-only check.\n\nReading through EML on the alternative key covers the buffer. The post also mentions draft tables as a persistence target. This means a duplicate check has to consider both draft and active data, depending on the scenario.\n\nThe post gives no code, so the teaching value is the pattern. Build a managed BO with a UUID key and a unique business key. Create two instances with the same semantic key in one request. Compare a SELECT-based check with an EML READ on the alternative key. Confirm the syntax and behaviour in the documentation before presenting it as fact.",
+    "key_concepts": [
+     "Transactional buffer",
+     "Duplicate detection before persistence",
+     "Draft versus active data",
+     "EML READ versus SELECT"
+    ],
+    "refs": [
+     2
+    ]
+   }
+  ],
+  "trending_problems": [
+   {
+    "theme": "Finding RAP instances by business key when the primary key is a UUID",
+    "description": "Developers with UUID-keyed managed BOs need to look up and validate by semantic key, including unsaved buffer data (ref 2).",
+    "teaching_tip": "Show a failing database-only duplicate check, then fix it with an alternative key and key function. Have trainees look up the exact BDEF syntax in the docs.",
+    "refs": [
+     2
+    ]
+   }
+  ],
+  "post_drafts": [
+   {
+    "title": "RAP: read by business key when your key is a UUID",
+    "text": "*RAP tip: UUID key, but you need to find data by business key?*\n\nIn a managed BO the primary key is a UUID.\nBut duplicate checks need the semantic key.\n\nThe approach in this post:\n- declare an *alternative (user-defined) key* on the semantic fields\n- define a *key function* that takes those fields and returns matching instances\n- use *EML READ* on that key\n\nThe point: the read sees the *buffer*, not just the database, so you catch duplicates before they reach the active or draft tables.\n\nThe post has no code, so check the BDEF syntax in the official docs.\n\nhttps://community.sap.com/t5/abap-blog-posts/how-to-use-a-alternative-semantic-key-in-rap-business-object/ba-p/14545156"
+   }
+  ],
+  "interview_questions": [
+   {
+    "question": "Your managed RAP BO has a UUID primary key, but the business requires a unique business key. How do you read an instance by that key and detect duplicates before save?",
+    "answer": "Declare the semantic key fields as a user-defined (alternative) key alongside the UUID primary key. Then define a key function for that alternative key. It takes the key fields as parameters and returns all matching entity instances. With this in place, EML READ can address the entity by the semantic fields. The key difference from a SELECT is that EML reads the transactional buffer, so it also sees instances created earlier in the same transaction. A database SELECT sees only persisted data. This lets you detect duplicates before data goes to the active or draft tables. I would confirm the exact BDEF syntax and release support in the official documentation.",
+    "level": "Senior",
+    "refs": [
+     2
+    ]
+   },
+   {
+    "question": "Why is a SELECT on the active table not enough for a duplicate check in a RAP validation?",
+    "answer": "A SELECT reads only what has been persisted. In RAP, instances can exist only in the transactional buffer until save. Two new instances with the same business key in one request would both pass a database-only check. Draft data lives in separate draft tables, so the active table does not show it either. An EML READ on an alternative key covers the buffer. For drafts, the check must also account for the draft persistence. I would test both scenarios explicitly.",
+    "level": "Mid-level",
+    "refs": [
+     2
+    ]
+   },
+   {
+    "question": "How would you design uniqueness handling for a UUID-keyed managed BO that supports draft?",
+    "answer": "Keep the UUID as the technical primary key and declare the business key as an alternative key with a key function. Use EML READ on that key to find existing instances, including buffered ones, before persistence. Consider both active and draft data, since the post names both as persistence targets. Put the check in a validation so it runs at the right time in the transaction. Test with two instances sharing the same key in one request, with and without draft. Verify BDEF details and behaviour in the official RAP documentation, because the source post has no code.",
+    "level": "Architect",
+    "refs": [
+     2
+    ]
+   }
+  ],
+  "class_idea": {
+   "title": "Alternative keys in managed RAP: reading by business key with EML",
+   "why_now": "Today's RAP post (ref 2) addresses a common problem with UUID-keyed BOs: finding and validating instances by semantic key, including unsaved buffer data.",
+   "outline": [
+    "UUID primary key in managed BOs and where it comes from in the CDS model",
+    "Why business-key lookups are still needed",
+    "Declaring an alternative (user-defined) key",
+    "Defining the key function: parameters and returned instances",
+    "EML READ on the alternative key",
+    "Buffer read versus database SELECT",
+    "Draft versus active scenarios",
+    "Checking syntax and release support in the official docs"
+   ],
+   "exercise": "Build a managed BO with a UUID key and a business key. First implement a duplicate check using SELECT on the active table and show it fails when two instances with the same key are created in one request. Then add an alternative key and key function and rewrite the check with EML READ. Test with and without draft, and note which cases each approach catches.",
+   "refs": [
+    2
+   ]
+  },
+  "whatsapp_highlights": "RAP: alternative (semantic) key + key function lets EML READ find UUID-keyed instances by business key, including buffer data, useful for duplicate checks (post has no code, verify syntax in docs) | Joule agent extensibility intro: no technical detail in the excerpt, wait for full article"
+ }
+}
