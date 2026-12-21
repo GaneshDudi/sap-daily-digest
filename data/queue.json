@@ -97,5 +97,93 @@
   "feed": "SAP Community blog posts",
   "kind": "blog",
   "text": "CoreScope v1.0.1: Step-by-Step Setup, Non-Prod Guardrails & AI Plugin Configuration Guide CoreScope v1.0.3 takes you from a finding straight to the line in SAP, flags what is risky before you release a transport, and checks for passwords and personal data before code goes to an AI tool. It is a free, read-only browser extension for ABAP developers."
+ },
+ {
+  "key": "2deb44cff9faf831",
+  "title": "Centralized OData V4 API Error Monitoring in SAP S/4HANA Using SAP Application Interface Framework",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/centralized-odata-v4-api-error-monitoring-in-sap-s-4hana-using-sap/ba-p/14538979",
+  "published": "2026-12-21T04:55:01+00:00",
+  "author": "suchitatomar",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "In modern SAP S/4HANA integration landscapes, monitoring API failures across multiple applications and middleware platforms can be challenging. \n SAP Application Interface Framework (AIF) provides capabilities for centralized interface monitoring, helping support teams investigate errors and improve operational visibility. \n In this blog, we will explore how SAP AIF can be used alongside SAP Gateway error logging to monitor failed OData V4 API calls. We will also discuss key configuration concepts, error monitoring, alerting considerations, and practical troubleshooting tips. \n The article focuses on general SAP capabilities and reusable technical concepts."
+ },
+ {
+  "key": "a3f2b2232c3180f1",
+  "title": "Writing back project budget from SAC to S/4HANA Cloud Public: the new method, tested end to end",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/writing-back-project-budget-from-sac-to-s-4hana-cloud-public-the-new-method/ba-p/14545158",
+  "published": "2026-12-19T13:59:22+00:00",
+  "author": "PacoGiner",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "If you have tried to create a new export job from SAP Analytics Cloud (SAC) to SAP S/4HANA Cloud Public Edition and got a 404, it is not your connection: that path is deprecated. Today S/4HANA reads the plan from SAC and writes it to ACDOCP. I set it up from start to finish with a project budget (planning category BUDGET01), compared the result with the old method, and the budget was identical to the cent. Here are the pieces, the order, and above all the three scope errors I ran into and how to read the job log."
+ },
+ {
+  "key": "ab7c20416b3e4026",
+  "title": "BDC-Based Sales Order Creation from Excel Works in Windows but Fails on MacBook",
+  "link": "https://community.sap.com/t5/crm-and-cx-q-a/bdc-based-sales-order-creation-from-excel-works-in-windows-but-fails-on/qaq-p/14545348",
+  "published": "2026-12-20T13:53:07+00:00",
+  "author": "Ratnesh_tiwari-232",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hello SAP Community, \n We are facing an issue while creating Sales Orders in SAP using BDC (Batch Data Communication) by uploading data through an Excel file. \n The process is working perfectly on Windows systems, and Sales Orders are being created successfully. However, when we try to execute the same BDC upload process using a MacBook, the Excel file gets uploaded, but no Sales Order is created. Additionally, no error message or error log is displayed. \n Issue Details: \n BDC-based Sales Order creation works correctly on Windows. \n The same Excel file and process are used on a MacBook. \n The file gets uploaded successfully on the MacBook. \n No Sales Order is created, and no error message is displayed. \n The issue occurs only on MacBook, while Windows execution works fine."
+ },
+ {
+  "key": "087209efd375a805",
+  "title": "S/4HANA Brazil – High-volume Intercompany Billing (VF04 Collective)",
+  "link": "https://community.sap.com/t5/supply-chain-management-q-a/s-4hana-brazil-high-volume-intercompany-billing-vf04-collective/qaq-p/14545344",
+  "published": "2026-12-20T13:13:20+00:00",
+  "author": "anamariagandra",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hello everyone, \n We are running a discovery in SAP S/4HANA (Brazil Localization) for high-volume intercompany transfers (approx. 1,000 to 2,000 sales orders/deliveries per truckload, 10–15 items per order) where the current architecture operates strictly 1:1 (1 delivery = 1 billing document = 1 NF-e mod. 55). \n We tested collective billing via VF04 to group multiple deliveries into a single NF-e (without SKU summarization), respecting the SEFAZ XML size limit (~500 KB / ~250–300 items, especially considering NT 2025.002-RTC IBS/CBS fields). However, during the test we faced: \n 1. Billing split keeping 1:1 documents; or \n 2. Error 8B032 (\"Multiple partners with NF partner usage WE are not allowed\") related to view J_1BADV. \n Additionally, there is concern on the receiving end that grouping hundreds of orders into a single NF-e without summarization creates a high operational risk (one tax/price error on a single line blocks the entire inbound NF-e/GR). \n Questions for the community: \n 1. For high-volume intercompany/STO flows in S/4HANA Brazil, is collective billing via VF04 (without summarization) recommended, or do companies typically keep 1:1 and optimize the edges (async billing jobs, Output Management queues, CT-e/TMS batching, and DRC/inbound automation)? \n 2. Is there a standard way/SAP Note to handle error 8B032 in collective intercompany billing when different Ship-to/WE partners exist across deliveries? \n 3. How are large retail/direct-selling operations handling the trade-off between NF-e item count limits (500 KB with IBS/CBS) and inbound rejection risk? \n Thanks in advance for any insights or architectural references!"
+ },
+ {
+  "key": "16f078312bffd4e5",
+  "title": "Urgent",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/urgent/qaq-p/14545136",
+  "published": "2026-12-19T09:52:39+00:00",
+  "author": "zabihkhan1234",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Urgent Assistance Needed: SAP Joule Studio Certification Attempt Automatically Consumed Before Starting the Exam \n\n Dear SAP Community, \n\n I am reaching out to the community because I have encountered a very frustrating technical issue with my SAP Joule Studio Developer Certification (C_JSD), and I would genuinely appreciate advice from anyone who has experienced something similar. \n\n I invested a tremendous amount of time and effort preparing for this certification. I spent the entire night working on the practical requirements, developing my projects, configuring the environment, building and testing my agent, and troubleshooting several technical challenges along the way. \n\n This was not simply a matter of completing a course. I genuinely wanted to gain practical experience with Joule Studio and demonstrate my skills through the certification. \n\n However, something extremely disappointing happened. \n\n Without actually starting the examination, my certification attempt was suddenly marked as consumed by the system. I had not started answering exam questions, submitted any responses, or intentionally initiated the examination process. \n\n In other words, after all those hours of preparation, project development, and troubleshooting, I found myself in a situation where my free certification attempt appeared to have disappeared without me even taking the exam. \n\n I find this particularly discouraging because I had invested so much time and dedication in preparing for this opportunity. Seeing all that effort potentially wasted because of a technical or platform-related issue is genuinely frustrating. \n\n I would appreciate the community's guidance on the following questions: \n\n 1. Has anyone experienced an SAP certification attempt being automatically consumed before actually starting the examination? \n 2. Were you able to get the issue investigated by SAP Learning Support? \n 3. Did SAP restore your original attempt or provide a replacement attempt after confirming the technical issue? \n 4. Is there a specific SAP team or support channel that handles these cases most effectively? \n\n I am not asking for an additional attempt simply because I want to retake an examination. I am requesting a fair opportunity to use the original attempt that appears to have been lost due to a technical issue before I could even begin the exam. \n\n I would be grateful if SAP Learning Support or someone from the Joule Studio certification team could look into this situation, review the relevant session logs, and help restore my examination opportunity. \n\n I remain genuinely interested in SAP Joule Studio and committed to completing this certification. I simply hope that a technical issue will not erase the opportunity and the considerable effort I have invested. \n\n Thank you for taking the time to read my experience. Any advice, similar experiences, or assistance from the SAP team would mean a great deal to me. \n\n Kind regards, \n\n Zabihullah Shinwari"
+ },
+ {
+  "key": "767395c1e9e5d27c",
+  "title": "i am preparing for SAP S4HANA SOURCING PROCUREMENT PUBLIC EDITION",
+  "link": "https://community.sap.com/t5/sap-learning-q-a/i-am-preparing-for-sap-s4hana-sourcing-procurement-public-edition/qaq-p/14545130",
+  "published": "2026-12-19T08:49:59+00:00",
+  "author": "tanish_-34",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "So In scenario based test you need to create material so there are two ways you can do \n 1) Create material through material app \n 2) Through manage product master data \n so while performing during the exam using any of those method to create material is right ?"
+ },
+ {
+  "key": "71dd92359ccf658d",
+  "title": "Looking for Guidance on My SAP Learning Journey",
+  "link": "https://community.sap.com/t5/beginner-corner-discussions/looking-for-guidance-on-my-sap-learning-journey/m-p/14545131#M2141",
+  "published": "2026-12-19T08:54:42+00:00",
+  "author": "Hazem_123-",
+  "tags": [],
+  "feed": "SAP Community discussions",
+  "kind": "discussion",
+  "text": "Looking for Guidance on My SAP Learning Journey \n Hello everyone! \n My name is Hazem, and I am an Accounting graduate from Egypt. \n I am starting my journey in the SAP ecosystem, and my long-term goal is to become a Full-cycle ERP Implementation Consultant . \n I want to learn how ERP systems work in real businesses, from understanding business processes to system configuration, implementation, testing, and support. \n I am looking for guidance from experienced SAP consultants and professionals who can help me build a strong foundation. \n I would appreciate your advice: \n What is the best starting point for someone completely new to SAP? \n Which SAP products and modules should I focus on first? \n How can I gain practical implementation experience? \n Are there any free learning resources or communities you recommend? \n I am excited to learn, contribute, and connect with professionals from around the world. \n Thank you for your support!"
+ },
+ {
+  "key": "93214f3f889b7bbe",
+  "title": "New to SAP – Aspiring Full-cycle ERP Implementation Consultant from Egypt",
+  "link": "https://community.sap.com/t5/welcome-corner-discussions/new-to-sap-aspiring-full-cycle-erp-implementation-consultant-from-egypt/m-p/14545113#M10875",
+  "published": "2026-12-19T05:58:12+00:00",
+  "author": "Hazem_123-",
+  "tags": [],
+  "feed": "SAP Community discussions",
+  "kind": "discussion",
+  "text": "Hello SAP Community! \n My name is Hazem, and I'm an Accounting graduate from Egypt. \n I'm beginning my journey toward becoming a Full-cycle SAP ERP Implementation Consultant. \n My main interests are: \n SAP S/4HANA \n SAP Activate Methodology \n Business Process Analysis \n SAP FI, MM, and SD \n End-to-End ERP Implementation \n I'm currently learning through official SAP resources and building my knowledge step by step. \n I'm excited to connect with experienced SAP Consultants, learn from real-world implementation experiences, and receive advice from the community. \n What would you recommend to someone starting their SAP implementation journey from scratch? \n Thank you!"
  }
 ]
