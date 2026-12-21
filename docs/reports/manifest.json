@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-12-21",
+  "label": "Monday, 21 December 2026",
+  "headline": "A thin day: a RAP value help guide and a BDC question are the only core-ABAP items; the rest is CPI tooling, CAP draft and agent integration.",
+  "items": 21,
+  "deep": 10
+ },
+ {
   "date": "2026-12-20",
   "label": "Sunday, 20 December 2026",
   "headline": "Quiet Sunday: one useful RAP post on alternative keys with UUID primary keys, plus a Joule agent extensibility intro with no usable detail.",

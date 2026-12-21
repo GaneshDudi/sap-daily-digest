@@ -1,0 +1,808 @@
+{
+ "items": [
+  {
+   "key": "588dc8f4bea353af",
+   "title": "SAP Cloud ERP (S/4HANA Cloud Public Edition) 2608 亮点前瞻：实际成本数据批量分析和自定义导出",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/sap-cloud-erp-s-4hana-cloud-public-edition-2608-%E4%BA%AE%E7%82%B9%E5%89%8D%E7%9E%BB-%E5%AE%9E%E9%99%85%E6%88%90%E6%9C%AC%E6%95%B0%E6%8D%AE%E6%89%B9%E9%87%8F%E5%88%86%E6%9E%90%E5%92%8C%E8%87%AA%E5%AE%9A%E4%B9%89%E5%AF%BC%E5%87%BA/ba-p/14545337",
+   "published": "2026-12-20T10:42:36+00:00",
+   "author": "LynetteSun",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "业务背景 \n\n 完成实际成本核算 (CKMLCP) 后，财务和成本核算人员通常需要回答： \n 哪些物料的实际价值与标准价值差异较大？ \n 差异集中在哪些工厂或业务环节？ \n 如何将多个物料的明细整理出来，供进一步分析和沟通？ \n\n 如果需要逐个打开物料查看价格分析，跨物料、跨工厂整理数据就可能比较耗时。SAP S/4HANA Cloud Public Edition 2608 版本在实际成本核算(33Q) 范围项目中引入两个相互配合的 Fiori 应用，为实际成本数据的批量查看和自定义导出提供了新的选择： \n\n 应用 \n 主要用途 \n 匹配的业务需求 \n\n 分析物料实际价值 \n Analyze Material Actual Values (F9097) \n 以列表方式分析物料库存和货物移动的数量与价值 \n 筛选物料、比较标准价值与实际价值、发现值得进一步调查的差异 \n\n 管理自定义导出 – 实际成本核算 \n Manage Custom Exports – Actual Costing ( F9098 ) \n 管理由 F9097 发起的自定义导出任务 \n 查看任务状态和参数，下载已完成的导出文件 \n\n 功能介绍 \n\n 分析物料实际价值 ( F9097 ) \n 提供跨物料的列表视图，帮助用户查看库存及货物移动的数量和价值，包括标准价值、价格差异、汇率差异和实际价值等信息。用户可以通过筛选、排序和分组观察不同物料的表现，再针对需要调查的物料进入 物料价格分析Material Price Analysis（CKM3N） 查看更详细的价格分析。 \n\n 功能亮点：先从整体发现差异 \n 可多选「工厂」，「会计年度和期间」等参数 \n 可增加「成本核算运行状态」，「价格确定」等筛选条件 \n 可添加「期初库存」、「收货」和「期末库存」等相关列 \n 可查看「标准价值」、「价格差异」、「汇率差异」和「实际价值」等信息 \n 支持调整列顺序、排序和设置汇总，例如按物料、工厂等维度分组，展开或折叠小计层级 \n 提供预置视图，包括标准视图、销售订单库存视图和项目库存视图 \n 对于差异较大的物料，可结合物料价格分析 (CKM3N) 进一步检查原因 \n 支持在线自定义导出，以及进一步发起“计划自定义导出作业“ \n ***值得注意的是，SAP 已将旧版应用 显示实际成本核算结果Display Actual Costing Result (F6073) 标记为弃用，并建议切换至后继应用 F9097。 \n\n 提供预置视图 \n\n 可结合物料价格分析 (CKM3N) 进一步检查原因 \n\n 支持在线自定义导出，以及进一步发起“计划自定义导出作业 \n\n 管理自定义导出 ( F9098 ) \n 管理自定义导出Manage Custom Exports – Actual Costing (F9098) 用于管理实际成本数据的导出任务。当在线列表不足以满足跨物料、跨工厂的进一步分析时，用户可以在分析物料实际价值（ F9097 ）中发起自定义导出，之后可以在管理自定义导出 (F9098) 中查看任务状态、筛选条件和导出参数，并在任务完成后下载 Excel 文件。导出结果可用于跨物料、跨工厂的成本差异分析和对账。 也可以直接从 分析物料实际价值（ F9097 ） 发起自定义导出： \n\n 在“计划自定义导出作业“时，选择 SAP 标准模板，检查文件名、导出语言和通知收件人，然后提交导出。 电子邮件地址默认填写当前用户邮箱；添加同事前应确认其接收权限。 \n\n 管理自定义导出 (F9098) 显示导出任务的相关参数，例如 分类账、货币类型、会计年度和期间、工厂选择和使用的模板，以及文件名称、创建人，创建日期和时间等信息，可用于追溯导出任务，满足企业的审计要求。 \n\n 功能亮点：从在线分析到自定义导出 \n 第一页工作表：物料分类账明细 \n 这是 最细粒度 的数据视图：每行对应一个物料分类账（ML）凭证行项目，涵盖期间发生的各类移动。主要信息包括： \n 标准价值、实际价值、价格差异和汇率差异 \n 物料分类账凭证、移动类型和总账科目，可用于快速对账 \n 支持显示生产订单、销售订单等成本分配对象 \n 支持筛选流程类别，例如生产订单消耗（VF）在制品生产（VW）等，以便于分析生产成本流转 \n 支持导出对销售订单消耗（VKA）派生的利润中心、客户、产品组、销售凭证等 利润分析属性 ，便于按客户或产品线核对销售成本 \n\n 第二页工作表：评估差异汇总 \n 该工作表按物料汇总各类差异，并可按工厂和会计年度期间筛选，包括价格相关差异、价格变更相关差异、订单结算差异、未分摊或未分配差异、在制品重估差异，当期消耗差异和期末库存差异，其中包含了原先仅在物料价值流监控器（ML4HVFM）中提供的差异明细和异常金额。 \n\n 差异类别 \n 主要内容 \n\n 价格相关差异 \n 期初库存、收货及手工库存价值调整 (MR22) 产生的价格和汇率差异 \n\n 价格变更相关差异 \n 标准价格变更产生的差异 (e.g. MR21) \n\n 订单结算差异 \n 当期结算的生产订单差异 \n\n 未分摊差异 \n 因价格限制器或回退逻辑而未纳入周期单位价格计算的差异 \n\n 未分配差异 \n CKMLCP 结算后无法分配至消耗或期末库存的差异 \n\n 在制品增加重估 \n 分配至在制品增加的价格差异 \n\n 在制品减少差异 \n 随生产完工释放的以前期间在制品差异 \n\n 消耗差异 \n 当期分配至消耗的差异 \n\n 期末库存差异 \n 留存在期末库存中的差异 \n\n 该表是重要的 对账工具 。结合系统配置中 PRY （价格差异） 、KDM （汇率差异） 、WPM （在制品差异 - 增加） 、PRM （在制品差异 - 减少） 等交易码对应的总账科目，可按明细与试算平衡表核对。标准列也可通过自定义模板扩展。 \n\n 第三页工作表：跨物料价格确定视图 \n 该视图基于 Excel 数据透视表，其结构对应 CKM3N 的价格分析层级，可按期间、工厂、价格确定方式和货币等维度筛选，并查看期初库存、收货、投入材料及各层级价值等信息。用户还可在 Excel 中调整透视视图或添加计算，以适配分析需求。 SAP 还支持使用客户配置的模板扩展导出。 \n\n 建议的业务分析流程 \n 第一步，期间关账后的差异初筛 \n 先在” 分析物料实际价值 (F9097)” 中按工厂和期间查看多个物料，再按差异指标排序或分组，将注意力集中到需要进一步调查的项目。 \n 第二步，跨物料和跨工厂的离线分析 \n 通过”管理自定义导出 (F9098)” 获取结构化文件，使用明细、汇总和数据透视表视图，从不同角度研究价格差异。分析时应保持分类账、币种和年度期间的口径一致。 \n 第三步，从汇总结果下钻到单个物料 \n 批量分析帮助确定调查重点；对具体物料仍需结合 CKM3N 等明细分析工具，核实差异来源和业务成因。 \n\n 总结 \n ” 分析物料实际价值 (F9097)” 与 ”管理自定义导出 (F9098)”为实际成本核算提供了从 批量查看、发现差异，到导出数据、开展进一步分析 的工作路径。对成本团队来说，其价值在于更方便地识别需要关注的物料，并将汇总分析与单物料明细追查衔接起来；实际收益仍取决于业务数据质量、配置和分析流程。 \n\n 参考资料 \n 3617837 - FAQ of Actual Costing in SAP S/4HANA Cloud Public Edition \n Actual Costing in SAP S/4HANA Cloud Public Edition \n Automatic Account Determination in Actual Costing: Transaction Keys and General Modifications"
+  },
+  {
+   "key": "4cbbbaedd82548c9",
+   "title": "SAP Cloud ALM - What´s Coming Next about Features",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-cloud-alm-what-s-coming-next-about-features/ba-p/14545178",
+   "published": "2026-12-20T08:59:33+00:00",
+   "author": "adina_suess",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Introduction \n In today's fast-paced software development landscape, managing the lifecycle of features, transports, and deployments efficiently is more critical than ever. Teams need tools that not only keep up with the complexity of modern system landscapes, but actively help reduce friction, automate manual tasks, and provide greater transparency across the board. \n I want to share a comprehensive look at our product roadmap spanning from Q4/2026 through 2027 and beyond. Whether you are a developer, release manager, or ALM specialist, this roadmap reflects the commitment to building smarter, more flexible, and more automated solutions — ones that grow with your needs and the evolving demands of enterprise IT. \n Please keep in mind that is the current state of planning and may be changed by SAP at any time. \n Q4/2026 \n The final quarter of 2026 sets the stage for a smarter transport and release management experience. Our key deliverables in this phase are: \n Scheduling for retrofit execution: \n Enable automated, scheduled processing of retrofit for transports of category automatic \n Reduce manual effort while ensuring continuous synchronization \n Document Integration: \n Accelerate the documentation process by allowing bidirectional assignment of documents to features \n Automatic transport checks in Deployment Scheduler: \n Perform automatic transport checks for all CTS-managed targets prior to the deployment scheduled via the Deployment Scheduler. \n This includes Downgrade Protection and Cross-Reference checks \n Transport of copies control per system group in deployment plans: \n Allow release managers to toggle ToC on or off per system group for deployment plans containing system groups from SAP S/4HANA or SAP S/4HANA Cloud Private Edition \n Enable ToC by default \n Block the copy action on all features in any project using a particular deployment plan while ToC is disabled \n H1/2027 \n The first half of 2027 brings a broad set of enhancements focused on collaboration, flexibility, and deeper automation within the deployment pipeline: \n Custom fields: \n Possibility to define and control custom fields \n manage custom fields to tailor the solution to unique business needs \n ALM Feature Agent: \n The ALM Feature Agent for managing Features in SAP Cloud ALM. Supports listing, reading, creating, and updating features. \n The update capability includes status transitions (e.g. New → In Process → Done) \n Read operations return the full feature context, including related items such as linked tasks, user stories, and associated transport requests \n Automatic Transport release: \n automatic transport release functionality in Features on status switch \n improve workflow efficiency by streamlining status-based transport management \n Ensure consistency in deployed changes by aligning transport release with status updates \n New object type fix: \n Introduce new object type Fix, a variant of Feature, to address issue resolution in implementation and maintenance projects \n Enable enhanced status flow and support for retrofit operations \n Integrate seamlessly with Transport Cockpit for efficient transport check handling \n Deployment app: \n New app for deployment of transports. \n Supported deployment tools: \n Change & Transport System (CTS) for SAP S/4HANA on-premise and SAP S/4HANA Cloud, Private Edition \n Cloud Transport Management service (CTMS) for SAP BTP content mainly \n Overview of all transports ready for deployment and support for managing the deployment. \n Additional flexibility for ad-hoc scheduling and planned jobs. \n Deployment API for Features: \n Ability to specify custom deployment scope and trigger the deployments through API. \n Custom transport check framework: \n Support custom transport checks and visualization of the check results in the Feature. \n Withdraw features: \n Improve traceability by providing clear visibility of ongoing changes \n Enable specific users to withdraw Features \n Additional status for 4-tier landscape: \n\n To support 4-tier landscapes properly a new status value will be introduced \n This status can be used to indicate the deployment readiness for the pre-production system \n Phase cycles on releases: \n Provide the option to use phases on a release within a deployment plan. These phases can be utilized to determine the transport-related activities. \n H2/2027 \n Automatic ATC check on transport release: \n Enable an automatic check to be triggered in the ABAP test cockpit tool at Change and Transport System–managed transport release in a feature. \n Prevent transport from being released if the check fails. \n Retrofit Agent: \n Compare versions of software across target systems to ensure consistency \n Adjust code and customizing objects to automatically resolve conflicts \n Support system preparation for cut-over activities \n Deployment Agent: \n Optimize deployment timing \n Assess impact of production deployment \n Analyze dependencies between services \n 2027+ The Longer-Term Vision: \n Looking further ahead, the following capabilities represent the strategic direction of the product. \n Transport task handling for transports managed by Change and Transport System (CTS): \n Show transport task information in the transports section of features \n Support the creation of additional tasks during transport creation \n Enable the creation of additional tasks as long as transport is still modifiable \n Rule framework: \n Define rules within the framework to govern feature workflows based on specific conditions \n Critical objects and allow list for Features: \n Establish a critical object list for high-risk change scenarios. \n Establish a pre-approved object list for low-risk change scenarios. \n Conclusion \n This roadmap reflects a clear and ambitious journey — from tightening today's transport and release processes to building a fully intelligent, flexible, and enterprise-ready lifecycle management platform. Whether your immediate need is better automation, more collaboration features, or the power to adapt the tool to your organization's unique workflows, there is something meaningful on the horizon for every team."
+  },
+  {
+   "key": "898696165eb2a4ab",
+   "title": "Managers Can View Reportee Data Despite Employee-Level Sharing Sharing Restrictions in Story Report",
+   "link": "https://community.sap.com/t5/human-capital-management-q-a/managers-can-view-reportee-data-despite-employee-level-sharing-sharing/qaq-p/14545320",
+   "published": "2026-12-20T09:37:25+00:00",
+   "author": "AMIT_SHARMA01",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi Community, \n We are facing an unexpected data visibility behaviour in SAP SuccessFactors Story Reports and would appreciate your suggestions. \n We have created a Story Report and configured its sharing permissions to make it accessible only to employees through the Employee Self-Service (ESS) permission group. \n The report works as expected when accessed by a normal employee, displaying only the logged-in employee's data. \n However, when the same report is accessed by a manager, the report also displays data belonging to their reportees, even though the report is not explicitly shared with the Manager permission group. \n We have also explored the Scope Filtering functionality to restrict data visibility. However, the available filtering seems to consider only direct reports (Level 1), and we could not achieve the expected employee-level data restriction. \n Expected Behaviour: \n\n Employees should be able to view only their own data. \n\n Managers accessing the same report should also be restricted to viewing only their own data. \n\n Additional Manager permissions should not automatically expose reportee data in this report. \n Actual Behaviour: \n Managers can view their own data as well as their reportees' data, despite the report being shared exclusively with the employee permission group. \n Questions to the Community: \n\n Does Story Report data visibility automatically consider the user's Manager role and reporting hierarchy, even when the report is shared only with the ESS permission group? \n\n Is there a recommended approach to restrict Story Report data strictly to the logged-in employee? \n\n Can this be achieved through RBP, target population settings, or Story Report-specific data access restrictions? \n\n Is there any alternative to Scope Filtering that supports employee-level data restriction regardless of the user's additional permissions? \n Any suggestions or insights from the community would be greatly appreciated. \n Thanks in advance!"
+  },
+  {
+   "key": "3caec3c7b2fa0f87",
+   "title": "Conflict between unixODBC and SQL Anywhere",
+   "link": "https://community.sap.com/t5/technology-q-a/conflict-between-unixodbc-and-sql-anywhere/qaq-p/14545275",
+   "published": "2026-12-20T08:17:59+00:00",
+   "author": "oneeyeman1",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi, ALL, \n I'm trying to write a software that will use both unixODBC and SQL Anywhere. \n My main development platform is Gentoo Linux where everything builds correctly an I can run my program without issues. \n\n Recently I tried to build it on Debian. \n I installed all necessary dependencies, but when building I got errors: \n\n [code] \n CXX libdbloader_la-dbloader.lo \n In file included from /usr/include/sql.h:19, \n from /usr/include/sqlext.h:43, \n from ../../libdbloader/dbloader.cpp:35: \n /usr/include/sqltypes.h:60:2: error: #error \"unixODBC needs to know the size of a `long int' to continue!!!\" \n 60 | #error \"unixODBC needs to know the size of a `long int' to continue!!!\" \n | ^~~~~ \n /usr/include/sql.h:50:9: warning: \"SQL_NTSL\" redefined \n 50 | #define SQL_NTSL (-3L) \n | ^~~~~~~~ \n In file included from /opt/sqlanywhere17/sdk/include/unixodbc.h:17, \n from /usr/include/sqltypes.h:56: \n /opt/sqlanywhere17/sdk/include/odbc.h:468:9: note: this is the location of the previous definition \n 468 | #define SQL_NTSL -3L \n | ^~~~~~~~ \n /usr/include/sql.h:295:9: warning: \"SQL_PC_NON_PSEUDO\" redefined \n 295 | #define SQL_PC_NON_PSEUDO 1 \n | ^~~~~~~~~~~~~~~~~ \n /opt/sqlanywhere17/sdk/include/odbc.h:3254:9: note: this is the location of the previous definition \n 3254 | #define SQL_PC_NON_PSEUDO SQL_PC_NOT_PSEUDO \n | ^~~~~~~~~~~~~~~~~ \n /usr/include/sqlext.h:52:9: warning: \"SQL_SPEC_MINOR\" redefined \n 52 | #define SQL_SPEC_MINOR 52 /* Minor version of specification */ \n | ^~~~~~~~~~~~~~ \n /opt/sqlanywhere17/sdk/include/odbc.h:472:9: note: this is the location of the previous definition \n 472 | #define SQL_SPEC_MINOR 51 \n | ^~~~~~~~~~~~~~ \n /usr/include/sqlext.h:53:9: warning: \"SQL_SPEC_STRING\" redefined \n 53 | #define SQL_SPEC_STRING \"03.52\" /* String constant for version */ \n | ^~~~~~~~~~~~~~~ \n /opt/sqlanywhere17/sdk/include/odbc.h:473:9: note: this is the location of the previous definition \n 473 | #define SQL_SPEC_STRING \"03.51\" \n | ^~~~~~~~~~~~~~~ \n /usr/include/sqlext.h:196:9: warning: \"SQL_OPT_TRACE_FILE_DEFAULT\" redefined \n 196 | #define SQL_OPT_TRACE_FILE_DEFAULT \"/tmp/SQL.LOG\" \n | ^~~~~~~~~~~~~~~~~~~~~~~~~~ \n /opt/sqlanywhere17/sdk/include/odbc.h:993:9: note: this is the location of the previous definition \n 993 | #define SQL_OPT_TRACE_FILE_DEFAULT \"\\\\SQL.LOG\" \n | ^~~~~~~~~~~~~~~~~~~~~~~~~~ \n /usr/include/sqlext.h:256:9: warning: \"SQL_ATTR_ASYNC_ENABLE\" redefined \n 256 | #define SQL_ATTR_ASYNC_ENABLE 4 \n | ^~~~~~~~~~~~~~~~~~~~~ \n /opt/sqlanywhere17/sdk/include/odbc.h:877:9: note: this is the location of the previous definition \n 877 | #define SQL_ATTR_ASYNC_ENABLE SQL_ASYNC_ENABLE \n | ^~~~~~~~~~~~~~~~~~~~~ \n /usr/include/sqlext.h:563:9: warning: \"SQL_C_BOOKMARK\" redefined \n 563 | #define SQL_C_BOOKMARK SQL_C_ULONG /* BOOKMARK */ \n | ^~~~~~~~~~~~~~ \n /opt/sqlanywhere17/sdk/include/odbc.h:238:17: note: this is the location of the previous definition \n 238 | #define SQL_C_BOOKMARK SQL_C_UBIGINT \n | ^~~~~~~~~~~~~~ \n /usr/include/sqlext.h:755:9: warning: \"SQL_FUNC_EXISTS\" redefined \n 755 | #define SQL_FUNC_EXISTS(pfExists, uwAPI) ((*(((UWORD*) (pfExists)) + ((uwAPI) >> 4)) & (1 << ((uwAPI) & 0x000F)) ) ? SQL_TRUE : SQL_FALSE ) \n | ^~~~~~~~~~~~~~~ \n /opt/sqlanywhere17/sdk/include/odbc.h:1206:9: note: this is the location of the previous definition \n 1206 | #define SQL_FUNC_EXISTS(pfExists, uwAPI) \\ \n | ^~~~~~~~~~~~~~~ \n /usr/include/sqltypes.h:179:25: error: conflicting declaration 'typedef long int SQLINTEGER' \n 179 | typedef long SQLINTEGER; \n | ^~~~~~~~~~ \n /opt/sqlanywhere17/sdk/include/odbc.h:313:33: note: previous declaration as 'typedef int SQLINTEGER' \n 313 | typedef int SQLINTEGER; \n | ^~~~~~~~~~ \n /usr/include/sqltypes.h:180:25: error: conflicting declaration 'typedef long unsigned int SQLUINTEGER' \n 180 | typedef unsigned long SQLUINTEGER; \n | ^~~~~~~~~~~ \n /opt/sqlanywhere17/sdk/include/odbc.h:314:33: note: previous declaration as 'typedef unsigned int SQLUINTEGER' \n 314 | typedef unsigned int SQLUINTEGER; \n | ^~~~~~~~~~~ \n /usr/include/sqltypes.h:273:33: error: conflicting declaration 'typedef long int SLONG' \n 273 | typedef signed long SLONG; \n | ^~~~~ \n /opt/sqlanywhere17/sdk/include/odbc.h:294:33: note: previous declaration as 'typedef int SLONG' \n 294 | typedef signed int SLONG; \n | ^~~~~ \n [/code] \n\n I don't want to use SAP ODBC DM - I want to use unixODBC one, but I'm confused on how to do that. \n\n Does anyone successfully build the program that utilizes both and using unixODBC to connect? \n\n I can post my code and what I have in configure.ac/Makefile... \n\n Thank you for any pointers."
+  },
+  {
+   "key": "4cc238c954d54bee",
+   "title": "Bring Instant Clarity to SAP Cloud Integration with iFlowScope v1.0.2, your Companion for SAP CPI",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/bring-instant-clarity-to-sap-cloud-integration-with-iflowscope-v1-0-2-your/ba-p/14536393",
+   "published": "2026-12-20T20:10:51+00:00",
+   "author": "smavachee",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Meet iFlowScope 1.0.2, a free, read-only Chrome extension for SAP Cloud Integration on DEV / QAS / PRE. See why a run failed right under Deploy, follow one order across every iFlow, generate documentation in one click, watch tenant health and certificates, and build XSDs in XSD Studio. No CPI keys, zero data collection."
+  },
+  {
+   "key": "01958a1113453ee0",
+   "title": "iFlowScope v1.0.1: Step-by-Step Setup, Non-Prod Guardrails & AI Plugin Configuration Guide",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/iflowscope-v1-0-1-step-by-step-setup-non-prod-guardrails-amp-ai-plugin/ba-p/14536408",
+   "published": "2026-12-20T20:09:59+00:00",
+   "author": "smavachee",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "The hands-on companion to the iFlowScope launch post: install in two minutes, understand the non-production guardrail, switch on Developer features and service keys on DEV, and enable the optional AI Plugin."
+  },
+  {
+   "key": "c9ea1144c104acf6",
+   "title": "From Sample to Schema in Minutes: XSD Studio in iFlowScope v1.0.1 for SAP Cloud Integration",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/from-sample-to-schema-in-minutes-xsd-studio-in-iflowscope-v1-0-1-for-sap/ba-p/14536411",
+   "published": "2026-12-20T20:09:36+00:00",
+   "author": "smavachee",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "iFlowScope for SAP CPI – Integration Suite Monitor & Debugger Part 3 of the iFlowScope series: XSD Studio turns an XML, JSON, CSV, Excel, flat-file, WSDL or OData sample into an XSD, reshape it by drag and drop, validate and auto-repair it before export, and compare versions for breaking changes – all in your browser, nothing uploaded."
+  },
+  {
+   "key": "6c36d946495f8ec8",
+   "title": "See the Whole Flow, Ship the Docs: Process Tracking and One-Click Documentation in iFlowScope",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/see-the-whole-flow-ship-the-docs-process-tracking-and-one-click/ba-p/14536438",
+   "published": "2026-12-20T20:07:54+00:00",
+   "author": "smavachee",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Follow one order across every iFlow it touched – across ProcessDirect and JMS, with a hop graph and timeline – and generate technical specifications, package documentation, mapping docs and a 20-sheet Excel inventory in one click. A walkthrough on a demo tenant."
+  },
+  {
+   "key": "7e65dd5153985e4c",
+   "title": "Consolidating Your Daily SAP ABAP Diagnostics with CoreScope v1.0.3, your Companion for SAP ABAP",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/consolidating-your-daily-sap-abap-diagnostics-with-corescope-v1-0-3-your/ba-p/14545376",
+   "published": "2026-12-20T19:29:52+00:00",
+   "author": "smavachee",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "CoreScope v1.0.1: Step-by-Step Setup, Non-Prod Guardrails & AI Plugin Configuration Guide CoreScope v1.0.3 takes you from a finding straight to the line in SAP, flags what is risky before you release a transport, and checks for passwords and personal data before code goes to an AI tool. It is a free, read-only browser extension for ABAP developers."
+  },
+  {
+   "key": "2deb44cff9faf831",
+   "title": "Centralized OData V4 API Error Monitoring in SAP S/4HANA Using SAP Application Interface Framework",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/centralized-odata-v4-api-error-monitoring-in-sap-s-4hana-using-sap/ba-p/14538979",
+   "published": "2026-12-21T04:55:01+00:00",
+   "author": "suchitatomar",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "In modern SAP S/4HANA integration landscapes, monitoring API failures across multiple applications and middleware platforms can be challenging. \n SAP Application Interface Framework (AIF) provides capabilities for centralized interface monitoring, helping support teams investigate errors and improve operational visibility. \n In this blog, we will explore how SAP AIF can be used alongside SAP Gateway error logging to monitor failed OData V4 API calls. We will also discuss key configuration concepts, error monitoring, alerting considerations, and practical troubleshooting tips. \n The article focuses on general SAP capabilities and reusable technical concepts."
+  },
+  {
+   "key": "a3f2b2232c3180f1",
+   "title": "Writing back project budget from SAC to S/4HANA Cloud Public: the new method, tested end to end",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/writing-back-project-budget-from-sac-to-s-4hana-cloud-public-the-new-method/ba-p/14545158",
+   "published": "2026-12-19T13:59:22+00:00",
+   "author": "PacoGiner",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "If you have tried to create a new export job from SAP Analytics Cloud (SAC) to SAP S/4HANA Cloud Public Edition and got a 404, it is not your connection: that path is deprecated. Today S/4HANA reads the plan from SAC and writes it to ACDOCP. I set it up from start to finish with a project budget (planning category BUDGET01), compared the result with the old method, and the budget was identical to the cent. Here are the pieces, the order, and above all the three scope errors I ran into and how to read the job log."
+  },
+  {
+   "key": "ab7c20416b3e4026",
+   "title": "BDC-Based Sales Order Creation from Excel Works in Windows but Fails on MacBook",
+   "link": "https://community.sap.com/t5/crm-and-cx-q-a/bdc-based-sales-order-creation-from-excel-works-in-windows-but-fails-on/qaq-p/14545348",
+   "published": "2026-12-20T13:53:07+00:00",
+   "author": "Ratnesh_tiwari-232",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello SAP Community, \n We are facing an issue while creating Sales Orders in SAP using BDC (Batch Data Communication) by uploading data through an Excel file. \n The process is working perfectly on Windows systems, and Sales Orders are being created successfully. However, when we try to execute the same BDC upload process using a MacBook, the Excel file gets uploaded, but no Sales Order is created. Additionally, no error message or error log is displayed. \n Issue Details: \n BDC-based Sales Order creation works correctly on Windows. \n The same Excel file and process are used on a MacBook. \n The file gets uploaded successfully on the MacBook. \n No Sales Order is created, and no error message is displayed. \n The issue occurs only on MacBook, while Windows execution works fine."
+  },
+  {
+   "key": "087209efd375a805",
+   "title": "S/4HANA Brazil – High-volume Intercompany Billing (VF04 Collective)",
+   "link": "https://community.sap.com/t5/supply-chain-management-q-a/s-4hana-brazil-high-volume-intercompany-billing-vf04-collective/qaq-p/14545344",
+   "published": "2026-12-20T13:13:20+00:00",
+   "author": "anamariagandra",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello everyone, \n We are running a discovery in SAP S/4HANA (Brazil Localization) for high-volume intercompany transfers (approx. 1,000 to 2,000 sales orders/deliveries per truckload, 10–15 items per order) where the current architecture operates strictly 1:1 (1 delivery = 1 billing document = 1 NF-e mod. 55). \n We tested collective billing via VF04 to group multiple deliveries into a single NF-e (without SKU summarization), respecting the SEFAZ XML size limit (~500 KB / ~250–300 items, especially considering NT 2025.002-RTC IBS/CBS fields). However, during the test we faced: \n 1. Billing split keeping 1:1 documents; or \n 2. Error 8B032 (\"Multiple partners with NF partner usage WE are not allowed\") related to view J_1BADV. \n Additionally, there is concern on the receiving end that grouping hundreds of orders into a single NF-e without summarization creates a high operational risk (one tax/price error on a single line blocks the entire inbound NF-e/GR). \n Questions for the community: \n 1. For high-volume intercompany/STO flows in S/4HANA Brazil, is collective billing via VF04 (without summarization) recommended, or do companies typically keep 1:1 and optimize the edges (async billing jobs, Output Management queues, CT-e/TMS batching, and DRC/inbound automation)? \n 2. Is there a standard way/SAP Note to handle error 8B032 in collective intercompany billing when different Ship-to/WE partners exist across deliveries? \n 3. How are large retail/direct-selling operations handling the trade-off between NF-e item count limits (500 KB with IBS/CBS) and inbound rejection risk? \n Thanks in advance for any insights or architectural references!"
+  },
+  {
+   "key": "16f078312bffd4e5",
+   "title": "Urgent",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/urgent/qaq-p/14545136",
+   "published": "2026-12-19T09:52:39+00:00",
+   "author": "zabihkhan1234",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Urgent Assistance Needed: SAP Joule Studio Certification Attempt Automatically Consumed Before Starting the Exam \n\n Dear SAP Community, \n\n I am reaching out to the community because I have encountered a very frustrating technical issue with my SAP Joule Studio Developer Certification (C_JSD), and I would genuinely appreciate advice from anyone who has experienced something similar. \n\n I invested a tremendous amount of time and effort preparing for this certification. I spent the entire night working on the practical requirements, developing my projects, configuring the environment, building and testing my agent, and troubleshooting several technical challenges along the way. \n\n This was not simply a matter of completing a course. I genuinely wanted to gain practical experience with Joule Studio and demonstrate my skills through the certification. \n\n However, something extremely disappointing happened. \n\n Without actually starting the examination, my certification attempt was suddenly marked as consumed by the system. I had not started answering exam questions, submitted any responses, or intentionally initiated the examination process. \n\n In other words, after all those hours of preparation, project development, and troubleshooting, I found myself in a situation where my free certification attempt appeared to have disappeared without me even taking the exam. \n\n I find this particularly discouraging because I had invested so much time and dedication in preparing for this opportunity. Seeing all that effort potentially wasted because of a technical or platform-related issue is genuinely frustrating. \n\n I would appreciate the community's guidance on the following questions: \n\n 1. Has anyone experienced an SAP certification attempt being automatically consumed before actually starting the examination? \n 2. Were you able to get the issue investigated by SAP Learning Support? \n 3. Did SAP restore your original attempt or provide a replacement attempt after confirming the technical issue? \n 4. Is there a specific SAP team or support channel that handles these cases most effectively? \n\n I am not asking for an additional attempt simply because I want to retake an examination. I am requesting a fair opportunity to use the original attempt that appears to have been lost due to a technical issue before I could even begin the exam. \n\n I would be grateful if SAP Learning Support or someone from the Joule Studio certification team could look into this situation, review the relevant session logs, and help restore my examination opportunity. \n\n I remain genuinely interested in SAP Joule Studio and committed to completing this certification. I simply hope that a technical issue will not erase the opportunity and the considerable effort I have invested. \n\n Thank you for taking the time to read my experience. Any advice, similar experiences, or assistance from the SAP team would mean a great deal to me. \n\n Kind regards, \n\n Zabihullah Shinwari"
+  },
+  {
+   "key": "767395c1e9e5d27c",
+   "title": "i am preparing for SAP S4HANA SOURCING PROCUREMENT PUBLIC EDITION",
+   "link": "https://community.sap.com/t5/sap-learning-q-a/i-am-preparing-for-sap-s4hana-sourcing-procurement-public-edition/qaq-p/14545130",
+   "published": "2026-12-19T08:49:59+00:00",
+   "author": "tanish_-34",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "So In scenario based test you need to create material so there are two ways you can do \n 1) Create material through material app \n 2) Through manage product master data \n so while performing during the exam using any of those method to create material is right ?"
+  },
+  {
+   "key": "71dd92359ccf658d",
+   "title": "Looking for Guidance on My SAP Learning Journey",
+   "link": "https://community.sap.com/t5/beginner-corner-discussions/looking-for-guidance-on-my-sap-learning-journey/m-p/14545131#M2141",
+   "published": "2026-12-19T08:54:42+00:00",
+   "author": "Hazem_123-",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "Looking for Guidance on My SAP Learning Journey \n Hello everyone! \n My name is Hazem, and I am an Accounting graduate from Egypt. \n I am starting my journey in the SAP ecosystem, and my long-term goal is to become a Full-cycle ERP Implementation Consultant . \n I want to learn how ERP systems work in real businesses, from understanding business processes to system configuration, implementation, testing, and support. \n I am looking for guidance from experienced SAP consultants and professionals who can help me build a strong foundation. \n I would appreciate your advice: \n What is the best starting point for someone completely new to SAP? \n Which SAP products and modules should I focus on first? \n How can I gain practical implementation experience? \n Are there any free learning resources or communities you recommend? \n I am excited to learn, contribute, and connect with professionals from around the world. \n Thank you for your support!"
+  },
+  {
+   "key": "93214f3f889b7bbe",
+   "title": "New to SAP – Aspiring Full-cycle ERP Implementation Consultant from Egypt",
+   "link": "https://community.sap.com/t5/welcome-corner-discussions/new-to-sap-aspiring-full-cycle-erp-implementation-consultant-from-egypt/m-p/14545113#M10875",
+   "published": "2026-12-19T05:58:12+00:00",
+   "author": "Hazem_123-",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "Hello SAP Community! \n My name is Hazem, and I'm an Accounting graduate from Egypt. \n I'm beginning my journey toward becoming a Full-cycle SAP ERP Implementation Consultant. \n My main interests are: \n SAP S/4HANA \n SAP Activate Methodology \n Business Process Analysis \n SAP FI, MM, and SD \n End-to-End ERP Implementation \n I'm currently learning through official SAP resources and building my knowledge step by step. \n I'm excited to connect with experienced SAP Consultants, learn from real-world implementation experiences, and receive advice from the community. \n What would you recommend to someone starting their SAP implementation journey from scratch? \n Thank you!"
+  },
+  {
+   "key": "ea059b97cc18ef54",
+   "title": "The behavior when you delete a timesheet entry which has error for CO posting",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/the-behavior-when-you-delete-a-timesheet-entry-which-has-error-for-co/ba-p/14545522",
+   "published": "2026-12-21T07:23:41+00:00",
+   "author": "dianne_ji",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "We received cases for how to clear the error message in CAT7 \"Process Unposted Time Confirmation\". \n The error related to a different fiscal year and cannot simply be transferred or posted across fiscal years or a closed project. Furthermore, reopening a fiscal year or a closed project that has already been closed for ten months is absolutely not an option. \n If it's new created timesheet entry with status 30, then the deletion for timesheet entry will remove the error in CAT7. \n Below I documented my testing in internal system. \n 1. Close Period 202601 in app \"Manage Posting Periods - Cost Accounting\" for RKL: \n\n 2. Create timesheet entry in \"Manage My Timesheet\": \n\n 3. Go to \"My Inbox\" and approve it: \n\n 4. Verify the timesheet entry is approved: \n\n 5. In CAT7 \"Process Unposted Time Confirmation\", observe the error message: \n\n 6. Delete the timesheet entry in My Timesheet and approve it: \n\n 7. Re execute in CAT7, the error is clear."
+  },
+  {
+   "key": "63c4f83c098289f2",
+   "title": "Calling a Joule Agent from watsonx Orchestrate with SAP Agent Gateway and A2A",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/calling-a-joule-agent-from-watsonx-orchestrate-with-sap-agent-gateway-and/ba-p/14544460",
+   "published": "2026-12-21T06:20:26+00:00",
+   "author": "jdtrivedi",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Can an agent built on another platform call a Joule agent without losing the user's identity? This post shows a working setup: a watsonx Orchestrate agent asks the HR Service Assistant for a leave balance through SAP Agent Gateway and A2A, with per-user login via SAP Cloud Identity Services, and gets the same answer as in Joule and SuccessFactors."
+  },
+  {
+   "key": "29643539fd8e7f1e",
+   "title": "Enabling Draft in SAP CAP with @odata.draft.enabled: What You Get and What to Watch",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/enabling-draft-in-sap-cap-with-odata-draft-enabled-what-you-get-and-what-to/ba-p/14545486",
+   "published": "2026-12-21T06:01:00+00:00",
+   "author": "ERPClimb",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "CAP can turn any entity into a draft-enabled one with a single annotation. This post explains what the framework creates for you, which draft events you can hook into, and a few points to check before you enable draft in a real project."
+  },
+  {
+   "key": "052e67d48ef08bf9",
+   "title": "RAP Value Helps with @Consumption.valueHelpDefinition: A Practical Guide",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/rap-value-helps-with-consumption-valuehelpdefinition-a-practical-guide/ba-p/14545484",
+   "published": "2026-12-21T05:59:27+00:00",
+   "author": "ERPClimb",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "A value help makes entry fields faster and safer. This post shows how to define a reusable value help view in ABAP CDS, connect it with the valueHelpDefinition annotation, pass context with additionalBinding, and choose between a dropdown and a dialog."
+  }
+ ],
+ "triage": {
+  "0": {
+   "i": 0,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Functional preview of S/4HANA Cloud 2608 Fiori apps for batch-analysing actual material costs and exporting results for finance users."
+  },
+  "1": {
+   "i": 1,
+   "category": "Developer Tools & DevOps",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Roadmap overview of SAP Cloud ALM feature plans for transports, deployments and lifecycle automation, aimed at project and operations teams."
+  },
+  "2": {
+   "i": 2,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "SuccessFactors Story Report question about managers seeing reportee data despite employee-level sharing restrictions, a permissions configuration issue."
+  },
+  "3": {
+   "i": 3,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Build error when compiling a C++ program against SQL Anywhere and unixODBC on Debian; not an SAP ABAP or integration development topic."
+  },
+  "4": {
+   "i": 4,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Free read-only Chrome extension for CPI tenants that shows run failures, traces order flows, generates documentation and monitors certificates."
+  },
+  "5": {
+   "i": 5,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 2,
+   "one_liner": "Step-by-step setup guide for the iFlowScope CPI extension, covering non-prod guardrails, developer features, service keys and the optional AI plugin."
+  },
+  "6": {
+   "i": 6,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "iFlowScope XSD Studio builds XSDs from XML, JSON, WSDL or OData samples, with validation, auto-repair and breaking-change comparison for CPI work."
+  },
+  "7": {
+   "i": 7,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "iFlowScope demo covering end-to-end order tracking across ProcessDirect and JMS iFlows and one-click technical documentation generation for CPI."
+  },
+  "8": {
+   "i": 8,
+   "category": "Developer Tools & DevOps",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "CoreScope v1.0.3 browser extension links ABAP findings to code, flags risky transport content and screens code for secrets before sharing with AI tools."
+  },
+  "9": {
+   "i": 9,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Shows how to centralise OData V4 API error monitoring in S/4HANA using SAP Application Interface Framework (AIF) for faster support investigations."
+  },
+  "10": {
+   "i": 10,
+   "category": "Analytics & Data",
+   "in_scope": false,
+   "importance": 3,
+   "one_liner": "Walkthrough of writing project budget plans from SAC to S/4HANA Cloud Public via the new non-deprecated path into ACDOCP, tested end to end."
+  },
+  "11": {
+   "i": 11,
+   "category": "ABAP & Clean Code",
+   "in_scope": true,
+   "importance": 2,
+   "one_liner": "Debugging a BDC Excel-based sales order upload that works on Windows but fails on MacBook, likely a client-side file or encoding issue."
+  },
+  "12": {
+   "i": 12,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Business discovery on Brazilian intercompany billing with collective VF04 billing and NF-e constraints, a functional localization question."
+  },
+  "13": {
+   "i": 13,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Certification support request about a Joule Studio C_JSD exam attempt being consumed before the exam started."
+  },
+  "14": {
+   "i": 14,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Certification prep question on whether material creation via the Material app or Manage Product Master Data is correct for a sourcing exam."
+  },
+  "15": {
+   "i": 15,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Career-path introduction from an Egyptian accounting graduate asking for guidance toward becoming an ERP implementation consultant."
+  },
+  "16": {
+   "i": 16,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Duplicate self-introduction post from the same aspiring ERP consultant, listing functional interests with no technical content."
+  },
+  "17": {
+   "i": 17,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Explains how deleting a CAT7 timesheet entry with a CO posting error behaves when the error spans fiscal years or closed projects."
+  },
+  "18": {
+   "i": 18,
+   "category": "AI & Joule",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Working setup for calling a Joule agent from watsonx Orchestrate via SAP Agent Gateway and A2A with per-user identity via Cloud Identity Services."
+  },
+  "19": {
+   "i": 19,
+   "category": "BTP & ABAP Cloud",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Explains what @odata.draft.enabled generates in CAP, which draft events can be handled, and checks to make before enabling draft in a project."
+  },
+  "20": {
+   "i": 20,
+   "category": "RAP",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Practical guide to RAP value helps using a reusable CDS value help view, the valueHelpDefinition annotation, additionalBinding and dropdown versus dialog."
+  }
+ },
+ "deep": {
+  "18": {
+   "summary": "The post describes a working integration in which a watsonx Orchestrate agent calls the SAP HR Service Assistant (a Joule agent) to get a leave balance. The call goes through SAP Agent Gateway using the A2A protocol, with per-user login through SAP Cloud Identity Services so the user's identity is preserved. The author reports the same answer as when the question is asked in Joule and SuccessFactors. The excerpt gives the architecture and outcome only, with no code, configuration steps, or agent card details.",
+   "key_points": [
+    "Cross-platform call: watsonx Orchestrate agent invokes a Joule agent (HR Service Assistant).",
+    "Transport is SAP Agent Gateway with the A2A (agent-to-agent) protocol.",
+    "Per-user authentication via SAP Cloud Identity Services, so the calling user's identity is kept.",
+    "Use case: leave balance lookup, with the answer matching Joule and SuccessFactors.",
+    "The excerpt does not show setup steps, configuration, or code."
+   ],
+   "technical_details": [
+    "watsonx Orchestrate (external agent platform)",
+    "SAP Agent Gateway",
+    "A2A protocol",
+    "SAP Cloud Identity Services (per-user login)",
+    "Joule agent: HR Service Assistant",
+    "SuccessFactors (data/answer source for comparison)"
+   ],
+   "why_it_matters": "Identity propagation across agent platforms is the hard part of multi-agent design. If the setup works as described, it shows an external agent can reach SAP business agents without a shared service user. Developers should verify the exact trust and token flow before relying on it.",
+   "is_release_or_announcement": false,
+   "developer_problem": "How can an agent on a non-SAP platform call a Joule agent and still act with the end user's identity and authorisations?",
+   "teaching_angle": "Use it to discuss delegated identity versus technical users in agent-to-agent calls. Ask trainees to map the flow: user login at Cloud Identity Services, token passed through Agent Gateway, authorisation checked in the SAP backend.",
+   "quality": 3
+  },
+  "20": {
+   "summary": "The post is a practical guide to value helps in RAP-based ABAP CDS development. It covers defining a reusable value help view, linking it to a field with the @Consumption.valueHelpDefinition annotation, and passing context with additionalBinding. It also compares a dropdown presentation with a dialog presentation. The excerpt only lists these topics, so the depth of each one cannot be checked here.",
+   "key_points": [
+    "Define a reusable CDS value help view for the field.",
+    "Connect it with @Consumption.valueHelpDefinition.",
+    "Pass context between fields using additionalBinding.",
+    "Compare dropdown and dialog value help presentation.",
+    "Goal: faster, safer data entry in Fiori apps."
+   ],
+   "technical_details": [
+    "@Consumption.valueHelpDefinition (annotation)",
+    "additionalBinding (parameter of the valueHelpDefinition annotation)",
+    "ABAP CDS value help view",
+    "RAP (RESTful Application Programming model)",
+    "Dropdown vs dialog value help UI"
+   ],
+   "why_it_matters": "Value helps are a common requirement in RAP and Fiori Elements apps, and the annotation and additionalBinding combination is easy to get wrong. A guide that covers both presentation types and context binding is useful for day-to-day work.",
+   "is_release_or_announcement": false,
+   "developer_problem": "How do I give a RAP-based Fiori entry field a reusable, context-aware value help, and choose the right presentation?",
+   "teaching_angle": "Good lab material: build one value help view, bind it to two fields with additionalBinding so one field filters the other, then switch between dropdown and dialog and compare the Fiori behaviour. Check the annotation placement against the current RAP and CDS documentation.",
+   "quality": 3
+  },
+  "4": {
+   "summary": "This is a product announcement for iFlowScope v1.0.2, a free, read-only Chrome extension for SAP Cloud Integration on DEV, QAS and PRE tenants. The post lists features: showing the reason for a failed run under Deploy, tracing one order across all iFlows, one-click documentation, tenant health and certificate monitoring, and XSD building in XSD Studio. It states that no CPI keys are needed and no data is collected. The post contains no technical detail on how these features are implemented.",
+   "key_points": [
+    "iFlowScope v1.0.2: free, read-only Chrome extension.",
+    "Targets SAP Cloud Integration on DEV, QAS and PRE tenants.",
+    "Shows failure reason for a run directly under Deploy.",
+    "Tracks one order across multiple iFlows; one-click documentation.",
+    "Tenant health and certificate overview; XSD Studio included.",
+    "Claims: no CPI keys required, zero data collection."
+   ],
+   "technical_details": [
+    "iFlowScope v1.0.2",
+    "Chrome extension (read-only)",
+    "SAP Cloud Integration (DEV, QAS, PRE tenants)",
+    "XSD Studio (bundled feature)",
+    "No CPI credentials required (as claimed)"
+   ],
+   "why_it_matters": "CPI monitoring gaps are real, and a read-only browser helper could help with run triage. But this is a vendor-style feature list. Claims about security and data handling need to be checked before a team uses it on client tenants.",
+   "is_release_or_announcement": true,
+   "developer_problem": "",
+   "teaching_angle": "Use as a case study in evaluating third-party tooling for CPI: ask what access it needs, how it reads tenant data without keys, and what a security review should check before installing a browser extension on a client system.",
+   "quality": 2
+  },
+  "6": {
+   "summary": "This post is part 3 of the iFlowScope series and covers the XSD Studio feature in v1.0.1. XSD Studio creates an XSD from a sample in XML, JSON, CSV, Excel, flat-file, WSDL or OData form. Users can reshape the schema by drag and drop, validate and auto-repair it before export, and compare versions to find breaking changes. The post says everything runs in the browser and nothing is uploaded. No implementation detail is given.",
+   "key_points": [
+    "Generates XSD from XML, JSON, CSV, Excel, flat-file, WSDL or OData samples.",
+    "Drag-and-drop schema reshaping.",
+    "Validation and auto-repair before export.",
+    "Version comparison to flag breaking changes.",
+    "Runs in the browser; the post says nothing is uploaded.",
+    "Part 3 of the iFlowScope series."
+   ],
+   "technical_details": [
+    "iFlowScope v1.0.1",
+    "XSD Studio",
+    "Supported inputs: XML, JSON, CSV, Excel, flat-file, WSDL, OData sample",
+    "Output: XSD",
+    "Breaking-change comparison between schema versions"
+   ],
+   "why_it_matters": "Schema creation from sample payloads is useful for CPI mapping work, and breaking-change detection supports interface versioning. The browser-only claim matters for client data, but it is unverified from this text.",
+   "is_release_or_announcement": true,
+   "developer_problem": "Creating and maintaining XSDs for CPI interfaces from sample payloads, without hand-writing schemas.",
+   "teaching_angle": "Use it to discuss schema versioning and breaking changes. Have trainees take a WSDL and a sample payload, derive an XSD manually, then compare with the tool's output to see what automatic generation gets wrong.",
+   "quality": 2
+  },
+  "7": {
+   "summary": "The post is a demo-tenant walkthrough of two iFlowScope features. Process tracking follows one order across the iFlows it touches, including ProcessDirect and JMS hops, with a hop graph and a timeline. One-click documentation generates technical specifications, package documentation, mapping documentation and a 20-sheet Excel inventory. The content is a feature tour with no implementation detail or version-specific release notes in the excerpt.",
+   "key_points": [
+    "Process tracking across iFlows for a single order.",
+    "Covers ProcessDirect and JMS hops.",
+    "Hop graph and timeline views.",
+    "One-click generation of technical specs, package docs, mapping docs.",
+    "Excel inventory with 20 sheets.",
+    "Demonstrated on a demo tenant."
+   ],
+   "technical_details": [
+    "ProcessDirect adapter (cross-iFlow hop)",
+    "JMS adapter (cross-iFlow hop)",
+    "Hop graph and timeline",
+    "Generated outputs: technical specifications, package documentation, mapping documentation, 20-sheet Excel inventory"
+   ],
+   "why_it_matters": "Tracing a message across iFlows is hard in CPI, since ProcessDirect and JMS break the single-flow view. Automated inventory is useful for audits and handovers, but the post shows no method for correlating messages, so accuracy is unknown.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Following one business transaction across several iFlows that are chained with ProcessDirect and JMS, and documenting the landscape quickly.",
+   "teaching_angle": "Good prompt for a CPI troubleshooting session: have trainees trace a message through ProcessDirect and JMS hops by hand using MessageLog and correlation IDs, then compare with the tool's hop graph.",
+   "quality": 2
+  },
+  "8": {
+   "summary": "The post presents CoreScope v1.0.3, a free, read-only browser extension for ABAP developers. It claims the tool takes a finding to the matching line in SAP, flags risky items before a transport is released, and checks code for passwords and personal data before it is sent to an AI tool. The title and subtitle refer to different versions (v1.0.3 and v1.0.1), and the excerpt contains no technical detail.",
+   "key_points": [
+    "CoreScope v1.0.3: free, read-only browser extension for ABAP developers.",
+    "Links a finding directly to the line of code in SAP.",
+    "Flags risky changes before a transport is released.",
+    "Scans for passwords and personal data before code goes to an AI tool.",
+    "Title and subtitle name different versions (v1.0.3 vs v1.0.1)."
+   ],
+   "technical_details": [
+    "CoreScope v1.0.3 (title) / v1.0.1 (subtitle)",
+    "Browser extension, read-only",
+    "Pre-release transport risk check",
+    "Secret and personal-data scan before AI submission"
+   ],
+   "why_it_matters": "A check for secrets and personal data before code reaches an AI tool addresses a real governance gap. Whether the checks are reliable is not shown, and the version mismatch in the post suggests it was not carefully edited.",
+   "is_release_or_announcement": true,
+   "developer_problem": "Catching risky ABAP changes and leaked passwords or personal data before a transport is released or code is pasted into an AI tool.",
+   "teaching_angle": "Use it to discuss guardrails for AI-assisted ABAP: what counts as sensitive data in source code, where scanning should happen, and how to test a scanner against known false positives and false negatives.",
+   "quality": 2
+  },
+  "9": {
+   "summary": "A conceptual overview of using SAP Application Interface Framework (AIF) alongside SAP Gateway error logging to monitor failed OData V4 API calls in S/4HANA. The excerpt promises configuration concepts, error monitoring, alerting and troubleshooting tips, but the text provided contains only the introduction and no concrete configuration steps, transactions, or code.",
+   "key_points": [
+    "AIF is positioned as a central interface-monitoring tool for S/4HANA integrations.",
+    "The post pairs AIF with SAP Gateway error logging to capture failed OData V4 calls.",
+    "It promises configuration, alerting and troubleshooting guidance, which is not visible in the provided text.",
+    "The author states the focus is on general SAP capabilities and reusable concepts."
+   ],
+   "technical_details": [
+    "SAP Application Interface Framework (AIF)",
+    "SAP Gateway error logging for OData V4",
+    "OData V4 services in S/4HANA"
+   ],
+   "why_it_matters": "Centralised API error monitoring is a real operational concern for S/4HANA support teams, so the topic is relevant. However, the excerpt does not show how AIF and Gateway logs are actually linked, so it gives no practical value on its own.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use it as a prompt: ask trainees how they would find and trigger alerts for failed OData V4 calls in S/4HANA, then compare with Gateway error log (/IWFND/ERROR_LOG) and AIF monitoring. Verify the full post before teaching the details.",
+   "quality": 2
+  },
+  "19": {
+   "summary": "A short introduction to CAP's draft support, where adding the @odata.draft.enabled annotation to an entity makes CAP generate draft handling. The post says it will cover what the framework creates, which draft events can be hooked, and pre-enablement checks. The provided text contains only the introduction, so those sections are not visible.",
+   "key_points": [
+    "A single annotation, @odata.draft.enabled, turns an entity into a draft-enabled entity in CAP.",
+    "The post promises to explain the artefacts CAP generates for draft.",
+    "It promises to list the draft events that can be hooked into.",
+    "It promises a checklist of points to verify before enabling draft in a real project."
+   ],
+   "technical_details": [
+    "@odata.draft.enabled annotation on a CAP entity",
+    "CAP draft-enabled OData service (framework-generated draft handling)"
+   ],
+   "why_it_matters": "Draft handling in OData applications is non-trivial, and knowing the exact generated artefacts and event hooks matters for anyone building Fiori apps on CAP. The annotation-based switch is a useful entry point.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Good for a CAP module on Fiori draft: enable draft on a sample entity, inspect what CAP generates (draft tables and actions), then add handlers for the draft events. Check the full post's details before relying on them.",
+   "quality": 2
+  },
+  "5": {
+   "summary": "A setup and configuration guide for iFlowScope v1.0.1, covering installation, the non-production guardrail, enabling Developer features and service keys on DEV, and enabling an optional AI Plugin. The provided text is only the summary, so the actual steps, screens, and settings are not included.",
+   "key_points": [
+    "Installation is described as quick.",
+    "A non-production guardrail restricts where the tool is active.",
+    "Developer features and service keys are switched on for DEV systems.",
+    "An optional AI Plugin can be configured.",
+    "This post is the hands-on companion to an earlier iFlowScope launch post."
+   ],
+   "technical_details": [
+    "iFlowScope v1.0.1",
+    "Developer features and service keys (DEV-only setup)",
+    "Optional AI Plugin configuration"
+   ],
+   "why_it_matters": "Integration-flow analysis tools are useful for iFlow review, but any guardrail that restricts use to non-production systems and any service-key setup matter for security and governance. Those points need checking against the full post and official documentation.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use as a practical setup walk-through for SAP Integration Suite developers. Stress the difference between DEV and production configuration, and ask trainees to justify why service keys should not be enabled in production.",
+   "quality": 2
+  },
+  "11": {
+   "summary": "A user reports that a BDC upload of sales orders from Excel works on Windows but on a MacBook the file uploads and no sales order is created. No error or log appears. The post gives no transaction code, BDC mode, session or error log details, Excel format, or SAP GUI version, so the cause cannot be determined from the text.",
+   "key_points": [
+    "The same Excel file and process work on Windows but not on a MacBook.",
+    "The file upload step appears to succeed on the Mac.",
+    "No sales order is created and no error message or log is shown.",
+    "Essential details (transaction code, recording, BDC mode, SAP GUI version, file format) are missing."
+   ],
+   "technical_details": [
+    "BDC (Batch Data Communication) upload from Excel",
+    "Sales order creation (transaction likely VA01, not stated in post)",
+    "Client platform difference: Windows vs macOS, SAP GUI for Mac"
+   ],
+   "why_it_matters": "Silent failures in BDC are hard to debug. The missing error output suggests the problem is in the front-end layer or in how the BDC session runs, not in the sales order logic itself.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Why does a BDC sales-order upload from Excel create no order and show no error when run from a MacBook, while the same file works on Windows?",
+   "teaching_angle": "Good debugging exercise. Suggested checks (my suggestions, not from the post): compare the Excel save format and encoding (.xlsx versus CSV, line endings, decimal and date separators, locale); confirm the BDC mode (A/E/N) and whether errors are suppressed; check that the session or batch input log (SM35) is created; verify the SAP GUI for Mac version and its scripting or file-upload behaviour; compare the frontend file path handling (GUI_UPLOAD/GUI_DOWNLOAD) between platforms.",
+   "quality": 2
+  }
+ },
+ "digest": {
+  "headline": "A thin day: a RAP value help guide and a BDC question are the only core-ABAP items; the rest is CPI tooling, CAP draft and agent integration.",
+  "overview": "Today's material is mostly excerpts with little technical depth. The most useful item for ABAP developers is a guide to RAP value helps using @Consumption.valueHelpDefinition and additionalBinding (ref 20). A community question describes a BDC sales order upload from Excel that works on Windows but silently fails on a MacBook (ref 11).\n\nThe rest is tooling and platform news. It covers the iFlowScope CPI extension series (refs 4, 5, 6, 7), the CoreScope ABAP browser extension (ref 8), an AIF and Gateway OData V4 monitoring overview (ref 9), CAP draft enablement (ref 19) and a watsonx Orchestrate to Joule agent call over A2A (ref 18). Most excerpts contain no code or steps, so verify details against the full posts and SAP documentation before teaching them.",
+  "top_stories": [
+   {
+    "title": "RAP value helps with @Consumption.valueHelpDefinition",
+    "summary": "A practical guide covers building a reusable CDS value help view, linking it with @Consumption.valueHelpDefinition, passing context via additionalBinding, and comparing dropdown and dialog presentation. The excerpt lists topics only, so depth is unverified.",
+    "why_it_matters": "Value helps are needed in almost every RAP and Fiori Elements app. The annotation and additionalBinding combination is easy to get wrong.",
+    "priority": 1,
+    "refs": [
+     20
+    ]
+   },
+   {
+    "title": "BDC sales order upload from Excel fails silently on MacBook",
+    "summary": "The same Excel file and BDC process work on Windows. On a MacBook the upload appears to succeed, but no sales order is created and no error appears. The post lacks the transaction, BDC mode, GUI version and file format.",
+    "why_it_matters": "A silent failure points to the front-end or file-handling layer rather than the sales order logic. It is a good debugging case.",
+    "priority": 2,
+    "refs": [
+     11
+    ]
+   },
+   {
+    "title": "AIF and Gateway error logging for OData V4 monitoring",
+    "summary": "An overview proposes using SAP Application Interface Framework with Gateway error logging to monitor failed OData V4 calls in S/4HANA. The provided text is only the introduction, with no configuration steps.",
+    "why_it_matters": "Central API error monitoring is a real support need, but how AIF and the Gateway logs are linked is not shown.",
+    "priority": 2,
+    "refs": [
+     9
+    ]
+   },
+   {
+    "title": "Joule agent called from watsonx Orchestrate via Agent Gateway and A2A",
+    "summary": "A watsonx Orchestrate agent calls the SAP HR Service Assistant through SAP Agent Gateway using A2A. Per-user login goes through SAP Cloud Identity Services, and the leave balance matches Joule. No setup detail is given.",
+    "why_it_matters": "It shows identity propagation across agent platforms. The token flow needs verification before you rely on it.",
+    "priority": 3,
+    "refs": [
+     18
+    ]
+   },
+   {
+    "title": "CAP draft with @odata.draft.enabled",
+    "summary": "The post introduces CAP's annotation-based draft support, the generated artefacts and draft event hooks. Only the introduction is visible.",
+    "why_it_matters": "It is useful as a comparison point for RAP draft, but there are no details yet.",
+    "priority": 3,
+    "refs": [
+     19
+    ]
+   },
+   {
+    "title": "iFlowScope and CoreScope browser extensions",
+    "summary": "iFlowScope (v1.0.1 and v1.0.2) is a free, read-only Chrome extension for CPI, covering failure reasons, cross-iFlow tracking, documentation and XSD Studio. CoreScope v1.0.3 is a read-only ABAP extension that claims transport risk checks and a secret scan before code goes to AI tools. The posts are feature lists without implementation detail, and the CoreScope post shows a version mismatch.",
+    "why_it_matters": "The no-keys and no-data-collection claims are unverified. Do a security review before installing browser extensions on client systems.",
+    "priority": 3,
+    "refs": [
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  ],
+  "releases": [
+   {
+    "title": "iFlowScope v1.0.2",
+    "summary": "Free, read-only Chrome extension for SAP Cloud Integration DEV, QAS and PRE tenants. It claims no CPI keys are needed and no data is collected.",
+    "refs": [
+     4
+    ]
+   },
+   {
+    "title": "CoreScope v1.0.3",
+    "summary": "Free, read-only browser extension for ABAP developers. It claims to link findings to code lines, flag risky transports and scan for secrets before AI use. The post names both v1.0.3 and v1.0.1.",
+    "refs": [
+     8
+    ]
+   }
+  ],
+  "deep_dives": [
+   {
+    "title": "RAP value helps: valueHelpDefinition and additionalBinding",
+    "explanation": "The post (ref 20) covers a reusable CDS value help view, linked to a field with `@Consumption.valueHelpDefinition`. It also covers `additionalBinding` for context and the choice between dropdown and dialog presentation. The excerpt only lists these topics, so the snippets below are a generic pattern, not code from the post. Check them against current documentation.\n\nThe usual pattern is a small view entity that exposes the key and a description, annotated as a value help candidate. In the consuming view, the field carries `@Consumption.valueHelpDefinition: [{ entity: { name: 'ZI_CountryVH', element: 'Country' } }]`.\n\nWith `additionalBinding`, the value help is filtered or filled by another field. For example, a region field can be restricted by the selected country. Each binding entry maps a local element to a value help element, and usage controls whether it filters or returns a value. The post's exact usage settings are not visible, so check them in the full text.\n\nDropdown versus dialog is a UI decision. Dropdown suits short, stable lists. The dialog suits large sets that need search and filter. Teach this as a decision rule based on data volume.",
+    "key_concepts": [
+     "@Consumption.valueHelpDefinition",
+     "additionalBinding",
+     "Reusable value help view entity",
+     "Dropdown vs dialog presentation"
+    ],
+    "refs": [
+     20
+    ]
+   },
+   {
+    "title": "Debugging a silent BDC failure across client platforms",
+    "explanation": "The question (ref 11) describes a BDC upload from Excel that creates no sales order and shows no error on a MacBook, while Windows works. The post gives no transaction code, mode, GUI version or file format, so the cause is unknown. The checks below are suggestions from the item's teaching angle, not findings.\n\nFirst, establish whether any BDC session or call ran. Check SM35 for a session, or the message table if CALL TRANSACTION is used. If nothing ran, the failure is before the BDC, in file reading.\n\nSecond, inspect the upload. Excel binary formats usually need a Windows-specific mechanism, so on Mac a CSV or a different upload method may be needed. Check how the file reaches the internal table, for example GUI_UPLOAD, and compare the row count on both platforms. An empty table would explain the silent result.\n\nThird, check that errors are not swallowed. Run in mode A, read the messages returned by CALL TRANSACTION, and log them explicitly. Also compare decimal, date and encoding settings.",
+    "key_concepts": [
+     "BDC modes A/E/N",
+     "SM35 session log",
+     "GUI_UPLOAD file handling",
+     "Message table from CALL TRANSACTION"
+    ],
+    "refs": [
+     11
+    ]
+   },
+   {
+    "title": "Delegated identity in agent-to-agent calls",
+    "explanation": "Ref 18 describes a watsonx Orchestrate agent calling SAP's HR Service Assistant through SAP Agent Gateway with the A2A protocol. Users log in through SAP Cloud Identity Services, so their identity is preserved. The excerpt does not show configuration, agent card or token details.\n\nThe design point is the difference between a shared technical user and a propagated user identity. With a technical user, the backend sees one account and cannot apply per-user authorisations. With propagation, the backend can enforce the same checks as in Joule or SuccessFactors. The author reports an identical leave balance, which is consistent with that, but it is not proof of the flow.\n\nBefore relying on this, verify the token exchange, scopes and where authorisation is enforced.",
+    "key_concepts": [
+     "A2A protocol",
+     "SAP Agent Gateway",
+     "Identity propagation",
+     "SAP Cloud Identity Services"
+    ],
+    "refs": [
+     18
+    ]
+   }
+  ],
+  "trending_problems": [
+   {
+    "theme": "Silent failures in BDC uploads",
+    "description": "A BDC from Excel creates no order and shows no error on macOS, while Windows works.",
+    "teaching_tip": "Have trainees add explicit message logging and row-count checks after upload, then test with CSV.",
+    "refs": [
+     11
+    ]
+   },
+   {
+    "theme": "Value help context binding",
+    "description": "Reusable value helps need correct annotation and additionalBinding to filter by other fields.",
+    "teaching_tip": "Build a country and region pair and test both presentation types.",
+    "refs": [
+     20
+    ]
+   },
+   {
+    "theme": "Integration error monitoring",
+    "description": "Teams need central monitoring of failed OData V4 calls and cross-iFlow tracing in CPI.",
+    "teaching_tip": "Trace a failing call by hand through /IWFND/ERROR_LOG and AIF before using any tool.",
+    "refs": [
+     9,
+     7
+    ]
+   },
+   {
+    "theme": "Governance of third-party and AI tooling",
+    "description": "Browser extensions and AI plugins raise questions on data access and secrets in code.",
+    "teaching_tip": "Run a short security checklist exercise on an extension's permissions.",
+    "refs": [
+     4,
+     8,
+     5
+    ]
+   }
+  ],
+  "post_drafts": [
+   {
+    "title": "RAP value help tip",
+    "text": "*RAP value helps: don't skip additionalBinding*\n\nA reusable value help view is step one.\nLink it with @Consumption.valueHelpDefinition.\nThen use additionalBinding so one field filters another (e.g. country -> region).\nAlso decide: dropdown for short lists, dialog for large ones.\n\nCheck the annotation details against current docs.\n\nhttps://community.sap.com/t5/technology-blog-posts-by-members/rap-value-helps-with-consumption-valuehelpdefinition-a-practical-guide/ba-p/14545484"
+   },
+   {
+    "title": "BDC silent failure",
+    "text": "*BDC works on Windows, no order on Mac, no error?*\n\nA community question, with no cause given yet.\nMy first checks:\n- Is a session in SM35 or any call made at all?\n- Did the upload fill the internal table? Check row count.\n- Excel vs CSV, locale, separators\n- Run mode A and log the messages\n\nSilent usually means the failure is before the transaction.\n\nhttps://community.sap.com/t5/crm-and-cx-q-a/bdc-based-sales-order-creation-from-excel-works-in-windows-but-fails-on/qaq-p/14545348"
+   }
+  ],
+  "interview_questions": [
+   {
+    "question": "How would you give a RAP-based Fiori field a context-aware value help?",
+    "answer": "Create a reusable CDS view entity exposing the key and description of the value list. Annotate the consuming field with @Consumption.valueHelpDefinition, pointing at that entity and element. Use additionalBinding to link other fields, so a selected country can filter the region list. Choose a dropdown for short lists and a dialog for large ones. Test it in the Fiori Elements preview, because wrong binding often shows up only at runtime. Check the exact syntax against current documentation.",
+    "level": "Mid-level",
+    "refs": [
+     20
+    ]
+   },
+   {
+    "question": "A BDC upload from Excel works on Windows but creates nothing on a Mac and shows no error. How do you investigate?",
+    "answer": "First decide whether the BDC ran at all, by looking for a session in SM35 or by checking the returned message table. If it did not run, suspect the upload. Check whether the file read produced rows, since Excel handling and the GUI upload can differ by platform. Compare format, encoding, decimal and date settings, and try CSV. Run in mode A with explicit logging of all messages, so errors are not suppressed. Compare the SAP GUI versions and their file access behaviour. These are debugging steps, not a known cause.",
+    "level": "Senior",
+    "refs": [
+     11
+    ]
+   },
+   {
+    "question": "What matters when an external agent platform calls an SAP Joule agent through Agent Gateway?",
+    "answer": "The key concern is identity. With a shared technical user, the backend cannot apply per-user authorisations. The reported setup uses A2A through SAP Agent Gateway with per-user login via SAP Cloud Identity Services, so the end user's identity is kept. I would verify the token flow, the scopes granted, and where authorisation is enforced in the backend. I would also check that the result matches the native Joule result for the same user, as the author did. Audit logging should show the real user, not a service account.",
+    "level": "Architect",
+    "refs": [
+     18
+    ]
+   }
+  ],
+  "class_idea": {
+   "title": "Context-aware value helps in RAP and debugging silent upload failures",
+   "why_now": "Ref 20 covers valueHelpDefinition with additionalBinding, and ref 11 shows how a silent BDC failure is hard to diagnose.",
+   "outline": [
+    "Value help view entity design",
+    "@Consumption.valueHelpDefinition on a field",
+    "additionalBinding for dependent fields",
+    "Dropdown vs dialog trade-offs",
+    "Testing in Fiori Elements preview",
+    "Debugging approach for silent failures: logs, row counts, sessions"
+   ],
+   "exercise": "In ADT, build a country value help and a region value help that depends on the selected country using additionalBinding. Then compare dropdown and dialog presentation. Check the results against the current documentation.",
+   "refs": [
+    20,
+    11
+   ]
+  },
+  "whatsapp_highlights": "RAP value helps: @Consumption.valueHelpDefinition + additionalBinding guide | BDC sales order upload works on Windows, silently fails on Mac | AIF + Gateway for OData V4 error monitoring (intro only) | watsonx Orchestrate calls Joule agent via Agent Gateway and A2A"
+ }
+}
