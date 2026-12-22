@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-12-22",
+  "label": "Tuesday, 22 December 2026",
+  "headline": "A released-API RAP Excel upload leads today, alongside silent BAPI misposting, dialog-versus-background PO behaviour and DMEEX template traps.",
+  "items": 81,
+  "deep": 20
+ },
+ {
   "date": "2026-12-21",
   "label": "Monday, 21 December 2026",
   "headline": "A thin day: a RAP value help guide and a BDC question are the only core-ABAP items; the rest is CPI tooling, CAP draft and agent integration.",
