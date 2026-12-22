@@ -747,5 +747,148 @@
   "feed": "SAP Community discussions",
   "kind": "discussion",
   "text": "Hi SAP Community, \n Recently, while building a custom payment payload exit function module for a DMEEX tree on S/4HANA, we hit the classic DMEE358 signature validation error—even after carefully following a popular SAP Community blog post! \n The root cause was surprisingly subtle: \n Many older guides and snippets copy from DMEE_EXIT_TEMPLATE_EXTEND_ABA , which uses _ABA -suffixed types ( DMEE_TREETYPE_ABA , DMEE_TREEID_ABA , DMEE_EXIT_INTERFACE_ABA ). \n Our DMEEX tree strictly required DMEE_EXIT_TEMPLATE_EXTENDED (non- _ABA types: DMEE_TREETYPE , DMEE_TREEID , DMEE_EXIT_INTERFACE ). \n Even creating the interface manually by eyeballing those parameters led to DMEE358 until we deleted/renamed the FM and used SE37 → Copy ( Ctrl+F5 ) directly from DMEE_EXIT_TEMPLATE_EXTENDED . \n Questions for the Community: \n How do you quickly verify upfront whether a given DMEEX tree expects the _ABA or non- _ABA exit template? \n Besides DMEE358 , what other migration/S/4HANA differences between classic DMEE and DMEEX have caught your team off guard?"
+ },
+ {
+  "key": "4a44979b3847bdc8",
+  "title": "An AI Agent for ABAP: From an Expert Tool to an App, and What I Learned on the Way",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/an-ai-agent-for-abap-from-an-expert-tool-to-an-app-and-what-i-learned-on/ba-p/14534563",
+  "published": "2026-12-22T05:36:21+00:00",
+  "author": "Willian_Saez",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "How an MCP server for ABAP went from a tool for specialists to an application that more people can set up: what it can do, how its safety checks work, and the lessons from building it."
+ },
+ {
+  "key": "7e5045f93cb3d899",
+  "title": "Excel upload in SAP RAP without UI5, Z table or BAPI: check online, create orders in background",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/excel-upload-in-sap-rap-without-ui5-z-table-or-bapi-check-online-create/ba-p/14545529",
+  "published": "2026-12-22T05:26:31+00:00",
+  "author": "ramniwas04",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "1. Introduction \n Every week, someone asks me how to upload an Excel in RAP. So here we are: we upload sales order data from Excel and create multiple sales orders together – without writing a single line of UI5 code, without writing any Z table, and without using any classical API or BAPI. It is a completely Clean Core way. \n Festive seasons like Diwali and Christmas are going on, and a lot of distributors create their sales orders in bulk and give them to the company. They fill all the details in an Excel: I need these materials, these many orders, this quantity. But the company has multiple distributors. Suppose one company has 40 distributors and gets 10 to 15 sales orders from each distributor – it becomes around 500 sales orders. In our internal sales team, one person creates them manually, one by one, and it takes more than eight to 10 hours to create all of them. \n To overcome this situation, the business said we need a program which reads the data from the Excel and creates the sales orders in the system. SAP gives us the wonderful Manage Sales Orders – Version 2 app. It displays all the sales orders on one screen, and we can create and edit sales orders there. But the problem with this app: we can't create multiple sales orders with it, only a single sales order at a time. You might ask why the customer doesn't send the data in EDI format. Small distributors don't use much EDI – they just fill the Excel and send the data, and our internal representative needs to create all of it. \n Before showing the right way, the wrong ways we still use in S/4HANA. If you worked in ECC, you might be using GUI_UPLOAD or ALSM_EXCEL_TO_INTERNAL_TABLE to get the data from Excel into internal tables. The problem: it will not work with our Fiori apps, it works only when SAP GUI is installed on the local PC, the end user nowadays uses only Fiori, and it's not Clean Core compliant. We also have BAPI_SALESORDER_CREATEFROMDAT2, the BAPI we usually use to create sales orders – but even this is not the Clean Core way. It is released at level B, not level A. Now we have released APIs. Instead of GUI_UPLOAD and ALSM_EXCEL_TO_INTERNAL_TABLE we should use the XCO library XCO_CP_XLSX: it reads the data and converts it into an internal table. Nothing in the classical way – we use the latest approach available in S/4HANA 2025. \n The upload in the action dialog without UI5 code is also shown in Ramjee Korada's blog ABAP RAP Excel upload through custom action popup . In this post I go further: validation of every row, creation in the background, a log for every order, and a real test with my own numbers. \n 2. Scenario, system and scope \n Design is the most crucial part whenever we design any solution. The most important thing I take care of: I build it the Clean Core way, so this program can be used in ABAP Cloud as well. We use RAP. We will not create any custom table – SAP recommends avoiding custom tables, as they create unnecessary burden during the upgrade. We will not use a single line of UI5 code; we do everything using RAP. And we will not use any classical API, any BAPI or any table. Everything we use is released. \n Item My setup \n Item My setup \n System SAP S/4HANA 2025 on-premise (ABAP Platform 2025, SAPUI5 1.136), Eclipse ADT \n Package ZOTC_SO_UPLOAD, message class ZOTC_SO_UPLOAD \n Business object Sales orders via I_SalesOrderTP (EML); checks on I_CustomerSalesArea , I_Product , I_SalesOrder \n Read the file XCO_CP_XLSX \n Background bgPF CL_BGMC_PROCESS_FACTORY \n Log CL_BALI_LOG (SLG1) \n Marker for uploaded orders Customer purchase order type XLSU \n The PO type is a very important thing. I pass XLSU, so I can identify every sales order I have created through Excel. In the list report we don't need to display all the sales orders available in the system – only the ones created through this Excel upload program, so the user knows how many sales orders he created and can filter by his name. I don't save them in a custom table either: I get them from the standard released CDS view, only the orders with purchase order type XLSU. \n How do you check whether a CDS view or business object is released? Open it, go to Properties and then API State. There you see two contracts: C0 says whether you can extend it, and C1 says whether you can use it in your custom applications or reports. C1 has two parts: use in key user apps (custom analytical query, custom data browser) and use in cloud development (developer extensibility in ADT). For the sales order business object, cloud development says yes, so we can use it to create sales orders; key user says no. The behavior definition shows the same in its API state. \n Before building anything, I quickly create an ABAP class to test whether I_SalesOrderTP works for me. I usually do this in real-time projects as well, because I don't want to waste time creating the entire application and only then see whether it works. It is just an EML test program that I run in the console. \n One of the important things: initially I used the order type OR. OR is the external name – the user passes OR, but internally we should always use TA. This is the real-time SAP world: I realised it when I was practising. Use the conversion exit AUART, and internally use TA. \n\n For the delivery date we get today's date from the timestamp using a released API. We should not use SY-DATUM here – again, I'm using Clean Core – so CL_ABAP_CONTEXT_INFO. \n 3. Architecture at a glance \n Start with the online part. The user sees the list report of uploaded sales orders with one action button, Upload Excel. He clicks it and uploads the Excel from his desktop. In the backend we read the Excel with the XCO library, convert all the data into the appropriate format – leading zeros, dates in internal format – and validate it against the standard tables using released APIs, so the data flowing into the sales order is correct. If we get any error, we show every error in one pop-up. The user fixes all the errors and re-uploads; we don't proceed with errors. Only when the file has no error do we hand our work over to the background processing framework, bgPF, because we don't want the user stuck on the screen while we create the orders one by one. The bgPF operation does a duplicate check again – the user may have uploaded the same Excel twice, or two parallel sessions may be running – and skips orders that already exist. Then it creates the orders with the released business object I_SalesOrderTP, commits them one by one, and writes the created, skipped and failed orders to the application log. If something failed, the user fixes those rows and re-uploads. Re-uploading the full file is also fine, because already created orders are skipped. \n The important thing: we do the check online for whatever is possible – that happens within seconds. Then we hand over the creation of the sales orders to the background using bgPF, and we log everything in SLG1. So the user doesn't need to wait, and we don't lose anything: we save each and every step in SLG1. \n\n 4. Step 1 – file picker in the action dialog, read with XCO \n To create an action button, we need an abstract entity – we need to get a file from the user. In this case I need a complex, deep abstract entity instead of a simple one, because I'm not getting a simple field. I'm getting a file, which has three parts: the MIME type, the file name and the content. I can't use a simple parameter to get stream-type data; for that I need the deep parameter. \n The main one is the root abstract entity ZD_OTC_SO_UPLOAD_PARAM. It has an optional note, because we should have at least one field – I use this note later as the name of the SLG1 log. And it has a composition to the other entity, ZD_OTC_SO_UPLOAD_FILE, which is the actual file. If we had a simple field, one field here would have worked. But we have a stream, and the stream contains three fields; that is the reason for the composition. define root abstract entity ZD_OTC_SO_UPLOAD_PARAM\n{\n @EndUserText.label: 'Upload description (optional)'\n UploadNote : abap.char(40);\n _File : composition [1] of ZD_OTC_SO_UPLOAD_FILE;\n}@Semantics.largeObject: { mimeType: 'MimeType',\n fileName: 'FileName',\n contentDispositionPreference: #ATTACHMENT,\n acceptableMimeTypes: [ 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' ] }\nAttachment : abap.rawstring(0); \n One more small thing: the file should be mandatory whenever we show the pop-up. For that I created an abstract behavior definition on the root entity and made the attachment a mandatory field. It works in the newer version; in some older versions it might not work. \n For the behavior definition this time we have to create an unmanaged one. That's very important, because I don't want to save anything in the managed way – I want to handle everything my own way: read the file in this action and upload the data. I don't need create, update or delete. I just need one static action with the deep parameter, nothing else. static action uploadExcel deep parameter ZD_OTC_SO_UPLOAD_PARAM; \n We already know which columns we get: A to I. Order reference number – based on it I separate the different orders – then the sales area (sales organization, distribution channel, division), sold-to, customer PO reference, delivery date, material and quantity. If you need more fields, put them in more columns. I read everything as strings, because I just want the raw data. I don't want to touch the data and convert it directly; I get it as it is in the Excel. With XCO I read the first worksheet – there can be multiple worksheets in the Excel – from column A to I, starting with the second row, not the first. It's a reusable class: you only change the type wherever you want to use it. lo_worksheet->select( lo_pattern\n )->row_stream(\n )->operation->write_to( REF #( rt_raw_rows )\n )->set_value_transformation( xco_cp_xlsx_read_access=>value_transformation->string_value\n )->if_xco_xlsx_ra_operation~execute( ). \n Nowadays code is not the important thing. Code can be written with AI tools very quickly. The important thing is to understand the code that AI returns: in real time you just copy-paste and it works – that time. But if some issue comes, you will get into trouble, and SAP sometimes becomes too complicated. Why LS_MAPPED? What is LS_FAILED? What is LS_REPORTED? That understanding is what matters. \n One more important thing: if you are working on-premise, you will not be able to publish the OData V4 service from the service binding in ADT. Open the T-code /IWFND/V4_ADMIN, publish the service group with the same service group you just created, then come back – the service is published and you can click Preview. \n I generated my first test Excel file with Claude: I described the test scenario and the code and asked for a file. When I uploaded it, it was not working. It was a file generated by a program; I opened it and saved it in Excel again, and it started working. Always use your file in .xlsx format. \n\n 5. Step 2 – validate every row before anything is created \n In real time, the program never accepts the file as it is. We have to check the data before accepting it: whether the material number has leading zeros, whether the date is in the correct format, whether the data itself is correct, and whether the master data we upload exists in our system. Then we show the user a nice pop-up: please fix these errors – only then do we proceed. \n Sometimes the user writes wrong data and uploads it. Some examples: he enters ABC instead of the quantity, or a negative quantity. He fills a material that doesn't exist in the system, a past date, or a date that is not valid. He fills a wrong sold-to party, a sales area that doesn't exist in the system, the same customer PO number for different order references, or a different sold-to party for the same order reference. Each line alone looks good, but when we pair it with the other lines of the same sales order, it's not good: one sales order ca"
+ },
+ {
+  "key": "8aac9bdf58362a2b",
+  "title": "Set Up Client Credentials Grant in the ServiceNow Adapter for SAP Integration Suite",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/set-up-client-credentials-grant-in-the-servicenow-adapter-for-sap/ba-p/14543107",
+  "published": "2026-12-22T05:01:40+00:00",
+  "author": "_Irfan_Khan",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Introduction \n The ServiceNow adapter for SAP Integration Suite now supports a new authentication method: Client Credentials Grant . \n With this method, your integration flow (iFlow) logs in to ServiceNow using its own client ID and client secret. No username/password required. ServiceNow returns an access token, and the adapter uses this token to call the ServiceNow APIs. \n The setup has three parts: \n Set up the client credentials grant in ServiceNow. \n Create the OAuth2 Client Credentials security artifact in SAP Cloud Integration. \n Select the new authentication method in the ServiceNow adapter. \n Prerequisites \n In ServiceNow, you have one of these roles: oauth_admin, mi_admin, or admin. \n In ServiceNow, the OAuth application user exists. For more information, see Add the OAuth Application User in the ServiceNow documentation. \n You have access to an SAP Integration Suite tenant with Cloud Integration. \n Part 1: Set Up the Client Credentials Grant in ServiceNow \n Step 1: Create a new integration \n Open your ServiceNow instance and select All . \n Go to Machine Identity Console > Inbound integrations > New integration > OAuth - Client credential grant . \n\n Step 2: Fill in the Details form \n\n Field \n What to enter \n\n Name \n A name for this OAuth entry. \n\n Provider name \n The name of the system you are connecting to. Example: SAP. This field is required. \n\n Client ID \n The unique ID of the application. \n\n Client Secret \n The secret key the application uses to get access tokens. \n\n Comments \n Any notes about this setup. \n\n Active \n Select this checkbox. If you clear it, the record is saved but does not handle any requests. \n Copy the Client ID and Client Secret . You need them in Part 2. \n\n Step 3: Add auth scopes \n To create a new scope, select Create auth scope . \n Select a scope from the Auth scope list. \n To limit access, enter API names in Limit authorization to the following APIs . \n To add more scopes, select + Add another row . \n\n Step 4: Set scope validation \n In Scope validation settings , you can choose whether to select Allow access only to APIs in selected scope . \n Selected: The integration can access only the APIs that are listed in the selected scopes. \n Cleared: The integration can also access APIs that are not added to any scope in the platform, as long as the user's access controls and API policies allow them. \n\n Step 5: Set advanced options (optional) \n\n Field \n What it does \n\n Enforce token restriction \n Allows the client to use only the APIs in the REST API Access Policies. If you clear it, the client can use other REST APIs based on the user's ACL permissions. \n\n Token Format \n Choose JWT or Opaque . The JWKS URL is api/now/oauth/jwks. Old (inactive) keys are removed from the JWKS response after 105 days by default. \n\n Access token lifespan \n How long the token stays valid, in seconds. The default is 1800. \n Click Save . \n\n Part 2: Create the Security Artifact in SAP Cloud Integration \n The iFlow uses this artifact to get the access token from ServiceNow. \n Step 1: Open Security Material \n Go to Monitor > Integrations and APIs > Manage Security > Security Material . \n Step 2: Create the artifact \n Select Create > OAuth2 Client Credentials . \n Step 3: Fill in the details \n\n Field \n What to enter \n\n Name \n A unique name. Example: ServiceNow_CC_Credential. You use this name in Part 3. \n\n Description \n Optional. \n\n Token Service URL \n https://<your-instance>.service-now.com/oauth_token.do \n Grant Type \n Send as Part of Body \n\n Client ID \n The Client ID from Part 1. \n\n Client Secret \n The Client Secret from Part 1. \n\n Client Authentication \n Send as Body Parameter. \n\n Content Type \n application/x-www-form-urlencoded \n Click Deploy . \n\n Part 3: Set Up the ServiceNow Adapter in Your iFlow \n Open your iFlow in edit mode. \n Select the ServiceNow receiver channel. \n On the Connection tab, enter these values: \n\n [Address field]: https://<your-instance>.service-now.com \n [Authentication field]: Client Credentials Grant \n [Credential Name field]: the artifact name from Part 2. Example: ServiceNow_CC_Credential. \n\n Save and deploy the iFlow. \n Conclusion \n Your iFlow can now connect to ServiceNow with the Client Credentials Grant, without any user sign-in. The iFlow logs in with its own client ID and client secret, so this method works well for back-end services and integrations that run on their own. The client ID and client secret are stored in one place, the security artifact, and not in the iFlow. \n\n You also decide which APIs the integration can access: auth scopes, the related settings in ServiceNow, and the OAuth application user's permissions control what the iFlow can access."
+ },
+ {
+  "key": "c446ecbc9833c9a3",
+  "title": "Building a Domain-Agnostic Multi-Agent Orchestrator — Lessons from SAP S/4HANA Financial Close",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/building-a-domain-agnostic-multi-agent-orchestrator-lessons-from-sap-s/ba-p/14545953",
+  "published": "2026-12-22T04:44:52+00:00",
+  "author": "jayaraj",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "One orchestrator, any domain. We built a multi-agent orchestrator that doesn't know what domain it serves — connect financial agents and it runs financial close, connect HR agents and it runs HR. This post walks through 20 architecture patterns, code examples, and hard-won lessons from deploying it for SAP S/4HANA financial close."
+ },
+ {
+  "key": "eab2ea9cec9f37a6",
+  "title": "Inside SAP Datasphere: From Database to Dashboard",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/inside-sap-datasphere-from-database-to-dashboard/ba-p/14536907",
+  "published": "2026-12-22T03:30:00+00:00",
+  "author": "suryacreatx",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Part 4: Following a Query Through Analytical Models, SAP Analytics Cloud, and Live Connectivity."
+ },
+ {
+  "key": "2b4a7ec144cc1206",
+  "title": "Meet the new SAP Joule for Consultants experience",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/meet-the-new-sap-joule-for-consultants-experience/ba-p/14545995",
+  "published": "2026-12-21T22:39:22+00:00",
+  "author": "Shreyam_DuttaGupta",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "SAP Joule for Consultants now brings your conversations, experts, prompts and artifacts into one place, including the brand-new Artifacts Library. Here's how to get to the new experience and what you'll find inside."
+ },
+ {
+  "key": "1855169225497fed",
+  "title": "Agentic SAP: Building a Governed Multi-Agent Workflow for SAP S/4HANA",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/agentic-sap-building-a-governed-multi-agent-workflow-for-sap-s-4hana/ba-p/14545896",
+  "published": "2026-12-21T16:58:50+00:00",
+  "author": "tamitdassharma",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Connecting one AI agent to ADT is solved. agentic-sap is an open, client-neutral Claude Code swarm that takes a Functional Spec through Clean Core design, specialist CDS/RAP/ABAP OO builds, independent unit tests, a bounded review loop, and documentation, with three human gates and a file-to-live ADT adapter."
+ },
+ {
+  "key": "f5583c89b8aa56a7",
+  "title": "Agentic SAP: From Functional Spec to Ready-to-Transport with a Governed Multi-Agent Swarm",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/agentic-sap-from-functional-spec-to-ready-to-transport-with-a-governed/ba-p/14545822",
+  "published": "2026-12-21T15:35:15+00:00",
+  "author": "tamitdassharma",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Connecting one AI agent to ADT is solved. agentic-sap is an open, client-neutral Claude Code swarm that takes a Functional Spec through Clean Core design, specialist CDS/RAP/ABAP OO builds, independent unit tests, a bounded review loop, and documentation, with three human gates and a file-to-live ADT adapter."
+ },
+ {
+  "key": "8ecbc1f3640b9117",
+  "title": "What user and date changed a bin location on MM02 the last?",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/what-user-and-date-changed-a-bin-location-on-mm02-the-last/qaq-p/14546123",
+  "published": "2026-12-21T20:30:53+00:00",
+  "author": "Helen08",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Is there a way I can see who changed a bin location on MM02? Like the date and username? If so, can you tell me the transaction I need to use for that and the step-by-step process. \n Thank you!"
+ },
+ {
+  "key": "1224e838b637b5a8",
+  "title": "Question Regarding Permitted Resources in SAP SuccessFactors C_THR81 Exam",
+  "link": "https://community.sap.com/t5/human-capital-management-q-a/question-regarding-permitted-resources-in-sap-successfactors-c-thr81-exam/qaq-p/14546096",
+  "published": "2026-12-21T19:54:48+00:00",
+  "author": "Yash_HR777IND",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hello SAP Community, \n I am preparing for the SAP SuccessFactors Employee Central Core and Position Management (C_THR81) certification. \n Since SAP has introduced open-book practical assessments, could someone clarify : Are personal digital notes, PDFs and self-prepared study guides allowed? Can we use ChatGPT or other AI tools during the exam? Is accessing AI tools through a separate browser tab or mobile phone permitted? Can we switch between the SAP assessment environment and SAP Help Portal or other reference websites? I would appreciate clarification based on the latest 2026 examination guidelines. Thank you!"
+ },
+ {
+  "key": "3009711b3203befa",
+  "title": "HCM Payroll Mexico_Salarios Minimos",
+  "link": "https://community.sap.com/t5/human-capital-management-q-a/hcm-payroll-mexico-salarios-minimos/qaq-p/14546090",
+  "published": "2026-12-21T19:43:27+00:00",
+  "author": "Ale_rodriguez-06",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Buenas Tardes Consultando con ustedes el tema de salarios mínimos ¿Actualmente estamos en la implementación de la nómina en HCM para dos compañías y estamos compartiendo sistema, sin embargo, para una de nuestras sociedades necesitamos que cuando los empleados tengan salario mínimo, no les calcule ISR ni IMSS, actualmente el sistema está calculando estos dos conceptos, nos podrían apoyar con sus comentarios sobre como realiza SAP el cálculo para este tipo de empleados? Adicionalmente para estos empleados con salario mínimo, si tienen alguna otra percepción como bono, hrs extras etc, de ISR toma como base solo las percepciones adicionales?, porque lo que vemos es que suma a la base gravada el sueldo más la percepción adicional ya sea bono, hrs extras etc y en base a eso hace el cálculo del ISR, esto es correcto para SAP?, o si podemos hacer la separación para que solo calcule ISR para los conceptos adicionales y no sume el sueldo a la base?"
+ },
+ {
+  "key": "c38edbaa537ca6fb",
+  "title": "Which solution is best for carrier selection B4NL or Carrier Collaboration platform",
+  "link": "https://community.sap.com/t5/supply-chain-management-q-a/which-solution-is-best-for-carrier-selection-b4nl-or-carrier-collaboration/qaq-p/14545877",
+  "published": "2026-12-21T16:13:10+00:00",
+  "author": "Thakur_Bharat_Singh",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Please suggest solution for carrier selection and RFQ im TM best suitable solution."
+ },
+ {
+  "key": "ddc3209293b23a9d",
+  "title": "Fiori tools Application Modeler fails with EPERM when Windows user path contains a space",
+  "link": "https://community.sap.com/t5/technology-q-a/fiori-tools-application-modeler-fails-with-eperm-when-windows-user-path/qaq-p/14545814",
+  "published": "2026-12-21T14:53:48+00:00",
+  "author": "HELLA_Marwen",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hello, \n I am using SAP Fiori tools in VS Code on Windows 11 and the Application Modeler cannot import my Fiori elements project. \n **Environment** \n - Windows 11, VS Code \n - SAP Fiori tools extension pack 1.34.0 \n - Application Modeler 1.34.2 \n - Node.js / npm installed in C:\\Program Files\\nodejs \n **Error** \n Failed to load specification: Error: Module '@sap/ux-specification' not installed in project 'C:\\Users\\John Doe\\.fioritools\\module-cache\\@sap\\ux-specification\\1.144.13' \n In the Application Modeler output log, the extension runs: \n npm.cmd install --prefix C:\\Users\\John Doe\\.fioritools\\module-cache\\@sap\\ux-specification\\1.144.13 @SAP /ux-specification@1.144.13 \n and npm fails with: \n npm error code EPERM \n npm error syscall mkdir \n npm error path C:\\Users\\John \n **Root cause** \n My Windows user name contains a space. The --prefix path is not quoted, so npm cuts it at the space and tries to create \"C:\\Users\\John\". \n **Workaround** \n Running the same command manually with the path quoted works, and the Application Modeler loads the project after a window reload: \n npm install --prefix \"C:\\Users\\John Doe\\.fioritools\\module-cache\\@sap\\ux-specification\\1.144.13\" \"@sap/ux-specification@1.144.13\" \n Could the Fiori tools team quote the --prefix path (or spawn npm without a shell) so it works with user paths that contain spaces? \n Thanks!"
  }
 ]
