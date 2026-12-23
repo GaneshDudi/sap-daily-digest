@@ -1,0 +1,1640 @@
+{
+ "items": [
+  {
+   "key": "ffa5173799d537bf",
+   "title": "SAP Document and Reporting Compliance Oman: Electronic Invoice in Utilities using Extensibility",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-document-and-reporting-compliance-oman-electronic-invoice-in-utilities/ba-p/14513480",
+   "published": "2026-12-22T16:02:32+00:00",
+   "author": "Yashaswini_K_M",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "You want to enable your system to create electronic documents for invoices posted in Utilities using SAP Document and Reporting Compliance. In this blog, we’ll show you an example on how this can be achieved using extensibility. \n Before you begin ensure that you have implemented the SAP Notes listed in 3761108 -Electronic Document Processing for Oman - Peppol: Implementation Overview . You can also refer the SAP Help Portal for more information, see Electronic Document Processing . \n Ensure you have also implemented the SAP Notes listed in 2736880 - eDocument EU PEPPOL: Overview note for IS-U . \n Steps to Create Electronic Documents \n Create eDocument Class \n 1. C reate 'ZCL_EDOCUMENT_OM_ISU' eDocument class by inheriting CL_EDOCUMENT_EU_ISU class. \n 2. Add the CONSTRUCTOR method in the ZCL_EDOCUMENT_OM_ISU eDocument class to map the 'Z' eDocument IS-U class name to the field ms_edocument-edocument_class.  \n 3. Redefine the method DETERMINE_PROCESS to assign the processes OMINV and OMINVIN. \n 4. Use the table TFK003EDOC to configure eDocument type against the accounting document type. \n Example: \n\n Country/Region \n Application Area \n Document Type \n eDocument Type \n\n OM \n Utility Company \n FA \n OM_INV  5. Add the class CL_EDOC_PROCESS as Friends of 'ZCL_EDOCUMENT_OM_ISU' eDocument class.  \n Sample Code for CONSTRUCTOR and DETERMINE_PROCESS method: \n Constructor method signature: \n\n METHOD constructor.\n super->constructor( io_source_data = io_source_data\n iv_edoc_guid = iv_edoc_guid\n iv_land = iv_land\n iv_update_task = iv_update_task\n iv_generic_badi_filter_adaptor = iv_generic_badi_filter_adaptor\n iv_simulate_for_email_option = iv_simulate_for_email_option ).\n\n ms_edocument-land = 'OM'.\n ms_edocument-edocument_class = 'ZCL_EDOCUMENT_OM_ISU'.\nENDMETHOD.\nMETHOD determine_process.\n CASE ms_edocument-edoc_type.\n WHEN 'OM_INVIN'.\n ms_edocument-process = 'OMINVIN'.\n ms_edocument-process_version = '0001'.\n WHEN OTHERS.\n CASE ms_edocument-interface_type.\n WHEN 'AIF_PROXY' OR 'STANDARD'.\n ms_edocument-process = 'OMINV'.\n ms_edocument-process_version = '0001'.\n WHEN OTHERS.\n MESSAGE e162(edocument) INTO gv_error_txt.\n raise_edoc_exception( ).\n ENDCASE.\n ENDCASE.\nENDMETHOD. \n\n Create Factory Class \n 1. C reate a 'Z' factory class to get the instance of eDocument IS-U class by inheriting CL_EDOC_FACTORY class and redefine its method CREATE_EDOC_INSTANCE. \n Example: ZCL_EDOC_FACTORY_OM_ISU \n 2. C onfigure this 'Z' eDocument factory class in the view EDOFACTORYV using the transaction SM30. \n\n Source Type   \n Factory Class   \n\n ISU_INVOIC   \n ‘Z’ factory class name (your factory class that you just created)   \n Sample Code: \n\n METHOD create_edoc_instances.\n\n DATA: lv_land_iso TYPE edoc_land,\n lv_error_txt TYPE string,\n ls_source_header TYPE edoc_src_header,\n lo_edocument TYPE REF TO zcl_edocument_om_isu.\n\n CLEAR: lv_land_iso,\n lv_error_txt,\n ls_source_header,\n lo_edocument,\n et_edocument_obj.\n\n* Country\n ls_source_header = io_source->get_header( ).\n CALL FUNCTION 'COUNTRY_CODE_SAP_TO_ISO'\n EXPORTING\n sap_code = ls_source_header-land\n IMPORTING\n iso_code = lv_land_iso\n EXCEPTIONS\n not_found = 1\n OTHERS = 2.\n IF sy-subrc <> 0.\n MESSAGE e881(b1) WITH ls_source_header-land INTO lv_error_txt.\n ENDIF.\n IF lv_land_iso <> 'OM'.\n RETURN.\n ENDIF.\n\n CREATE OBJECT lo_edocument \n EXPORTING\n io_source_data = io_source\n iv_update_task = iv_update_task.\n\n APPEND lo_edocument TO et_edocument_obj.\n\n ENDMETHOD. \n\n Mapping Class \n 1. We have a generic mapping class CL_EDOC_MAP_UBL_ISU. If you need to enhance the mapping logic, you can use the EDOC_ADAPTOR BAdI's method SET_OUTPUT_DATA. For more details, refer to Enhancements for Electronic Documents . \n Alternatively, you can implement your own custom mapping class. \n 2. C onfigure your mapping class in the view EDOMAPCLASSDETV using the transaction SM30.  \n Example: \n\n eDocument Process \n Version \n Interface ID \n eDocument Type \n Source Type \n Mapping Class \n\n EUINVC5 \n 1 \n UBL_21_INVOICE_REQUEST \n OM_INV \n ISU_INVOIC \n <Your Z mapping class or CL_EDOC_MAP_UBL_ISU> \n\n EUINVC5 \n 1 \n UBL_21_INVOICE_RESPONSE \n OM_INV \n\n CL_EDOC_MAP_UBL \n\n Maintain the Required Customizations \n Apart from maintaining Master Data , Customizing and Integration as explained in the SAP Help Portal, you must also configure the company code for the following IS-U source type. \n\n 1. Activate company code for ISU_INVOIC source type in the view EDOCOMPANYACTIV for eDocument creation. \n Example: \n\n Company Code   \n Source Type   \n Application Active   \n\n <Your company code>   \n ISU_INVOICE   \n X   \n\n By following these steps, you can efficiently create electronic documents for invoices in the utilities sector, ensuring compliance and enhancing operational efficiency. \n\n Don't forget to test it thoroughly. \n We hope this blog post was useful for you! You can leave a comment here or continue browsing our  community  for more blog posts on SAP Document and Reporting Compliance topics. \n\n Looking forward to seeing you here again!"
+  },
+  {
+   "key": "644087f3282c46c9",
+   "title": "Configure Validation in Purchase Requisition for UoM Decimal",
+   "link": "https://community.sap.com/t5/spend-management-blog-posts-by-sap/configure-validation-in-purchase-requisition-for-uom-decimal/ba-p/14546369",
+   "published": "2026-12-22T14:46:54+00:00",
+   "author": "sri_lalitha",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Purchasers and employees can now configure the system's behavior when a decimal value is entered for a UoM that doesn't support fractional quantities for instance EA or PC unit . You have the following three options: \n Warning message: alert the user, but allow them to proceed \n Error message: block the entry entirely until corrected \n No message: allow the input silently without any validation feedback \n This applies across the following apps: \n Manage Purchase Requisitions – Professional \n Create Purchase Requisition – Advanced \n My Purchase Requisitions \n How to Configure? \n You can use the configuration activity Define Attributes of System Messages (SIMG_CFMENUOLMEOME0) to configure the messages with message class ME and message number 678. You can set the message type to warning, error, or leave it as no message based on your requirement."
+  },
+  {
+   "key": "e1dc56477011572d",
+   "title": "Advanced Purchase Requisitions Now Flow Directly into Create Purchase Order – Advanced",
+   "link": "https://community.sap.com/t5/spend-management-blog-posts-by-sap/advanced-purchase-requisitions-now-flow-directly-into-create-purchase-order/ba-p/14535804",
+   "published": "2026-12-22T14:46:51+00:00",
+   "author": "sri_lalitha",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "The purchase orders created from purchase requisitions with advanced fields in the Process Purchase Requisitions app are now directly available in the Create Purchase Order – Advanced app for further processing. \n This enhancement is particularly impactful for the following advanced purchase requisition scenarios: \n Item Category U: Stock transfer purchase requisitions, where goods are transferred between plants or company codes \n Document Type UB: Purchase requisitions specifically created for stock transport orders \n Sales Order Purchase Requisitions: Demand-driven requisitions triggered directly from sales orders \n Service Order Purchase Requisitions: Requisitions linked to service orders, supporting maintenance and service-driven procurement. \n Have you already explored this? Drop your thoughts or questions in the comments below."
+  },
+  {
+   "key": "0f2a191c3f1a425b",
+   "title": "Who Acted in SAP S/4HANA? Agent Identity and Decision Evidence",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/who-acted-in-sap-s-4hana-agent-identity-and-decision-evidence/ba-p/14546594",
+   "published": "2026-12-22T14:27:16+00:00",
+   "author": "Antonio_leites",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "When an AI agent changes a purchase order in SAP S/4HANA, who acted: the technical user, the signed-in person or the agent? This second article distinguishes execution identity, agent, launcher and run, compares autonomous and delegated execution through MCP on SAP BTP, and shows how each evaluated decision remains inspectable in S/4HANA after the chat session is gone."
+  },
+  {
+   "key": "b9cbf63cb3ac2492",
+   "title": "What is the best strategy to train Anomaly Detection models to monitor a fleet of assets?",
+   "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-sap/what-is-the-best-strategy-to-train-anomaly-detection-models-to-monitor-a/ba-p/14535929",
+   "published": "2026-12-22T14:03:05+00:00",
+   "author": "philipp_raub",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Training an Anomaly Detection model in SAP Asset Performance Management is highly automated, but the data you let it learn from decides how good it is. This step-by-step guide follows the Manage Anomaly Detection Models app from creating a model to releasing it, with tips and tricks on training periods, exclusions, sample limits, and validation in the Simulation mode."
+  },
+  {
+   "key": "26634a4a3f3f1d6a",
+   "title": "Catlogues, PunchOut, and Free Text When Does Each Buying Channel Earn Its Place?",
+   "link": "https://community.sap.com/t5/spend-management-blog-posts-by-sap/catlogues-punchout-and-free-text-when-does-each-buying-channel-earn-its/ba-p/14546533",
+   "published": "2026-12-22T13:08:14+00:00",
+   "author": "Lars_Elmquist",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "I set out to answer a question that sounds practical rather than conceptual: when should a B2B organisation use a catalogue, a PunchOut, or a free-text requisition? My assumption before the research was that most organisations would prefer to maximise catalogue use and treat free-text orders as a problem to minimise. What I found is that all three channels serve different purposes, and that the question is not which one to favour but when each one fits. The harder challenge — which connects this article to two earlier ones in this series on guided buying and AI in procurement — is making the right channel the easiest choice for the buyer while respecting the organisation's buying policy."
+  },
+  {
+   "key": "3a6673a2fce29be7",
+   "title": "Less walking, more picking: pick-path optimization is now built into standard SAP EWM",
+   "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-sap/less-walking-more-picking-pick-path-optimization-is-now-built-into-standard/ba-p/14546563",
+   "published": "2026-12-22T12:21:25+00:00",
+   "author": "martin_stocker",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Warehouse Order Streaming & Pick-Path Optimization in EWM for SAP S/4HANA Private Cloud Edition 2025 FPS2."
+  },
+  {
+   "key": "93887540b1a69671",
+   "title": "Announcing New Learning Journey: Developing Clean Extensions for SAP S/4HANA Plus New Certification",
+   "link": "https://community.sap.com/t5/blog-posts-about-sap-websites/announcing-new-learning-journey-developing-clean-extensions-for-sap-s-4hana/ba-p/14546537",
+   "published": "2026-12-22T11:42:00+00:00",
+   "author": "FG69",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Why Clean Core Is No Longer Optional If you are building extensions for SAP S/4HANA, you have probably heard the phrase clean core more and more often in recent years — and with good reason. As customers accelerate their move to SAP S/4HANA Cloud and organizations prepare for continuous cloud updates, the ability to extend the system without coupling custom code to SAP internals has shifted from a nice-to-have to an architectural necessity. \n Classic modifications, implicit enhancements, and direct access to SAP internal objects create technical debt that slows down upgrades, increases testing effort, and raises the risk of unforeseen regressions. The clean core approach flips this model: extensions are built through *released* APIs, extension points, and BAdIs — either on-stack using the ABAP Cloud development model, or decoupled on SAP Business Technology Platform (SAP BTP). The result is a system that can be upgraded with confidence and extended sustainably over time. \n The demand for developers, architects, and consultants who can design and build clean extensions is growing rapidly. And now, SAP Learning has a dedicated path to help you get there."
+  },
+  {
+   "key": "53741903cdfd3af8",
+   "title": "Setting Up SAP Cloud Application Event Hub for SAP APM — A Step-by-Step Guide",
+   "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-sap/setting-up-sap-cloud-application-event-hub-for-sap-apm-a-step-by-step-guide/ba-p/14545851",
+   "published": "2026-12-22T11:38:51+00:00",
+   "author": "murali1254",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Introduction \n SAP Cloud Application Event Hub is SAP’s central, managed service for event-driven integration between SAP cloud systems. The idea behind it is simple. Instead of one system repeatedly asking another, “Has anything changed yet?”, the source system announces an event the moment something happens. Any system that cares about that event receives it and reacts — in near real time. \n End-to-end setup — SAP S/4HANA (Event Publisher) → SAP Cloud Application Event Hub → SAP APM (Event Consumer), tied together by a Formation in the customer’s system landscape. \n The architecture above shows how this works for SAP Asset Performance Management (APM). There are three main players: \n Event Publisher — SAP S/4HANA (Public Cloud or Private Cloud, PCE). This is where the business event starts. S/4HANA connects to the Event Hub through the standard communication scenario SAP_COM_0892 , using AMQP 1.0 over WebSocket . \n Event Hub — the layer in the middle. It keeps an Event Catalog (the list of events that can be published) and the Subscription Content , receives the published events, and routes them to the right subscribers. \n Event Consumer — SAP APM. Its Measurement Document Service subscribes to the events it needs. This is supported by an Event Hub service instance and an IAS (Identity Authentication Service) configuration that secures the app-to-app communication. \n Holding everything together is a Formation , set up in the customer’s system landscape and registered through UCL (Unified Customer Landscape) . The formation creates trust between the SAP cloud systems, enables eventing between them, and automates the communication setup — so the publisher, the hub, and the consumer can talk to each other without manual wiring on both ends. \n Put together, the setup delivers one concrete outcome: when a Measurement Document is created or updated in S/4HANA, that event flows through the Event Hub and reaches SAP APM within SAP BTP, almost instantly. \n Prerequisites \n Before you begin, make sure the following are in place: \n SAP S/4HANA Cloud Private Edition, release 2025 or later , on SAP BTP \n SAP Asset Performance Management (APM) subscribed in your consumer subaccount \n Both SAP S/4HANA and SAP APM under the same SAP BTP global account \n Administrator access to your SAP BTP global account and consumer subaccount \n Administrator access to Enterprise Asset Management (EAM) in SAP S/4HANA \n Setting Up the Event Hub for SAP APM — Step by Step \n Step 1 — Add SAP Cloud Application Event Hub to your subaccount \n This step has two parts: first add the entitlement, then subscribe to the application. \n In your subaccount, go to Overview → Entitlements and add the entitlement for SAP Cloud Application Event Hub with the following service plans: \n Service Technical name Plan \n SAP Cloud Application Event Hub event-mesh-sap2sap standard \n SAP Cloud Application Event Hub event-broker Extension support for SAP Cloud Application Event Hub \n Go to Instances and Subscriptions . \n To subscribe to the application, click Create , select the service and plan , and click Create to confirm. \n Creating the subscription by selecting the service and plan \n Once the subscription is complete, SAP Cloud Application Event Hub appears in the list with the status Subscribed . \n SAP Cloud Application Event Hub listed with the status Subscribed. \n Step 2 — Create an Event Hub instance \n Use the Create button at the top right of Instances and Subscriptions . In the New Instance or Subscription dialog, under Basic Info , enter: \n Field Value \n Service SAP Cloud Application Event Hub \n Plan event-connectivity \n Runtime Environment Other \n Instance Name A meaningful name, e.g. S/4PCE_<name> \n Then click Next . \n Basic Info for the new instance \n Under Parameters , enter the following values: \n {\n \"systemNamespace\": \"sap.s4pce\",\n \"systemId\": \"<your-system-id>\"\n} \n To find the system ID : go to System Landscape → Systems , search for your SAP S/4HANA Cloud Private system by name, and click the row. The ID is shown under General Information in the system details. \n Instance parameters in JSON format. \n Click Create . The newly created instance now appears with its service and plan. \n Step 3 — Create a service binding \n The service binding authenticates the connection between the service instance and your SAP S/4HANA Cloud Private Edition system. It requires a client certificate from that system, provided in JSON format . \n Obtain the certificate from SAP S/4HANA: \n In your SAP S/4HANA Cloud Private Edition system, open transaction STRUST . \n In the Trust Manager , select the SSL Client (Standard) node. \n Choose the Export Certificate icon below the certificate details. The Export Certificate dialog opens. \n In the File Path field, enter the path where you want to save the certificate file. \n Under File Format , select Base64 . \n Confirm your entries. The system saves the certificate file. \n Convert the content of the certificate file to a JSON string . You paste this string into the binding parameters in the next step. \n For the official reference, see the SAP APM help guide (expand SAP S/4HANA Cloud Private Edition → Service Binding ). \n Create the binding in SAP BTP: \n Click the instance. A panel opens on the right side. \n Under Service Bindings , click Create . \n Enter a Binding Name (any name), and paste the certificate JSON string into the inbound certificate field: \n {\n \"authentication-type\": \"X509_PROVIDED\",\n \"x509\": {\n \"inbound\": {\n \"certificate\": \"<certificate>\"\n }\n }\n} \n Creating the service binding with the inbound certificate. \n Once created, the new binding appears in the list. \n Step 4 — Create a Formation in the global account \n The formation connects the systems so they can exchange events. \n Go to Global Account → System Landscape → Formations , and click Create Formation . \n Enter a Formation Name and set the Formation Type to Eventing Between SAP Cloud Systems . Click Next Step . \n Naming the formation and choosing the formation type \n Under Include Systems , select the system types required for the formation: SAP Asset Performance Management , SAP S/4HANA Cloud Private Edition , and SAP Cloud Application Event Hub . Click Next Step . \n Including the three systems in the formation. \n Review the configuration and click Create . Make sure the formation is created successfully and shows a Ready state. \n The formation is Ready, with all systems included. \n Step 5 — Get the service key from the formation \n Once the formation is Ready : \n Click your SAP S/4HANA Cloud Private system. A panel opens on the right with the system details. \n In the Action column, click the {…} icon. \n In the configuration view, select the JSON tab, and copy the full JSON content . \n You will use this service key to create the channel in the SAP S/4HANA GUI. \n Step 6 — Create the event channel in SAP S/4HANA \n In your SAP S/4HANA Cloud Private Edition system, open transaction /IWXBE/CONFIG ( Enterprise Event Enablement — Configure Channel Bindings ). \n Choose Create Event Hub Channel via Service Key . \n Enter a meaningful Channel Name and Description . \n In the Service Key field, paste the JSON service key copied from the formation. \n Save the channel configuration and choose Activate to activate the channel. \n Step 7 — Enable the event subscription \n Finally, enable the subscription so SAP APM starts receiving measurement document events. \n Open the SAP Cloud Application Event Hub application and go to Subscriptions . \n Select the All Available Subscriptions tab. \n Locate the subscription Eventing between S/4HANA Private Cloud and Asset Performance Management : \n Field Value \n Publisher System Type SAP S/4HANA Cloud Private Edition \n Subscriber System Type SAP Asset Performance Management \n Status Ready \n Open the subscription and confirm that the following two event types are listed under Event Types : \n sap.s4.beh.measurementdocument.v1.MeasurementDocument.Created \n sap.s4.beh.measurementdocument.v1.MeasurementDocument.Changed \n Enable the subscription. Once active, the status changes to Active , and SAP APM begins receiving measurement document events immediately. \n Limitations and Things to Know \n Cloud deployments only: SAP Cloud Application Event Hub supports SAP S/4HANA Cloud — Private Edition and Public Edition only . If you run an on-premise SAP S/4HANA system, this event-based configuration is not valid. On-premise customers must use SAP Integration Suite instead, which comes at an additional cost . \n Outbound mappings are a separate development: Registering the outbound mappings for the Event Hub is a development task that must be implemented separately."
+  },
+  {
+   "key": "71cc4163fad35eb8",
+   "title": "Technical Object Management: Get to know the backbone of SAP Intelligent Asset Management",
+   "link": "https://community.sap.com/t5/supply-chain-management-learning-group-blog-posts/technical-object-management-get-to-know-the-backbone-of-sap-intelligent/ba-p/14546509",
+   "published": "2026-12-22T11:22:22+00:00",
+   "author": "Juergen_Richter1",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Technical Object Management is the strategic data backbone of SAP's entire Asset Management and Intelligent Asset Management portfolio. \n What does a Next Gen Consultant need to know? ... just keep on reading"
+  },
+  {
+   "key": "3f3a63e694b32c38",
+   "title": "Best Practices Guide for Joule in SAP Profitability and Performance Management Cloud Universal Model",
+   "link": "https://community.sap.com/t5/financial-management-blog-posts-by-sap/best-practices-guide-for-joule-in-sap-profitability-and-performance/ba-p/14546450",
+   "published": "2026-12-22T10:43:32+00:00",
+   "author": "Astha_Srivastava92",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "How Joule works in SAP Profitability and Performance Management Cloud Universal Model, when to use Ask vs. Act mode, and ten habits that get you to a useful result faster with worked examples and common pitfalls to avoid"
+  },
+  {
+   "key": "fe7edc00df475751",
+   "title": "PM form not transferring to new manager in SuccessFactors? How to fix it",
+   "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-members/pm-form-not-transferring-to-new-manager-in-successfactors-how-to-fix-it/ba-p/14546192",
+   "published": "2026-12-22T10:34:37+00:00",
+   "author": "AbdulWahabSAP",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Employee has a new manager, but the performance form is still with the old one? Here's a simple way to find these forms using a report and Excel, and route them to the right person."
+  },
+  {
+   "key": "35b458ad950255fd",
+   "title": "Handling Obsolete Time Slices in ISU Installation Facts using BAPI_UTILINSTALLATION_CHANFACT",
+   "link": "https://community.sap.com/t5/sap-for-utilities-blog-posts/handling-obsolete-time-slices-in-isu-installation-facts-using-bapi/ba-p/14533908",
+   "published": "2026-12-22T08:34:32+00:00",
+   "author": "Abu7777",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Recently I was working on a report in ISU that calculates and updates installation facts based on historical billing documents. \n\n *For those who are not familiar with installation facts- these are parameters associated with a utility installation. Parameters can contain different values over different episodes and are used in billing processes. \n\n Initially I have designed report to extend the last validity period of several operand until 31.12.9999, so how it was asked for. \n\n However, a subsequent change in the business requirements introduced an exception. For one particular operand, the validity period had to end on the last day of the most recent billing period instead. \n\n I only needed to exclude this operand from the logic that extend the last validity period...have I thought firstly from development perspective. While reviewing the implementation, I realized that there was another aspect to consider.... \n The report had already been executed, and the previous validity periods were already stored in database. \n\n Correction the logic would prevent the issue from occurring in future executions, but it would not necessarily correct also the existing data. \n\n One possible approach is to handle the obsolete time slice explicitly before writing the newly calculated installation facts. \n The AUTO_DELETE parameter of BAPI_UTILINSTALLATION_CHANFACT is relevant in this context. \n The idea is to identify the obsolete time slice, handle its removal using the standard BAPI, and then write the expected installation facts using the normal update logic. \n The processing sequence can be represented as follows: \n\n Calculate the expected installation facts. \n\n Read the existing active time slices. \n\n Identify obsolete validity periods. \n\n Handle the obsolete time slices through the standard BAPI. \n\n Write the calculated installation facts. \n\n Evaluate the BAPI return messages. \n\n Commit the changes if the processing was successful. \n The important part is to keep the deletion logic as specific as possible. Installation facts may contain historical information that is still relevant for billing, and removing more data than necessary could introduce additional problems. \n For this reason, I wanted to avoid direct database modifications to ETTIFN and keep the processing within the standard SAP interfaces. \n\n Another important aspect of this scenario is idempotency. \n In simple terms, a report is idempotent when executing it multiple times with the same input produces the same resulting state. \n For a report that recalculates installation facts based on historical billing documents, this is a useful property. \n An installation processed for the first time and an installation that was already processed by an earlier version of the report should eventually have the same installation facts, provided that their input data is identical. \n Without considering existing time slices, this is not necessarily guaranteed. The resulting data may depend not only on the current calculation but also on what previous executions have written to the system. \n Comparing the expected state with the existing state helps address this problem. \n\n Implementation \n After determining the end date of the last calculated time slice, I check whether an active installation fact still exists beyond that date. If an obsolete time slice is identified, I calculate the deletion range starting from the day after the expected validity end date. DATA lt_delete TYPE STANDARD TABLE OF bapi_instln_demand.\nDATA ls_return TYPE bapireturn1.\n\nDATA(lv_delete_from) = ls_last_demand-duedate + 1.\n\nAPPEND VALUE #(\n operand = lv_operand\n fromdate = lv_delete_from\n duedate = '99991231'\n demand = ls_existing-wert1\n demand2 = ls_existing-wert2\n) TO lt_delete.\n\nCALL FUNCTION 'BAPI_UTILINSTALLATION_CHANFACT'\n EXPORTING\n number = lv_anlage\n updforce = abap_true\n auto_delete = abap_true\n IMPORTING\n return = ls_return\n TABLES\n demandtable = lt_delete. \n The relevant parameter here is AUTO_DELETE, which is used together with UPDFORCE to remove the obsolete validity period. \n If the deletion is successful, the calculated installation facts are written using the same BAPI, this time without AuTO_DELETE. \n IF ls_return-type NA 'EAX'.\n\n CLEAR ls_return.\n\n CALL FUNCTION 'BAPI_UTILINSTALLATION_CHANFACT'\n EXPORTING\n number = lv_anlage\n updforce = abap_true\n auto_delete = abap_false\n IMPORTING\n return = ls_return\n TABLES\n demandtable = lt_demand.\n\nENDIF.\n\nIF ls_return-type CA 'EAX'.\n\n CALL FUNCTION 'BAPI_TRANSACTION_ROLLBACK'.\n\nELSE.\n\n CALL FUNCTION 'BAPI_TRANSACTION_COMMIT'\n EXPORTING\n wait = abap_true. \n The code above is a simplified extract of the implementation, focusing on the DEMAND operand category and the handling of obsolete time slices. \n\n P.S.: \n During my investigation, I found a similar blog post in the SAP Community: How to end the installation facts time slice ( thr... - SAP Community . Although it pointed me in the right direction, it took me some additional time to figure out how to handle my specific scenario. That is also one of the reasons I decided to share my experience here."
+  },
+  {
+   "key": "05bb7ef2e985f1c3",
+   "title": "Understanding SAP IS-Media Usage Insights with SAP Early Watch Alert",
+   "link": "https://community.sap.com/t5/financial-management-blog-posts-by-sap/understanding-sap-is-media-usage-insights-with-sap-early-watch-alert/ba-p/14546394",
+   "published": "2026-12-22T08:30:40+00:00",
+   "author": "AavantikaR",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "This blog is written for SAP Basis Administrators, IT Operations Managers, and IS-Media Application Owners who are responsible for running and maintaining SAP systems in media companies. \n If you work at a newspaper publisher, magazine house, broadcasting company, or digital media group running SAP's IS-Media solution — and you have ever asked yourself any of these questions: \n Are our IS-Media modules actually being used — and by how many documents? \n How do we monitor subscription, advertising, or delivery workloads over time? \n What do we bring to a conversation with SAP about transition to S/4HANA Cloud ERP? \n — then this blog is for you. \n In less than 10 minutes of reading, you will understand how to unlock IS-Media-specific usage metrics directly within your SAP Early Watch Alert reports — with no custom development, no additional cost, and just a handful of configuration steps. It is one of those small investments that pays off every time an EWA report lands in your inbox."
+  },
+  {
+   "key": "6ae1144a5f10d279",
+   "title": "Річне закриття в SAP FI/CO: покрокова підготовка без стресу",
+   "link": "https://community.sap.com/t5/kyiv-blog-posts/%D1%80%D1%96%D1%87%D0%BD%D0%B5-%D0%B7%D0%B0%D0%BA%D1%80%D0%B8%D1%82%D1%82%D1%8F-%D0%B2-sap-fi-co-%D0%BF%D0%BE%D0%BA%D1%80%D0%BE%D0%BA%D0%BE%D0%B2%D0%B0-%D0%BF%D1%96%D0%B4%D0%B3%D0%BE%D1%82%D0%BE%D0%B2%D0%BA%D0%B0-%D0%B1%D0%B5%D0%B7-%D1%81%D1%82%D1%80%D0%B5%D1%81%D1%83/ba-p/14546417",
+   "published": "2026-12-22T08:15:41+00:00",
+   "author": "Volodymyr",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "🗓 Грудень. FI-консультанти не сплять. \n Річне закриття в SAP - найнапруженіший час. Але якщо підготуватися заздалегідь, все проходить спокійно. \n Чеклист річного закриття (збережіть!): \n ✅ Незавершені документи - всі відкриті проводки завершені? \n ✅ Open Items FI-AP/AR - жодного незарознесеного рахунку? \n ✅ Амортизація FI-AA - запустили прогін за грудень? \n ✅ Переоцінка валюти - FAGL_FC_VAL виконана за курсом 31 грудня? \n ✅ CO-розподіли - всі закриті за звітний рік? \n ✅ MM-інвентаризація - проведена та рознесена? \n ✅ PP-замовлення - незавершені технічно закриті? \n ✅ Відкриття нового року - FAGLGVTR виконано? \n ⚠️ Критичний момент: відкрийте новий рік ДО першого дня. Якщо 2 січня рік не відкритий - система заблокує всі операції. \n Порада: зробіть тестове закриття в QA-системі в листопаді. Краще знайти проблеми там. \n Детальний покроковий гайд - у новій статті 👇"
+  },
+  {
+   "key": "c24f6cc4e104a883",
+   "title": "Who Holds the Key? Setting Up Customer-Managed Keys in SAP Credential Store",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/who-holds-the-key-setting-up-customer-managed-keys-in-sap-credential-store/ba-p/14543098",
+   "published": "2026-12-22T07:58:56+00:00",
+   "author": "ivelinakiryakov",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "When you store valuables in a bank vault, one question is just as important as the strength of the vault itself. Who owns the key? \n If the bank owns the key, you have to trust that only authorized people can use it. If you own the key, you decide who gets access and who doesn't. Revoke the key, and nobody can open the vault, not even the bank. \n The same applies to storing secrets in the cloud. While SAP Credential Store encrypts passwords, keys, and keyrings, many organizations need more than encryption. They need full control over the keys protecting those secrets. \n That's where customer-managed keys (CMK) in a Hold Your Own Key (HYOK) model step in. This blog shows how to set up CMK for SAP Credential Store end to end across three systems: AWS Key Management Service (AWS KMS), SAP Key Management Service 2.0 (SAP KMS) and SAP Credential Store. \n\n How it Works – The Big Picture \n\n Configuring customer-managed keys is not a single-person task. It typically involves several administrators, each responsible for different parts of the integration: \n In AWS - to set up the trust configuration (IAM Roles Anywhere) and manage the customer-managed keys. \n In SAP KMS - to provision the tenant and create key configurations. \n In SAP Cloud Identity Services - to manage authentication for SAP KMS administrators. \n In SAP Credential Store - to create the service instance and enable the CMK configuration. \n The following table shows how the different services work together once the setup is complete: \n\n AWS Key Management Service SAP Key Management Service 2.0 SAP Credential Store Service \n CMK lives here. Key reference is registered here. Credentials are stored here. \n A symmetric CMK (a key used for both encryption and decryption) is created in AWS KMS. The key material never leaves AWS. The CMK is registered in SAP KMS together with the consuming system, which in our case is the subaccount of the SAP Credential Store instance. Credentials are encrypted and decrypted via SAP Key Management Service, which uses the customer-managed key in AWS for each operation. \n\n This blog does not cover the provisioning and initial setup of the systems. It focuses on configuring CMK encryption across them. Before you start, ensure the following is in place: \n An AWS account with sufficient permissions to create and manage keys and IAM resources. For more information, see Permissions for creating KMS keys and Policies and permissions in AWS Identity and Access Management . \n An SAP KMS tenant, provisioned through SAP for Me. For more information, see Initial Setup . \n An SAP Cloud Identity Services tenant. For more information, see User Management . \n An SAP Credential Store service instance on SAP BTP. For more information, see Create a Service Instance . \n\n 1. Create a Customer-Managed Key in AWS KMS \n\n Create a symmetric CMK or reuse an existing one if it meets your requirements. \n Prerequisite: \n Before you start, you need five AWS resources, each identified by an Amazon Resource Name (ARN), that enable SAP KMS to authenticate with AWS and obtain temporary credentials to use the CMK. For more information, see IAM Roles Anywhere concepts and Set Up AWS IAM Roles Anywhere . \n Trust Anchor establishes trust between SAP KMS and AWS using the SAP Cloud Root CA certificate. Each role can have its own trust anchor. You can also reuse one trust anchor for both roles. \n Management Role and Profile grants access to key metadata. SAP KMS assumes this role to register the key. \n Crypto Role and Profile grants access to cryptographic operations. SAP KMS assumes this role when SAP Credential Store needs to encrypt or decrypt credentials. \n 1. Sign in to the AWS Management Console and navigate to Key Management Service → Customer managed keys → Create key . \n 2. In the Configure Key step, ensure Symmetric is selected for Key type and Encrypt and decrypt is selected for Key usage . \n\n 3. In the Alias field, provide a friendly name for your CMK. \n\n 4. Assign the IAM users or roles authorized to manage this key (enable, disable, rotate, delete). \n\n 5. Assign the IAM users or roles authorized to use this key for cryptographic operations such as encryption and decryption. \n\n 6. Edit the key policy, if necessary. \n 7. Review the key policy and choose Finish . \n The key is created successfully. \n\n 8. After creating the key, note the CMK ARN. Reference this ARN in the Resource element of the management and crypto IAM policies. As a best practice, always specify the exact CMK ARN to ensure that each IAM policy applies only to that specific key. \n For more information, see Best practices for IAM policies . \n\n 2. Register the CMK in SAP Key Management Service \n\n Create a key configuration in SAP KMS, register the AWS CMK within the configuration, and link your system, that is, the SAP BTP subaccount of your SAP Credential Store instance. \n Prerequisites \n Before you start, make sure you have noted all ARNs from the AWS setup: the CMK ARN, Trust Anchor ARN, Management Role ARN, Management Profile ARN, Crypto Role ARN, and Crypto Profile ARN. You will need them to complete the registration. \n In addition, to connect a system to the SAP KMS tenant, your subaccount must be subscribed to the SAP Key Management Service, Platform Extension application. For more information, see Integration . \n 1. Open the SAP Key Management Service UI and navigate to Key Configurations → Create Configuration . \n A key configuration defines the connection between a registered CMK and the systems enabled to use it. \n 2. Provide a name and description and select the Administrator Group . \n The Administrator Group defines who can access and manage the key configuration. \n\n 3. Open the key configuration and navigate to Keys → Add → HYOK → AWS as the CMK provider. \n This opens the AWS Key Creation wizard. \n\n 4. Provide the CMK details, such as Key Name, Key ARN and Key Description , and choose Step 2 . \n\n 5. Provide the Trust Anchor ARN , Management Role ARN , and Management Profile ARN , and choose Step 3 . \n\n 6. Under Select Certificate(s) and add ARNs , select the region hosting your SAP Credential Store instance, for example cf-eu01 . \n In the Add Crypto Certificates dialog, SAP KMS displays the certificate details for the selected region. Use the CN , L , and OU values to verify, and update if necessary, the Conditions element in the Trust relationships tab of your crypto IAM role in AWS. \n Additionally, provide the Trust Anchor ARN , Crypto Role ARN , and Crypto Profile ARN , and choose Add Key . \n\n 7. Set the key to be the primary one. \n\n 8. In the key configuration, select Connected Systems → Connect . \n This links the subaccount of the SAP Credential Store service instance to this key configuration, enabling it to use the registered CMK. \n 9. In the Connect System dialog, select the system of type Subaccount representing your SAP Credential Store service instance and choose Connect . Alternatively, you can connect the system from the Systems menu, where you select the system and then the Target Key Configuration . \n Once connected, the status of the system changes from Connect to Connected . \n\n 3. Configure SAP Credential Store to Use CMK \n\n Configure your SAP Credential Store instance to use the CMK for encrypting and decrypting credentials. The CMK configuration is at the service instance level. Once enabled, it applies to all namespaces and credentials within that instance. \n 1. Open your SAP Credential Store instance and navigate to Settings → Edit Settings → Encryption Keys . \n 2. Select Customer-Managed and save your configuration. For more information, see Enable Customer-Managed Keys (CMK) . \n Note : When you change the service instance settings from SAP-Managed to Customer-Managed, all credentials stored in this instance will be re-encrypted with your customer-managed key asynchronously. Re-encryption typically takes up to 15 minutes. Any new or updated credentials created after the change will immediately have the status Active CMK Encryption. \n\n 3. Select Namespaces → Create Namespace → Password → Next and enter a name for the namespace (for example cmk-namespace ) and a name and value for the password (for example pwd1 ). \n SAP Credential Store requires an initial credential before a namespace can be saved. This is why selecting a credential type is the first step of namespace creation. \n\n The namespace is created together with the credential. \n\n 4. Open the credential details and verify that CMK Encryption is shown as active. \n\n Additionally, under Actions , choose Show CMK Encryption Details , and verify that the Key ID matches the one registered in the SAP KMS key configuration. \n\n 5. (Optional) Validate the CMK disablement. \n 5.1 To confirm that the CMK is correctly enforced, disable the key in AWS KMS. In the AWS Management Console, navigate to Key Management Service → Customer managed keys . \n 5.2 Select your CMK, choose Key actions → Disable → Confirm that you want to disable this key. → Disable key . \n\n Verify that the state of the key configuration in SAP KMS has changed to Disabled , confirming that the status is reflected across the integration. \n\n Try any credential operation, such as creating, deleting or changing the status of a credential. \n\n The operations fail with an HTTP 422 error, confirming that SAP Credential Store cannot function without an active CMK. \n 6. Re-enable the key in AWS KMS to restore full functionality. \n Note: Disabling or re-enabling the CMK in AWS KMS is not immediate. The change typically takes between 1 minute (minimum) and 30 minutes (maximum) to take effect across the integration. \n With CMK configured end to end, the question from the title “Who holds the key?” is no longer a question. \n The vault is set up. The key is yours. Hold it well."
+  },
+  {
+   "key": "94f93fc621ff748f",
+   "title": "S/4HANA Cloud Private Edition (017) - インターネット/内部向けのロードバランサを作成(AWS NLB)",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/s-4hana-cloud-private-edition-017-%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%8D%E3%83%83%E3%83%88-%E5%86%85%E9%83%A8%E5%90%91%E3%81%91%E3%81%AE%E3%83%AD%E3%83%BC%E3%83%89%E3%83%90%E3%83%A9%E3%83%B3%E3%82%B5%E3%82%92%E4%BD%9C%E6%88%90-aws-nlb/ba-p/14546362",
+   "published": "2026-12-22T07:50:37+00:00",
+   "author": "KevinYin",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "はじめに \n SAP S/4HANA Cloud Private Editionでは、現時点において、追加費用なしでロードバランサを設置することが可能です。 \n S/4HANAシステムでは、お客様の業務要件やシステム構成によって、L4ロードバランサが必要となるケースがあります。例えば、以下のような利用シナリオが想定されます。 \n Seeburgerとの連携（インターネット向けL4ロードバランサ） \n SuccessFactorsとの連携 \n BTPからSAP Cloud Connector経由でRISE上のS/4HANAシステムへアクセスする際に、Principal Propagationが必要となるケース \n BTP → SAP Cloud Connector → 内部向けL4ロードバランサ → Web Dispatcher → SAP NW System \n 本記事では、AWSを例に、L4レベルのインターネット向けおよび内部向けロードバランサ（AWS NLB）の作成を依頼する方法について説明します。 \n 使用するSRテンプレート： Create Hyperscaler TCP/Network LB for INBOUND (Azure/AWS/GCP) \n\n インターネット向けロードバランサの作成（AWS NLB） \n ここでは、お客様が利用するCloud PlatformがAWSであることを前提に、L4（トランスポート層）のインターネット向けロードバランサを作成する方法について説明します。 \n 以下の構成を例として説明します。 \n 対象環境： 本番環境 \n 構成： Seeburger → AWS NLB → CGS（SAProuter）→ S/4HANA \n\n SRを作成する際の設定項目について説明します。 \n 設定項目 設定値 補足 \n\n Select Hyperscaler \n AWS { AWS | Aure | GCP } \n\n Primary/DR/Both Primary and DR ? \n Primary { Primary | Disaster Recovery | Primary and Disaster Recovery } \n\n Tire \n PROD { PROD | NON-PROD } \n\n Source \n External { External | Internal } External: インターネット向け \n Internal: 内部向け \n\n Deployment Scenario \n Seeburger Integration { Seeburger Integration | SuccessFactors Integration | Others } \n オプションOthersを選択する場合は、弊社セキュリティチームによる承認が必要となります。 \n\n Source IP Address \n 213.144.1.424 \n 作成されるAWS NLBへアクセス可能なパブリックIPアドレスを指定します。 \n\n Listener Type \n TCP { TCP | TLS } \n AWS NLBでは、TLSを選択することで、ロードバランサ上に証明書を配置してTLS接続を終端する構成も可能です。 \n\n FQDN/DNS Name \n prod.router.s4gts.sap.example.com \n 作成されるAWS NLBに割り当てるインターネット上でのFQDNを指定します。 \n AWS NLBの作成完了後、お客様側でDNSサーバに必要なレコードを設定していただく必要があります。 \n\n Load Balancer Port \n 3299 Seeburgerとの連携のため、3299を指定します。 \n\n Target Group Type \n Instance Based { Instance Based | IP Address Based } \n 特別な要件がない場合は、Instance Basedを選択してください。 \n\n Next Hop Server in Build Stage \n No { Yes | No } \n システムがBuildフェーズの場合はYes、Live状態の場合はNoを選択してください。 \n\n Next Hop Servers \n CGS \n CGSサーバにつきましては、下記のKBをご確認願います。 \n https://me.sap.com/notes/0003385632 \n\n Next Hop Server Port \n 3299 \n SAPRouterのポート番号を指定します。 \n\n 内部向けロードバランサの作成(AWS NLB) \n ここでは、お客様が利用するCloud PlatformがAWSであることを前提に、L4（トランスポート層）の内部向けロードバランサを作成する方法を紹介します。 \n 以下の構成を例として説明します。 \n 対象環境： 本番環境 \n 構成： AWS NLB → Web Dispatcher（2台）→ S/4HANA \n S/4HANAシステムへアクセスする際のFQDN： prod.sap.example.com \n\n SRを作成する際の\"インターネット向けロードバランサの作成(AWS NLB)\"との主に異なる設定項目について説明します。 \n Source : Internal { External | Internal } \n Deployment Scenario : Standard Deployment { Standard Deployment | SAP Cloud Connector (SCC) | Single FQDN Setup } \n オプションSingle FQDN SetupはAzure環境のみ利用可能です。 \n FQDN/DNS Name : prod.sap.example.com \n 今回の例では、sap.example.com がRISE側で管理しているドメインとなります。このドメインは、お客様からRISE環境向けに提供されたドメインです。 \n\n まとめ \n 本記事では、AWSを例に、SAP S/4HANA Cloud Private EditionにおけるL4ロードバランサ（AWS NLB）の作成依頼方法について、インターネット向けと内部向けの2つの構成を紹介しました。 \n L4ロードバランサは、お客様の業務要件やシステム連携方式に応じて、適切な構成を選択する必要があります。 \n 主なポイントは以下のとおりです。 \n インターネット向けロードバランサ： Seeburgerなど、インターネット経由でS/4HANAシステムへ接続するシナリオで利用します。 \n 内部向けロードバランサ： Web DispatcherやSAP Cloud Connectorなどを経由して、RISE環境内のS/4HANAシステムへ接続するシナリオで利用します。 \n Deployment Scenario： 実際の業務連携シナリオに応じて適切なオプションを選択します。 \n FQDN/DNS Name： インターネット向けと内部向けで、指定するFQDNの要件が異なるため、事前に確認が必要です。 \n Target Group Type： 特別な要件がない場合は、Instance Basedを選択します。 \n また、ロードバランサの作成を依頼する際は、接続元IPアドレス、Listener Type、ポート番号、Next Hop Serverなどの情報を事前に整理しておくことで、SR作成後の確認や追加の情報提供を減らすことができます。 \n お客様のシステム構成および接続要件を確認したうえで、適切なSRテンプレートと設定内容を選択してください。"
+  },
+  {
+   "key": "672c09fce276243d",
+   "title": "What's New in SAP Integrated Product Development: Nov'26 Update!",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/what-s-new-in-sap-integrated-product-development-nov-26-update/ba-p/14546252",
+   "published": "2026-12-22T07:49:17+00:00",
+   "author": "SreelakshmiPV",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "What’s New for SAP Integrated Product Development \n Welcome to the November 2026 blog! This update introduces powerful enhancements designed to accelerate innovation, strengthen collaboration, and improve efficiency across the product lifecycle. With expanded engineering capabilities and deeper integration with SAP and partner solutions, it further enhances how teams work together—from concept through manufacturing and beyond. \n Change Management \n New App for Data Protection and Privacy in Change Management \n Introducing the new Change Management – Data Security app, designed to give administrators greater visibility and control over user-owned data within the IPD process. \n With the ChangeProcessSecurityAdministrator role, administrators can now: \n\n Search by user email address to quickly identify user-owned data. \n\n View all Change Requests and Change Implementations created by a specific user in one consolidated section. \n\n Access Problem Reports created by the user in a separate, dedicated section. \n This enhancement simplifies the review and auditing of user-owned data, while strengthening data ownership management, transparency, and privacy accountability across Change Management processes. \n\n [Shows an overview of the changes and UI, as outlined in the text.] \n Enhanced Workflow Visualization in the Manage Change Processes App \n With this enhancement, you can visualize the end-to-end workflow in the Manage Change Processes app using a graphical view that displays statuses, transitions, and actions. You can also update task details directly from the graphical view and identify tasks using task-level completeness indicators. Additionally, you can filter workflows by name, making it easier to locate specific workflows in large lists. \n\n [Shows an overview of the changes and UI, as outlined in the text.] \n Enhancements to Default Change Request and Change Implementation Status Profiles \n The following changes have been made to the DFLT_CR_SP (Change Request) and DFLT_CI_SP (Change Implementation) default status profiles: \n\n Status Descriptions : The human-readable descriptions have been renamed with shorter, clearer labels aligned with the new naming convention. \n\n DFLT_CR_SP – Status Transitions : The transitions are now fully cyclic, allowing each of the three CR status nodes to transition to any other node in either direction. \n\n DFLT_CI_SP – Status Node Removal : The CI_Completed status node has been removed, and the transitions have been updated accordingly. \n\n DFLT_CI_SP – Status Renaming : The For Review status description has been renamed to Awaiting Review , and the Approval Required status description has been renamed to Awaiting Release . \n Inline Change Request Status Editing and Change Implementation Status Read-Only Behavior \n Managing change statuses just got easier in the Manage Change Processes app with improved status handling across the Change Request and Change Implementation tabs. \n Here's what's new: \n 🔹 Update Change Request Status Inline – The Change Status button is replaced with an inline-editable dropdown, allowing users to update the Change Request status directly within the tab without navigating away or opening a separate dialog. \n 🔹 Automated Change Implementation Status – The Change Status button is removed from the Change Implementation tab. The status remains read-only, as it is automatically derived from the statuses of the individual objects associated with the Change Implementation. \n These enhancements streamline status management, reduce unnecessary navigation, and provide greater clarity by aligning Change Implementation statuses with the underlying object statuses. \n\n [Shows an overview of the changes and UI, as outlined in the text.] \n Collaboration \n Participant Activity Tracking in My Collaborations \n Managing collaboration participants just got more transparent with an enhancement to the Participants feature in the My Collaborations app. \n You can now view and track all participant-related activities directly in the History tab, providing a clear record of changes made to collaboration participants. \n The history captures activities such as: \n 🔹 Adding or removing participants. \n 🔹 Substituting existing participants. \n 🔹 Updating participant job functions. \n This enhancement improves visibility and traceability of participant-related changes, making collaboration management more transparent and efficient. \n\n [Shows an overview of the changes and UI, as outlined in the text.] \n Formulation \n Role Сollection Сhanges \n New role collections have been introduced for better security and access management: Key User, User, Viewer, Configuration Viewer, Change Log Viewer. \n New Consistency Check for Recipe Statuses with the “Consistent” Action Assigned \n Formula consistency validation for statuses with the “Consistent” action assigned now verifies that all input specifications are in a released state. \n More Information / Additional Links \n Also, check out our What’s New document for regular updates! \n To learn more about the features of SAP Integrated Product Development, visit the SAP Supply Chain Management Enablement Hub. \n You are invited to join the PLM Experts Forum group on LinkedIn. \n By the way, do you know how to provide feedback for SAP Integrated Product Development? Watch this video to find out how and send your feedback directly from the application. We always look forward to hearing from you."
+  },
+  {
+   "key": "aefc0b445767d9b2",
+   "title": "From Project to Timesheet: Key User Extensibility in SAP S/4HANA Cloud Public Edition",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/from-project-to-timesheet-key-user-extensibility-in-sap-s-4hana-cloud/ba-p/14546316",
+   "published": "2026-12-22T07:47:08+00:00",
+   "author": "aiden_he",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Connect project work with time recording using key user extensibility in SAP S/4HANA Cloud Public Edition. Learn how to bring Jira references into timesheet tasks, derive activity types, and apply custom validation rules."
+  },
+  {
+   "key": "73cae2894419cc88",
+   "title": "newbie question: how to delete an AI core key",
+   "link": "https://community.sap.com/t5/technology-q-a/newbie-question-how-to-delete-an-ai-core-key/qaq-p/14546760",
+   "published": "2026-12-22T15:13:41+00:00",
+   "author": "andreas_elting",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Dear colleagues, \n Who can help me in deleting an AI Core service key in a subaccount with a given subdomain I don't own? Is there an admin that can help me? \n Best regards \n Andreas"
+  },
+  {
+   "key": "0a522be1b5c1da0c",
+   "title": "SAP DM - Reprocessing of the automation sequences after failing",
+   "link": "https://community.sap.com/t5/technology-q-a/sap-dm-reprocessing-of-the-automation-sequences-after-failing/qaq-p/14546757",
+   "published": "2026-12-22T15:09:02+00:00",
+   "author": "ankit12",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi Experts, \n we are having issues with automation sequences where we are receiving the messages from the shop floor that are getting transferred to SAP DM cloud via automation sequences. \n Problem is - sometimes the processing of these automation sequences are getting failed due to various reasons. as we are aware that there is no exception handling in the automation sequence so we can't capture the failed automation sequences into the recover production process as well. now our question is - \n is there any way to reprocess/retry the automation sequences like we can retry/reprocess the Cloud PPD's. \n please suggest. any help will be appreciated. \n Regards, \n Ankit Gupta"
+  },
+  {
+   "key": "44b58f5f99ab6572",
+   "title": "[Urgent] I I can't start the stay ceritified exam as it says Another Certification in progress",
+   "link": "https://community.sap.com/t5/sap-learning-q-a/urgent-i-i-can-t-start-the-stay-ceritified-exam-as-it-says-another/qaq-p/14546540",
+   "published": "2026-12-22T11:51:26+00:00",
+   "author": "Jessica20",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi Colleagues, \n When I tried to take the stay certified exam, I always get the following error message. \n Please kindly help to investigate this issue as soon as possible as the certification will be expired on Jan 1, 2027. Thanks a lot. \n\n Stay Certified assessment for SAP Certified - Enterprise Architecture Consultant - SAP LeanIX Overview Complete a Stay Certified assessment to validate your knowledge and maintain your certification status. In the next step, you'll choose your assessment format: an AI-powered roleplay or a Quiz. Both cover SAP products, best practices, and the latest updates. Results are provided as a pass or fail outcome. \n Another Certification in progress \n You can't start this exam while another Certification attempt is active. Finish or close that attempt before starting a new one. \n\n Best Regards, \n Jessica"
+  },
+  {
+   "key": "78849296302ba4e0",
+   "title": "automatic invoice not created for intercompany invoices",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/automatic-invoice-not-created-for-intercompany-invoices/qaq-p/14546535",
+   "published": "2026-12-22T11:36:07+00:00",
+   "author": "jerrysam",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello experts, \n\n we have an issue with intercompany postings as we have scheduled jobs for it some of the dates didnot get posted automatically. what could be reason ...?"
+  },
+  {
+   "key": "20b0369fd4ca9854",
+   "title": "What Are the Key Benefits and Challenges of Outsourcing Tax Preparation for Accounting Firms?",
+   "link": "https://community.sap.com/t5/financial-management-q-a/what-are-the-key-benefits-and-challenges-of-outsourcing-tax-preparation-for/qaq-p/14546502",
+   "published": "2026-12-22T10:55:07+00:00",
+   "author": "taxconsultantwithjackriyan",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello Community Members, \n I would like to know how accounting firms can improve efficiency and manage workloads through tax preparation outsourcing. \n Outsourcing can help firms access experienced tax professionals, reduce operational costs, and handle busy tax seasons more effectively. \n I would appreciate your insights on a few questions: \n What are the key benefits of outsourcing tax preparation? \n How can firms maintain accuracy and quality control? \n What data security measures should firms consider? \n Can outsourcing help reduce costs and manage seasonal workloads? \n I would love to hear your experiences, suggestions, and best practices. \n Thank you!"
+  },
+  {
+   "key": "6dde94ab0696cd4d",
+   "title": "Material Master and F0956 (Journal Entry Analyzer) Difference",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/material-master-and-f0956-journal-entry-analyzer-difference/qaq-p/14546500",
+   "published": "2026-12-22T10:51:43+00:00",
+   "author": "SM1970",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Dear Friends, \n In MM03, I entered the Materila ABB88192, Plant 3118 and in tab Accounting 1, I clicked Materila Price Analysis \n Quanity in MM03 or Materila Price Analysis is 68,000, whereas in F0956 (Journal Entry Analyzer) , it is 2,38,000. \n How to find out the difference and which t,codes should be checked. \n All the help will be greatly appreciated. \n Regards \n Sridhar"
+  },
+  {
+   "key": "4ff2e0b135b566fa",
+   "title": "SAP Analytics Cloud Trial EU10 – How to configure OAuth 2.0 connection to SAP Datasphere Trial",
+   "link": "https://community.sap.com/t5/technology-q-a/sap-analytics-cloud-trial-eu10-how-to-configure-oauth-2-0-connection-to-sap/qaq-p/14546499",
+   "published": "2026-12-22T10:48:55+00:00",
+   "author": "mohamed_bouarour",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello, \n I'm trying to set up an OData connection between SAP Analytics Cloud Trial and SAP Datasphere Trial. \n Environment: \n SAP Analytics Cloud Trial (EU10) \n SAP Datasphere Trial (EU10) \n Datasphere tenant: academydatasphere.eu10.hcs.cloud.sap \n Issue: \n I followed the SAP Learning Journey instructions for connecting Datasphere and SAP Analytics Cloud: \n https://trials.cfapps.eu10-004.hana.ondemand.com/learning-journey/dspsacpint/connect \n As the tutorial describes, when I create a new OData Services Connection in SAP Analytics Cloud, I select OAuth 2.0 Authorization Code. SAC then asks for four mandatory fields: \n OAuth Client ID \n Secret \n Token URL \n Authorization URL \n\n As far as I understand, these parameters have to come from an OAuth client created in SAP Datasphere. The problem is that I can't find the System → Administration → App Integration → OAuth Clients menu in my Datasphere Trial environment. \n My question: how do I create an OAuth client for the SAC-to-Datasphere OData integration in the Trial environment? Is this functionality available in the Trial version at all, and are there specific configuration steps or limitations I should know about? \n Thank you for your help. \n Mohamed"
+  },
+  {
+   "key": "758ba6bc4038b3d7",
+   "title": "S/4HANA: Cost centers assignment to condition type",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/s-4hana-cost-centers-assignment-to-condition-type/qaq-p/14546498",
+   "published": "2026-12-22T10:47:40+00:00",
+   "author": "ashley_duf53a50",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Dear all, \n Commission amounts coming from sales order Condition Type ZAB0. User requires that under domestic sales, ZAB0 needs to be to cost center A, and any foreign sales the ZAB0 needs to be changed to cost center B. \n Could you please give advice on how to fulfill this requirement, thank you in advance."
+  },
+  {
+   "key": "5b2c817031c5acfb",
+   "title": "Best practice in #SAP S/4HANA for reconciling real-time WBS budget availability across ACDOCA, COOI,",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/best-practice-in-sap-s-4hana-for-reconciling-real-time-wbs-budget/qaq-p/14546494",
+   "published": "2026-12-22T10:44:50+00:00",
+   "author": "vasudevan-_07",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi Community, \n I am designing a custom budget-consumption check and exception-approval flow in #SAP S/4HANA (combining Project System / Controlling with automated workflow notifications) and want to make sure our data retrieval logic follows clean-core and performance best practices. \n Scenario: Before allowing a Purchase Requisition or Purchase Order to proceed—or before triggering an automated escalation workflow to a project manager—we need an accurate, real-time view of Available Budget per WBS element: \n\n Actuals posted in ACDOCA \n\n Open commitments in COOI \n\n Budget/Hierarchy structure in PRPS \n The Challenge: In legacy ECC, many implementations relied on direct reads against summary tables or function modules that don't always align cleanly with the Universal Journal in S/4HANA. When querying ACDOCA + COOI directly inside a custom ABAP routine or OData service (for example, to feed a workflow or #SAP Build Process Automation approval form), we want to avoid: \n\n Performance bottlenecks on high-volume WBS hierarchies. \n\n Double-counting commitments that have already converted to actuals during partial GR/IR postings. \n\n Missing any budget control / Availability Control (AVAC) tolerances that standard S/4HANA checks enforce. \n Questions: \n\n Is there a recommended released CDS View or standard API in S/4HANA that consolidates actuals, commitments, and assigned budget per WBS element without requiring manual joins across ACDOCA , COOI , and PRPS ? \n\n If custom logic is still needed to cover specific client reporting rules, what is the cleanest way to filter COOI vs. ACDOCA to prevent double-counting during partial goods receipts? \n\n Are you executing this check synchronously inside the business transaction (e.g., BAdI) or asynchronously via an event-driven workflow before posting? \n Any architectural guidance, CDS view names, or lessons learned from similar implementations would be greatly appreciated!"
+  },
+  {
+   "key": "cb328454187ee9d4",
+   "title": "SAP ADSO",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/sap-adso/qaq-p/14546482",
+   "published": "2026-12-22T10:08:24+00:00",
+   "author": "presh0409",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Good day \n I am an End User, I have some technical understanding but my main use is as an end user. \n\n We have a reporting issue which I reserached and found that creating an ADSO and enabling change log with assist with point in time reporting. Idealy the report would then be configured using the change log data which should give accurate point in time reporting. \n\n The SAP admin pulls in data on the first of the month and my understanding is that \n 1. it brings in data to the inbound table \n 2. checks for changes and writes to the change log \n 3. stores that data against the active table \n This is for sick leave data that can be added after the reporting period. \n Therefore if the reporting period ended on the 3rd of the month SAP Admin would have pulled in the data on the 1st. I would have extracted that report say on the 4th. If a user then added a record on the 7th for the period within the reporting period lets say the 30th for 1 sick day on the next update it would read that record for that period but log its date in the change log. When I run the report for the same reporting period 2 months later it should not pick up that 1 new record preserving my report that was submitted. \n\n Is my understanding correct? \n\n Can the adso tables be exposed to extraction like using SE16 or SQ01? This is what I want to use to verify the report developed by the SAP team is actually setup correctly."
+  },
+  {
+   "key": "bb456960d548eeed",
+   "title": "SAP S/4HANA Public Cloud | Customer Data Browser (F5746): How to restrict data by Company Code?",
+   "link": "https://community.sap.com/t5/technology-q-a/sap-s-4hana-public-cloud-customer-data-browser-f5746-how-to-restrict-data/qaq-p/14546475",
+   "published": "2026-12-22T09:36:06+00:00",
+   "author": "quocdt5",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello SAP Community, \n I'm working on SAP S/4HANA Cloud Public Edition. I want to restrict what users can see in the Customer Data Browser (F5746_TRAN) app. \n Current setup: \n Business role: BR_ADMINISTRATOR_DANA (Administrator – Data Analysis) \n\n Assigned business catalog: SAP_CORE_BC_CDB_PC (Data Analysis – Preview) \n Access categories: Write = No Access, Read = Restricted, Value Help = Unrestricted \n Restriction type CDB_OBJGRP_NAM_COL_ROW: \n Object Group: * (Unrestricted) \n Object Name: I_COMPANYCODE \n Object Fields: GE, SP \n Object Records: OV \n\n Result: The CDS view restriction works: the user can only access I_COMPANYCODE. However, when the user opens I_COMPANYCODE, both company codes 4310 and 1510 are still displayed. \n\n Questions: \n Can Customer Data Browser restrict data at row level by Company Code? The goal is for the user to see only Company Code 4310 and not 1510. \n If yes, how do I configure it? Please guide me through it step by step. \n If not, is there a recommended workaround? \n Screenshots of the role setup and the result are attached. \n Thank you in advance! \n QuocDT5"
+  },
+  {
+   "key": "2ab5f94df60cf252",
+   "title": "Has anyone prepared document covering existing features and functionalities of EC and time off?",
+   "link": "https://community.sap.com/t5/human-capital-management-q-a/has-anyone-prepared-document-covering-existing-features-and-functionalities/qaq-p/14546266",
+   "published": "2026-12-22T06:27:42+00:00",
+   "author": "sushmadudekula",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Has anyone prepared document covering existing features and functionalities of EC and time off? if yes please share the topics what I can check and recommend."
+  },
+  {
+   "key": "433285b37f3b8e36",
+   "title": "Public Cloud - Leasing Contract Migrate- Only one Object: Real Estate Contract available?",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/public-cloud-leasing-contract-migrate-only-one-object-real-estate-contract/qaq-p/14546260",
+   "published": "2026-12-22T06:14:22+00:00",
+   "author": "alice_shenf208cc",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi 1T6/21P Expert, \n We are testing leasing contract migration now. Found that only one Object: Real Estate Contract available? \n But seems this is only for a new contract mass uploading? If we want to migrate the \"In process\" contract for going live cut over, which one we can use in App Migrate Your Data? \n Thank you very much. \n Alice"
+  },
+  {
+   "key": "a8cfbdb69afde216",
+   "title": "ADBC CX_SQL_EXCEPTION When binding variable or component (ordinal) number 0 ... C LENGTH 0.",
+   "link": "https://community.sap.com/t5/abap-forum/adbc-cx-sql-exception-when-binding-variable-or-component-ordinal-number-0-c/m-p/14546750#M1596",
+   "published": "2026-12-22T14:54:20+00:00",
+   "author": "Sandra_Rossi",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "My program runs the method EXECUTE_QUERY of ADBC, which returns the exception CX_SQL_EXCEPTION with the text ID \" INVALID_ABAP_TYPE_ERROR\". The text is: \n When binding variable or component (ordinal) number 0 , an invalid ABAP type was specified. The type was: C LENGTH 0. \n What can be the issue, how to fix it? \n Thanks. \n Sandra \n My system: ABAP 7.58 SP 1, HANA database."
+  },
+  {
+   "key": "879220612ca2bd8b",
+   "title": "CDS anti-pattern: UNION in LEFT OUTER JOIN",
+   "link": "https://community.sap.com/t5/abap-forum/cds-anti-pattern-union-in-left-outer-join/m-p/14546569#M1594",
+   "published": "2026-12-22T12:26:08+00:00",
+   "author": "HermannGahm",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "Hi, \n\n for those of you interested in CDS Performance: \n\n Let me point to a recent blog from our team about the CDS anti-pattern: UNION in LEFT OUTER JOIN \n You can find other CDS related anti-patterns here. \n\n Kind regards, \n\n Hermann"
+  },
+  {
+   "key": "cf47eb9a36d7c587",
+   "title": "Why is AT inside LOOP AT itab not recommended? What to use instead?",
+   "link": "https://community.sap.com/t5/abap-forum/why-is-at-inside-loop-at-itab-not-recommended-what-to-use-instead/m-p/14546546#M1592",
+   "published": "2026-12-22T12:08:26+00:00",
+   "author": "Sandra_Rossi",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "Classic ABAP documentation recommends using LOOP AT ... GROUP BY to avoid the use of AT NEW , AT END OF , AT FIRST and AT LAST control breaks, and the ABAP Cloud documentation marks it as deprecated: \n ABAP 7.58 : \n \"If possible, the use of the addition GROUP BY is recommended, since the grouping does not depend on the structure of the lines and the processing order in this case.\" \n NB: it's always possible to avoid using AT NEW, etc. \n Standard ABAP from ABAP Cloud URL \" https://help.sap.com/docs/abap-cloud/abap-keywords -standard-abap \" says the same as ABAP 7.58. \n ABAP for Cloud Development : \n \"Deprecated syntax [...] This syntax is only supported temporarily in the current ABAP language version and must be replaced with valid syntax for that version.\" \n Why is that? What should be done instead? \n Thanks. \n Sandra"
+  },
+  {
+   "key": "299c2a42b948a916",
+   "title": "Are we over-engineering AI Agents for SAP processes that just need better Clean Core automation",
+   "link": "https://community.sap.com/t5/middle-east-discussions/are-we-over-engineering-ai-agents-for-sap-processes-that-just-need-better/m-p/14546501#M3",
+   "published": "2026-12-22T10:54:36+00:00",
+   "author": "vasudevan-_07",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "Hi everyone, \n Over the past year, almost every client conversation around #SAP Business Technology Platform and #SAP Business AI seems to jump straight to multi-agent AI workflows, MCP servers, and autonomous orchestration. \n While agentic AI is genuinely exciting for handling unstructured exceptions—like parsing messy emails or cross-referencing documents—I’m noticing a growing trend where teams are pitching AI agents for processes that could be solved faster, cheaper, and with 100% auditability using standard #SAP Build Process Automation rules, business events, and clean-core APIs in #SAP S/4HANA . \n It feels a bit like using a sledgehammer to drive a thumbtack. \n Where I’d love to hear the community’s perspective: \n\n Where do you draw the line? In your current projects, what is your practical rule of thumb for deciding: “This belongs in deterministic workflow automation” vs. “This genuinely needs an LLM/AI agent” ? \n\n Governance vs. Flexibility: When you introduce agents into core ERP processes (like sales order blocks, procurement exceptions, or financial approvals), how are your business stakeholders reacting to the non-deterministic nature of AI outputs? \n\n Biggest lesson learned: Have you seen an AI automation use case where the team eventually ripped out the LLM and went back to simple rule-based logic—or vice versa? \n Drop your thoughts and real-world project experiences below—curious to see if the hype is matching reality on your end!"
+  },
+  {
+   "key": "497435b7bcd0cf29",
+   "title": "One SAC tenant for DEV, TEST and PROD: what breaks and how to mitigate it",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/one-sac-tenant-for-dev-test-and-prod-what-breaks-and-how-to-mitigate-it/ba-p/14546958",
+   "published": "2026-12-22T21:45:57+00:00",
+   "author": "PacoGiner",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "SAP does not support reliable lifecycle management with a single SAP Analytics Cloud tenant. When there is no other option, this is what breaks when you copy objects between DEV, TEST and PROD folders, why a single model with an environment dimension falls short, and how the risk can be mitigated."
+  },
+  {
+   "key": "812b243f82a2323a",
+   "title": "Activating AI-Assisted Scenarios Based on Document Data Extraction",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/activating-ai-assisted-scenarios-based-on-document-data-extraction/ba-p/14546087",
+   "published": "2026-12-22T21:28:51+00:00",
+   "author": "evandropramos",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "SAP S/4HANA Cloud Private Edition 2025 FPS02 ships with a set of AI-assisted scenarios that extract data from business documents and feed it directly into SAP processes. Getting these scenarios to work end-to-end requires connecting two platforms: SAP S/4HANA and SAP Document AI, running in SAP Business AI Platform. That connection is not automatic. It involves certificate-based authentication, trust store configuration, Cloud Connector tunneling, and schema registration — several moving parts that must be in place before any document reaches the AI pipeline."
+  },
+  {
+   "key": "13251a27dc647d8e",
+   "title": "Building Custom Report for Material Ageing RAP Application",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/building-custom-report-for-material-ageing-rap-application/ba-p/14545728",
+   "published": "2026-12-22T19:44:44+00:00",
+   "author": "Mohan-Raj-M",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Our month-end stock review was an Excel sheet rebuilt every month. I replaced it with a managed RAP app that shows stock age since the last goods receipt in five colour-coded buckets, and lets the stores team mark old stock for scrap, without leaving Fiori."
+  },
+  {
+   "key": "463528999a3ad0d5",
+   "title": "New Academic Lesson: From Source to Insight: AI-Assisted Finance with SAP Business Data Cloud",
+   "link": "https://community.sap.com/t5/sap-university-alliances-program-blog-posts/new-academic-lesson-from-source-to-insight-ai-assisted-finance-with-sap/ba-p/14546881",
+   "published": "2026-12-22T19:20:24+00:00",
+   "author": "adelradwan",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Most enterprise software lessons ask students to learn to navigate a platform, execute transactions, and interpret the results at the same time. When those three demands compete for the same hour, interpretation takes a back seat to the other two tasks. The sequence in which a task is performed is not necessarily the sequence in which it should be taught (Jonassen, Tessmer, & Hannum, 1999). This lesson helps lecturers introduce data lineage as a foundation for trustworthy financial decision making. It shows how SAP Business Data Cloud connects individual ERP transactions to executive-level analytics."
+  },
+  {
+   "key": "a611ef8687a3df14",
+   "title": "My experience with the Stay Certified S/4HANA Conversion and Upgrade course",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/my-experience-with-the-stay-certified-s-4hana-conversion-and-upgrade-course/ba-p/14546841",
+   "published": "2026-12-22T18:30:15+00:00",
+   "author": "AbhishekKumar_SAP",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "I recently got notified that my S/4HANA upgrade and conversion certificate is going to expire. To stay certified, I need to complete this course and then take an assessment exam. \n So I started the course and got to review my old concepts. I also came to know many things, and some of them were new to me. For example, when to use DMOVE2S4 (DMO move to SAP S/4HANA) and when to use DMO with System Move. \n I was always getting confused between SPDD and SPAU, so I went through the basic differences again. SPDD covers dictionary objects: data elements, domains, tables and so on. SPAU covers repository objects: function modules, programs and so on. \n This post was assisted by GenAI."
+  },
+  {
+   "key": "8cbcf1672914213a",
+   "title": "Pseudo-Stateful Popups in Fiori: Asking the User from Inside ABAP",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/pseudo-stateful-popups-in-fiori-asking-the-user-from-inside-abap/ba-p/14546823",
+   "published": "2026-12-22T17:23:06+00:00",
+   "author": "zaferonbas",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "OData is stateless, but ABAP logic often needs to ask the user something halfway through. Here is a small APC/AMC mechanism that brings SAP GUI style popups to Fiori: the request waits, the browser shows the question, and the code continues with the answer."
+  },
+  {
+   "key": "d3fdf7db4020185e",
+   "title": "Sales commissions: Should you build or buy a solution?",
+   "link": "https://community.sap.com/t5/crm-and-cx-blog-posts-by-sap/sales-commissions-should-you-build-or-buy-a-solution/ba-p/14546819",
+   "published": "2026-12-22T17:04:37+00:00",
+   "author": "akshataphilar",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Many organizations face a quandary when choosing to build or buy solutions for certain business challenges, including sales commissions. While sales commissions are quite strategic in nature, putting this on the list of technology priorities tends to occur at a certain point in the company’s maturity. \n Many times, once all the core processes start humming, someone, usually from sales ops, realizes the need to automate sales commissions. This creates a rush to deliver “something that will work.” The intentions start out noble, but typically only focus on current needs. Oftentimes, organizations can easily underestimate the complexity. \n Sales commissions solution: Why build? \n There are three main scenarios for considering a build effort for sales commissions: build to suit, build to fit, and organizational uniqueness. \n Build to suit is usually the strongest argument that works in favor of a build decision. Organizations can create something that exactly matches their needs; they have the control and know-how within their existing teams. Additionally, the organization’s internal IT team may say they can deliver a custom solution that the business needs for a lower cost than buying a solution. \n In a build-to-fit approach, the IT teams plan to reuse/repurpose existing tools and technologies. Typically, this means custom-built solutions are created on the available platforms, at times bringing a blend of built and purchased solutions to support this business process. \n Finally, an organization may believe that their business needs are so complex or unique that off-the-shelf solutions cannot fit their business needs. \n In these scenarios, there may be other considerations, such as the desire to control when new capabilities are introduced, maintenance of existing business processes, or specific needs within the sales organization. \n Why buy a solution for sales commissions? \n The list of considerations regarding a buy decision surrounds what value the solution vendors can bring to the organization — items that go way beyond pricing, including: \n Business agility \n Configure vs. customize \n Adoption best practices \n SaaS and security models \n Ability to integrate \n Let’s explore these to see how they can impact your decision. \n Change on a dime \n The nature of business and selling is constantly changing. As businesses change, organizations need to change their sales commissions in a timely, efficient, and compliant manner. \n Agility is a key requirement to keep pace with the accelerating rates of change while also maintaining top- and bottom-line growth along with a positive sales rep experience . \n The modern B2B sales process is dynamic and fast-paced. Through guided selling, businesses can empower their sellers to engage more effectively with customers and win more deals. \n This requirement often surfaces when sales commissions teams are asked to execute changes in in days, not weeks or months. Purpose-built solutions must provide this agility for their customers, including features that enable organizations to make targeted changes easily, from the plan level all the way down to the individual rep and everything in between. \n The above activities are commonly assessed based upon whether an outcome is based on configuration changes or whether the solution must be customized. Customization takes time, resources, and may even require IT. \n Discovering what customization is required for specific use cases and how important those are to a business is central to a build versus buy decision. \n Best practices, SaaS, and integration \n Organizations considering a buy scenario often look for best practices their peers are leveraging to solve problems. There also are continuous changes in the regulations surrounding sales commissions. Ensuring compliance and security, along with innovative features is attractive for many organizations assessing solutions on the market. Some of these features may be more critical to their business than others \n As with most solutions, SaaS delivery models allow customers to enjoy the latest and greatest innovations. Sales commissions data is highly sensitive, from order data and performance to compensation and employee salaries. This makes security and access restrictions a top priority for any commissions solution. \n Sales Commissions process needs to absorb/deliver data from multitude of upstream and downstream systems from CRM, Order to Cash, HCM, POS (Point of Sale), BW, Finance, Policy Administration, Loan/Account Origination systems etc. A typical customer landscape can have multiple touchpoints for the commissions environment to function effectively. Hence, most leading providers use standard tools and technologies to support changing ahead of the customer’s changing landscapes. \n Decision time \n While both schools of thought have their merits, sales commission vendors have come a long way in their ability to deliver configurable solutions that allow customers to get more from less. \n This is key as customers manage multiple challenges: changing business models, constant M&A scenarios, retroactivity, mid period corrections/changes, annual transaction volumes, regulatory changes like GDPR, and a complex data landscape. \n For most customers, out-of-the-box features allow them to take advantage of the marketplace learnings without having to go through the pain of a custom build. \n Ready to pump up your sales performance? \n Start HERE."
+  },
+  {
+   "key": "03fda7f19880afd3",
+   "title": "Mass-Flag Invoices in Sales Order",
+   "link": "https://community.sap.com/t5/financial-management-q-a/mass-flag-invoices-in-sales-order/qaq-p/14546919",
+   "published": "2026-12-22T20:28:09+00:00",
+   "author": "j_hetfield93",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi members, \n I’m looking for a text field in SAP ECC sales orders for internal tracking/reporting purposes. \n My requirements: \n The business user can input a string value in this field ensuring that all customer invoices will automatically be flagged. \n The flagged field is visible on all invoices shown in the billing plan. \n The invoices are shown as flagged through transaction FBL5N. \n The field is not printed on the PDFs of the invoices that are issued to customer. \n I spent long time but didn’t succeed in finding any suitable field. \n Can anyone please point any fields which can be helpful? \n Many thanks."
+  },
+  {
+   "key": "3ddf7f4b15338e27",
+   "title": "Migrating Inspection Checklists from Consulting Solution to Native Functionality in SAP S/4HANA",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/migrating-inspection-checklists-from-consulting-solution-to-native/qaq-p/14546886",
+   "published": "2026-12-22T19:32:55+00:00",
+   "author": "ak333",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Before walking through the migration approach, it is worth understanding the timeline. \n SAP introduced the EAM Inspection Checklist feature as a standard capability in SAP S/4HANA 2021. The feature is activated via the enterprise business function LOG_EAM_CHECKLIST and has been continuously enhanced in subsequent releases. \n For organizations that adopted the SAP consulting solution before this time, o ne common challenge is the transition from a consulting solution to the equivalent standard functionality delivered with S/4HANA. As SAP continues to evolve S/4HANA, organizations running the consulting solution may find it worthwhile to consider a transition to the native standard — not least to stay aligned with SAP's product roadmap, reduce the custom development footprint, and benefit from ongoing EAM enhancements without dependency on a consulting solution. \n This post describes the approach and key steps involved in migrating from the consulting solution to the SAP S/4HANA standard checklist functionality in a brownfield scenario taking place within the existing system. \n\n Content \n Target Picture \n Phase 1: System Prerequisites & Configuration \n Phase 2: Migration Execution \n Phase 3: Migration Completion & Decommissioning \n Conclusion \n\n 1. Target Picture \n The SAP S/4HANA standard checklist process integrates QM (Quality Management) inspection functionality directly into the Plant Maintenance (PM) order process: \n A QM inspection plan serves as the template for checklist items and characteristics. \n When a maintenance order is released, the system can automatically generate a QM inspection lot based on the inspection plan matched to the technical object in the maintenance order. \n The inspection lot contains inspection characteristics — qualitative, quantitative, or manual assessment options. \n The assignment between technical objects and inspection plans is driven by a checklist type mapping, connecting a characteristic on the inspection plan with a matching characteristic on the equipment or functional location. \n The key difference from the SAP consulting solution is the replacement of a proprietary standard text key with the standard SAP checklist type field CL_TYPE and the use of native QM inspection plans instead of maintenance task lists. The finding logic for inspection plan and technical object is based on class name, checklist type, and optional classification characteristics. \n\n 2. Phase 1: System Prerequisites & Configuration \n Before any data can be migrated, the target system must fulfill functional and configuration prerequisites. \n Business Functions \n The following SAP business functions need to be active in the system: \n LOG_EAM_CHECKLIST \n LOG_EAM_CI_14 \n LOG_EAM_CI_17 \n Configuration Scope \n The required configuration covers four main areas (for detailed customizing settings, refer to: Set up your SAP S/4HANA system for EAM Inspection ... - SAP Community ). \n\n Area \n Purpose \n\n QM inspection type \n Dedicated type for checklist-originated inspection lots \n (origin 89) \n\n Follow-up actions \n Automatic actions on usage decision (e.g. measurement documents, notifications) \n\n Usage decision codes \n Acceptance/rejection codes for checklist completion \n\n Order type settings \n Per order type and plant: checklist generation flag, \n automatic object list creation, usage decision check on technical completion \n\n Master Data Prerequisites \n The following master data must be created before migration starts: \n Checklist types (transaction IW99): Replace the standard text key categories. \n Classification characteristics: Two new characteristics, e.g. CL_TYPE (on inspection plans, class type 018) and EAM_CL_TYPE (on equipment / functional locations, class types 002/003) must be created and assigned to all relevant classes. \n Checklist type mapping (transaction IW98): Links the inspection plan characteristic to the technical object characteristic, driving automatic checklist type determination. \n Material: A technical SAP prerequisite for creating QM inspection plans; the QM view must be maintained for all relevant plants. \n Sampling procedures: Procedures without inspection points, covering qualitative, quantitative, and manual assessment modes. \n\n 3. Phase 2: Migration Execution \n The migration is recommended to be executed per order type in a defined sequence. Each step builds on the previous and must be completed successfully before proceeding. \n Cutover Approach and Rollback Considerations \n The consulting solution's customizing remains technically active until Phase 3 decommissioning — this means a rollback per order type is possible as long as the legacy characteristic CHL_VORLAGENSCHLUESSEL has not yet been removed from the relevant classes. \n Before starting Phase 2 in production, a full end-to-end test on a representative order type in a non-productive system is strongly recommended. The productive cutover for each order type should only proceed once Step 5 has been validated successfully in that environment. \n Step 1 — Migrate Historical Inspection Lot Data \n Historical checklist records stored in the consulting solution’s proprietary table /CHL/PMQMCHKLOTS are migrated into the SAP standard table EAM_CLOBJ. After migration, historical inspection results are visible in IW91; migrated entries appear in maintenance orders (IW33) under the new checklists tab. \n Step 2 — Set Checklist Type in Maintenance Task Lists \n Using mass change on existing maintenance task lists, the checklist type field CL_TYPE can be populated on all relevant operations, and the standard text key is simultaneously removed. This can be performed in bulk via standard task list list-processing transactions (IA38). \n Step 3 —System Status OLGE for Open Maintenance Orders \n Make sure that the system status OLGE is set for existing open maintenance orders. This status is a prerequisite for the automatic checklist generation to trigger correctly when those orders are subsequently processed. \n Step 4 — Add Checklist Type to Existing Open Maintenance Orders \n Open maintenance orders not yet carrying a checklist type are updated via mass change in order list processing transactions (IW37N) by adding a checklist type to the relevant operations. \n Step 5 — Export Maintenance Task Lists and Import Inspection Plans \n This is the central migration step: existing maintenance task list content is exported to a CSV file and re-imported as QM inspection plans in the standard format. \n Export: \n Select maintenance task lists filtered by chosen parameters. \n Required CSV adjustments before import: \n Several fields in the exported CSV can be adapted before import based on the specific requirements. Typical adjustments might be: \n\n CSV Field \n Required Change \n\n CLASS \n Retain only relevant plan classes; each class must contain the CL_TYPE characteristic \n\n CLASS_MERKMAL \n Replace legacy characteristic name with CL_TYPE \n\n STICHPRVER \n Ensure that all sampling procedures are without inspection points \n\n STTAG \n Set to the desired validity start date; must not precede the valid-from date of any referenced master inspection characteristic or inspection method \n Import: \n Switch to ‘QM Inspection Plan’ mode to import the CSV data into the system by creating inspection plans. Always run a test import first; correct all errors and re-run before the productive run. \n After the successful import of all inspection plans, the characteristic CHL_VORLAGENSCHLUESSEL must be removed from all relevant classes (class type 018). Retaining this characteristic alongside the new CL_TYPE characteristic prevents the standard checklist generation from working correctly. \n\n 4. Phase 3: Migration Completion & Decommissioning \n Decommissioning the Consulting Solution \n Once an end-to-end validation of the process is done successfully, the consulting solution can be decommissioned: \n Remove the solution-specific customizing entries that might conflict with standard processing in transactions /CHL/C_AUART and /CHL/C_AUART_WRK. \n Ensure that no order type still has an inspection type assigned in the standard PM/SM order type configuration (a frequent configuration remnant might cause the ‘no inspection lot’ popup in maintenance orders) \n Remove or archive the legacy proprietary database content (now superseded by EAM_CLOBJ) \n Delete or deactivate the consulting solution’s development packages and all related objects. \n\n 5. Conclusion \n Keep the sequence in mind. \n The five migration steps are designed to build on each other — working through them in order helps to avoid data inconsistencies and unexpected issues with checklist generation for open orders. \n The core change is architectural. \n The migration replaces a proprietary standard text key with SAP-standard classification (CL_TYPE) and native QM inspection plans. This requires new characteristics, checklist type mapping, and sampling procedures to be in place before any data is moved. \n Understand the finding logic. \n Standard checklist generation depends on three conditions being met simultaneously — class name, checklist type, and optional classification characteristics. If any one is missing, no inspection lot is created. \n\n Sources \n [1] SAP Help – Inspection Checklists \n Inspection Checklists | SAP Help Portal \n [2] SAP Help – Identifying the Inspection Plan \n Identifying the Inspection Plan | SAP Help Portal"
+  },
+  {
+   "key": "27cb7f21b76c51b7",
+   "title": "Weigh in on this blog",
+   "link": "https://community.sap.com/t5/supply-chain-management-q-a/weigh-in-on-this-blog/qaq-p/14546818",
+   "published": "2026-12-22T17:02:11+00:00",
+   "author": "lharner2025",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": ""
+  },
+  {
+   "key": "9a80722bb286c9ad",
+   "title": "Released API to Assign a Newly Created Material to an Existing QM Inspection Plan in SAP S/4HANA 202",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/released-api-to-assign-a-newly-created-material-to-an-existing-qm/qaq-p/14546804",
+   "published": "2026-12-22T16:42:39+00:00",
+   "author": "Shanvika",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi All, \n I have a requirement to assign a newly created material (created using a reference material) to an existing QM inspection plan in SAP S/4HANA 2023. \n The objective is to create a new material-to-inspection-plan assignment, which is maintained in the MAPL Table \n I have explored the following approaches: \n 1. BAPI Approach \n BAPI_INSPECTIONPLAN_CHANGE \n However, this BAPI is not released in our system. \n 2. EML Approach \n MODIFY ENTITIES OF a_inspectionplan \n ENTITY inspplanmat \n CREATE FROM lt_mat_asnmt \n MAPPED DATA(lt_mapped) \n FAILED DATA(lt_failed) \n REPORTED DATA(lt_reported). \n IF lt_failed IS INITIAL. \n COMMIT ENTITIES. \n ENDIF. \n\n he EML approach works for creating the material assignment. However, the ATC check reports the following finding: \n ATC Check: Usage of APIs \n Error/Warning: Usage of internal API \n Referenced Object: A_INSPECTIONPLAN \n Object Type: BDEF \n Priority: 2 \n Since we need to follow SAP Clean Core guidelines, I am looking for a released API or supported alternative. \n Could anyone please suggest: \n Is there a released BAPI, function module, RAP BO, or ABAP API available to assign a material to an existing inspection plan? \n Is there a Clean Core-compliant alternative to BAPI_INSPECTIONPLAN_CHANGE or the A_INSPECTIONPLAN behavior definition? \n Is API_INSPECTIONPLAN_SRV the recommended approach for this requirement, or is there a released API that can be called directly from ABAP without an HTTP/OData call? \n The service is not registered for this ODATA API (API_INSPECTIONPLAN_SRV) \n Any suggestions or implementation references would be greatly appreciated. \n Thanks in advance!"
+  },
+  {
+   "key": "b8e0e6794c51c1d0",
+   "title": "PPDS planned order numbers are different from S/4 Planned order numbers?",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/ppds-planned-order-numbers-are-different-from-s-4-planned-order-numbers/qaq-p/14546739",
+   "published": "2026-12-22T14:46:51+00:00",
+   "author": "shilpigupta2024",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi experts, \n I am facing this issue, After performing PPO run, the planned orders generated have different numbers than same orders in MD04. I have to manually push this difference using /sapapo/ccr to align the numbers each time. This is too much frustrating. I have tried hard looking for any answers on this forum but not able to solve this. Can someone pls help on this issue. Is there any CIF settings which are effect this? \n Regards, \n Shilpi"
+  },
+  {
+   "key": "175b9df92b547ad1",
+   "title": "Hello from Egypt: SAP MM consultant and SAP Authorized Trainer",
+   "link": "https://community.sap.com/t5/welcome-corner-discussions/hello-from-egypt-sap-mm-consultant-and-sap-authorized-trainer/m-p/14546660#M10881",
+   "published": "2026-12-22T13:30:37+00:00",
+   "author": "Mohamedashraf37282024",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "Hi everyone, \n I'm Mohammad Ashraf, an SAP MM consultant based in Egypt with more than 13 years of SAP implementation experience. Most of my projects have been in government, construction, and oil and gas, and I've led teams of MM and SD consultants along the way. \n I was recently approved as an SAP Authorized Trainer for SAP S/4HANA Sourcing and Procurement, and I'd like to give back to the community that helped me learn over the years. \n Here I plan to answer questions in Sourcing and Procurement and MM, and to write about topics I work with every day, such as source determination, flexible workflow for purchase orders, inventory management and invoice verification. My posts will build on SAP Help and SAP Learning, plus what I've seen on real projects. \n If you're working on S/4HANA procurement, feel free to connect. I look forward to learning from all of you too. \n Mohammad"
+  },
+  {
+   "key": "c408fa6f1b34acf8",
+   "title": "Automating ZATCA Phase 2 & Regional e-Invoicing Exceptions What Actually Breaks in Production?",
+   "link": "https://community.sap.com/t5/middle-east-discussions/automating-zatca-phase-2-amp-regional-e-invoicing-exceptions-what-actually/m-p/14546561#M4",
+   "published": "2026-12-22T12:20:33+00:00",
+   "author": "vasudevan-_07",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "Hi Middle East SAP Community, \n Across KSA and the wider GCC, most organizations have already cleared the first hurdle of ZATCA Phase 2 e-Invoicing integration—getting invoices out of #SAP S/4HANA via #SAP Integration Suite / #SAP Cloud Integration (or middleware partners) to receive clearance and cryptographic stamps. \n The real operational headache starts a few weeks into hypercare: exception management at scale. \n When hundreds of B2B invoices hit a REJECTED or REPORTED WITH WARNING status right before month-end close, manual intervention breaks down fast. Common culprits include: \n\n Missing or malformed Buyer VAT numbers , Commercial Registration (CR) IDs, or National Address fields. \n\n Rounding discrepancies between ERP line-item tax calculations and the e-Invoicing schema validator. \n\n Intermittent gateway timeouts causing duplicate submission risks or out-of-sync UUID / ICV (Invoice Counter Value) chains. \n Where automation gets tricky: Standard retry jobs in #SAP Integration Suite or #SAP Document and Reporting Compliance handle network failures well, but they can't fix a business data error. Worse, letting a rigid bot blindly resubmit a rejected invoice risks locking the sequence or flooding the finance team with cryptic XML error codes. \n I’d love to hear how teams in the Middle East are solving these real-world problems: \n\n Exception Triage Automation: Are you using #SAP Build Process Automation (or AI-assisted translation) to turn raw ZATCA/middleware XML rejection codes into plain-language approval tasks sent directly to Sales or Billing clerks in Teams/Email? \n\n Preventative Checks Before Billing: Have you shifted validation left —running automated master-data checks during Sales Order creation in SD before the invoice is even generated? \n\n Handling Multi-Country Rollouts: With e-Invoicing mandates accelerating across the GCC and broader Middle East, how are you designing your integration and automation templates so they can be reused across countries without rebuilding every error-handling flow from scratch? \n Drop your war stories, architectural patterns, or lessons learned below—would be great to compare notes across the region!"
+  },
+  {
+   "key": "a20d1271ab3277f8",
+   "title": "Evaluating SAP Joule Studio 2.0: Use Cases, Trade-Offs, and Enterprise Readiness",
+   "link": "https://community.sap.com/t5/tooling-sap-build-blog-posts/evaluating-sap-joule-studio-2-0-use-cases-trade-offs-and-enterprise/ba-p/14547057",
+   "published": "2026-12-23T05:17:33+00:00",
+   "author": "PrasanaRavichandran",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "SAP Joule Studio 2.0: Beyond the AI Hype — What It Really Means for the Enterprise \n Exploring SAP's next-generation Agentic AI Development platform, its real-world business potential, and prerequisites enterprises must address before proceeding, alongside use cases and trade-offs. From business intent to intelligent execution: understanding what SAP Joule Studio 2.0 contributes to enterprise AI, where it fits & measurable business value."
+  },
+  {
+   "key": "309976bed1269b7c",
+   "title": "Creating Trading Partner codes without company code implemented in S4HANA Cloud Public",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/creating-trading-partner-codes-without-company-code-implemented-in-s4hana/qaq-p/14547025",
+   "published": "2026-12-23T04:20:26+00:00",
+   "author": "Kaylie_NganNguyen",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "We need to create the trading partners without associating them with the company in the S/4H Public Cloud."
+  },
+  {
+   "key": "b9f429d11643e090",
+   "title": "Hands-on Practice Access problem",
+   "link": "https://community.sap.com/t5/sap-learning-q-a/hands-on-practice-access-problem/qaq-p/14546974",
+   "published": "2026-12-23T00:48:32+00:00",
+   "author": "ODUGU",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "I am new to SAP, my goal is to become an SAP PM Consultant. I currently subscribed to the free student edition, however I don't have access to the Hands-on Practice for Exploring Business Processes in SAP after I finished the chapter (Exploring Business Processes in SAP). Without the hands on practice learning could be more difficult, is there a way to access it without paying the $1500 subscription fee?"
+  },
+  {
+   "key": "0b4b00b7d6a5d582",
+   "title": "How to prevent duplicate IDoc/OData retries for ZATCA Phase 2 clearance failures in without breaking",
+   "link": "https://community.sap.com/t5/data-and-analytics-forum/how-to-prevent-duplicate-idoc-odata-retries-for-zatca-phase-2-clearance/m-p/14546575#M206",
+   "published": "2026-12-22T12:34:58+00:00",
+   "author": "vasudevan-_07",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "System Environment: \n\n ERP: SAP S/4HANA 2023 (On-Premise / Private Edition) \n\n Middleware: SAP Integration Suite (Cloud Integration / CPI) \n\n Scenario: ZATCA Phase 2 B2B e-Invoicing Clearance (Saudi Arabia) — outbound XML from S/4HANA to ZATCA/middleware \n Current Setup: When a billing document is saved in S/4HANA, an outbound message is sent to SAP Integration Suite. The iFlow performs XML mapping, signs the payload, and calls the clearance API. If the HTTP call returns a timeout ( 504 Gateway Timeout ) or a transient error ( 503 ), the CPI iFlow triggers an automatic JMS retry (max 3 attempts, exponential backoff). \n The Problem: In a small percentage of timeout cases, the request actually reaches the clearance endpoint and gets stamped , even though the response drops before returning to CPI. When the JMS retry fires with the same UUID and ICV (Invoice Counter Value): \n\n The retry either returns a duplicate-submission rejection, OR \n\n Subsequent invoices in the queue risk falling out of sync with the PIH (Previous Invoice Hash) chain. \n What I have already checked: \n\n Configured Idempotent Process Call in CPI using the UUID as the message ID, which stops duplicate retries only when the first call succeeds cleanly inside CPI. \n\n Verified that CPI does not currently execute a status-lookup GET call before retrying a 504 timeout. \n Exact Question: What is the recommended pattern in #SAP Integration Suite (Cloud Integration) to handle ambiguous 504 /network timeouts on sequential, hash-chained APIs (like ZATCA Phase 2 clearance) so that: \n\n A retry verifies whether the UUID was already cleared before resubmitting the payload, and \n\n Processing of the next invoice in the ICV / PIH sequence is strictly paused until the current invoice’s final status ( CLEARED or REJECTED ) is confirmed? \n Any concrete CPI iFlow pattern (e.g., Data Store + JMS + Exception Subprocess design) or sample Groovy/camel property check would be appreciated. I will keep this original question updated with any clarifications requested in the comments."
+  },
+  {
+   "key": "def6da95e7856667",
+   "title": "Uploading JMS drivers to Edge Integration Cell",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/uploading-jms-drivers-to-edge-integration-cell/ba-p/14540592",
+   "published": "2026-12-23T07:00:00+00:00",
+   "author": "manasiev",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Learn how to upload JMS drivers to SAP Integration Suite, Edge Integration Cell."
+  },
+  {
+   "key": "918934f42bdd8b74",
+   "title": "Configuring the Generic JMS Adapter in SAP Integration Suite, Edge Integration Cell",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/configuring-the-generic-jms-adapter-in-sap-integration-suite-edge/ba-p/14530121",
+   "published": "2026-12-23T07:00:00+00:00",
+   "author": "ralitsa_vassileva",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "How to configure Generic JMS adapter with the different JMS providers"
+  },
+  {
+   "key": "4a5a4158fa04becd",
+   "title": "How to deploy Rust apps to SAP BTP",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/how-to-deploy-rust-apps-to-sap-btp/ba-p/14547065",
+   "published": "2026-12-23T06:39:03+00:00",
+   "author": "mauriciolauffer",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Running Rust apps in SAP BTP?!?"
+  }
+ ],
+ "triage": {
+  "0": {
+   "i": 0,
+   "category": "S/4HANA Development & Extensibility",
+   "in_scope": true,
+   "importance": 2,
+   "one_liner": "Shows how to use extensibility to make Document and Reporting Compliance create electronic invoices for Utilities postings in S/4HANA Oman."
+  },
+  "1": {
+   "i": 1,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Explains configuring purchase requisition validation messages for decimal quantities on units like EA or PC; this is functional setup."
+  },
+  "2": {
+   "i": 2,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Announces that advanced purchase requisitions now flow into the Create Purchase Order Advanced app; a standard procurement process change."
+  },
+  "3": {
+   "i": 3,
+   "category": "AI & Joule",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Explains agent identity versus technical and signed-in users when AI agents change S/4HANA purchase orders via MCP on BTP, with decision evidence."
+  },
+  "4": {
+   "i": 4,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Guide to training anomaly detection models in SAP Asset Performance Management; an asset-analytics business configuration topic, not development."
+  },
+  "5": {
+   "i": 5,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Discusses when to use catalogues, PunchOut or free-text requisitions in procurement; a business process question."
+  },
+  "6": {
+   "i": 6,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Announces pick-path optimization and warehouse order streaming in standard EWM for S/4HANA Private Cloud 2025 FPS2; a warehouse functional feature."
+  },
+  "7": {
+   "i": 7,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Promotes a new learning journey and certification on developing clean extensions for S/4HANA; training marketing rather than technical content."
+  },
+  "8": {
+   "i": 8,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Step-by-step setup of SAP Cloud Application Event Hub for event-driven integration with SAP APM, covering the publishing and subscribing configuration."
+  },
+  "9": {
+   "i": 9,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Overview of Technical Object Management as the master data backbone for SAP Intelligent Asset Management; functional data topic."
+  },
+  "10": {
+   "i": 10,
+   "category": "AI & Joule",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Best practices for using Joule Ask and Act modes in the Profitability and Performance Management universal model, aimed at business users."
+  },
+  "11": {
+   "i": 11,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Uses a SuccessFactors report and Excel to find performance forms still routed to a previous manager; an HR process fix."
+  },
+  "12": {
+   "i": 12,
+   "category": "ABAP & Clean Code",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Shows handling obsolete time slices when updating ISU installation facts with BAPI_UTILINSTALLATION_CHANFACT in a custom report."
+  },
+  "13": {
+   "i": 13,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Explains how to read IS-Media usage insights in EarlyWatch Alert reports; a Basis monitoring topic."
+  },
+  "14": {
+   "i": 14,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Ukrainian-language FI/CO year-end closing checklist covering open documents, open items and depreciation runs; functional process content."
+  },
+  "15": {
+   "i": 15,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 3,
+   "one_liner": "Walks through setting up customer-managed keys in SAP Credential Store on BTP; a security administration topic rather than development."
+  },
+  "16": {
+   "i": 16,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Japanese guide to creating internet and internal L4 load balancers with AWS NLB for S/4HANA Cloud Private Edition; infrastructure work."
+  },
+  "17": {
+   "i": 17,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Monthly product update for SAP Integrated Product Development highlighting engineering and collaboration features; release news."
+  },
+  "18": {
+   "i": 18,
+   "category": "S/4HANA Development & Extensibility",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Key user extensibility in S/4HANA Cloud Public Edition: linking Jira references to timesheet tasks, deriving activity types, and custom validation rules."
+  },
+  "19": {
+   "i": 19,
+   "category": "AI & Joule",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Newbie asks who can delete an AI Core service key in a subaccount they do not own; a BTP administration request."
+  },
+  "20": {
+   "i": 20,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Asks how to reprocess failed automation sequences between shop floor messages and SAP Digital Manufacturing cloud; lacks exception handling."
+  },
+  "21": {
+   "i": 21,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Urgent certification question about a Stay Certified exam blocked by another certification in progress; not technical."
+  },
+  "22": {
+   "i": 22,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks why scheduled jobs did not automatically create some intercompany invoices; a functional finance issue."
+  },
+  "23": {
+   "i": 23,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Generic question about benefits and challenges of outsourcing tax preparation for accounting firms; not SAP-technical."
+  },
+  "24": {
+   "i": 24,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks why material price analysis quantity in MM03 differs from the F0956 Journal Entry Analyzer; a functional reporting question."
+  },
+  "25": {
+   "i": 25,
+   "category": "Analytics & Data",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Troubleshooting OAuth 2.0 OData connection from SAP Analytics Cloud trial to Datasphere trial in EU10; analytics connection setup."
+  },
+  "26": {
+   "i": 26,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks how to assign cost centers to commission condition type ZAB0 based on domestic or foreign sales; a pricing configuration question."
+  },
+  "27": {
+   "i": 27,
+   "category": "S/4HANA Development & Extensibility",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Asks for clean-core and performance best practice to reconcile WBS budget availability across ACDOCA and COOI in a custom PR/PO check."
+  },
+  "28": {
+   "i": 28,
+   "category": "Analytics & Data",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "End user asks whether a BW ADSO with change log enables point-in-time reporting; a BW reporting question."
+  },
+  "29": {
+   "i": 29,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Asks how to restrict Customer Data Browser F5746 data by company code in S/4HANA Public Cloud; an authorization configuration question."
+  },
+  "30": {
+   "i": 30,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks for a document covering EC and time-off features and what to check; an HR functional question."
+  },
+  "31": {
+   "i": 31,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks which migration app object to use for in-process leasing contracts in public cloud cutover, since only Real Estate Contract appears."
+  },
+  "32": {
+   "i": 32,
+   "category": "ABAP & Clean Code",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Debugs ADBC CX_SQL_EXCEPTION INVALID_ABAP_TYPE_ERROR caused by a C LENGTH 0 binding in EXECUTE_QUERY; a practical ABAP error question."
+  },
+  "33": {
+   "i": 33,
+   "category": "CDS & Data Modeling",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Links to a blog on the CDS anti-pattern of UNION inside LEFT OUTER JOIN, with a performance explanation and related CDS anti-patterns."
+  },
+  "34": {
+   "i": 34,
+   "category": "ABAP & Clean Code",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Explains why AT control breaks inside LOOP AT are deprecated and why LOOP AT GROUP BY is the recommended replacement in modern ABAP."
+  },
+  "35": {
+   "i": 35,
+   "category": "AI & Joule",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Opinion post questioning whether multi-agent AI is over-engineered for SAP processes that clean core automation could handle."
+  },
+  "36": {
+   "i": 36,
+   "category": "Analytics & Data",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Explains why one SAC tenant for DEV, TEST and PROD breaks lifecycle management and how to mitigate the risk."
+  },
+  "37": {
+   "i": 37,
+   "category": "AI & Joule",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Explains activating AI document data extraction scenarios by connecting S/4HANA Private Cloud 2025 FPS02 to SAP Document AI; configuration work."
+  },
+  "38": {
+   "i": 38,
+   "category": "RAP",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Builds a managed RAP app for material ageing with colour-coded buckets and a scrap action in Fiori, replacing a monthly Excel review."
+  },
+  "39": {
+   "i": 39,
+   "category": "Analytics & Data",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Announces an academic lesson on AI-assisted finance using SAP Business Data Cloud; a learning and analytics content piece."
+  },
+  "40": {
+   "i": 40,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Personal account of taking the Stay Certified S/4HANA conversion course and exam; certification and career content."
+  },
+  "41": {
+   "i": 41,
+   "category": "Fiori & UI5",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Uses APC and AMC to bring pseudo-stateful SAP GUI style popups into Fiori, so ABAP code can ask the user a question mid-process."
+  },
+  "42": {
+   "i": 42,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Discusses whether to build or buy a sales commission solution; a business strategy article."
+  },
+  "43": {
+   "i": 43,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Asks for a text field in ECC sales orders to flag all billing plan invoices for tracking; a functional question about ECC configuration."
+  },
+  "44": {
+   "i": 44,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Covers migrating EAM inspection checklists from Consulting Solution to native S/4HANA functionality; a migration planning topic."
+  },
+  "45": {
+   "i": 45,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Post titled Weigh in on this blog with no content; nothing technical to classify."
+  },
+  "46": {
+   "i": 46,
+   "category": "S/4HANA Development & Extensibility",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Asks for a released API to assign a new material to an existing QM inspection plan in MAPL on S/4HANA 2023, after trying BAPIs."
+  },
+  "47": {
+   "i": 47,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks why PPDS planned order numbers differ from MD04 in S/4HANA and how to avoid manual alignment with /sapapo/ccr; an SCM functional issue."
+  },
+  "48": {
+   "i": 48,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Introduction post from an SAP MM consultant and newly approved SAP Authorized Trainer in Egypt; community content."
+  },
+  "49": {
+   "i": 49,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Discusses production failure points in ZATCA Phase 2 e-invoicing exceptions when routing S/4HANA invoices through SAP Integration Suite."
+  },
+  "50": {
+   "i": 50,
+   "category": "AI & Joule",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Evaluates SAP Joule Studio 2.0 as an agentic AI development platform, covering use cases, trade-offs and enterprise readiness prerequisites."
+  },
+  "51": {
+   "i": 51,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks how to create trading partner codes without a company code assignment in S/4HANA Public Cloud; a master data setup question."
+  },
+  "52": {
+   "i": 52,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Student asks how to regain access to hands-on practice exercises for SAP PM learning on the free student edition."
+  },
+  "53": {
+   "i": 53,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Asks how to prevent duplicate IDoc and OData retries for ZATCA Phase 2 clearance failures between S/4HANA 2023 and Integration Suite without breaking the flow."
+  },
+  "54": {
+   "i": 54,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 2,
+   "one_liner": "Shows how to upload JMS driver jars to SAP Integration Suite Edge Integration Cell for use by its JMS adapter."
+  },
+  "55": {
+   "i": 55,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Configures the Generic JMS adapter in Edge Integration Cell for different JMS providers; practical integration setup."
+  },
+  "56": {
+   "i": 56,
+   "category": "BTP & ABAP Cloud",
+   "in_scope": true,
+   "importance": 2,
+   "one_liner": "Shows deploying Rust applications to SAP BTP as a non-standard runtime; a niche BTP application development topic."
+  }
+ },
+ "deep": {
+  "33": {
+   "summary": "A short discussion post from Hermann pointing readers to a separate blog on the CDS anti-pattern 'UNION in LEFT OUTER JOIN' and to a wider set of CDS anti-patterns. The post itself contains no technical content: no code, no explanation of the pattern, and no performance measurements.",
+   "key_points": [
+    "Pointer post only; the substance is in the linked blog, which is not included here.",
+    "The topic is CDS performance, specifically a UNION used as the right-hand side of a LEFT OUTER JOIN in a CDS view.",
+    "Also references a broader list of CDS anti-patterns from the same team."
+   ],
+   "technical_details": [
+    "CDS view entity with LEFT OUTER JOIN against a UNION (or UNION ALL) subquery",
+    "No objects, annotations, releases or SAP Notes named in the post"
+   ],
+   "why_it_matters": "The anti-pattern is relevant to CDS performance reviews, but this post alone gives a reader nothing to act on. Its value depends entirely on the linked article.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use the linked article as a case study: ask trainees to rewrite a UNION inside a LEFT OUTER JOIN as separate joins or a restructured view, then compare execution plans in HANA Studio or ADT. Do not rely on this post for the details.",
+   "quality": 1
+  },
+  "34": {
+   "summary": "Sandra asks why AT NEW, AT END OF, AT FIRST and AT LAST control breaks inside LOOP AT are discouraged, and what to use instead. She quotes the ABAP 7.58 keyword documentation recommending LOOP AT ... GROUP BY because grouping does not depend on line structure or processing order, and quotes the ABAP for Cloud Development docs, which mark this syntax as deprecated. The post does not contain an answer, only the question.",
+   "key_points": [
+    "Classic control-break statements (AT NEW, AT END OF, AT FIRST, AT LAST) are tied to the sort order and line structure of the loop.",
+    "ABAP 7.58 docs recommend LOOP AT ... GROUP BY where possible.",
+    "ABAP for Cloud Development docs mark the control-break syntax as deprecated and say it must be replaced in the current language version.",
+    "The post asks for the reason and the replacement, and the question is still open in the text."
+   ],
+   "technical_details": [
+    "LOOP AT itab INTO wa. AT NEW field. ... ENDAT. ... ENDLOOP. (control-break form, needs correct sort on the key)",
+    "LOOP AT itab INTO DATA(wa) GROUP BY ( key = wa-field ) ASCENDING ... ENDLOOP. with group_key and LOOP AT GROUP group_key ... for the inner loop",
+    "Relevant keyword docs: standard ABAP in ABAP Cloud and ABAP 7.58 keyword documentation",
+    "Deprecated syntax check applies under ABAP for Cloud Development language version"
+   ],
+   "why_it_matters": "Control-break statements are still common in legacy code and in ABAP Cloud migrations. Knowing why they are being phased out and how GROUP BY replaces them is needed when reviewing or refactoring code for ABAP Cloud.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Understanding why AT control breaks inside LOOP AT are discouraged in favour of LOOP AT ... GROUP BY, and what to write instead in ABAP Cloud compliant code.",
+   "teaching_angle": "Give a grouping exercise on a sorted internal table. Have trainees solve it first with AT NEW/AT END OF, then rewrite it with GROUP BY and GROUP KEY and LOOP AT GROUP. Discuss why the GROUP BY version does not depend on the sort order of the rest of the line and why ABAP Cloud checks flag the old form.",
+   "quality": 3
+  },
+  "38": {
+   "summary": "The author describes replacing a monthly Excel stock review with a managed RAP application. The app shows stock age measured since the last goods receipt, sorted into five colour-coded buckets, and lets the stores team mark old stock for scrap from Fiori. The text is a teaser, and the implementation details are not in the excerpt provided.",
+   "key_points": [
+    "Managed RAP application replacing a monthly Excel process for material stock ageing.",
+    "Age is measured from the last goods receipt.",
+    "Five colour-coded ageing buckets.",
+    "Users can flag old stock for scrap from a Fiori app."
+   ],
+   "technical_details": [
+    "Managed RAP business object (behaviour type not stated in the excerpt)",
+    "Five age buckets with colour criticality (implementation not shown)",
+    "Scrap marking action (not specified which action or document it posts)"
+   ],
+   "why_it_matters": "It is a realistic business case for RAP plus Fiori elements. The excerpt, however, shows no CDS views, behaviour definitions, or stock-data sources, so it cannot be used as a reference implementation.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use the case as a brief to design a RAP business object: root entity, a CDS projection for ageing buckets with criticality, and a custom action. Ask trainees to justify the data source for last goods receipt date (for example MSEG or MATDOC-based views) before reading the full article.",
+   "quality": 2
+  },
+  "41": {
+   "summary": "The post describes a pseudo-stateful pattern for asking the user a question from inside ABAP logic while an OData request is running. It uses APC (ABAP Push Channels) with AMC (ABAP Messaging Channels) so the server waits for an answer while the browser shows a popup, then continues with the reply. The excerpt is an overview and gives no code or setup steps.",
+   "key_points": [
+    "OData is stateless, so mid-request user questions need a different mechanism.",
+    "The mechanism is built on APC and AMC.",
+    "The request waits, the browser shows the question as a popup, and the ABAP code continues with the answer.",
+    "The stated goal is SAP GUI style popups in Fiori."
+   ],
+   "technical_details": [
+    "ABAP Push Channels (APC) and ABAP Messaging Channels (AMC)",
+    "Wait-for-response pattern inside a server-side request",
+    "No classes, methods, or channel IDs given in the excerpt"
+   ],
+   "why_it_matters": "Long-running or blocking dialogs in Fiori are a real gap compared with SAP GUI. The pattern is useful, but it ties the request to an open channel and needs careful timeout and session handling, which the excerpt does not cover.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Discuss the trade-offs with trainees: a blocked server process versus a stateless OData call, timeout and cancellation handling, and whether a Fiori-side dialog with a separate action round trip is a simpler design. Then read the full post to check the implementation.",
+   "quality": 2
+  },
+  "53": {
+   "summary": "A detailed question about ZATCA Phase 2 B2B clearance from S/4HANA 2023 through SAP Integration Suite (Cloud Integration). A 504 or 503 response can hide a request that was already cleared, so the CPI JMS retry resubmits the same UUID and ICV, causing rejections or breaking the PIH chain. The author has tried Idempotent Process Call and confirmed no status lookup runs before retry, and asks for a pattern that checks status before resubmitting and serialises invoices.",
+   "key_points": [
+    "Ambiguous timeouts (504, and transient 503) can succeed on the clearance side while CPI sees a failure.",
+    "CPI retries with the same UUID and ICV, leading to duplicate-submission rejection or sequence problems.",
+    "The author's Idempotent Process Call only protects the case where the first call completed cleanly inside CPI.",
+    "Two requirements: a status check before resubmission, and strict serialisation so the next invoice waits for the current final status (CLEARED or REJECTED).",
+    "The author asks for a CPI iFlow design, for example Data Store, JMS and exception subprocess, or a Groovy or Camel property check."
+   ],
+   "technical_details": [
+    "SAP S/4HANA 2023 on-premise or private edition sending outbound billing messages",
+    "SAP Integration Suite Cloud Integration iFlow: XML mapping, signing, HTTP call to clearance API",
+    "JMS retry, max 3 attempts, exponential backoff",
+    "Idempotent Process Call using UUID as message ID",
+    "Key fields: UUID, ICV (Invoice Counter Value), PIH (Previous Invoice Hash)",
+    "Possible building blocks: Data Store operations for per-invoice state, JMS queue for ordering, exception subprocess for 504 handling, Groovy or Camel property checks"
+   ],
+   "why_it_matters": "A 504 after the server has processed the request is a real failure mode for any hash-chained or counter-based API. The fix needs persisted state in CPI and a sequencing rule. Retries alone will not provide it.",
+   "is_release_or_announcement": false,
+   "developer_problem": "How to make CPI retries safe for a sequential, hash-chained clearance API, where a timed-out request may have succeeded and the next invoice must wait for the current invoice's final status.",
+   "teaching_angle": "Use it as an integration design exercise. Ask trainees to separate the three problems (duplicate submission, status discovery, and ordering) and map each to a CPI feature: Idempotent Process Call, Data Store state per UUID, and a single-consumer JMS queue or sequencing. Note that the post does not give the clearance API's status endpoint, so trainees should check the provider's documentation before designing a status lookup.",
+   "quality": 3
+  },
+  "3": {
+   "summary": "This is the second article in a series on agent identity for AI agents acting in SAP S/4HANA. It asks who performed a purchase-order change (technical user, signed-in person, or agent), defines execution identity, agent, launcher and run, and compares autonomous and delegated execution through MCP on SAP BTP. It also says each evaluated decision can be inspected in S/4HANA after the chat session ends. The excerpt gives the concepts but not the implementation.",
+   "key_points": [
+    "Separates execution identity, agent, launcher and run as distinct concepts for audit.",
+    "Compares autonomous and delegated execution through MCP on SAP BTP.",
+    "Claims each evaluated decision stays inspectable in S/4HANA after the chat session ends.",
+    "Presented as the second article, so the earlier article's context is needed."
+   ],
+   "technical_details": [
+    "Model Context Protocol (MCP) on SAP BTP as the delegation path",
+    "Purchase order change in S/4HANA as the example transaction",
+    "No specific tables, BAdIs, logging objects, or authorisation objects named in the excerpt"
+   ],
+   "why_it_matters": "Attributing changes made by agents is a real audit and authorisation question for S/4HANA. The concepts are useful, but the excerpt does not show how the evidence is stored or queried.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use the four concepts as a discussion framework for authorisation design: which identity is checked for a PO change, and what log a reviewer would read later. Check the full article for the actual storage and inspection mechanism before teaching it.",
+   "quality": 2
+  },
+  "8": {
+   "summary": "A step-by-step setup guide for connecting S/4HANA Cloud Private Edition (publisher) to SAP Cloud Application Event Hub and then to SAP Asset Performance Management (consumer) via a Formation in the BTP global account. It covers entitlements and subscription, creating an event-connectivity instance with JSON parameters, creating a service binding from an exported STRUST client certificate, and creating the Eventing Between SAP Cloud Systems formation. The text is cut off after Step 4, so the consumer-side and verification steps are not visible.",
+   "key_points": [
+    "Publisher side uses communication scenario SAP_COM_0892 over AMQP 1.0 via WebSocket; the hub keeps an Event Catalog and Subscription Content.",
+    "Entitlement needs two plans: event-mesh-sap2sap (standard) and event-broker (extension support), then the Event Hub instance uses plan event-connectivity with Runtime Environment set to Other.",
+    "Instance parameters are a JSON object with systemNamespace (sap.s4pce in the example) and systemId, which is looked up in System Landscape > Systems.",
+    "The service binding needs the certificate from STRUST (SSL Client (Standard), exported as Base64) converted to a JSON string and passed as X509_PROVIDED inbound certificate.",
+    "A Formation (type Eventing Between SAP Cloud Systems), registered through UCL, creates trust and automates communication setup between publisher, hub and consumer.",
+    "Stated prerequisites: S/4HANA Cloud Private Edition release 2025 or later, APM subscribed, both systems under the same global account, and EAM admin access."
+   ],
+   "technical_details": [
+    "SAP_COM_0892 (communication scenario, S/4HANA publisher)",
+    "AMQP 1.0 over WebSocket",
+    "Service plans: event-mesh-sap2sap / standard; event-broker / extension support; event-connectivity (instance plan)",
+    "Instance parameters: {\"systemNamespace\": \"sap.s4pce\", \"systemId\": \"<id>\"}",
+    "Transaction STRUST > SSL Client (Standard) > Export Certificate, File Format Base64",
+    "Binding parameters: {\"authentication-type\": \"X509_PROVIDED\", \"x509\": {\"inbound\": {\"certificate\": \"<certificate>\"}}}",
+    "BTP path: Global Account > System Landscape > Formations > Create Formation (type Eventing Between SAP Cloud Systems)",
+    "IAS configuration secures app-to-app communication for the APM Measurement Document Service"
+   ],
+   "why_it_matters": "Event-driven integration between S/4HANA Cloud Private and APM is a real pattern that replaces polling. The post gives the concrete BTP objects, plans and binding JSON that a consultant needs, which are often hard to find in one place.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use it as a walkthrough of BTP eventing wiring: entitlements vs subscriptions vs instances vs bindings vs formations. Ask trainees to explain why the certificate, not a username/password, authenticates the S/4HANA side, and where each identifier (systemId, systemNamespace) comes from.",
+   "quality": 3
+  },
+  "12": {
+   "summary": "The author describes a custom ISU report that recalculates installation facts from billing history and had been extending the last validity period of several operands to 31.12.9999. A later requirement made one operand end at the last billing period, leaving stale time slices in ETTIFN. The fix is to detect and delete the obsolete slice with BAPI_UTILINSTALLATION_CHANFACT using AUTO_DELETE, then write the calculated facts and commit or roll back based on BAPI returns.",
+   "key_points": [
+    "The problem is stale data already written by an earlier run, not only the logic bug, so the fix must also clean existing data.",
+    "Obsolete slice is deleted through the standard BAPI with UPDFORCE and AUTO_DELETE = abap_true, which avoids direct database changes to ETTIFN.",
+    "The deletion range starts the day after the expected validity end and runs to 99991231; the author stresses keeping it as narrow as possible.",
+    "Write-back runs the same BAPI again with AUTO_DELETE = abap_false, only if the delete returned no error (type not E/A/X).",
+    "Commit is BAPI_TRANSACTION_COMMIT with WAIT = abap_true; on error, BAPI_TRANSACTION_ROLLBACK is called.",
+    "Idempotency is framed as: same input should yield the same installation facts regardless of earlier executions."
+   ],
+   "technical_details": [
+    "FM BAPI_UTILINSTALLATION_CHANFACT with EXPORTING number, updforce, auto_delete; IMPORTING return (BAPIRETURN1); TABLES demandtable",
+    "Table type BAPI_INSTLN_DEMAND with fields operand, fromdate, duedate, demand, demand2",
+    "Date constant '99991231' as open end",
+    "Return check: IF ls_return-type NA 'EAX' (proceed) / CA 'EAX' (rollback)",
+    "BAPI_TRANSACTION_COMMIT EXPORTING wait = abap_true",
+    "ETTIFN named as the underlying table, which the author deliberately avoids touching",
+    "Post notes the code is a simplified extract; lt_demand is used in the write call but not declared in the snippet"
+   ],
+   "why_it_matters": "Correcting future executions does not repair existing installation facts. Using the standard BAPI keeps the change inside the supported interface and gives a return-message based control flow that is safer than direct table deletes in ISU billing data.",
+   "is_release_or_announcement": false,
+   "developer_problem": "A report that writes installation facts has left obsolete time slices in the database, and the business rule has changed, so existing data must be corrected through standard interfaces without deleting relevant billing history.",
+   "teaching_angle": "Good exercise on the BAPI transaction pattern (check return table or structure, rollback on E/A/X, commit with WAIT) and on the idempotency argument. Ask trainees to find the bug risk: the first BAPI call's return is not checked before the write step in every path, and the snippet has an undeclared lt_demand. Ask what happens if the commit itself fails.",
+   "quality": 4
+  },
+  "18": {
+   "summary": "This post is only a short teaser. It says key user extensibility in S/4HANA Cloud Public Edition can link Jira references to timesheet tasks, derive activity types, and apply custom validation rules. The body contains no steps, objects, apps or screenshots, so none of the mechanisms can be checked.",
+   "key_points": [
+    "Claims key user extensibility can bring Jira references into timesheet tasks.",
+    "Claims activity types can be derived from project data.",
+    "Claims custom validation rules can be applied to timesheet entries.",
+    "No configuration steps, app names, CDS or BAdI details are given."
+   ],
+   "technical_details": [
+    "Product: SAP S/4HANA Cloud Public Edition",
+    "Topic area: project system and time recording (timesheet)",
+    "No objects, annotations or versions are named in the text"
+   ],
+   "why_it_matters": "The topic (linking project work to time recording and derived activity types) is a common public-cloud requirement. The post itself provides no way to verify or reuse the approach.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Not usable as material on its own. A trainer could use the title as a prompt to ask which key-user tools in Public Edition (custom fields, custom logic, validations) could realise each of the three claims, and what limits apply compared with on-premise ABAP.",
+   "quality": 1
+  },
+  "32": {
+   "summary": "A discussion question asking why an ADBC query fails with CX_SQL_EXCEPTION, ID INVALID_ABAP_TYPE_ERROR, on binding variable 0 with ABAP type C LENGTH 0. The system is ABAP 7.58 SP1 on HANA. No code is shown and no answer is given in the post.",
+   "key_points": [
+    "The error means the host variable bound in the ADBC statement is a character type with length 0.",
+    "The post shows no code, so the source of the zero-length type cannot be seen.",
+    "No reply or resolution is included in the text."
+   ],
+   "technical_details": [
+    "Class CX_SQL_EXCEPTION, text ID INVALID_ABAP_TYPE_ERROR",
+    "Method CL_SQL_STATEMENT / EXECUTE_QUERY of ADBC (as stated in the post)",
+    "Message: binding variable or component (ordinal) number 0, type C LENGTH 0",
+    "System: ABAP 7.58 SP 1, HANA database"
+   ],
+   "why_it_matters": "ADBC binding errors are common when host variables are typed dynamically or come from empty fields. A zero-length C variable is an easy trap when reading into a generic or dynamically created structure.",
+   "is_release_or_announcement": false,
+   "developer_problem": "An ADBC EXECUTE_QUERY call fails because one bound variable has a zero-length character type, and the author does not know where it comes from or how to fix it.",
+   "teaching_angle": "Useful as a debugging exercise: ask trainees to check the host variable's type and length at the point of binding, check dynamic types from CREATE DATA or field symbols, and check whether a component or a parameter is left empty or initial. Ask them to write a minimal reproduction with an explicit TYPE c LENGTH n variable.",
+   "quality": 2
+  },
+  "49": {
+   "summary": "A community question about running automated exception handling for ZATCA Phase 2 e-invoicing in the GCC. It lists common causes of REJECTED and REPORTED WITH WARNING statuses (buyer VAT, CR IDs, address data, rounding, timeouts with UUID/ICV chain risk). It asks three open questions about triage automation, pre-billing checks and multi-country reuse. No answers are included.",
+   "key_points": [
+    "Common causes named: missing or malformed buyer VAT, CR or address fields; rounding differences between ERP line tax and the schema validator; gateway timeouts causing duplicate submissions or broken UUID/ICV chains.",
+    "Blind resubmission of rejected invoices risks breaking the ICV sequence and flooding finance teams.",
+    "Three questions: triage with SAP Build Process Automation, validation before billing in SD, and reusable multi-country templates.",
+    "Standard retry in SAP Integration Suite or SAP Document and Reporting Compliance is said to handle network faults, not business data errors."
+   ],
+   "technical_details": [
+    "ZATCA Phase 2 e-invoicing with clearance and cryptographic stamps",
+    "Statuses: REJECTED, REPORTED WITH WARNING",
+    "Identifiers: UUID, ICV (Invoice Counter Value)",
+    "Components: SAP S/4HANA, SAP Integration Suite / SAP Cloud Integration, SAP Document and Reporting Compliance, SAP Build Process Automation",
+    "No object names, APIs or error codes are given"
+   ],
+   "why_it_matters": "Regional e-invoicing rules make the ICV chain and duplicate-submission handling a real integration design concern, not just a reporting issue. The question is relevant to any consultant working on Middle East S/4HANA rollouts.",
+   "is_release_or_announcement": false,
+   "developer_problem": "How to automate handling of rejected ZATCA invoices at volume without blind resubmission that breaks the ICV/UUID chain or overloads the finance team.",
+   "teaching_angle": "Use it to discuss idempotency and sequence integrity in regulated submissions: why a retry must reuse the same UUID and ICV, how to separate transport errors (retry) from business errors (route to a human), and what validations belong in SD before billing.",
+   "quality": 2
+  },
+  "50": {
+   "summary": "A blog that promises an evaluation of SAP Joule Studio 2.0 as an agentic AI development platform, covering use cases, trade-offs, prerequisites and business value. The text provided is only the introduction and the abstract. It names no features, components, prerequisites or measured results, so the evaluation itself is not in the post as supplied.",
+   "key_points": [
+    "Positions Joule Studio 2.0 as SAP's agentic AI development platform.",
+    "Promises discussion of prerequisites, use cases, trade-offs and enterprise readiness.",
+    "No specific capability, licence, architecture or example is shown in the supplied text."
+   ],
+   "technical_details": [
+    "Product: SAP Joule Studio 2.0",
+    "No APIs, agent types, tools, BTP services or versions beyond the product name are given"
+   ],
+   "why_it_matters": "Agentic AI tooling on BTP is relevant for architects deciding where to invest. This post does not yet give the depth needed for that decision.",
+   "is_release_or_announcement": true,
+   "developer_problem": "",
+   "teaching_angle": "Use it as a contrast case. Ask trainees to list what a credible evaluation of an AI development platform must cover (agent definition, tool access, authorisation, testing, cost, data residency) and check whether this post addresses any of them.",
+   "quality": 1
+  },
+  "55": {
+   "summary": "A short blog whose body is a single sentence stating that it explains how to configure the Generic JMS adapter with different JMS providers in SAP Integration Suite, Edge Integration Cell. The text contains no configuration steps, screenshots, provider examples, or parameter values, so the title promises more than the post delivers.",
+   "key_points": [
+    "Title and one-line body only; no procedure is given.",
+    "Scope is the Generic JMS adapter in Edge Integration Cell with multiple JMS providers.",
+    "Nothing is said about provider-specific settings, connection factories, or authentication."
+   ],
+   "technical_details": [
+    "Adapter: Generic JMS adapter",
+    "Product: SAP Integration Suite, Edge Integration Cell"
+   ],
+   "why_it_matters": "Generic JMS connectivity in Edge Integration Cell is a real integration topic, but this post does not yet give a reader anything usable.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Useful only as a pointer. For a class, have trainees find the official Edge Integration Cell JMS documentation and compare it with this post to see what a complete how-to should contain.",
+   "quality": 1
+  },
+  "27": {
+   "summary": "A question asking for an architecture to check real-time WBS budget availability in S/4HANA by combining actuals in ACDOCA, open commitments in COOI, and budget/hierarchy data in PRPS, feeding a workflow or Build Process Automation approval. It asks three things: whether a released CDS view or API already consolidates actuals, commitments and budget per WBS; how to filter COOI against ACDOCA to avoid double-counting during partial goods receipts; and whether the check should run synchronously (BAdI) or asynchronously (event-driven). The post contains no answers, so its value lies in the questions it raises.",
+   "key_points": [
+    "Goal: available budget per WBS element before a PR or PO proceeds, or before an escalation workflow.",
+    "Three source areas named: ACDOCA (actuals), COOI (commitments), PRPS (budget/hierarchy).",
+    "Concern about double-counting commitments that have already converted to actuals on partial GR/IR.",
+    "Concern about missing standard Availability Control (AVAC) tolerances.",
+    "Asks for a released CDS view or API, but names none."
+   ],
+   "technical_details": [
+    "Tables named: ACDOCA, COOI, PRPS",
+    "Areas named: Project System, Controlling, Availability Control (AVAC)",
+    "Possible approaches: synchronous BAdI in the business transaction vs. asynchronous event-driven workflow",
+    "Tools mentioned: SAP Build Process Automation, OData service"
+   ],
+   "why_it_matters": "Budget availability is a genuine S/4HANA PS design problem, and the post correctly names the double-count and AVAC risks. Custom reconstructions of budget availability are error-prone, though, and the post does not show that the standard checks were evaluated first.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Check real-time available budget per WBS element from ACDOCA, COOI and PRPS without double-counting partially received commitments or bypassing standard AVAC tolerances, cleanly and performantly in S/4HANA.",
+   "teaching_angle": "Good interview or class prompt. Ask trainees to justify whether they would rebuild budget availability or reuse standard PS availability control and its released interfaces, and where a BAdI check fits without changing the standard posting logic. Verify any released CDS view in ADT or the released-objects list rather than trusting a name from a forum.",
+   "quality": 3
+  },
+  "46": {
+   "summary": "A question about assigning a newly created material to an existing QM inspection plan in S/4HANA 2023. The assignment is stored in table MAPL. The poster tried BAPI_INSPECTIONPLAN_CHANGE, which is not released in their system, and an EML MODIFY ENTITIES ... ENTITY inspplanmat on the A_INSPECTIONPLAN behavior definition. The EML works, but ATC flags it as usage of an internal API. The poster asks for a released BAPI, FM, RAP BO or ABAP API, and whether API_INSPECTIONPLAN_SRV is the right route, which they say is not registered in their system. No answer appears in the post.",
+   "key_points": [
+    "Requirement: assign a material created from a reference material to an existing inspection plan (MAPL).",
+    "BAPI_INSPECTIONPLAN_CHANGE is not released on their system.",
+    "EML on A_INSPECTIONPLAN works functionally but fails the clean-core ATC check.",
+    "ATC finding: 'Usage of internal API', object A_INSPECTIONPLAN, object type BDEF, priority 2.",
+    "API_INSPECTIONPLAN_SRV reported as not registered for this OData API."
+   ],
+   "technical_details": [
+    "Code: MODIFY ENTITIES OF a_inspectionplan / ENTITY inspplanmat / CREATE FROM lt_mat_asnmt / MAPPED / FAILED / REPORTED, then COMMIT ENTITIES if FAILED is initial",
+    "Table: MAPL (material to task list assignment)",
+    "BAPI: BAPI_INSPECTIONPLAN_CHANGE (not released)",
+    "Service: API_INSPECTIONPLAN_SRV (not registered)",
+    "Release: S/4HANA 2023",
+    "Check: ATC 'Usage of APIs' / internal API"
+   ],
+   "why_it_matters": "It shows the usual clean-core trap: a working EML call on an internal behavior definition passes functionally but fails ATC. The fix depends on whether SAP has released an API for this assignment on the specific release, which the post does not establish.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Assign a material to an existing QM inspection plan in S/4HANA 2023 through a released, clean-core-compliant API instead of an internal RAP behavior definition or an unreleased BAPI.",
+   "teaching_angle": "Strong case study for clean-core discussions. Walk trainees through the released-object check in ADT, the difference between a released API and an internal one, and how to confirm whether an OData service is activated (/IWFND/MAINT_SERVICE) before recommending it. Be clear that a 'not registered' service means it is not available as configured, not that the requirement is impossible.",
+   "quality": 3
+  },
+  "0": {
+   "summary": "A step-by-step extensibility how-to for generating electronic invoice documents for IS-U utility invoices in SAP Document and Reporting Compliance for Oman (Peppol). It covers a Z eDocument class inheriting CL_EDOCUMENT_EU_ISU, a Z factory class inheriting CL_EDOC_FACTORY, customizing in TFK003EDOC, EDOFACTORYV, EDOMAPCLASSDETV and EDOCOMPANYACTIV, and a choice of mapping class. It gives code samples and prerequisite notes (3761108, 2736880). Several details are inconsistent, and the post is more usable as a skeleton than as a tested recipe.",
+   "key_points": [
+    "Z eDocument class ZCL_EDOCUMENT_OM_ISU inherits CL_EDOCUMENT_EU_ISU; constructor sets land 'OM' and the class name.",
+    "DETERMINE_PROCESS redefined to assign processes OMINV and OMINVIN, version 0001, based on edoc_type and interface_type.",
+    "Document type mapping: TFK003EDOC, example OM / Utility Company / FA -> OM_INV.",
+    "Z factory ZCL_EDOC_FACTORY_OM_ISU configured in view EDOFACTORYV for source type ISU_INVOIC.",
+    "Mapping class configured in EDOMAPCLASSDETV; generic CL_EDOC_MAP_UBL_ISU or custom class; EDOC_ADAPTOR BAdI SET_OUTPUT_DATA for enhancement.",
+    "Company code activation in EDOCOMPANYACTIV for the ISU source type."
+   ],
+   "technical_details": [
+    "Classes: ZCL_EDOCUMENT_OM_ISU, CL_EDOCUMENT_EU_ISU, CL_EDOC_PROCESS (friend), ZCL_EDOC_FACTORY_OM_ISU, CL_EDOC_FACTORY, CL_EDOC_MAP_UBL_ISU, CL_EDOC_MAP_UBL",
+    "Methods: constructor, determine_process (redefined), create_edoc_instances / CREATE_EDOC_INSTANCE (factory)",
+    "BAdI: EDOC_ADAPTOR, method SET_OUTPUT_DATA",
+    "Customizing views: TFK003EDOC, EDOFACTORYV, EDOMAPCLASSDETV, EDOCOMPANYACTIV (maintain via SM30)",
+    "Process codes: OMINV, OMINVIN, EUINVC5; interfaces UBL_21_INVOICE_REQUEST / RESPONSE; eDocument types OM_INV, OM_INVIN",
+    "Notes: 3761108 (Oman Peppol overview), 2736880 (EU Peppol for IS-U)",
+    "Message class/number: edocument 162, b1 881"
+   ],
+   "why_it_matters": "Oman e-invoicing for utilities is a narrow but real requirement, and the post shows the extension points an ABAP developer needs: inheritance, the factory, process determination, and the mapping class. Anyone copying it must still fix the inconsistencies noted here.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Good for a lab on the eDocument framework's extension points. Have trainees trace how the factory selects the class, how process determination drives the mapping, and where customizing keys come from. Also use it to teach checking a how-to against the SAP Notes and the actual customizing before trusting it.",
+   "quality": 3
+  },
+  "54": {
+   "summary": "A one-sentence blog stating that it explains how to upload JMS drivers to SAP Integration Suite, Edge Integration Cell. No steps, file types, paths, or screenshots appear in the text, so nothing can be verified or reused from the post itself.",
+   "key_points": [
+    "Only the title and one sentence are given.",
+    "Topic is uploading JMS driver files to Edge Integration Cell.",
+    "No procedure, prerequisites, or troubleshooting content."
+   ],
+   "technical_details": [
+    "Product: SAP Integration Suite, Edge Integration Cell",
+    "Artifact: JMS drivers (provider client libraries)"
+   ],
+   "why_it_matters": "JMS driver upload is a prerequisite for the Generic JMS adapter, so the topic is relevant to integration teams, but this post does not deliver the procedure.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use as a pairing exercise with the Generic JMS adapter post (ref 55): have trainees write down the questions a complete guide must answer, such as which driver files are needed, where they go, and how they are referenced in adapter configuration.",
+   "quality": 1
+  },
+  "56": {
+   "summary": "A one-line blog asking whether Rust apps can run on SAP BTP. The body contains no content, no runtime details, no deployment steps, and no versions. It cannot be verified or used as a technical reference.",
+   "key_points": [
+    "Only the title and a one-line question are given.",
+    "No deployment method, runtime, buildpack, or service named.",
+    "No statement on supported or unsupported BTP runtimes."
+   ],
+   "technical_details": [],
+   "why_it_matters": "Running non-standard languages on BTP is a real question, but the post does not answer it, so it has little value for a practitioner.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Not useful for teaching as written. If a class discusses BTP runtime choices, ask trainees which BTP runtimes (for example Cloud Foundry or Kyma) can host arbitrary binaries, and have them verify the answer in the official BTP documentation.",
+   "quality": 1
+  }
+ },
+ "digest": {
+  "headline": "Clean-core API gaps, safe retries for hash-chained e-invoicing and the move from control breaks to GROUP BY lead today.",
+  "overview": "Today's most useful material comes from developers' problems. An EML call that works but fails ATC for using an internal behavior definition [46]. ZATCA clearance retries that can duplicate submissions or break the invoice chain [53][49]. A question on why `AT NEW` and related control breaks are discouraged [34]. A utilities post shows how to clean up time slices left by earlier report runs through a standard BAPI [12].\n\nThe common thread is that \"it works\" is not enough. Code also has to use supported interfaces, survive retries and reruns, and repair data it has already written. Several other posts are teasers with little or no implementation detail, including the CDS \"UNION in LEFT OUTER JOIN\" pointer [33], so check the linked or full source before teaching from them. There is no substantive release news in today's items.",
+  "top_stories": [
+   {
+    "title": "Working EML, failing ATC: assigning a material to a QM inspection plan",
+    "summary": "On S/4HANA 2023, `MODIFY ENTITIES OF a_inspectionplan` on entity `inspplanmat` creates the assignment (stored in `MAPL`), but ATC reports 'Usage of internal API' at priority 2. `BAPI_INSPECTIONPLAN_CHANGE` is not released on the poster's system and `API_INSPECTIONPLAN_SRV` is reported as not registered. No answer is posted.",
+    "why_it_matters": "A behavior definition that is technically reachable through EML is not necessarily a released API. Whether a released route exists on this release is still open.",
+    "priority": 1,
+    "refs": [
+     46
+    ]
+   },
+   {
+    "title": "ZATCA Phase 2: retries that can break the invoice chain",
+    "summary": "A 504 or 503 can hide a request that was already cleared, so the Cloud Integration JMS retry resends the same UUID and ICV. The author wants a status check before resubmission and strict ordering of invoices. A second post asks how to separate and triage rejections at volume. Neither has answers.",
+    "why_it_matters": "Any counter-based or hash-chained API needs persisted state and a sequencing rule. Retries alone are not enough, and business errors need a different path from transport errors.",
+    "priority": 1,
+    "refs": [
+     53,
+     49
+    ]
+   },
+   {
+    "title": "Control breaks in LOOP AT versus GROUP BY",
+    "summary": "A developer asks why `AT FIRST`, `AT NEW`, `AT END OF` and `AT LAST` are discouraged. The quoted 7.58 documentation recommends `LOOP AT ... GROUP BY`, and the ABAP for Cloud Development documentation marks control breaks as deprecated. The post has no answer.",
+    "why_it_matters": "Legacy reports are full of control breaks, and they have to be rewritten when code moves to the ABAP Cloud language version.",
+    "priority": 1,
+    "refs": [
+     34
+    ]
+   },
+   {
+    "title": "Cleaning obsolete ISU time slices through a standard BAPI",
+    "summary": "Earlier runs extended operands to 31.12.9999. After a rule change, the report deletes the stale range with `BAPI_UTILINSTALLATION_CHANFACT` and `AUTO_DELETE`, rewrites the calculated facts, then commits or rolls back based on the return.",
+    "why_it_matters": "Fixing the logic does not fix data already written. The approach avoids direct changes to `ETTIFN`.",
+    "priority": 2,
+    "refs": [
+     12
+    ]
+   },
+   {
+    "title": "Real-time WBS budget availability: design question",
+    "summary": "The poster wants to combine `ACDOCA`, `COOI` and `PRPS` for a pre-approval check without double-counting partially received commitments or bypassing AVAC tolerances. No released CDS view or API is named and there are no answers.",
+    "why_it_matters": "Rebuilding availability control is error-prone. Evaluate standard checks and released interfaces before writing your own aggregation.",
+    "priority": 2,
+    "refs": [
+     27
+    ]
+   },
+   {
+    "title": "Event Hub wiring from S/4HANA Cloud Private to APM",
+    "summary": "The guide covers `SAP_COM_0892` over AMQP 1.0 WebSocket, service plans, an `event-connectivity` instance, an X.509 binding with a certificate exported from `STRUST`, and a Formation. It requires release 2025 or later. The supplied text stops after Step 4.",
+    "why_it_matters": "It collects the BTP objects and JSON parameters for event-driven integration. Consumer setup and verification are not visible.",
+    "priority": 2,
+    "refs": [
+     8
+    ]
+   },
+   {
+    "title": "Popups from inside ABAP during an OData request",
+    "summary": "A pattern using APC and AMC lets the server request wait while the browser shows a question, then continue with the answer. The excerpt has no code or setup steps.",
+    "why_it_matters": "It targets a real gap against SAP GUI dialogs. A waiting request raises timeout and session questions that the excerpt does not cover.",
+    "priority": 2,
+    "refs": [
+     41
+    ]
+   },
+   {
+    "title": "ADBC fails binding a zero-length character variable",
+    "summary": "On ABAP 7.58 SP1 with HANA, a query raises `CX_SQL_EXCEPTION` (`INVALID_ABAP_TYPE_ERROR`) for binding variable 0 with type `C LENGTH 0`. No code or solution is posted.",
+    "why_it_matters": "The message points to the type of a bound host variable, so start there, especially if it is typed dynamically.",
+    "priority": 3,
+    "refs": [
+     32
+    ]
+   },
+   {
+    "title": "Agent identity: who actually changed the purchase order?",
+    "summary": "The article separates execution identity, agent, launcher and run, and compares autonomous with delegated execution through MCP on SAP BTP. The excerpt does not show how the evidence is stored.",
+    "why_it_matters": "Audit and authorisation designs need to say which identity is checked and what a reviewer can inspect later.",
+    "priority": 3,
+    "refs": [
+     3
+    ]
+   },
+   {
+    "title": "Oman e-invoicing for IS-U: eDocument extension skeleton",
+    "summary": "A Z class inheriting `CL_EDOCUMENT_EU_ISU`, a factory inheriting `CL_EDOC_FACTORY`, customizing views and a mapping class, with the `EDOC_ADAPTOR` BAdI for enhancement. Notes 3761108 and 2736880 are listed as prerequisites.",
+    "why_it_matters": "It shows the framework's extension points. The post has inconsistencies, so treat it as a skeleton and verify against the Notes and your customizing.",
+    "priority": 3,
+    "refs": [
+     0
+    ]
+   }
+  ],
+  "releases": [],
+  "deep_dives": [
+   {
+    "title": "Replacing control breaks with LOOP AT ... GROUP BY",
+    "explanation": "The question quotes two documentation positions. The ABAP 7.58 keyword documentation recommends `LOOP AT ... GROUP BY` where possible, because grouping does not depend on line structure or processing order. The ABAP for Cloud Development documentation marks `AT ... ENDAT` as deprecated and says it must be replaced in that language version [34].\n\nThe dependency is the real issue. From standard ABAP behaviour (the post does not spell this out): `AT NEW comp` reacts to a change in `comp` or in any component to its left, and it assumes the rows already arrive in the right order. Reordering fields in the line type or changing a `SORT` can silently change your subtotals.\n\nWith `GROUP BY`, the key is stated explicitly:\n\n`LOOP AT items INTO DATA(item) GROUP BY ( customer = item-customer ) ASCENDING INTO DATA(grp).`\n`  DATA(total) = VALUE ty_amount( ).`\n`  LOOP AT GROUP grp INTO DATA(member).`\n`    total += member-amount.`\n`  ENDLOOP.`\n`ENDLOOP.`\n\nThe outer loop runs once per group and `grp-customer` holds the key. Code that sat in `AT NEW` goes before the member loop, and code from `AT END OF` goes after it. `AT FIRST` and `AT LAST` logic usually becomes plain statements before and after the outer loop. Check the empty-table case, because those statements run even when there are no rows.\n\nWhen refactoring, do not translate mechanically. First find out which fields really formed the control level in the old code, then put all of them in the group key.",
+    "key_concepts": [
+     "Control level depends on line structure and sort order",
+     "Explicit group key",
+     "`LOOP AT GROUP`",
+     "ABAP for Cloud Development language version"
+    ],
+    "refs": [
+     34
+    ]
+   },
+   {
+    "title": "Correcting persisted ISU facts, not just the logic",
+    "explanation": "The report recalculated installation facts from billing history and had extended the last validity period of several operands to `99991231`. A new requirement made one operand end at the last billing period. Changing the calculation alone leaves the old time slices in `ETTIFN` [12].\n\nThe fix is a two-step call of `BAPI_UTILINSTALLATION_CHANFACT`. The first call passes `updforce` and `auto_delete = abap_true` for a range starting the day after the expected end and running to `99991231`. The author stresses keeping this range as narrow as possible. The second call, with `auto_delete = abap_false`, writes the calculated facts and runs only if the first returned no error.\n\nThe transaction handling is the reusable pattern. If `ls_return-type NA 'EAX'`, proceed. If it is `CA 'EAX'`, call `BAPI_TRANSACTION_ROLLBACK`. On success, call `BAPI_TRANSACTION_COMMIT` with `wait = abap_true`. The design goal is that the same input gives the same installation facts, whatever earlier runs did.\n\nBefore reusing it, note that the published code is a simplified extract: `lt_demand` is used in the write call but not declared in the snippet. Also confirm in your own version that delete and write sit in one LUW, so a failed write cannot leave the deletion committed. Test with data that has legitimate future-dated entries, because a wide deletion range would remove them.",
+    "key_concepts": [
+     "Idempotent reruns",
+     "`AUTO_DELETE`",
+     "BAPI commit and rollback",
+     "Narrow deletion range",
+     "No direct table updates"
+    ],
+    "refs": [
+     12
+    ]
+   },
+   {
+    "title": "Internal behavior definitions and the clean-core check",
+    "explanation": "The requirement is simple: a material created from a reference material must be added to an existing inspection plan. The poster solved it with EML [46]:\n\n`MODIFY ENTITIES OF a_inspectionplan`\n`  ENTITY inspplanmat`\n`  CREATE FROM lt_mat_asnmt`\n`  MAPPED DATA(mapped) FAILED DATA(failed) REPORTED DATA(reported).`\n\nfollowed by `COMMIT ENTITIES` when `failed` is initial. It works functionally, yet ATC reports 'Usage of internal API' for object `A_INSPECTIONPLAN`, type BDEF, priority 2.\n\nThe lesson is that neither an `A_` name nor a successful EML call proves an object is released. Check the release state of the specific object on your specific release, in ADT, before building on it.\n\nThe other two routes are also blocked on the poster's system: `BAPI_INSPECTIONPLAN_CHANGE` is not released, and `API_INSPECTIONPLAN_SRV` is not registered. 'Not registered' describes the system's configuration. It does not by itself show whether the service can be activated or whether it covers material assignment.\n\nThe post does not establish that any released API exists for this case. A sensible review verifies the released-object list and service activation first. If nothing fits, document the gap and make an explicit exemption or design decision instead of hiding the finding.",
+    "key_concepts": [
+     "Release state per object and release",
+     "EML on a BDEF",
+     "ATC internal API finding",
+     "`MAPPED` / `FAILED` / `REPORTED`",
+     "Documented exemption"
+    ],
+    "refs": [
+     46
+    ]
+   }
+  ],
+  "trending_problems": [
+   {
+    "theme": "No obvious released API for the job",
+    "description": "Developers have a working or conceivable solution but cannot identify a released interface: material assignment to inspection plans, and consolidated budget availability per WBS element.",
+    "teaching_tip": "Have trainees verify release state in ADT for every object in a proposed design and write down the fallback when none is released.",
+    "refs": [
+     46,
+     27
+    ]
+   },
+   {
+    "theme": "Safe retries and ordering in e-invoicing",
+    "description": "Timeouts can hide successful clearance, resubmission can break the UUID/ICV/PIH chain, and business rejections need different handling from network faults.",
+    "teaching_tip": "Split the problem into duplicate detection, status discovery and ordering. Design each separately, and check the provider's documentation for a status lookup.",
+    "refs": [
+     53,
+     49
+    ]
+   },
+   {
+    "theme": "Modernising legacy loop logic",
+    "description": "Control-break statements are deprecated for ABAP Cloud, and developers want to know why and what replaces them.",
+    "teaching_tip": "Solve one subtotal exercise with `AT NEW`, reorder a field to show the effect, then rewrite with `GROUP BY`.",
+    "refs": [
+     34
+    ]
+   },
+   {
+    "theme": "Data left behind by earlier runs",
+    "description": "A rule change means previously written time slices are now wrong and must be corrected through standard interfaces.",
+    "teaching_tip": "Ask trainees to run their program twice, then once more after a rule change, and compare the database state.",
+    "refs": [
+     12
+    ]
+   },
+   {
+    "theme": "Host variable typing in ADBC",
+    "description": "An ADBC query fails because a bound value has type `C LENGTH 0`; the source is not shown.",
+    "teaching_tip": "Inspect type and length at the point of binding, especially for data from `CREATE DATA` or field symbols, and build a minimal reproduction.",
+    "refs": [
+     32
+    ]
+   }
+  ],
+  "post_drafts": [
+   {
+    "title": "Control breaks vs GROUP BY",
+    "text": "*Still using AT NEW / AT END OF?*\n\nABAP for Cloud Development marks control breaks as deprecated.\nThe 7.58 docs recommend LOOP AT ... GROUP BY.\n\nWhy? Grouping does not depend on line structure or processing order.\n\nLOOP AT itab INTO DATA(wa)\n  GROUP BY ( key = wa-field ) INTO DATA(grp).\n  LOOP AT GROUP grp INTO DATA(member).\n\n*Takeaway:* name your group key explicitly. Check which fields formed the old control level before you refactor.\n\nhttps://community.sap.com/t5/abap-forum/why-is-at-inside-loop-at-itab-not-recommended-what-to-use-instead/m-p/14546546#M1592"
+   },
+   {
+    "title": "Working EML is not the same as clean core",
+    "text": "*Your EML works. ATC still says no.*\n\nA real case on S/4HANA 2023:\nMODIFY ENTITIES OF a_inspectionplan to assign a material to an inspection plan.\nIt works, but ATC reports *Usage of internal API*.\n\nBAPI_INSPECTIONPLAN_CHANGE is not released on that system either.\n\n*Takeaway:* check the release state in ADT before you design around any BDEF, BAPI or service.\n\nKnow a released route? The question is open:\nhttps://community.sap.com/t5/enterprise-resource-planning-q-a/released-api-to-assign-a-newly-created-material-to-an-existing-qm/qaq-p/14546804"
+   },
+   {
+    "title": "A timeout is not a failure",
+    "text": "*504 from a clearance API: did it fail? You don't know.*\n\nZATCA case: the request may already be cleared, but CPI retries the same UUID and ICV.\nResult: duplicate rejection or a broken invoice chain.\n\nThink in three parts:\n1. Persist state per invoice\n2. Check status before resubmitting\n3. Hold the next invoice until CLEARED or REJECTED\n\n*Takeaway:* retry logic without state is not idempotency.\n\nhttps://community.sap.com/t5/data-and-analytics-forum/how-to-prevent-duplicate-idoc-odata-retries-for-zatca-phase-2-clearance/m-p/14546575#M206"
+   }
+  ],
+  "interview_questions": [
+   {
+    "question": "Why is `LOOP AT ... GROUP BY` preferred over `AT NEW` / `AT END OF`, and what would you check when converting old code?",
+    "answer": "Control breaks depend on the sort order and line structure of the internal table, while `GROUP BY` states the grouping key explicitly. `AT NEW comp` also reacts to changes in components to the left of `comp`, so those fields must be considered for the new group key. ABAP for Cloud Development marks control-break syntax as deprecated. In the conversion, header logic moves before `LOOP AT GROUP` and subtotal logic after it. I would also test unsorted input, empty tables and any `AT FIRST` or `AT LAST` processing.",
+    "level": "Mid-level",
+    "refs": [
+     34
+    ]
+   },
+   {
+    "question": "An EML `MODIFY ENTITIES` on an SAP behavior definition works, but ATC reports usage of an internal API. What do you do?",
+    "answer": "I treat the finding as valid, because functional success says nothing about the release contract. I check the release state of the BDEF and look for a released RAP business object, API or service for the same operation on that exact release. For any OData service I also check whether it is activated and whether it really covers the operation. If nothing released fits, I record the gap and take an explicit decision, such as an approved exemption with a plan to revisit it at upgrade. I would not suppress the finding silently.",
+    "level": "Senior",
+    "refs": [
+     46
+    ]
+   },
+   {
+    "question": "A clearance API times out, but may have processed the invoice. Invoices are hash-chained with a counter. How do you design the retry?",
+    "answer": "I persist state per UUID, including ICV, PIH and status, before the outbound call. A timeout moves the invoice to an 'unknown' state, not 'failed'. Before resubmitting, I query the status if the provider offers a lookup, which must be confirmed in its documentation. Any resubmission reuses the same UUID and ICV. The next invoice in that chain stays blocked until the current one is CLEARED or REJECTED, using a single-consumer queue or equivalent sequencing. Transport errors are retried automatically, while business errors go to a person.",
+    "level": "Architect",
+    "refs": [
+     53,
+     49
+    ]
+   }
+  ],
+  "class_idea": {
+   "title": "Clean core in practice: when working code is not released code",
+   "why_now": "Today's QM inspection plan question shows EML that works functionally but fails ATC [46], and the WBS budget question asks for a released view or API without being able to name one [27].",
+   "outline": [
+    "Functional success versus release contract",
+    "Reading the release state of CDS views, BDEFs and classes in ADT",
+    "The ATC 'Usage of internal API' finding, walked through with the inspection plan case",
+    "EML basics: `MAPPED`, `FAILED`, `REPORTED`, `COMMIT ENTITIES` and `ROLLBACK ENTITIES`",
+    "OData services: released, registered and covering the operation are three separate questions",
+    "Decision path when nothing is released: alternative, exemption or redesign",
+    "Applying the same review to a WBS budget design over `ACDOCA`, `COOI` and `PRPS`"
+   ],
+   "exercise": "In ADT, create a class in a test package that reads or modifies an SAP entity that is not released, then run ATC with a variant that includes the API usage check. Record the finding, check the object's release state, and search the released objects for an alternative. Each pair then writes a short decision note: replace, request an exemption or redesign, with reasons. On systems with QM, use the `A_InspectionPlan` case from the post and do not commit changes to shared data.",
+   "refs": [
+    46,
+    27
+   ]
+  },
+  "whatsapp_highlights": "QM plan assignment: EML works but ATC flags an internal API | ZATCA retries: a 504 may hide a cleared invoice, so persist state before resending | AT NEW is deprecated in ABAP Cloud: move to LOOP AT ... GROUP BY | ISU: clean up stale time slices via BAPI, not direct table changes"
+ }
+}
