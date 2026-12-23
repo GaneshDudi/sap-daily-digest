@@ -1,1 +1,134 @@
-[]
+[
+ {
+  "key": "1074a28b9b79de07",
+  "title": "Best Practices Pipeline for Cloud Integration: When to use which pipeline",
+  "link": "https://community.sap.com/t5/integration-blog-posts/best-practices-pipeline-for-cloud-integration-when-to-use-which-pipeline/ba-p/14537242",
+  "published": "2026-12-23T13:34:50+00:00",
+  "author": "alex_bundschuh",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "This blog post provides you with recommendations about which pipeline to use."
+ },
+ {
+  "key": "381721269157ab30",
+  "title": "SAP A Leader in 5 and Major Player in 1 IDC MarketScapes for Supply Chain Planning 2026",
+  "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-sap/sap-a-leader-in-5-and-major-player-in-1-idc-marketscapes-for-supply-chain/ba-p/14547271",
+  "published": "2026-12-23T13:29:51+00:00",
+  "author": "lharner2025",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "We are proud of SAP’s recognition across the new IDC MarketScape assessments for supply chain planning, as SAP was recognized a Leader in five industries!"
+ },
+ {
+  "key": "53a738971c463456",
+  "title": "How Large Language Models Actually Work",
+  "link": "https://community.sap.com/t5/artificial-intelligence-blogs-posts/how-large-language-models-actually-work/ba-p/14546711",
+  "published": "2026-12-23T11:44:16+00:00",
+  "author": "ken_lomax",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Behind Joule is an LLM. And in this blog we learn how LLMs actually work. \n LLMs are not magic, rather they are a few ideas working together in harmony, namely: meaning , embeddings , attention and neural networks . \n This blog is for non-techies and techies alike - and I think you will be surprised at how accessible the ideas and explanations are."
+ },
+ {
+  "key": "32c9d46c9bb27613",
+  "title": "Changing Login Method from PWD to SSO at Hire for Onboarding Users via ISC and Integration Center",
+  "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-members/changing-login-method-from-pwd-to-sso-at-hire-for-onboarding-users-via-isc/ba-p/14547164",
+  "published": "2026-12-23T11:59:22+00:00",
+  "author": "FrancoTornaghi155",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "When an onboardee is hired and moves into Employee Central, the login method does not change automatically. \n To switch their login method from PWD to SSO automatically it's required a combined setup: a Hire flow in Intelligent Services Center (ISC) plus an Integration Center (IC) job that targets the User entity. \n Here the step-by-step I've implemented. \n 1. Creating the Integration at the Integration Center \n 1. Navigate to Admin Center > Integration Center. \n 2.Create a new integration and set the trigger type to Intelligent Services. \n\n Set the starting event as EMPLOYEE HIRE \n\n Set as target entity the User object \n\n To map the mandatory fields follow this navigation: \n\n For the field \"login Method\" insert the SSO as Default Value \n\n Save the Integration \n 2. Creating the Intelligent Service flow. \n Select the Employee Hire event \n\n At the Intelligent services screen, follow these steps \n\n 1. Create a New Flow \n 2. Insert an integration \n 3. Select the integraiton previously created \n 4. Select as timing the \"On Effective Date\" option. \n 5. Save \n\n Result \n As a result, when the Hire event becomes effective — whether for onboardees or employees hired directly — the login method will automatically change to SSO. \n 👌 I hope you find this helpful. If it worked for you, please leave a Kudo — and feel free to share your experience in the comments!"
+ },
+ {
+  "key": "f5699b8ecf8986c2",
+  "title": "SAP Integrated Business Planning (SAP IBP) Training Courses Updated for Release 2611: Available Now",
+  "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-sap/sap-integrated-business-planning-sap-ibp-training-courses-updated-for/ba-p/14546736",
+  "published": "2026-12-23T09:44:49+00:00",
+  "author": "Cornelis",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Stay up to date with SAP Integrated Business Planning! We are pleased to announce that our SAP IBP training portfolio has been updated to release 2611 . \n Whether you prefer instructor-led training with expert guidance or flexible digital learning with hands-on practice, our updated courses will help you build and enhance your SAP IBP skills. \n Discover what's new in our training portfolio and find the learning option that best suits your needs!"
+ },
+ {
+  "key": "58b0d13dd9ffb9cd",
+  "title": "Bringing Rust to SAP BTP Without Rewriting Your CAP Apps: Inside sap-btp-rs",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/bringing-rust-to-sap-btp-without-rewriting-your-cap-apps-inside-sap-btp-rs/ba-p/14547202",
+  "published": "2026-12-23T09:33:32+00:00",
+  "author": "thomas_jung",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Nobody wants to throw away SAP CAP or @sap/approuter and rewrite OData v4, CDS modeling, and XSUAA session handling in Rust from scratch. Honestly, that would be a terrible idea. \n\n Instead, we took a hybrid approach with sap-btp-rs: keep your unmodified CAP Node.js services and Application Router on nodejs_buildpack, and put pure Rust right in front of the specific data-plane hot paths where V8 hurts on Cloud Foundry (HANA BLOB streaming, static routing, /img-cdn WebP transcoding, pre-V8 rate limiting, and microsecond SQL/SPARQL/PII guardrails). Everything auth-sensitive fails closed to Node.js, prebuilt npm platform packages mean zero Rust toolchain for consumers, and a single environment variable flips you straight back to plain Node.js without redeploying. \n\n In this new post I walk through why AI coding assistants finally make Rust approachable for SAP developers, the real-world SAP HANA Cloud and OIDC Trusted Publishing lessons we hit along the way, live Cloud Foundry benchmarks (up to 10.2x faster warm BLOB hits and 3.4x faster cold fetches), our brand-new 5-part Rust on SAP BTP tutorial group, and even a holiday 3D WebAssembly arcade game built on the same stack."
+ },
+ {
+  "key": "df1fb93ba0235ef5",
+  "title": "The 2027 SAP SuccessFactors Cutover Playbook: Planning Around May 14, May 21, and November 12, 2027",
+  "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-members/the-2027-sap-successfactors-cutover-playbook-planning-around-may-14-may-21/ba-p/14547138",
+  "published": "2026-12-23T09:10:59+00:00",
+  "author": "nageshpolu",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Basic Authentication for APIs ends on November 12, 2027, but a lot of the work is due by May 14. Here are the dates, eight checks for your own instance and a simple plan."
+ },
+ {
+  "key": "1fc51cd5c69b6ab1",
+  "title": "Why Anomaly Detection models can monitor assets fleets more efficient?",
+  "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-sap/why-anomaly-detection-models-can-monitor-assets-fleets-more-efficient/ba-p/14535927",
+  "published": "2026-12-23T08:45:21+00:00",
+  "author": "philipp_raub",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "With dozens of sensor and process data points per asset and fleets of hundreds or thousands of similar assets, the data quickly grows beyond manual analysis, yet maintenance often still runs on the calendar. This post explains why a single Anomaly Detection model for a whole fleet is a better answer than a long list of hand-tuned thresholds, what it means for operations, and how it works in five steps in SAP Asset Performance Management."
+ },
+ {
+  "key": "96f00e88aee6cb96",
+  "title": "Detecting the Undetectable: Anomaly Detection Rules in SAP Asset Performance Management",
+  "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-sap/detecting-the-undetectable-anomaly-detection-rules-in-sap-asset-performance/ba-p/14537574",
+  "published": "2026-12-23T08:48:51+00:00",
+  "author": "michel_seifner",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Some failure modes are invisible to conventional monitoring - not because the data isn’t there, but because “normal” is not a fixed number. It shifts with o +perating mode, product, speed, and load. Anomaly Detection Rules in SAP APM solve exactly this problem: instead of thresholds you define, they score asset behavior ag +ainst a trained model and flag what deviates from the learned normal - however that normal looks."
+ },
+ {
+  "key": "4cc1639f29c8eb37",
+  "title": "Getting the Most Out of Joule: Built-In Skills and Prompting Best Practices",
+  "link": "https://community.sap.com/t5/financial-management-blog-posts-by-sap/getting-the-most-out-of-joule-built-in-skills-and-prompting-best-practices/ba-p/14547132",
+  "published": "2026-12-23T08:35:08+00:00",
+  "author": "Astha_Srivastava92",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Save your recurring PaPM procedures once and reuse them in Joule. A practical guide to Agent Skills - benefits, permissions, visibility, and a step-by-step for creating your first one."
+ },
+ {
+  "key": "32e0086dc076a2c5",
+  "title": "Material-level Work Instruction Attachment via LOIPRO05",
+  "link": "https://community.sap.com/t5/supply-chain-management-q-a/material-level-work-instruction-attachment-via-loipro05/qaq-p/14547159",
+  "published": "2026-12-23T08:05:31+00:00",
+  "author": "Mateja",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hi everyone, \n According to the SAP documentation Work Instruction (DMS Document) Integration , the LOIPRO05 integration supports work instruction attachments at shop order and operation level. \n For material-specific documents, we would prefer to maintain a single attachment point at material level rather than accumulating thousands of shop order attachment points for the same work instruction over time. \n We tried replacing shopOrderDTO with materialDTO within workInstructionAttachmentPointDTO in the custom XSLT transformation. However, SAP DM appears to ignore materialDTO , resulting in an empty attachment point and the following error: \n workinstruction.download.fail – workInstructions/attachedPoints/bulk – HTTP 400 Bad Request \n We know that material-level attachments can be created through the Work Instruction API, but we would prefer to handle this directly through the LOIPRO05 integration. \n Is the LOIPRO05 integration limited to shop order and operation-level attachments, or is there a supported way to attach work instructions directly to a material via XSLT? \n Is there a specific configuration flag or XML structure that enables this? \n Any insights or working examples would be greatly appreciated. \n Thanks!"
+ },
+ {
+  "key": "589d5614594ade17",
+  "title": "Unable to Start SAP Joule Studio Developer Certification-\"Another Certification in Progress\" Error",
+  "link": "https://community.sap.com/t5/crm-and-cx-q-a/unable-to-start-sap-joule-studio-developer-certification-quot-another/qaq-p/14547158",
+  "published": "2026-12-23T08:03:30+00:00",
+  "author": "Usc1",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hello, \n I would like to seek assistance regarding the technical issues I encountered while attempting my SAP Certified – Joule Studio Developer (C_JSD) certification. \n Issue #1: During my previous certification attempt, I encountered a technical issue with the AI role-play assessment. Although my practice system subscription was still active, the practice system session expired, preventing me from completing the assessment successfully. \n Issue #2: When I recently tried to access the certification exam again, I received the following error message: \n \"Another Certification in progress. You can't start this exam while another Certification attempt is active. Finish or close that attempt before starting a new one.\" \n It appears that my previous incomplete certification attempt is still being treated as active in the SAP backend, preventing me from proceeding with a new attempt. \n I have both my S-User and P-User accounts linked to the same SAP Universal ID. \n have already raised a support case with SAP regarding this issue and shared all the relevant error screenshots and certification details. However, despite several weeks having passed since the case was submitted, I have not received any update or resolution from the SAP Support Team. \n\n Case# 5000485087 \n Case# 5000491395 \n I am currently unable to proceed with my certification due to this issue. \n Has anyone experienced a similar situation? Could you please suggest whether SAP Certification Support needs to manually close or reset the previous attempt to restore my eligibility? \n Any guidance or suggestions would be greatly appreciated. \n\n @Margit_Wagner @Stefanos @ThomasJenewein @Jan_Meyer @Yogananda @HenrikeGroetecke"
+ }
+]
