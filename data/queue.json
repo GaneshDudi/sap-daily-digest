@@ -130,5 +130,159 @@
   "feed": "SAP Community questions",
   "kind": "question",
   "text": "Hello, \n I would like to seek assistance regarding the technical issues I encountered while attempting my SAP Certified – Joule Studio Developer (C_JSD) certification. \n Issue #1: During my previous certification attempt, I encountered a technical issue with the AI role-play assessment. Although my practice system subscription was still active, the practice system session expired, preventing me from completing the assessment successfully. \n Issue #2: When I recently tried to access the certification exam again, I received the following error message: \n \"Another Certification in progress. You can't start this exam while another Certification attempt is active. Finish or close that attempt before starting a new one.\" \n It appears that my previous incomplete certification attempt is still being treated as active in the SAP backend, preventing me from proceeding with a new attempt. \n I have both my S-User and P-User accounts linked to the same SAP Universal ID. \n have already raised a support case with SAP regarding this issue and shared all the relevant error screenshots and certification details. However, despite several weeks having passed since the case was submitted, I have not received any update or resolution from the SAP Support Team. \n\n Case# 5000485087 \n Case# 5000491395 \n I am currently unable to proceed with my certification due to this issue. \n Has anyone experienced a similar situation? Could you please suggest whether SAP Certification Support needs to manually close or reset the previous attempt to restore my eligibility? \n Any guidance or suggestions would be greatly appreciated. \n\n @Margit_Wagner @Stefanos @ThomasJenewein @Jan_Meyer @Yogananda @HenrikeGroetecke"
+ },
+ {
+  "key": "2fb6c750f746f1a3",
+  "title": "Beyond Automation: How Agentic AI Could Transform Buyer-Supplier Collaboration",
+  "link": "https://community.sap.com/t5/spend-management-blog-posts-by-sap/beyond-automation-how-agentic-ai-could-transform-buyer-supplier/ba-p/14547376",
+  "published": "2026-12-23T20:13:49+00:00",
+  "author": "MelBowling",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Procurement’s next AI opportunity is bigger than automating paperwork. It is about connecting decisions across companies. In episode 42 of The Future of Procurement Podcast, Atena Reyhani, SVP & Chief Product Officer of SAP Business Network Core, explores how agentic AI could help buyers and suppliers anticipate disruption, uncover opportunity, and collaborate with greater confidence. Her central message: the intelligence between trading partners may be as valuable as the automation within any one enterprise."
+ },
+ {
+  "key": "82e663ceba3a3c2d",
+  "title": "Pharmaceutical Serialization: It's More Than Just a Barcode",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/pharmaceutical-serialization-it-s-more-than-just-a-barcode/ba-p/14448952",
+  "published": "2026-12-23T19:10:11+00:00",
+  "author": "AmitTandon",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "This document consists of the Point of View of Author on Pharma Serialization, the key challenges, implementation roadmap and benefits using ERP solutions"
+ },
+ {
+  "key": "595de7a203f96801",
+  "title": "From manual chaos to automated SAP.",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/from-manual-chaos-to-automated-sap/ba-p/14546565",
+  "published": "2026-12-23T19:04:49+00:00",
+  "author": "vasudevan-_07",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Connecting LLMs directly to ERP APIs is easy to demo—and terrifying to put in production. Here is a practical developer blueprint for wrapping #SAP S/4HANA OData services in a read-first Model Context Protocol (MCP) server with schema validation, token-scoped permissions, and deterministic human-in-the-loop handoffs."
+ },
+ {
+  "key": "e08764e24370cb4b",
+  "title": "What’s New in SAP HANA Cloud – December 2026",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/what-s-new-in-sap-hana-cloud-december-2026/ba-p/14547252",
+  "published": "2026-12-23T19:46:11+00:00",
+  "author": "thomashammer",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Discover what's new in SAP HANA Cloud with our December 2026 release! From the general availability of scale-out and enhanced AI-powered forecasting with SAP-RPT-TS to innovations in performance, data integration, security, and database administration, we're continuing to expand the capabilities of SAP HANA Cloud as the Database for Business AI."
+ },
+ {
+  "key": "2fe2a27d1eb6c4f4",
+  "title": "SAP CI/CD + CTMS, Part 3: The pipeline itself, taken apart",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/sap-ci-cd-ctms-part-3-the-pipeline-itself-taken-apart/ba-p/14547355",
+  "published": "2026-12-23T17:58:54+00:00",
+  "author": "AbhishekKumar_SAP",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Before I added CTMS to a colleague’s SAP CI/CD pipeline, I took it apart: Cloud Foundry orgs and the No orgs found trap, the credentials, what each stage of the Cloud Foundry template really did, and the mta.yaml. With an interview corner of 12 questions."
+ },
+ {
+  "key": "5680111be9eb40b2",
+  "title": "One Use Case, Three Ways to Build a Joule Agent – Part 3: The new Joule Studio",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/one-use-case-three-ways-to-build-a-joule-agent-part-3-the-new-joule-studio/ba-p/14545491",
+  "published": "2026-12-23T16:10:39+00:00",
+  "author": "Katharina_Markon",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Part 3 of our series: we rebuilt our SAP Datasphere review agent in the new Joule Studio. In about 90 minutes it generated a tested Python agent and carried the user's identity end to end – but as of December 2026 it can't call our own MCP server or Datasphere's APIs. Ten pitfalls, the full scorecard across all three approaches, and our recommendation for which way to build a Joule agent today."
+ },
+ {
+  "key": "77193b1a4453f43a",
+  "title": "True SKU Profitability for Automotive Suppliers with S/4HANA and SAP PaPM Cloud",
+  "link": "https://community.sap.com/t5/financial-management-blog-posts-by-members/true-sku-profitability-for-automotive-suppliers-with-s-4hana-and-sap-papm/ba-p/14547180",
+  "published": "2026-12-23T16:09:24+00:00",
+  "author": "AndreasKugelmeier",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Automotive suppliers can tell you the margin of a part to the cent. Yet that margin often ends at the border of the company (and of the S/4HANA instance) that calculated it. SKU profitability, done right, answers a different question: what does this one part earn across all the plants and companies that build and sell it, by cost component and by location, and reconciled to the adjusted EBIT that the group reports? \n In this post I walk through the six steps that turn the product cost estimates of several S/4HANA instances into one end-to-end margin per SKU, tied to COGS and adjusted EBIT."
+ },
+ {
+  "key": "6f47cd98e678f3b9",
+  "title": "How SAP S/4HANA Picks the Supplier: Quota Arrangement, Source List, Agreements and Info Records",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/how-sap-s-4hana-picks-the-supplier-quota-arrangement-source-list-agreements/ba-p/14547242",
+  "published": "2026-12-23T16:07:50+00:00",
+  "author": "Mohamedashraf37282024",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "When a purchase requisition gets a supplier assigned automatically, SAP S/4HANA follows a fixed order of checks. Here is that order and the settings behind each step."
+ },
+ {
+  "key": "fdbac3e5ec4b1b58",
+  "title": "Advanced Intercompany Consignment Fill-Up Now Supported in Event-Based Revenue Recognition",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/advanced-intercompany-consignment-fill-up-now-supported-in-event-based/ba-p/14547184",
+  "published": "2026-12-23T15:24:11+00:00",
+  "author": "Petr_Eisinger",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "The Customer Story \n A company wants to replenish consignment stock at a customer location, but the goods come from a different legal entity within the same corporate group. The selling company manages the customer relationship and owns the goods, while the delivering company physically ships them. Ownership stays with the selling company until the customer actually uses the goods. \n This is a straightforward intercompany consignment fill-up - but until now, it could not be executed within the Advanced Intercompany Sales framework (5D2) . Customers had to fall back to the classical intercompany process, losing the automated orchestration that 5D2 provides: no automatic internal purchase order, no automatic internal sales order, no valuated stock in transit. \n That changes now. \n\n What Is New \n We are happy to announce that the Consignment Fill-Up step (CCFU) is now supported within the Advanced Intercompany framework . The new scope item 88P – Advanced ICO Consignment is introduced with SAP S/4HANA Cloud Public Edition 2702 . This means companies can replenish consignment stock at a customer location across two legal entities — with the full automation and process orchestration that 88P brings. \n The process works like this: the selling company receives a consignment fill-up order from the customer. Because the goods physically come from a different affiliated company (the delivering company), an intercompany chain is triggered automatically — an internal purchase order and an internal sales order are created in the background. The goods travel through stock in transit, and the delivering company ships them to the customer's location. The customer only takes ownership when they actually consume the goods following the process described in 1IU - Customer Consignment . \n\n Event-Based Revenue Recognition relevant documents: \n Goods Issue from Stock in Transit (7a) \n With the goods issue posting from the Stock in Transit, the cost of goods sold are recognized for the intercompany sales order (4). The posting of the goods issue triggers a cost correction. Event-Based Revenue Recognition reposts costs of goods sold to deferred costs. \n Intercompany invoice (A) \n The billing clerk posts the intercompany customer invoice (A). The posting of the billing documents triggers a revenue correction. Event-Based Revenue Recognition reposts billed revenue to deferred revenue. \n\n What This Means for Event-Based Revenue Recognition \n From a revenue recognition perspective, the fill-up step is not a revenue event. Moving goods to a customer's location while retaining ownership is not a transfer of control under IFRS 15. Revenue Rec ognition is therefore not required in the selling company for this process step. EBRR is supported in the D elivering Company Code , where the Transfer of Control (TOC) was shifted from delivering company to selling company . \n The required configuration in the delivering company code is straightforward. In SSCUI 103198 — Derivation of Recognition Key for Sell from Stock , you maintain the following entry: \n Item Category: CBIC (ICO Sales Item) \n Value Chain Category: ICCF (Intercompany Consignment Fill-Up) \n Revenue Recognition Key: SFSCCM (Completed Contract Method, revenue recognition method 9) \n\n The completed contract method means that no revenue is recognized during the fill-up step itself. Revenue is deferred until the goods are actually consumed by the customer — which correctly reflects that ownership has not yet transferred. \n\n Business Value at a Glance \n Process automation : The intercompany chain is orchestrated automatically — no manual creation of Intercompany (ICO) Purchase orders and Sales orders \n Full visibility : Stock in transit and consignment is valuated and visible across both company codes. \n Standardization : One consistent process for intercompany consignment across the group, replacing custom workarounds. \n This enhancement was driven directly by customer demand — with nearly 100 votes on SAP Influence — and is part of SAP's commitment to delivering end-to-end, automation-first intercompany processes. \n\n Getting Started \n The new scenario is available in SAP S/4HANA Cloud Public Edition 2702. For configuration guidance, please refer to the official product documentation."
+ },
+ {
+  "key": "ee329f9b38011fb6",
+  "title": "SAP SuccessFactors Onboarding 2.0: Resolving the \"Unknown\" Candidate Name Issue",
+  "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-members/sap-successfactors-onboarding-2-0-resolving-the-quot-unknown-quot-candidate/ba-p/14546637",
+  "published": "2026-12-23T14:55:52+00:00",
+  "author": "udaymahobia",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "If you have encountered and \"Unknown\" candidate name on the SAP SuccessFactors Onboarding dashboard, then this blog will be helpful for you, this blog explores a real-world client scenario and shares insights into resolving the issue."
+ },
+ {
+  "key": "b65bd0972382b3f8",
+  "title": "SAP ECC and SAP Datasphere: Data Integration Without SLT — Federation, Replication in 2026",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-ecc-and-sap-datasphere-data-integration-without-slt-federation/ba-p/14547295",
+  "published": "2026-12-23T14:22:07+00:00",
+  "author": "raphael_walter",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "SAP ECC integration with SAP Datasphere has evolved significantly in 2026. Explore Remote Tables, Replication Flows, Data Flows and hybrid connectivity, and discover how many integration scenarios can now be implemented without SAP SLT."
+ },
+ {
+  "key": "9ab6fd6dfc78b5d4",
+  "title": "WHAT’S COMING to SAP Engagement Cloud - Dec 2026",
+  "link": "https://community.sap.com/t5/crm-and-cx-blog-posts-by-sap/what-s-coming-to-sap-engagement-cloud-dec-2026/ba-p/14547279",
+  "published": "2026-12-23T14:07:34+00:00",
+  "author": "katharina_winter",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Explore four upcoming SAP Engagement Cloud enhancements that make personalization smarter, lifecycle management more flexible, and platform administration easier."
+ },
+ {
+  "key": "162e56eb0c76591c",
+  "title": "New Course Launch: Accelerating AI-Assisted Development for SAP Commerce Cloud Composable Storefront",
+  "link": "https://community.sap.com/t5/customer-experience-learning-group-blog-posts/new-course-launch-accelerating-ai-assisted-development-for-sap-commerce/ba-p/14547273",
+  "published": "2026-12-23T13:39:12+00:00",
+  "author": "CKaratzas",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "I'm Charis from the CX Solution & Product Learning team, and I am excited to announce the launch of our latest course, Accelerating AI-Assisted Development for SAP Commerce Cloud Composable Storefront , now available on learning.sap.com ! \n 📚 About This Course \n AI coding assistants are becoming a standard part of developer workflows — but speed without the right context can lead to code that conflicts with framework conventions, is harder to upgrade, and accumulates technical debt. This course addresses that problem directly. \n You will learn how to use the spartacus-developer agent skill shipped with SAP Commerce Cloud composable storefront to guide AI coding assistants toward correct, convention-following storefront code. The skill acts as packaged development guidance, compatible with popular AI coding harnesses such as Claude Code, Codex, and Cursor, and activates automatically when an AI agent works on composable storefront files. \n By the end of the course, you will be able to use the agent skill confidently across the full composable storefront development cycle — from initial setup through backend integration, CMS-driven component placement, and framework-safe customization. Upon completing the course, you will also earn a knowledge badge to showcase your achievement. \n 📋 Course Details \n Level Beginner \n Duration 2 hr 10 min \n Units 4 \n Achievement Leads to Achievement \n Access Free on learning.sap.com \n 🎯 Learning Objectives \n By the end of this course, you will be able to: \n Describe the purpose, scope, and structure of the spartacus-developer agent skill \n Install and update the skill so AI coding assistants can discover it in your project \n Verify the skill and run an initial prompt using the trigger-guide-verify workflow \n Apply the layered backend pipeline to build and verify backend integrations \n Implement CMS-driven routing, lazy loading, outlets, and component placement guided by the skill \n Extend and customize composable storefront code within framework conventions, including class extension, proxy facades, injector overrides, SSR safety, and i18n \n 🗂 ️ What's Inside? \n Unit 1 — Getting Started with the Composable Storefront Agent Skill: This unit introduces the spartacus-developer agent skill — what it is, how it works, and how to get it running in your project. You will learn to install the @Spartacus /skills package, place it where AI coding assistants can discover it, and run your first prompt using the trigger-guide-verify workflow. By the end, the skill is active and you have a clear mental model of how it steers AI-generated code toward composable storefront conventions. \n Unit 2 — Managing Backend Communication and State: This unit focuses on how the agent skill guides AI assistants to handle backend communication correctly within the composable storefront architecture. You will explore the layered backend pipeline, register custom backend fields using normalizers, and implement state access by detecting and matching the framework's existing state patterns — all with the skill providing the right guardrails. \n Unit 3 — Placing, Routing, and Lazy-Loading Components the CMS-Driven Way: This unit covers the CMS-driven approach to component placement — a defining characteristic of composable storefront. You will learn how to wire CMS-driven components, generate configurable routing URLs, register features for lazy loading, and add targeted UI through outlets, with the agent skill steering every step toward idiomatic, upgrade-resilient patterns. \n Unit 4 — Extending and Customizing Within Framework Conventions: The final unit addresses how to safely extend and customize composable storefront without drifting outside the framework's design principles. You will apply the proxy facade pattern for class extension, place configuration and overrides at the correct Angular injector level, and ensure runtime correctness across SSR, subscription handling, styling, and internationalization scenarios. \n 👥 Who Is This For? \n This course is designed for developers working with SAP Commerce Cloud composable storefront who want to integrate AI coding assistants into their daily workflow without compromising code quality. No prior experience with AI coding tools is required — a basic familiarity with composable storefront development is assumed. \n 🚀 Start Learning Today \n You can find the course here: Accelerating AI-Assisted Development for SAP Commerce Cloud Composable Storefront \n Complete the course and earn your knowledge badge . We hope you enjoy it! If you have any questions, feel free to share them in the comments below. \n 📢 Spread the Word! \n If you found this course useful, share it with your colleagues and network — it is free and available to everyone on learning.sap.com ! \n 👉 Share this post and use the hashtags: #SAP #SAPLearning #SAPCommerceCloud #ComposableStorefront \n 📝 We Value Your Feedback After completing the course, please take a moment to share your feedback. Your insights help us continuously improve the learning experience. Two easy ways to share feedback! \n Click “ Share Feedback ” to submit your thoughts. \n In the “ Notification Center ” under “ Learning ” you can select the congratulatory email after completing course or learning journey and click “Feedback” to share your thoughts."
+ },
+ {
+  "key": "76543115ce5e0359",
+  "title": "HCM Brasil: Evento online da SAP sobre a nova ferramenta de validação do Informe de Rendimentos",
+  "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-sap/hcm-brasil-evento-online-da-sap-sobre-a-nova-ferramenta-de-valida%C3%A7%C3%A3o-do/ba-p/14547274",
+  "published": "2026-12-23T16:54:53+00:00",
+  "author": "leandrodavila",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "A temporada do Informe de Rendimentos está chegando — e a SAP tem uma novidade para facilitar o processo. \n Em janeiro, apresentaremos ao vivo uma nova ferramenta desenvolvida para apoiar clientes HCM Brasil na validação dos valores de IRRF apurados na folha de pagamento com as informações declaradas no eSocial. \n Evento online exclusivo para clientes e parceiros SAP. 21 de janeiro de 2027 | 11h–12h (Horário de Brasília) \n Leia o post completo e saiba como garantir sua vaga."
  }
 ]
