@@ -548,5 +548,49 @@
   "feed": "SAP Community discussions",
   "kind": "discussion",
   "text": "Hi Middle East SAP Community, \n Across KSA and the wider GCC, most organizations have already cleared the first hurdle of ZATCA Phase 2 e-Invoicing integration—getting invoices out of #SAP S/4HANA via #SAP Integration Suite / #SAP Cloud Integration (or middleware partners) to receive clearance and cryptographic stamps. \n The real operational headache starts a few weeks into hypercare: exception management at scale. \n When hundreds of B2B invoices hit a REJECTED or REPORTED WITH WARNING status right before month-end close, manual intervention breaks down fast. Common culprits include: \n\n Missing or malformed Buyer VAT numbers , Commercial Registration (CR) IDs, or National Address fields. \n\n Rounding discrepancies between ERP line-item tax calculations and the e-Invoicing schema validator. \n\n Intermittent gateway timeouts causing duplicate submission risks or out-of-sync UUID / ICV (Invoice Counter Value) chains. \n Where automation gets tricky: Standard retry jobs in #SAP Integration Suite or #SAP Document and Reporting Compliance handle network failures well, but they can't fix a business data error. Worse, letting a rigid bot blindly resubmit a rejected invoice risks locking the sequence or flooding the finance team with cryptic XML error codes. \n I’d love to hear how teams in the Middle East are solving these real-world problems: \n\n Exception Triage Automation: Are you using #SAP Build Process Automation (or AI-assisted translation) to turn raw ZATCA/middleware XML rejection codes into plain-language approval tasks sent directly to Sales or Billing clerks in Teams/Email? \n\n Preventative Checks Before Billing: Have you shifted validation left —running automated master-data checks during Sales Order creation in SD before the invoice is even generated? \n\n Handling Multi-Country Rollouts: With e-Invoicing mandates accelerating across the GCC and broader Middle East, how are you designing your integration and automation templates so they can be reused across countries without rebuilding every error-handling flow from scratch? \n Drop your war stories, architectural patterns, or lessons learned below—would be great to compare notes across the region!"
+ },
+ {
+  "key": "a20d1271ab3277f8",
+  "title": "Evaluating SAP Joule Studio 2.0: Use Cases, Trade-Offs, and Enterprise Readiness",
+  "link": "https://community.sap.com/t5/tooling-sap-build-blog-posts/evaluating-sap-joule-studio-2-0-use-cases-trade-offs-and-enterprise/ba-p/14547057",
+  "published": "2026-12-23T05:17:33+00:00",
+  "author": "PrasanaRavichandran",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "SAP Joule Studio 2.0: Beyond the AI Hype — What It Really Means for the Enterprise \n Exploring SAP's next-generation Agentic AI Development platform, its real-world business potential, and prerequisites enterprises must address before proceeding, alongside use cases and trade-offs. From business intent to intelligent execution: understanding what SAP Joule Studio 2.0 contributes to enterprise AI, where it fits & measurable business value."
+ },
+ {
+  "key": "309976bed1269b7c",
+  "title": "Creating Trading Partner codes without company code implemented in S4HANA Cloud Public",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/creating-trading-partner-codes-without-company-code-implemented-in-s4hana/qaq-p/14547025",
+  "published": "2026-12-23T04:20:26+00:00",
+  "author": "Kaylie_NganNguyen",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "We need to create the trading partners without associating them with the company in the S/4H Public Cloud."
+ },
+ {
+  "key": "b9f429d11643e090",
+  "title": "Hands-on Practice Access problem",
+  "link": "https://community.sap.com/t5/sap-learning-q-a/hands-on-practice-access-problem/qaq-p/14546974",
+  "published": "2026-12-23T00:48:32+00:00",
+  "author": "ODUGU",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "I am new to SAP, my goal is to become an SAP PM Consultant. I currently subscribed to the free student edition, however I don't have access to the Hands-on Practice for Exploring Business Processes in SAP after I finished the chapter (Exploring Business Processes in SAP). Without the hands on practice learning could be more difficult, is there a way to access it without paying the $1500 subscription fee?"
+ },
+ {
+  "key": "0b4b00b7d6a5d582",
+  "title": "How to prevent duplicate IDoc/OData retries for ZATCA Phase 2 clearance failures in without breaking",
+  "link": "https://community.sap.com/t5/data-and-analytics-forum/how-to-prevent-duplicate-idoc-odata-retries-for-zatca-phase-2-clearance/m-p/14546575#M206",
+  "published": "2026-12-22T12:34:58+00:00",
+  "author": "vasudevan-_07",
+  "tags": [],
+  "feed": "SAP Community discussions",
+  "kind": "discussion",
+  "text": "System Environment: \n\n ERP: SAP S/4HANA 2023 (On-Premise / Private Edition) \n\n Middleware: SAP Integration Suite (Cloud Integration / CPI) \n\n Scenario: ZATCA Phase 2 B2B e-Invoicing Clearance (Saudi Arabia) — outbound XML from S/4HANA to ZATCA/middleware \n Current Setup: When a billing document is saved in S/4HANA, an outbound message is sent to SAP Integration Suite. The iFlow performs XML mapping, signs the payload, and calls the clearance API. If the HTTP call returns a timeout ( 504 Gateway Timeout ) or a transient error ( 503 ), the CPI iFlow triggers an automatic JMS retry (max 3 attempts, exponential backoff). \n The Problem: In a small percentage of timeout cases, the request actually reaches the clearance endpoint and gets stamped , even though the response drops before returning to CPI. When the JMS retry fires with the same UUID and ICV (Invoice Counter Value): \n\n The retry either returns a duplicate-submission rejection, OR \n\n Subsequent invoices in the queue risk falling out of sync with the PIH (Previous Invoice Hash) chain. \n What I have already checked: \n\n Configured Idempotent Process Call in CPI using the UUID as the message ID, which stops duplicate retries only when the first call succeeds cleanly inside CPI. \n\n Verified that CPI does not currently execute a status-lookup GET call before retrying a 504 timeout. \n Exact Question: What is the recommended pattern in #SAP Integration Suite (Cloud Integration) to handle ambiguous 504 /network timeouts on sequential, hash-chained APIs (like ZATCA Phase 2 clearance) so that: \n\n A retry verifies whether the UUID was already cleared before resubmitting the payload, and \n\n Processing of the next invoice in the ICV / PIH sequence is strictly paused until the current invoice’s final status ( CLEARED or REJECTED ) is confirmed? \n Any concrete CPI iFlow pattern (e.g., Data Store + JMS + Exception Subprocess design) or sample Groovy/camel property check would be appreciated. I will keep this original question updated with any clarifications requested in the comments."
  }
 ]
