@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-12-24",
+  "label": "Thursday, 24 December 2026",
+  "headline": "Single-DEV gCTS hotfix design, per-user authorization for AI access, and a 2027 SuccessFactors Basic Auth deadline lead a quiet ABAP day.",
+  "items": 46,
+  "deep": 12
+ },
+ {
   "date": "2026-12-23",
   "label": "Wednesday, 23 December 2026",
   "headline": "Clean-core API gaps, safe retries for hash-chained e-invoicing and the move from control breaks to GROUP BY lead today.",

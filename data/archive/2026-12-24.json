@@ -1,0 +1,1320 @@
+{
+ "items": [
+  {
+   "key": "1074a28b9b79de07",
+   "title": "Best Practices Pipeline for Cloud Integration: When to use which pipeline",
+   "link": "https://community.sap.com/t5/integration-blog-posts/best-practices-pipeline-for-cloud-integration-when-to-use-which-pipeline/ba-p/14537242",
+   "published": "2026-12-23T13:34:50+00:00",
+   "author": "alex_bundschuh",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "This blog post provides you with recommendations about which pipeline to use."
+  },
+  {
+   "key": "381721269157ab30",
+   "title": "SAP A Leader in 5 and Major Player in 1 IDC MarketScapes for Supply Chain Planning 2026",
+   "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-sap/sap-a-leader-in-5-and-major-player-in-1-idc-marketscapes-for-supply-chain/ba-p/14547271",
+   "published": "2026-12-23T13:29:51+00:00",
+   "author": "lharner2025",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "We are proud of SAP’s recognition across the new IDC MarketScape assessments for supply chain planning, as SAP was recognized a Leader in five industries!"
+  },
+  {
+   "key": "53a738971c463456",
+   "title": "How Large Language Models Actually Work",
+   "link": "https://community.sap.com/t5/artificial-intelligence-blogs-posts/how-large-language-models-actually-work/ba-p/14546711",
+   "published": "2026-12-23T11:44:16+00:00",
+   "author": "ken_lomax",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Behind Joule is an LLM. And in this blog we learn how LLMs actually work. \n LLMs are not magic, rather they are a few ideas working together in harmony, namely: meaning , embeddings , attention and neural networks . \n This blog is for non-techies and techies alike - and I think you will be surprised at how accessible the ideas and explanations are."
+  },
+  {
+   "key": "32c9d46c9bb27613",
+   "title": "Changing Login Method from PWD to SSO at Hire for Onboarding Users via ISC and Integration Center",
+   "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-members/changing-login-method-from-pwd-to-sso-at-hire-for-onboarding-users-via-isc/ba-p/14547164",
+   "published": "2026-12-23T11:59:22+00:00",
+   "author": "FrancoTornaghi155",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "When an onboardee is hired and moves into Employee Central, the login method does not change automatically. \n To switch their login method from PWD to SSO automatically it's required a combined setup: a Hire flow in Intelligent Services Center (ISC) plus an Integration Center (IC) job that targets the User entity. \n Here the step-by-step I've implemented. \n 1. Creating the Integration at the Integration Center \n 1. Navigate to Admin Center > Integration Center. \n 2.Create a new integration and set the trigger type to Intelligent Services. \n\n Set the starting event as EMPLOYEE HIRE \n\n Set as target entity the User object \n\n To map the mandatory fields follow this navigation: \n\n For the field \"login Method\" insert the SSO as Default Value \n\n Save the Integration \n 2. Creating the Intelligent Service flow. \n Select the Employee Hire event \n\n At the Intelligent services screen, follow these steps \n\n 1. Create a New Flow \n 2. Insert an integration \n 3. Select the integraiton previously created \n 4. Select as timing the \"On Effective Date\" option. \n 5. Save \n\n Result \n As a result, when the Hire event becomes effective — whether for onboardees or employees hired directly — the login method will automatically change to SSO. \n 👌 I hope you find this helpful. If it worked for you, please leave a Kudo — and feel free to share your experience in the comments!"
+  },
+  {
+   "key": "f5699b8ecf8986c2",
+   "title": "SAP Integrated Business Planning (SAP IBP) Training Courses Updated for Release 2611: Available Now",
+   "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-sap/sap-integrated-business-planning-sap-ibp-training-courses-updated-for/ba-p/14546736",
+   "published": "2026-12-23T09:44:49+00:00",
+   "author": "Cornelis",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Stay up to date with SAP Integrated Business Planning! We are pleased to announce that our SAP IBP training portfolio has been updated to release 2611 . \n Whether you prefer instructor-led training with expert guidance or flexible digital learning with hands-on practice, our updated courses will help you build and enhance your SAP IBP skills. \n Discover what's new in our training portfolio and find the learning option that best suits your needs!"
+  },
+  {
+   "key": "58b0d13dd9ffb9cd",
+   "title": "Bringing Rust to SAP BTP Without Rewriting Your CAP Apps: Inside sap-btp-rs",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/bringing-rust-to-sap-btp-without-rewriting-your-cap-apps-inside-sap-btp-rs/ba-p/14547202",
+   "published": "2026-12-23T09:33:32+00:00",
+   "author": "thomas_jung",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Nobody wants to throw away SAP CAP or @sap/approuter and rewrite OData v4, CDS modeling, and XSUAA session handling in Rust from scratch. Honestly, that would be a terrible idea. \n\n Instead, we took a hybrid approach with sap-btp-rs: keep your unmodified CAP Node.js services and Application Router on nodejs_buildpack, and put pure Rust right in front of the specific data-plane hot paths where V8 hurts on Cloud Foundry (HANA BLOB streaming, static routing, /img-cdn WebP transcoding, pre-V8 rate limiting, and microsecond SQL/SPARQL/PII guardrails). Everything auth-sensitive fails closed to Node.js, prebuilt npm platform packages mean zero Rust toolchain for consumers, and a single environment variable flips you straight back to plain Node.js without redeploying. \n\n In this new post I walk through why AI coding assistants finally make Rust approachable for SAP developers, the real-world SAP HANA Cloud and OIDC Trusted Publishing lessons we hit along the way, live Cloud Foundry benchmarks (up to 10.2x faster warm BLOB hits and 3.4x faster cold fetches), our brand-new 5-part Rust on SAP BTP tutorial group, and even a holiday 3D WebAssembly arcade game built on the same stack."
+  },
+  {
+   "key": "df1fb93ba0235ef5",
+   "title": "The 2027 SAP SuccessFactors Cutover Playbook: Planning Around May 14, May 21, and November 12, 2027",
+   "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-members/the-2027-sap-successfactors-cutover-playbook-planning-around-may-14-may-21/ba-p/14547138",
+   "published": "2026-12-23T09:10:59+00:00",
+   "author": "nageshpolu",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Basic Authentication for APIs ends on November 12, 2027, but a lot of the work is due by May 14. Here are the dates, eight checks for your own instance and a simple plan."
+  },
+  {
+   "key": "1fc51cd5c69b6ab1",
+   "title": "Why Anomaly Detection models can monitor assets fleets more efficient?",
+   "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-sap/why-anomaly-detection-models-can-monitor-assets-fleets-more-efficient/ba-p/14535927",
+   "published": "2026-12-23T08:45:21+00:00",
+   "author": "philipp_raub",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "With dozens of sensor and process data points per asset and fleets of hundreds or thousands of similar assets, the data quickly grows beyond manual analysis, yet maintenance often still runs on the calendar. This post explains why a single Anomaly Detection model for a whole fleet is a better answer than a long list of hand-tuned thresholds, what it means for operations, and how it works in five steps in SAP Asset Performance Management."
+  },
+  {
+   "key": "96f00e88aee6cb96",
+   "title": "Detecting the Undetectable: Anomaly Detection Rules in SAP Asset Performance Management",
+   "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-sap/detecting-the-undetectable-anomaly-detection-rules-in-sap-asset-performance/ba-p/14537574",
+   "published": "2026-12-23T08:48:51+00:00",
+   "author": "michel_seifner",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Some failure modes are invisible to conventional monitoring - not because the data isn’t there, but because “normal” is not a fixed number. It shifts with o +perating mode, product, speed, and load. Anomaly Detection Rules in SAP APM solve exactly this problem: instead of thresholds you define, they score asset behavior ag +ainst a trained model and flag what deviates from the learned normal - however that normal looks."
+  },
+  {
+   "key": "4cc1639f29c8eb37",
+   "title": "Getting the Most Out of Joule: Built-In Skills and Prompting Best Practices",
+   "link": "https://community.sap.com/t5/financial-management-blog-posts-by-sap/getting-the-most-out-of-joule-built-in-skills-and-prompting-best-practices/ba-p/14547132",
+   "published": "2026-12-23T08:35:08+00:00",
+   "author": "Astha_Srivastava92",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Save your recurring PaPM procedures once and reuse them in Joule. A practical guide to Agent Skills - benefits, permissions, visibility, and a step-by-step for creating your first one."
+  },
+  {
+   "key": "32e0086dc076a2c5",
+   "title": "Material-level Work Instruction Attachment via LOIPRO05",
+   "link": "https://community.sap.com/t5/supply-chain-management-q-a/material-level-work-instruction-attachment-via-loipro05/qaq-p/14547159",
+   "published": "2026-12-23T08:05:31+00:00",
+   "author": "Mateja",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi everyone, \n According to the SAP documentation Work Instruction (DMS Document) Integration , the LOIPRO05 integration supports work instruction attachments at shop order and operation level. \n For material-specific documents, we would prefer to maintain a single attachment point at material level rather than accumulating thousands of shop order attachment points for the same work instruction over time. \n We tried replacing shopOrderDTO with materialDTO within workInstructionAttachmentPointDTO in the custom XSLT transformation. However, SAP DM appears to ignore materialDTO , resulting in an empty attachment point and the following error: \n workinstruction.download.fail – workInstructions/attachedPoints/bulk – HTTP 400 Bad Request \n We know that material-level attachments can be created through the Work Instruction API, but we would prefer to handle this directly through the LOIPRO05 integration. \n Is the LOIPRO05 integration limited to shop order and operation-level attachments, or is there a supported way to attach work instructions directly to a material via XSLT? \n Is there a specific configuration flag or XML structure that enables this? \n Any insights or working examples would be greatly appreciated. \n Thanks!"
+  },
+  {
+   "key": "589d5614594ade17",
+   "title": "Unable to Start SAP Joule Studio Developer Certification-\"Another Certification in Progress\" Error",
+   "link": "https://community.sap.com/t5/crm-and-cx-q-a/unable-to-start-sap-joule-studio-developer-certification-quot-another/qaq-p/14547158",
+   "published": "2026-12-23T08:03:30+00:00",
+   "author": "Usc1",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello, \n I would like to seek assistance regarding the technical issues I encountered while attempting my SAP Certified – Joule Studio Developer (C_JSD) certification. \n Issue #1: During my previous certification attempt, I encountered a technical issue with the AI role-play assessment. Although my practice system subscription was still active, the practice system session expired, preventing me from completing the assessment successfully. \n Issue #2: When I recently tried to access the certification exam again, I received the following error message: \n \"Another Certification in progress. You can't start this exam while another Certification attempt is active. Finish or close that attempt before starting a new one.\" \n It appears that my previous incomplete certification attempt is still being treated as active in the SAP backend, preventing me from proceeding with a new attempt. \n I have both my S-User and P-User accounts linked to the same SAP Universal ID. \n have already raised a support case with SAP regarding this issue and shared all the relevant error screenshots and certification details. However, despite several weeks having passed since the case was submitted, I have not received any update or resolution from the SAP Support Team. \n\n Case# 5000485087 \n Case# 5000491395 \n I am currently unable to proceed with my certification due to this issue. \n Has anyone experienced a similar situation? Could you please suggest whether SAP Certification Support needs to manually close or reset the previous attempt to restore my eligibility? \n Any guidance or suggestions would be greatly appreciated. \n\n @Margit_Wagner @Stefanos @ThomasJenewein @Jan_Meyer @Yogananda @HenrikeGroetecke"
+  },
+  {
+   "key": "2fb6c750f746f1a3",
+   "title": "Beyond Automation: How Agentic AI Could Transform Buyer-Supplier Collaboration",
+   "link": "https://community.sap.com/t5/spend-management-blog-posts-by-sap/beyond-automation-how-agentic-ai-could-transform-buyer-supplier/ba-p/14547376",
+   "published": "2026-12-23T20:13:49+00:00",
+   "author": "MelBowling",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Procurement’s next AI opportunity is bigger than automating paperwork. It is about connecting decisions across companies. In episode 42 of The Future of Procurement Podcast, Atena Reyhani, SVP & Chief Product Officer of SAP Business Network Core, explores how agentic AI could help buyers and suppliers anticipate disruption, uncover opportunity, and collaborate with greater confidence. Her central message: the intelligence between trading partners may be as valuable as the automation within any one enterprise."
+  },
+  {
+   "key": "82e663ceba3a3c2d",
+   "title": "Pharmaceutical Serialization: It's More Than Just a Barcode",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/pharmaceutical-serialization-it-s-more-than-just-a-barcode/ba-p/14448952",
+   "published": "2026-12-23T19:10:11+00:00",
+   "author": "AmitTandon",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "This document consists of the Point of View of Author on Pharma Serialization, the key challenges, implementation roadmap and benefits using ERP solutions"
+  },
+  {
+   "key": "595de7a203f96801",
+   "title": "From manual chaos to automated SAP.",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/from-manual-chaos-to-automated-sap/ba-p/14546565",
+   "published": "2026-12-23T19:04:49+00:00",
+   "author": "vasudevan-_07",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Connecting LLMs directly to ERP APIs is easy to demo—and terrifying to put in production. Here is a practical developer blueprint for wrapping #SAP S/4HANA OData services in a read-first Model Context Protocol (MCP) server with schema validation, token-scoped permissions, and deterministic human-in-the-loop handoffs."
+  },
+  {
+   "key": "e08764e24370cb4b",
+   "title": "What’s New in SAP HANA Cloud – December 2026",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/what-s-new-in-sap-hana-cloud-december-2026/ba-p/14547252",
+   "published": "2026-12-23T19:46:11+00:00",
+   "author": "thomashammer",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Discover what's new in SAP HANA Cloud with our December 2026 release! From the general availability of scale-out and enhanced AI-powered forecasting with SAP-RPT-TS to innovations in performance, data integration, security, and database administration, we're continuing to expand the capabilities of SAP HANA Cloud as the Database for Business AI."
+  },
+  {
+   "key": "2fe2a27d1eb6c4f4",
+   "title": "SAP CI/CD + CTMS, Part 3: The pipeline itself, taken apart",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/sap-ci-cd-ctms-part-3-the-pipeline-itself-taken-apart/ba-p/14547355",
+   "published": "2026-12-23T17:58:54+00:00",
+   "author": "AbhishekKumar_SAP",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Before I added CTMS to a colleague’s SAP CI/CD pipeline, I took it apart: Cloud Foundry orgs and the No orgs found trap, the credentials, what each stage of the Cloud Foundry template really did, and the mta.yaml. With an interview corner of 12 questions."
+  },
+  {
+   "key": "5680111be9eb40b2",
+   "title": "One Use Case, Three Ways to Build a Joule Agent – Part 3: The new Joule Studio",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/one-use-case-three-ways-to-build-a-joule-agent-part-3-the-new-joule-studio/ba-p/14545491",
+   "published": "2026-12-23T16:10:39+00:00",
+   "author": "Katharina_Markon",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Part 3 of our series: we rebuilt our SAP Datasphere review agent in the new Joule Studio. In about 90 minutes it generated a tested Python agent and carried the user's identity end to end – but as of December 2026 it can't call our own MCP server or Datasphere's APIs. Ten pitfalls, the full scorecard across all three approaches, and our recommendation for which way to build a Joule agent today."
+  },
+  {
+   "key": "77193b1a4453f43a",
+   "title": "True SKU Profitability for Automotive Suppliers with S/4HANA and SAP PaPM Cloud",
+   "link": "https://community.sap.com/t5/financial-management-blog-posts-by-members/true-sku-profitability-for-automotive-suppliers-with-s-4hana-and-sap-papm/ba-p/14547180",
+   "published": "2026-12-23T16:09:24+00:00",
+   "author": "AndreasKugelmeier",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Automotive suppliers can tell you the margin of a part to the cent. Yet that margin often ends at the border of the company (and of the S/4HANA instance) that calculated it. SKU profitability, done right, answers a different question: what does this one part earn across all the plants and companies that build and sell it, by cost component and by location, and reconciled to the adjusted EBIT that the group reports? \n In this post I walk through the six steps that turn the product cost estimates of several S/4HANA instances into one end-to-end margin per SKU, tied to COGS and adjusted EBIT."
+  },
+  {
+   "key": "6f47cd98e678f3b9",
+   "title": "How SAP S/4HANA Picks the Supplier: Quota Arrangement, Source List, Agreements and Info Records",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/how-sap-s-4hana-picks-the-supplier-quota-arrangement-source-list-agreements/ba-p/14547242",
+   "published": "2026-12-23T16:07:50+00:00",
+   "author": "Mohamedashraf37282024",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "When a purchase requisition gets a supplier assigned automatically, SAP S/4HANA follows a fixed order of checks. Here is that order and the settings behind each step."
+  },
+  {
+   "key": "fdbac3e5ec4b1b58",
+   "title": "Advanced Intercompany Consignment Fill-Up Now Supported in Event-Based Revenue Recognition",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/advanced-intercompany-consignment-fill-up-now-supported-in-event-based/ba-p/14547184",
+   "published": "2026-12-23T15:24:11+00:00",
+   "author": "Petr_Eisinger",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "The Customer Story \n A company wants to replenish consignment stock at a customer location, but the goods come from a different legal entity within the same corporate group. The selling company manages the customer relationship and owns the goods, while the delivering company physically ships them. Ownership stays with the selling company until the customer actually uses the goods. \n This is a straightforward intercompany consignment fill-up - but until now, it could not be executed within the Advanced Intercompany Sales framework (5D2) . Customers had to fall back to the classical intercompany process, losing the automated orchestration that 5D2 provides: no automatic internal purchase order, no automatic internal sales order, no valuated stock in transit. \n That changes now. \n\n What Is New \n We are happy to announce that the Consignment Fill-Up step (CCFU) is now supported within the Advanced Intercompany framework . The new scope item 88P – Advanced ICO Consignment is introduced with SAP S/4HANA Cloud Public Edition 2702 . This means companies can replenish consignment stock at a customer location across two legal entities — with the full automation and process orchestration that 88P brings. \n The process works like this: the selling company receives a consignment fill-up order from the customer. Because the goods physically come from a different affiliated company (the delivering company), an intercompany chain is triggered automatically — an internal purchase order and an internal sales order are created in the background. The goods travel through stock in transit, and the delivering company ships them to the customer's location. The customer only takes ownership when they actually consume the goods following the process described in 1IU - Customer Consignment . \n\n Event-Based Revenue Recognition relevant documents: \n Goods Issue from Stock in Transit (7a) \n With the goods issue posting from the Stock in Transit, the cost of goods sold are recognized for the intercompany sales order (4). The posting of the goods issue triggers a cost correction. Event-Based Revenue Recognition reposts costs of goods sold to deferred costs. \n Intercompany invoice (A) \n The billing clerk posts the intercompany customer invoice (A). The posting of the billing documents triggers a revenue correction. Event-Based Revenue Recognition reposts billed revenue to deferred revenue. \n\n What This Means for Event-Based Revenue Recognition \n From a revenue recognition perspective, the fill-up step is not a revenue event. Moving goods to a customer's location while retaining ownership is not a transfer of control under IFRS 15. Revenue Rec ognition is therefore not required in the selling company for this process step. EBRR is supported in the D elivering Company Code , where the Transfer of Control (TOC) was shifted from delivering company to selling company . \n The required configuration in the delivering company code is straightforward. In SSCUI 103198 — Derivation of Recognition Key for Sell from Stock , you maintain the following entry: \n Item Category: CBIC (ICO Sales Item) \n Value Chain Category: ICCF (Intercompany Consignment Fill-Up) \n Revenue Recognition Key: SFSCCM (Completed Contract Method, revenue recognition method 9) \n\n The completed contract method means that no revenue is recognized during the fill-up step itself. Revenue is deferred until the goods are actually consumed by the customer — which correctly reflects that ownership has not yet transferred. \n\n Business Value at a Glance \n Process automation : The intercompany chain is orchestrated automatically — no manual creation of Intercompany (ICO) Purchase orders and Sales orders \n Full visibility : Stock in transit and consignment is valuated and visible across both company codes. \n Standardization : One consistent process for intercompany consignment across the group, replacing custom workarounds. \n This enhancement was driven directly by customer demand — with nearly 100 votes on SAP Influence — and is part of SAP's commitment to delivering end-to-end, automation-first intercompany processes. \n\n Getting Started \n The new scenario is available in SAP S/4HANA Cloud Public Edition 2702. For configuration guidance, please refer to the official product documentation."
+  },
+  {
+   "key": "ee329f9b38011fb6",
+   "title": "SAP SuccessFactors Onboarding 2.0: Resolving the \"Unknown\" Candidate Name Issue",
+   "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-members/sap-successfactors-onboarding-2-0-resolving-the-quot-unknown-quot-candidate/ba-p/14546637",
+   "published": "2026-12-23T14:55:52+00:00",
+   "author": "udaymahobia",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "If you have encountered and \"Unknown\" candidate name on the SAP SuccessFactors Onboarding dashboard, then this blog will be helpful for you, this blog explores a real-world client scenario and shares insights into resolving the issue."
+  },
+  {
+   "key": "b65bd0972382b3f8",
+   "title": "SAP ECC and SAP Datasphere: Data Integration Without SLT — Federation, Replication in 2026",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-ecc-and-sap-datasphere-data-integration-without-slt-federation/ba-p/14547295",
+   "published": "2026-12-23T14:22:07+00:00",
+   "author": "raphael_walter",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "SAP ECC integration with SAP Datasphere has evolved significantly in 2026. Explore Remote Tables, Replication Flows, Data Flows and hybrid connectivity, and discover how many integration scenarios can now be implemented without SAP SLT."
+  },
+  {
+   "key": "9ab6fd6dfc78b5d4",
+   "title": "WHAT’S COMING to SAP Engagement Cloud - Dec 2026",
+   "link": "https://community.sap.com/t5/crm-and-cx-blog-posts-by-sap/what-s-coming-to-sap-engagement-cloud-dec-2026/ba-p/14547279",
+   "published": "2026-12-23T14:07:34+00:00",
+   "author": "katharina_winter",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Explore four upcoming SAP Engagement Cloud enhancements that make personalization smarter, lifecycle management more flexible, and platform administration easier."
+  },
+  {
+   "key": "162e56eb0c76591c",
+   "title": "New Course Launch: Accelerating AI-Assisted Development for SAP Commerce Cloud Composable Storefront",
+   "link": "https://community.sap.com/t5/customer-experience-learning-group-blog-posts/new-course-launch-accelerating-ai-assisted-development-for-sap-commerce/ba-p/14547273",
+   "published": "2026-12-23T13:39:12+00:00",
+   "author": "CKaratzas",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "I'm Charis from the CX Solution & Product Learning team, and I am excited to announce the launch of our latest course, Accelerating AI-Assisted Development for SAP Commerce Cloud Composable Storefront , now available on learning.sap.com ! \n 📚 About This Course \n AI coding assistants are becoming a standard part of developer workflows — but speed without the right context can lead to code that conflicts with framework conventions, is harder to upgrade, and accumulates technical debt. This course addresses that problem directly. \n You will learn how to use the spartacus-developer agent skill shipped with SAP Commerce Cloud composable storefront to guide AI coding assistants toward correct, convention-following storefront code. The skill acts as packaged development guidance, compatible with popular AI coding harnesses such as Claude Code, Codex, and Cursor, and activates automatically when an AI agent works on composable storefront files. \n By the end of the course, you will be able to use the agent skill confidently across the full composable storefront development cycle — from initial setup through backend integration, CMS-driven component placement, and framework-safe customization. Upon completing the course, you will also earn a knowledge badge to showcase your achievement. \n 📋 Course Details \n Level Beginner \n Duration 2 hr 10 min \n Units 4 \n Achievement Leads to Achievement \n Access Free on learning.sap.com \n 🎯 Learning Objectives \n By the end of this course, you will be able to: \n Describe the purpose, scope, and structure of the spartacus-developer agent skill \n Install and update the skill so AI coding assistants can discover it in your project \n Verify the skill and run an initial prompt using the trigger-guide-verify workflow \n Apply the layered backend pipeline to build and verify backend integrations \n Implement CMS-driven routing, lazy loading, outlets, and component placement guided by the skill \n Extend and customize composable storefront code within framework conventions, including class extension, proxy facades, injector overrides, SSR safety, and i18n \n 🗂 ️ What's Inside? \n Unit 1 — Getting Started with the Composable Storefront Agent Skill: This unit introduces the spartacus-developer agent skill — what it is, how it works, and how to get it running in your project. You will learn to install the @Spartacus /skills package, place it where AI coding assistants can discover it, and run your first prompt using the trigger-guide-verify workflow. By the end, the skill is active and you have a clear mental model of how it steers AI-generated code toward composable storefront conventions. \n Unit 2 — Managing Backend Communication and State: This unit focuses on how the agent skill guides AI assistants to handle backend communication correctly within the composable storefront architecture. You will explore the layered backend pipeline, register custom backend fields using normalizers, and implement state access by detecting and matching the framework's existing state patterns — all with the skill providing the right guardrails. \n Unit 3 — Placing, Routing, and Lazy-Loading Components the CMS-Driven Way: This unit covers the CMS-driven approach to component placement — a defining characteristic of composable storefront. You will learn how to wire CMS-driven components, generate configurable routing URLs, register features for lazy loading, and add targeted UI through outlets, with the agent skill steering every step toward idiomatic, upgrade-resilient patterns. \n Unit 4 — Extending and Customizing Within Framework Conventions: The final unit addresses how to safely extend and customize composable storefront without drifting outside the framework's design principles. You will apply the proxy facade pattern for class extension, place configuration and overrides at the correct Angular injector level, and ensure runtime correctness across SSR, subscription handling, styling, and internationalization scenarios. \n 👥 Who Is This For? \n This course is designed for developers working with SAP Commerce Cloud composable storefront who want to integrate AI coding assistants into their daily workflow without compromising code quality. No prior experience with AI coding tools is required — a basic familiarity with composable storefront development is assumed. \n 🚀 Start Learning Today \n You can find the course here: Accelerating AI-Assisted Development for SAP Commerce Cloud Composable Storefront \n Complete the course and earn your knowledge badge . We hope you enjoy it! If you have any questions, feel free to share them in the comments below. \n 📢 Spread the Word! \n If you found this course useful, share it with your colleagues and network — it is free and available to everyone on learning.sap.com ! \n 👉 Share this post and use the hashtags: #SAP #SAPLearning #SAPCommerceCloud #ComposableStorefront \n 📝 We Value Your Feedback After completing the course, please take a moment to share your feedback. Your insights help us continuously improve the learning experience. Two easy ways to share feedback! \n Click “ Share Feedback ” to submit your thoughts. \n In the “ Notification Center ” under “ Learning ” you can select the congratulatory email after completing course or learning journey and click “Feedback” to share your thoughts."
+  },
+  {
+   "key": "76543115ce5e0359",
+   "title": "HCM Brasil: Evento online da SAP sobre a nova ferramenta de validação do Informe de Rendimentos",
+   "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-sap/hcm-brasil-evento-online-da-sap-sobre-a-nova-ferramenta-de-valida%C3%A7%C3%A3o-do/ba-p/14547274",
+   "published": "2026-12-23T16:54:53+00:00",
+   "author": "leandrodavila",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "A temporada do Informe de Rendimentos está chegando — e a SAP tem uma novidade para facilitar o processo. \n Em janeiro, apresentaremos ao vivo uma nova ferramenta desenvolvida para apoiar clientes HCM Brasil na validação dos valores de IRRF apurados na folha de pagamento com as informações declaradas no eSocial. \n Evento online exclusivo para clientes e parceiros SAP. 21 de janeiro de 2027 | 11h–12h (Horário de Brasília) \n Leia o post completo e saiba como garantir sua vaga."
+  },
+  {
+   "key": "49af0d3f4565dcb5",
+   "title": "S/4HANA Cloud Private Edition (020) - リモートクライアントコピー",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/s-4hana-cloud-private-edition-020-%E3%83%AA%E3%83%A2%E3%83%BC%E3%83%88%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E3%82%B3%E3%83%94%E3%83%BC/ba-p/14547409",
+   "published": "2026-12-24T01:19:53+00:00",
+   "author": "KevinYin",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "はじめに \n S/4HANAの運用では、別のシステムにある既存クライアントから、RFC接続を利用して設定やデータをコピーすることがあります。この操作をリモートクライアントコピーと呼びます。 \n 主な利用ケースは以下のとおりです。 \n 別システムの既存の設定を基に、新たなテスト用クライアントを準備する。 \n 別システムのクライアントを基に、検証用の環境を用意する。 \n 研修や操作確認に使用するクライアントを別システムに準備する。 \n コピー対象は選択するプロファイルによって異なります。コピー先が既に存在する場合はデータが上書きされるため、対象クライアントとコピーするデータを事前に確認してください。また、コピー元とコピー先のシステムの互換性や接続要件も確認する必要があります。 \n 同一システム内でコピーするローカルクライアントコピーについては、 S/4HANA Cloud Private Edition (019) - ロカールクライアントコピー を参照してください。 \n 本記事では、S/4HANA Cloud Private Editionでリモートクライアントコピーを依頼する際の入力項目を紹介します。 \n SRテンプレート: Remote Client Copy \n\n リモートクライアントコピー \n 以下は、リモートクライアントコピーのサービスリクエスト（SR）入力画面の設定例です。コピー元とコピー先の環境に合わせて各項目を確認してください。 \n リモートクライアントコピーのサービスリクエスト(SR)入力画面 ： \n\n SRを作成する際の設定項目について説明します。 \n 項目 設定値 補足 \n Target Client 221 コピー先クライアントを指定します。 \n Source System 000000000XXXXXXXXX コピー元システムID(SID)を指定します。XXXXXXXXX部分は該当システムIDを示す数値となります。 \n Source Client 100 コピー元クライアントを指定します。 \n Copy Profile (SAP Note: 3227895) SAP_ALL コピー処理に利用するプロファイルを選択します。詳細はSAPノート 3227895 を参照してください。 \n Provide Source Client Username (with SAP_ALL profile) SC221_ADMIN コピー元クライアントのユーザ名を指定します。 \n Store Source Client User credentials in Customer Remote Logon Depot https://me.sap.com/seca/000000000XXXXXXXXX SAP for Meへログイン後に、指定のURLにアクセスして、今回指定したユーザSC221_ADMINのログイン情報をメンテナンスしてください。 \n I confirm that the Source Client User credentials are stored in the provided Remote Logon Depot URL チェックあり Secure Storeにユーザログイン情報をメンテナンスした後にチェックを入れてください。 \n Do you want to create a new USER in the target client for initial login? NO コピー先へのログインに新規ユーザが必要な場合はYES、不要な場合はNOを選択します。 \n Processing Options/Settings for New Client Copy Tools (for SAP Release 754 SP02 and above) チェックあり 新しいクライアントコピーツールの処理オプションを設定します。 \n Lock Source Client (Recommended - Refer help text) チェックあり コピー元クライアントをロックします（推奨）。 \n Number of Parallel Process 6 クライアントコピーでは、デフォルトで6つの並列プロセスを使用します。システムのメモリ（RAM）が限られており、SRの処理中にメモリ不足が懸念される場合は、並列プロセス数を2～5に減らすことで、メモリ消費量を抑えられる可能性があります。 \n 注意: 並列プロセス数を減らすと、メモリ不足のリスクを軽減できる一方、コピー完了までの時間が長くなります。 \n Tolerate Failed Tables (Use this option carefully - Refer help text) チェックなし テーブルの削除・コピーエラー時も処理を継続します。本オプションは慎重に使用し、完了後にSCC3ログを確認して、原因分析や再コピーなどの必要な対応を行ってください。詳細は免責事項を参照してください。 \n Tolerate Failed Exits (Use this option carefully - Refer help text) チェックなし アプリケーションExitのエラー時も処理を継続します。本オプションは慎重に使用し、完了後にSCC3ログを確認して、原因分析や再コピーなどの必要な対応を行ってください。詳細は免責事項を参照してください。 \n Table Exclude List (RSCCEXPT) in both Source and Target System (Refer Help Text) CLEAR CLEARは両システムのRSCCEXPTエントリをすべて削除し、RETAINは保持します。 \n RFC System Comparison (Refer Help Text) Do not Exclude Incompatible tables Exclude Incompatible tables: 不整合のあるテーブルの除外を事前承認します(ACDOCAを除く)。 \n Do not Exclude Incompatible tables: 検知された不整合テーブルのリストがお客様側に提供され、お客様側で修正 or 除外をRISE側に依頼する事が可能です。 \n I confirm all recommended SAP Notes in 3298865 are implemented in source and target systems Not Applicable 既知の問題を防ぎ、処理性能を高めるため、SR作成前にSAPノート 3298865 の関連ノートを両システムに適用することを推奨します。開発システムで適用し、STMSで品質・本番などのシステムに移送してください。 \n I confirm that Source Client size is <= 300 GB. (Refer help text section for more details) チェックあり コピー元クライアントサイズが300 GBを超える場合は、ASR（Assisted Service Request）で依頼してください。ASRに記載すべき内容は本項目のヘルプをご確認ください。 \n\n まとめ \n リモートクライアントコピーは、RFC接続を利用して別システムのクライアントから設定やデータをコピーする方法です。SRを依頼する際は、コピー元・コピー先とコピー対象のプロファイルを確認し、コピー元ユーザのログイン情報をRemote Logon Depotに登録します。 \n また、システム間の互換性や関連するSAPノートを確認し、コピー元クライアントのロックや並列プロセス数を環境に合わせて設定してください。エラーを許容するオプションは慎重に使用し、必要に応じてSCC3ログを確認します。コピー元クライアントのサイズが300 GBを超える場合は、ASRで依頼してください。"
+  },
+  {
+   "key": "2a42dfed8afea98f",
+   "title": "S/4HANA Cloud Private Edition (019) - ロカールクライアントコピー",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/s-4hana-cloud-private-edition-019-%E3%83%AD%E3%82%AB%E3%83%BC%E3%83%AB%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88%E3%82%B3%E3%83%94%E3%83%BC/ba-p/14547407",
+   "published": "2026-12-24T00:57:14+00:00",
+   "author": "KevinYin",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "はじめに \n S/4HANAの運用では、同一システム内の既存クライアントから別のクライアントへ、設定やデータをコピーすることがあります。 \n 主な利用ケースは以下のとおりです。 \n 既存の設定を基に、新たなテスト用クライアントを準備する。 \n 既存のテスト用クライアントをコピーし、他の検証と分離した環境を用意する。 \n 研修や操作確認に使用するクライアントを準備する。 \n コピー対象は選択するプロファイルによって異なります。コピー先が既に存在する場合はデータが上書きされるため、対象クライアントとコピーするデータを事前に確認してください。 \n 本記事では、S/4HANA Cloud Private Editionでローカルクライアントコピーを依頼する際の入力項目を紹介します。 \n SRテンプレート: Copy Client within One SAP System \n\n ローカルクライアントコピー \n ここでは、以下の条件を例に、ローカルクライアントコピーのサービスリクエスト(SR)を作成する際の各オプションについて説明します。 \n ソースクライアント ：200 \n ターゲットクライアント : 221 \n プロファイル : SAP_ALL \n ローカルクライアントコピーの入力画面 ： \n\n SRを作成する際の設定項目について説明します。 \n 項目 設定値 補足 \n Target Client 200 コピー先を指定します。存在しない場合はコピー時に作成されます。 \n Source Client 221 コピー元を指定します。コピー中はデフォルトでロックされます。 \n Source Client Profile SAP_ALL コピー対象に応じて選択します。詳細はSAP Note 3227895 を参照してください。 \n CUAが有効な場合は、ユーザデータを含まないプロファイルを選ぶか、コピー中は両クライアントのCUAを無効にしてください。 \n I confirm that the target client selection is correct チェックあり ターゲットクライアントが正しい事を再度ご確認の上、チェックを入れてください。 \n Source Client for User Master Record 未入力 ユーザデータを別のクライアントからコピーする場合に指定します。 \n I confirm that Source Client size is <= 500 GB. (Refer help text section for more details) チェックあり コピー元クライアントサイズが500 GBを超える場合は、ASR（Assisted Service Request）で依頼してください。ASRに記載すべき内容は本項目のヘルプをご確認ください。 \n Processing Options/Settings for New Client Copy Tools (for SAP Release 754 and above) チェックあり Exitやテーブルのエラーに関する処理オプションを設定します。Split Large Tablesはデフォルトで有効です。詳細はSAP Note 3167350 を参照してください。 \n Tolerate Failed Tables (Use this option carefully - Refer help text) チェックなし テーブルの削除・コピーエラー時も処理を継続します。本オプションは慎重に使用し、完了後にSCC3ログを確認して、原因分析や再コピーなどの必要な対応を行ってください。詳細は免責事項を参照してください。 \n Tolerate Failed Exits (Use this option carefully - Refer help text) チェックなし アプリケーションExitのエラー時も処理を継続します。本オプションは慎重に使用し、完了後にSCC3ログを確認して、原因分析や再コピーなどの必要な対応を行ってください。詳細は免責事項を参照してください。 \n Do you want to create a new USER in the target client for initial login? NO コピー先へのログインに新規ユーザが必要な場合はYES、不要な場合はNOを選択します。 \n I confirm all applicable SAP Notes in SAP Note 3298865 have been implemented in the system Not Applicable SR作成前に、SAP Note 3298865 に記載された適用対象のNoteを適用することを推奨します。開発システムで適用し、STMSで他システムへ移送してください。 \n Provide your consent to overwrite Existing Target Client チェックあり コピー先が既に存在する場合は、上書きに同意してください。 \n\n まとめ \n 本記事では、S/4HANA Cloud Private Editionにおけるローカルクライアントコピーの利用ケースと、サービスリクエストの主な設定項目を紹介しました。 \n 依頼前には、ソース・ターゲットクライアント、コピー対象のプロファイル、ソースのサイズを確認してください。特に、既存のターゲットクライアントは上書きされるため、指定には十分注意が必要です。また、エラーを許容するオプションを使用する場合は、コピー完了後にSCC3ログを確認し、必要な対応を行っていただけますようにお願いします。"
+  },
+  {
+   "key": "67ee2022c7e82190",
+   "title": "S/4HANA Cloud Private Edition (018) - 既存ロードバランサのパラメータ変更(AWS)",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/s-4hana-cloud-private-edition-018-%E6%97%A2%E5%AD%98%E3%83%AD%E3%83%BC%E3%83%89%E3%83%90%E3%83%A9%E3%83%B3%E3%82%B5%E3%81%AE%E3%83%91%E3%83%A9%E3%83%A1%E3%83%BC%E3%82%BF%E5%A4%89%E6%9B%B4-aws/ba-p/14547405",
+   "published": "2026-12-24T00:06:05+00:00",
+   "author": "KevinYin",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "はじめに \n S/4HANAシステムにてロードバランサを作成後、パラメータを変更したい場合、下記のSRテンプレートをご利用願います。 \n SRテンプレート: Modify Hyperscaler Setup Parameters of an Existing LB  (Azure/AWS/GCP) \n\n 設定変更を依頼可能なパラメータ \n 現時点で変更可能なロードバランサ関連パラメータは下記となります。 \n 内部向けロードバランサ : \n 設定項目 説明 \n Next Hop Server Change Next Hop Serverの追加、削除、または両方 \n Next Hop Server Port Change Next Hop Serverがリッスンするポート番号の変更 \n Next Hop Server Protocol Change HTTP or HTTPS Next Hop Serverがリッスンするプロトコル（HTTPまたはHTTPS）の変更 \n Load Balancer Port Change Load Balancerがリッスンするポート番号の変更 \n HTTP to HTTPS Redirect HTTPからHTTPSへのリダイレクトを有効化（AWSおよびGCPのみ適用可能） \n Modify the subnets where the LB is deployed Load Balancerがデプロイされているサブネットの変更 \n Increase Idle Timeout Load Balancerがアイドル状態の接続を切断せずに維持する時間の延長 \n FQDN or DNS Name Change Load Balancerに設定されているFQDNまたはDNS名の変更 \n Session Stickiness 同一クライアントからのリクエストを常に同一の宛先サーバへ転送する設定 \n Add an Alias to Existing FQDN or DNS Name 既存のFQDNまたはDNS名へのエイリアスの追加 \n Delete or Remove FQDN or DNS Name \n 上記で指定したLoad BalancerのFQDNまたはDNS名の削除 \n\n インターネット向けロードバランサ : \n 設定項目 説明 \n Next Hop Server Change Next Hop Serverの追加、削除、または両方 \n Next Hop Server Port Change Next Hop Serverがリッスンするポート番号の変更 \n Next Hop Server Protocol Change HTTP or HTTPS Next Hop Serverがリッスンするプロトコル（HTTPまたはHTTPS）の変更 \n Load Balancer Port Change Load Balancerがリッスンするポート番号の変更 \n HTTP to HTTPS Redirect HTTPからHTTPSへのリダイレクト機能の有効化 \n Increase Idle Timeout Load Balancerがアイドル状態の接続を切断せずに維持する時間の延長 \n FQDN or DNS Name Change Load Balancerに設定されているURL（FQDNまたはDNS名）の変更 \n Session Stickiness 同一クライアントからのリクエストを常に同一の宛先サーバへ転送する設定 \n IP Address Restriction for FQDN FQDNに対する接続元IPアドレスの制限 \n Add an Alias to Existing FQDN or DNS Name 既存のFQDNまたはDNS名へのエイリアスの追加 \n Web Application Firewall Changes Web Application Firewall（WAF）の設定変更。具体的な要件をAdditional Informationタブに記載 \n Delete or Remove FQDN or DNS Name 指定したLoad Balancer FQDNまたはDNS名の削除 \n Path/Query Restriction (Block) パスまたはクエリに基づくアクセス制限（ブロック）。具体的な要件をAdditional Informationタブに記載 \n Delete Azure V1 App Gateways in the account アカウント内のすべてのAzure V1 Application Gatewayの削除（削除後のロールバック不可） \n Turn off SNI validation with Server Certificate サーバー証明書に対するSNI検証の無効化（Azure V2 Application Gatewayのみ適用可能） \n\n 既存ロードバランサのパラメータ変更(AWS) \n 今回はAWSを例に、内部向けのロードバランサのIncrease Idle Timeou値を変更する方法を紹介します。 \n\n ロードバランサパラメータ変更SRの入力画面 : \n\n SRを作成する際の設定項目について説明します。 \n 設定項目 設定値 説明 \n Select Hyperscaler AWS { AWS | Azure | GCP } 利用するHyperscalerを選択 \n Primary/DR/Both Primary and DR ? Primary { Primary | Disaster Recovery | Primary and Disaster Recovery } 対象環境を選択（Primary / DR / Both Primary and DR） \n Source Internal { Internal | External } インターネット向けか、内部向けのロードバランサかを指定 \n Load Balancer FQDN prod.sap.example.com 変更対象となる既存ロードバランサのFQDNを指定 \n Which existing configuration need to be modified? Increase Idle Timeout 変更する設定項目を指定 \n Timeout Value in Seconds 3000 Idle Timeoutの設定値を秒単位で指定 \n This request is not for new URL creation Checked 新規URLの作成依頼ではないことを指定 \n Do you want this activity to be performed during the scheduled time? Yes { Yes | No } Yes:指定された作業時間内に実施 \n No:RISE側で実施可能な時間に実施 \n\n まとめ \n 既存ロードバランサの設定変更は、SRテンプレート「Modify Hyperscaler Setup Parameters of an Existing LB (Azure/AWS/GCP)」から依頼します。変更可能な項目は内部向けとインターネット向けで異なるため、対象に応じて確認してください。 \n 今回はAWSの内部向けロードバランサを例に、Idle Timeoutを3000秒へ変更し、作業時間を指定する方法を紹介しました。依頼時には、対象環境、ロードバランサのFQDN、変更項目と設定値を明確に指定することで手戻りを防ぎ、よりスムーズに作業を進めることができます。"
+  },
+  {
+   "key": "37a6fd1b68a9fe68",
+   "title": "Whose permissions does your AI platform use? SAP Datasphere, nuwacom and MCP – three ways tested",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/whose-permissions-does-your-ai-platform-use-sap-datasphere-nuwacom-and-mcp/ba-p/14547222",
+   "published": "2026-12-23T21:30:20+00:00",
+   "author": "Sebastian_Bock",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "An AI platform for every employee is easy to switch on. Making sure it shows each user only the SAP data they may see is the actual project. I tested three ways to connect SAP Datasphere to nuwacom via MCP – a slim MCP server, the MCP Gateway of SAP Integration Suite and principal propagation with SAML bearer – and the smallest one won."
+  },
+  {
+   "key": "b100e9ef4cae01c4",
+   "title": "SAP Cloud ALM Integration with GLPI: Turning Health Monitoring Alerts into Tickets",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-cloud-alm-integration-with-glpi-turning-health-monitoring-alerts-into/ba-p/14546315",
+   "published": "2026-12-24T07:36:31+00:00",
+   "author": "seb_vannet",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "An alert that nobody acts on is just noise. SAP Cloud ALM Health Monitoring is great at detecting issues in your SAP landscape, but the action happens in the service desk. For many European companies, that service desk is GLPI, the open-source and sovereign ITSM platform. \n In this blog, I share a real implementation that connects the two tools in both directions. A Health Monitoring alert opens a GLPI ticket. When the ticket is solved, GLPI closes the alert in SAP Cloud ALM. It relies on standard features only: an SAP BTP destination secured with OAuth 2.0, a mapping, and a webhook on each side. No middleware, no custom code."
+  },
+  {
+   "key": "5dd35e4ee80218bc",
+   "title": "SAP Digital Manufacturing vs Traditional Manufacturing in S/4HANA: Where Execution Changes",
+   "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-members/sap-digital-manufacturing-vs-traditional-manufacturing-in-s-4hana-where/ba-p/14546857",
+   "published": "2026-12-24T06:18:13+00:00",
+   "author": "RicardoGenovez",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Traditional manufacturing in SAP S/4HANA, mainly through Production Planning, remains the planning and costing backbone for many plants. SAP Digital Manufacturing adds a cloud manufacturing execution layer for the shop floor."
+  },
+  {
+   "key": "f6c15704cfd93da9",
+   "title": "SAPパートナー必見！：SAP Integration Suite テクニカル・マスタリー・シリーズ（全11回）公開のお知らせ",
+   "link": "https://community.sap.com/t5/tokyo-blog-posts/sap%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%E5%BF%85%E8%A6%8B-sap-integration-suite-%E3%83%86%E3%82%AF%E3%83%8B%E3%82%AB%E3%83%AB-%E3%83%9E%E3%82%B9%E3%82%BF%E3%83%AA%E3%83%BC-%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA-%E5%85%A811%E5%9B%9E-%E5%85%AC%E9%96%8B%E3%81%AE%E3%81%8A%E7%9F%A5%E3%82%89%E3%81%9B/ba-p/14547442",
+   "published": "2026-12-24T06:16:04+00:00",
+   "author": "ume_hacca",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "「AIを入れたのに、業務が変わらない」——その壁、統合基盤で突き破れます。 SAP・非SAPを横断するシステム連携の設計から、AIエージェントとの接続まで。 11回で体系的に学ぶ、パートナー技術者のための実践シリーズをお送りします。"
+  },
+  {
+   "key": "96813740a37fb221",
+   "title": "S/4HANA Cloud Private Edition (021) - クライアント000でのユーザ作成",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/s-4hana-cloud-private-edition-021-%E3%82%AF%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%B3%E3%83%88000%E3%81%A7%E3%81%AE%E3%83%A6%E3%83%BC%E3%82%B6%E4%BD%9C%E6%88%90/ba-p/14547418",
+   "published": "2026-12-24T02:10:17+00:00",
+   "author": "KevinYin",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "はじめに \n SAP S/4HANA Cloud Private Editionでは、ABAPシステムのクライアント000で技術設定や運用業務を行うためのユーザを、サービスリクエスト（SR）で作成できます。 \n 今回は、クライアント000上に顧客向けの技術ユーザまたは管理ユーザを作成する方法について紹介します。 \n SRテンプレート ：Create Initial User for ABAP System \n\n クライアント000上にユーザ作成 \n 「Create Initial User for ABAP System」のSRを作成し、対象のABAPシステム(SID)と作成するユーザを選択します。複数のシステムを同時に選択し、選択した各システムに複数のユーザを作成できます。 \n SAP Enterprise Cloud Servicesのサービス範囲内で管理される、クライアント000の標準的な顧客向けユーザには以下があります。用途に応じて必要なユーザを選択してください。 \n ユーザ名 ユーザタイプ 有効期間 主な用途 \n CUST_TC ダイアログユーザ 7日間 TMS、Webサービス設定（SRT_ADMIN）、ビジネス機能の有効化（SFW5）などの技術設定 \n CUST_LM ダイアログユーザ 14日間 SAP Enterprise Cloud Servicesがインストールしないアドオンのインストール \n CUSTRFC システムユーザ 無期限 サードパーティー製品との連携・接続。対話ログオンはできません \n CUST1～4 ダイアログユーザ 無期限 ログ確認、監視、一部の一般的なトランザクションでの参照操作、TMSADMユーザのロック解除／リセットなどの日常運用 \n 有効期間が終了すると、ユーザはロックされ、システムにログインできなくなります。その場合は、「Unlock or Reset Application Administration User」のSRをRESETオプションで申請してください。 \n 下記の例ではクライアント000にCUST_TCユーザの作成を依頼しております。 \n クライアント000上にユーザ作成依頼SR : \n\n パスワードの確認 \n 作成したユーザのパスワードは、SRのセキュアエリアで共有されます。 \n SAP for Me上でSRの「Service Information」タブで、該当するユーザ名の「Shield Icon」をクリックします。 \n パスワードをセキュアエリアで確認できる期間は、SAP for Meではステータスが「Service Provided」に変更された後の7日間のみです。 \n 期間内にパスワードを取得またはコピーできなかった場合は、新たにSRを作成する必要があります。 \n\n まとめ \n 今回は、SRを利用してABAPシステムのクライアント000にユーザを作成する方法を紹介しました。ユーザの用途と有効期間を確認したうえで必要なユーザを申請し、共有されたパスワードは確認可能な期間内に取得していただけますようにお願いします。"
+  },
+  {
+   "key": "98d732c97200b301",
+   "title": "From Mandated Use to Strategic Leverage: A Six-Stage AI Maturity Model",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/from-mandated-use-to-strategic-leverage-a-six-stage-ai-maturity-model/ba-p/14547414",
+   "published": "2026-12-24T01:55:25+00:00",
+   "author": "rmukeshgupta",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "This post talks about a 6 stage maturity model for the adoption of AI technology and what each stage means."
+  },
+  {
+   "key": "310084db393c30b9",
+   "title": "consumption qty is low against GRN qty.",
+   "link": "https://community.sap.com/t5/supply-chain-management-q-a/consumption-qty-is-low-against-grn-qty/qaq-p/14547454",
+   "published": "2026-12-24T06:54:21+00:00",
+   "author": "Rincie",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi Team, \n The client is facing an issue where the consumption quantity in the GRN does not match the expected quantity. \n I have checked the material BOM in CS03, and the component ratio is maintained as 1:1. I also verified the component consumption in the PR, where the quantity is correctly calculated based on the 1:1 ratio. \n However, in the GRN, the consumption quantity is showing less than the expected quantity. \n Initially, we suspected that the user might have manually changed the quantity during MIGO posting. However, there is no possibility of manually changing the quantity in this scenario. \n Screenshots are attached for your reference. Kindly look into the issue and help us identify the root cause."
+  },
+  {
+   "key": "1c6f77926bf428f6",
+   "title": "Route determination in Inbound delivery-Based Vendor maintained in delivery address",
+   "link": "https://community.sap.com/t5/supply-chain-management-q-a/route-determination-in-inbound-delivery-based-vendor-maintained-in-delivery/qaq-p/14547433",
+   "published": "2026-12-24T04:19:40+00:00",
+   "author": "Pradeep_Mani86",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello, \n While i created PO,i have maintained Vendor as X in Header and at line item under delivery address tab i have maintained Vendor Y and selected SC Vendor. \n While i create Inbound delivery ,route determined in IBD is the one corresponding to X. \n I want route to be determined based on Vendor Y. Is that is it the standard behavior of system to determined route based on Vendor in Header rather the one maintained in delivery address? \n BR, \n MP"
+  },
+  {
+   "key": "f553d38837745086",
+   "title": "SAP gui client download",
+   "link": "https://community.sap.com/t5/technology-q-a/sap-gui-client-download/qaq-p/14547410",
+   "published": "2026-12-24T01:12:47+00:00",
+   "author": "anshu_aroraf00e56",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello, \n Do you need s-user id to download sap gui client for desktop? Cant you use P user id. How do you download sap gui frontend. \n Anshu"
+  },
+  {
+   "key": "89797bb695506e45",
+   "title": "SAP Best Practices and SoD Matrix for Java UME Roles in SAP Process Orchestration (PO)",
+   "link": "https://community.sap.com/t5/technology-q-a/sap-best-practices-and-sod-matrix-for-java-ume-roles-in-sap-process/qaq-p/14547403",
+   "published": "2026-12-23T23:21:35+00:00",
+   "author": "jitendra_mahajan8897f9",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Issue Description: \n We are reviewing the Segregation of Duties (SoD) controls in our Java-based SAP Process Orchestration (PO) system as part of our security and audit compliance requirements. \n We would like to understand SAP's recommended approach for managing SoD risks associated with Java User Management Engine (UME) roles. \n I would be grateful if SAP experts and community members could share their guidance on the following: \n SoD Best Practices: What are SAP's recommended best practices for implementing Segregation of Duties (SoD) controls in Java-based SAP PO systems? \n UME Role Conflicts: Are there any standard SAP-defined SoD conflicts between technical UME roles that should not be assigned to the same user? \n Standard SoD Matrix: Does SAP provide an official SoD matrix or recommended list of conflicting UME role combinations for SAP PO? \n Role Provisioning Guidelines: What are SAP's recommendations for assigning UME roles to users while ensuring appropriate segregation between administration, configuration, development, deployment, and monitoring activities? \n SAP Documentation: Please share any relevant SAP Notes, KBAs, security guides, or official documentation covering SoD controls and UME role assignments in SAP PO."
+  },
+  {
+   "key": "4c2146ccbccaebb0",
+   "title": "TPM44 calculates calendar days instead of ActW/252 after manual flow edit",
+   "link": "https://community.sap.com/t5/financial-management-q-a/tpm44-calculates-calendar-days-instead-of-actw-252-after-manual-flow-edit/qaq-p/14547392",
+   "published": "2026-12-23T22:40:21+00:00",
+   "author": "cons_vt-2026",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello TRM experts, We manually edited the nominal interest flows in FTR_EDIT (under the Cash Flow tab) for a Money Market deal using the actW/252 interest calculation method (Brazilian business days), because we need the flow amount to match the bank statement and our official calculation spreadsheet. \n\n Scenario: \n Interest Calculation Method: actW/252 \n Interest Period: 31.10.2025 (Friday) to 03.11.2025 (Monday) \n Business Days in Period (Days): 1 \n Accrual Key Date (TPM44): 31.10.2025 (month-end closing) Issue: \n The manual adjustment was made on the last business day of the month (31.10.2025 — Friday). However, when we execute TPM44 for the month-end closing key date (31.10.2025), SAP distributes the interest amount across 3 calendar days (Friday, Saturday, and Sunday) instead of recognizing that there is only 1 business day in the period according to the actw/252 calculation method. When the flows are not manually edited in FTR_EDIT, TPM44 calculates the business-day accrual properly. Has anyone encountered this behavior when manually editing interest flows under actW/252? Is there any customizing setting or SAP Note to ensure TPM44 preserves the business-day count (actW/252) on manually edited flows? Thank you!"
+  },
+  {
+   "key": "7d5dc30ec025f5c5",
+   "title": "Quota Arrangement",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/quota-arrangement/qaq-p/14547391",
+   "published": "2026-12-23T22:36:10+00:00",
+   "author": "manjithsrinivas7",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi everyone, \n I'm Manjith Koganti, I'm working on a project and I'm facing a problem. \n I'm working in SAP ECC, I'm trying to create Quota Arrangement for a material, I'm not able to change the date to any previous day in the 'Valid from' section. It's only showing today's date. \n I'm a beginner and I'm still learning as I work. Please help me out. \n Thanks,"
+  },
+  {
+   "key": "8b7b166f9fdee912",
+   "title": "Rebate for purchases in Brazil",
+   "link": "https://community.sap.com/t5/supply-chain-management-q-a/rebate-for-purchases-in-brazil/qaq-p/14547371",
+   "published": "2026-12-23T19:25:40+00:00",
+   "author": "MaxLanioNunes",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi All, \n We are working with a supplier rebate process involving vendor contracts. However, the tax determination is not being triggered as expected, and the system is not recognizing the tax configuration maintained in TAXBRA. \n Could you suggest any troubleshooting steps or configuration checks to identify the root cause? Also, could you clarify whether the standard SAP rebate functionality is fully integrated with Brazilian tax localization requirements?"
+  },
+  {
+   "key": "9704402c207de9eb",
+   "title": "SAP gCTS + Azure DevOps CI/CD on RISE PCE: Parallel Development and Hotfix Handling",
+   "link": "https://community.sap.com/t5/technology-q-a/sap-gcts-azure-devops-ci-cd-on-rise-pce-parallel-development-and-hotfix/qaq-p/14547360",
+   "published": "2026-12-23T18:22:03+00:00",
+   "author": "satyajit-khuntia",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello SAP Community, \n We are currently working on a POC to implement SAP gCTS integration with Azure DevOps for CI/CD automation in the following landscape: \n SAP System: SAP GTS Edition for HANA (E4H 2023), SAP S/4HANA Cloud Private Edition on RISE \n Landscape: Strictly one shared DEV, one QA, and one PRD system \n Version Control: Azure Repos (Git) \n CI/CD: Azure DevOps Pipelines \n Transport Management: SAP gCTS \n Our biggest challenge is designing a practical branching strategy and parallel development/hotfix workflow with only one shared DEV system . \n 1. Parallel Development and Hotfix Management \n Both project development and production-support teams must use the same DEV system. \n Since gCTS repository/branch switching affects the ABAP system's working state, we would like to understand: \n How do organizations manage simultaneous project development and urgent production hotfixes using a single shared DEV system? \n Is it possible for both teams to work independently using separate Git branches without affecting each other's development? \n If an urgent hotfix requires switching the active branch in DEV, must the project development team completely stop working until the hotfix is completed? \n Are there proven approaches to avoid branch-switching conflicts, object overwrites, or development disruptions? \n 2. Offline or Local ABAP Development \n In other programming languages, developers can clone repositories and continue coding locally using IDEs such as VS Code, even when a shared development environment is unavailable. \n Is something similar possible for ABAP development with gCTS? \n Specifically: \n Can ABAP developers continue coding locally without an active connection to the SAP DEV system? \n Can they later synchronize or commit their changes when the shared DEV system becomes available? \n Does ABAP Development Tools (ADT) in Eclipse support such a workflow? \n Are there alternative approaches to minimize development downtime during hotfix activities? \n 3. Parallel Testing with a Single QA System \n With only one QA system available: \n How can project development and production hotfix teams perform testing independently? \n Can separate Git branches provide sufficient isolation, or is additional SAP system/client isolation required? \n What is the recommended approach for preventing untested project changes from affecting urgent hotfix validation? \n 4. Azure DevOps CI/CD Pipeline Implementation \n Has anyone successfully implemented SAP gCTS with Azure DevOps Pipelines in a similar RISE Private Cloud landscape? \n We would appreciate guidance on: \n Recommended Azure Repos branching strategies for shared SAP DEV systems. \n Sample Azure DevOps YAML pipelines for gCTS integration. \n Automated validation, quality checks, and deployment/import into QA. \n Authentication and secure connectivity between Azure DevOps and SAP systems. \n Handling failed deployments, rollback/recovery, and Git branch synchronization. \n Practical limitations or lessons learned during implementation. \n 5. Single Repository vs. Multiple Repositories \n We are also evaluating whether a single Git repository with multiple branches or separate repositories for project development and production support would be more suitable. \n If anyone has implemented either approach, we would appreciate insights into how code synchronization, hotfix merging, and conflict management are handled. \n Our primary objective is to understand whether parallel development and hotfix activities are realistically achievable with a strict single-DEV landscape, or whether some development downtime is unavoidable. \n Any real-world architecture examples, implementation experiences, SAP documentation, Azure DevOps YAML samples, or recommendations would be greatly appreciated. \n Thanks in advance for your guidance! \n Best regards, \n Satyajit"
+  },
+  {
+   "key": "3d0d74a7a207587f",
+   "title": "Unable to book exam slots for C_THR81",
+   "link": "https://community.sap.com/t5/sap-learning-q-a/unable-to-book-exam-slots-for-c-thr81/qaq-p/14547349",
+   "published": "2026-12-23T17:10:15+00:00",
+   "author": "joevantefox",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "I am trying to schedule the certification exam for SAP Certified - SAP SuccessFactors Employee Central Core and Position Management C_THR81. \n I've been attempting to schedule this for a few weeks now, but the exam schedule page constantly gives the same message: \n “All slots are currently booked. Many candidates are interested in this certification. We will be adding more slots soon, so please check back here to reserve your spot.” \n My case number with certification support is 5000492003 \n Is anyone else experiencing this? Are there any options? \n Thanks"
+  },
+  {
+   "key": "e1f9d68838dc0f71",
+   "title": "Error in Asset Accounting (AA) transactions following the execution of FAGLGVTR",
+   "link": "https://community.sap.com/t5/financial-management-q-a/error-in-asset-accounting-aa-transactions-following-the-execution-of/qaq-p/14547260",
+   "published": "2026-12-23T12:31:21+00:00",
+   "author": "Leandro_Andrade64",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Dear, \n We executed transaction FAGLGVTR on December 18, 2026, to open the 2027 fiscal year in advance; however, we are now unable to process asset transactions for the 2026 fiscal year. The following message appears: \n Error message: \"There is a system inconsistency. Contact your system administrator.\" Message No. AA558 \n What steps should we take so that we can work with the assets as early as 2026?"
+  },
+  {
+   "key": "4d6896e56e7f06ea",
+   "title": "Hello SAP Community - Integration Architecture & PI/PO to Integration Suite Migration",
+   "link": "https://community.sap.com/t5/welcome-corner-discussions/hello-sap-community-integration-architecture-amp-pi-po-to-integration-suite/m-p/14547315#M10887",
+   "published": "2026-12-23T15:09:25+00:00",
+   "author": "syncforgecloud",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "Hello everyone, excited to join the SAP Community. We work extensively on SAP NetWeaver PI/PO to SAP Integration Suite (Cloud Integration) migrations, automated .iflw governance, CPILint static checks, and DevOps workflows for enterprise integration teams. Looking forward to learning from everyone here and sharing practical migration lessons ahead of the 2027 PI/PO sunset."
+  }
+ ],
+ "triage": {
+  "0": {
+   "i": 0,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Guidance on choosing which Cloud Integration pipeline to use for different integration CI/CD scenarios."
+  },
+  "1": {
+   "i": 1,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Marketing announcement of SAP's analyst recognition in IDC MarketScape supply chain planning assessments."
+  },
+  "2": {
+   "i": 2,
+   "category": "AI & Joule",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Non-technical conceptual explainer of how LLMs work (meaning, embeddings, attention); no developer build content."
+  },
+  "3": {
+   "i": 3,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "HR onboarding setup switching login from password to SSO via ISC hire flow and Integration Center job."
+  },
+  "4": {
+   "i": 4,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Announcement of updated SAP IBP training courses for release 2611."
+  },
+  "5": {
+   "i": 5,
+   "category": "BTP & ABAP Cloud",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Hybrid approach embedding Rust services alongside unmodified CAP Node.js apps and approuter on BTP."
+  },
+  "6": {
+   "i": 6,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "SuccessFactors Basic Authentication for APIs ends Nov 2027, with key checkpoints and migration timeline for integrations."
+  },
+  "7": {
+   "i": 7,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Explains why fleet-wide anomaly detection beats hand-tuned thresholds for asset maintenance in SAP APM."
+  },
+  "8": {
+   "i": 8,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Overview of Anomaly Detection Rules in SAP Asset Performance Management for asset monitoring."
+  },
+  "9": {
+   "i": 9,
+   "category": "AI & Joule",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Using Joule Agent Skills to save and reuse recurring PaPM procedures; business-user focused guidance."
+  },
+  "10": {
+   "i": 10,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Question on attaching material-level work instructions via LOIPRO05 instead of shop order level."
+  },
+  "11": {
+   "i": 11,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Candidate seeks help with C_JSD Joule Studio certification exam error and practice subscription issue."
+  },
+  "12": {
+   "i": 12,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Podcast promo on agentic AI for buyer-supplier collaboration in procurement; no technical content."
+  },
+  "13": {
+   "i": 13,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Point-of-view piece on pharmaceutical serialization challenges, roadmap and ERP benefits."
+  },
+  "14": {
+   "i": 14,
+   "category": "AI & Joule",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Blueprint for a read-first MCP server wrapping S/4HANA OData with schema validation and token-scoped permissions."
+  },
+  "15": {
+   "i": 15,
+   "category": "HANA, AMDP & Performance",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "December 2026 SAP HANA Cloud release highlights: scale-out GA, performance and SQL-related platform updates."
+  },
+  "16": {
+   "i": 16,
+   "category": "Developer Tools & DevOps",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Dissects a Cloud Foundry SAP CI/CD pipeline and mta.yaml before adding CTMS transport integration."
+  },
+  "17": {
+   "i": 17,
+   "category": "AI & Joule",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Building a Datasphere review agent in new Joule Studio; covers generated code, identity propagation, and MCP pitfalls."
+  },
+  "18": {
+   "i": 18,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Business case for SKU profitability across plants and companies using S/4HANA and SAP PaPM Cloud."
+  },
+  "19": {
+   "i": 19,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Explains S/4HANA automatic supplier determination order: quota arrangement, source list, agreements, info records."
+  },
+  "20": {
+   "i": 20,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Advanced intercompany consignment fill-up now supported in event-based revenue recognition; functional scope."
+  },
+  "21": {
+   "i": 21,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Troubleshooting an \"Unknown\" candidate name on the SuccessFactors Onboarding 2.0 dashboard."
+  },
+  "22": {
+   "i": 22,
+   "category": "Analytics & Data",
+   "in_scope": false,
+   "importance": 3,
+   "one_liner": "Options for ECC-to-Datasphere integration without SLT using remote tables and replication flows in 2026."
+  },
+  "23": {
+   "i": 23,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Preview of upcoming SAP Engagement Cloud personalization, lifecycle and admin enhancements for December 2026."
+  },
+  "24": {
+   "i": 24,
+   "category": "AI & Joule",
+   "in_scope": true,
+   "importance": 2,
+   "one_liner": "Course launch promo on AI-assisted development for SAP Commerce Composable Storefront on learning.sap.com."
+  },
+  "25": {
+   "i": 25,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Online event promoting a new HCM Brasil tool to validate income statement IRRF values against eSocial."
+  },
+  "26": {
+   "i": 26,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Japanese guide to remote client copy in S/4HANA Cloud Private Edition via RFC, with profile considerations."
+  },
+  "27": {
+   "i": 27,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Japanese guide to local client copy in S/4HANA Cloud Private Edition, including SR input fields."
+  },
+  "28": {
+   "i": 28,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Japanese guide to changing load balancer parameters on AWS S/4HANA Private Edition via SR template."
+  },
+  "29": {
+   "i": 29,
+   "category": "AI & Joule",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Tests three MCP connection patterns to Datasphere for per-user permissions, including principal propagation via SAML bearer."
+  },
+  "30": {
+   "i": 30,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Implementation connecting SAP Cloud ALM Health Monitoring alerts to GLPI tickets via integration."
+  },
+  "31": {
+   "i": 31,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Compares traditional PP manufacturing with SAP Digital Manufacturing execution for shop floor operations."
+  },
+  "32": {
+   "i": 32,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 2,
+   "one_liner": "Announcement of an 11-part Japanese SAP Integration Suite technical training series for partners."
+  },
+  "33": {
+   "i": 33,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Japanese guide to creating technical users in client 000 of ABAP systems via SR in Private Edition."
+  },
+  "34": {
+   "i": 34,
+   "category": "AI & Joule",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Six-stage maturity model for organizational AI adoption, from mandated use to strategic leverage."
+  },
+  "35": {
+   "i": 35,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Question on goods receipt consumption quantity lower than expected despite a 1:1 BOM component ratio."
+  },
+  "36": {
+   "i": 36,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks why inbound delivery route determination uses header vendor instead of delivery-address subcontract vendor."
+  },
+  "37": {
+   "i": 37,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks whether an S-user or P-user is needed to download SAP GUI for Windows."
+  },
+  "38": {
+   "i": 38,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Asks for SAP's recommended SoD approach for Java UME roles in SAP Process Orchestration."
+  },
+  "39": {
+   "i": 39,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "TRM money market flow edits revert to calendar-day interest instead of actW/252 in TPM44."
+  },
+  "40": {
+   "i": 40,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Beginner cannot set a past Valid From date when creating a quota arrangement in ECC."
+  },
+  "41": {
+   "i": 41,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Brazil vendor rebate process where TAXBRA tax configuration is not triggered; asks for troubleshooting steps."
+  },
+  "42": {
+   "i": 42,
+   "category": "Developer Tools & DevOps",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "POC design for gCTS with Azure DevOps CI/CD on RISE, covering parallel development and hotfix handling."
+  },
+  "43": {
+   "i": 43,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Candidate cannot book an exam slot for SuccessFactors C_THR81 certification due to full capacity."
+  },
+  "44": {
+   "i": 44,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "AA558 error in asset accounting after running FAGLGVTR to open next fiscal year early; asks for remediation steps."
+  },
+  "45": {
+   "i": 45,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Self-introduction post from an integration consultant with no concrete technical question or content."
+  }
+ },
+ "deep": {
+  "6": {
+   "summary": "A planning blog on the SAP SuccessFactors retirement of Basic Authentication for APIs, which ends on November 12, 2027. The author says most of the migration work is due by May 14, 2027, and promises eight checks for auditing your own instance plus a simple project plan. The title also mentions May 21, 2027, but the excerpt never explains what happens on that date. Only the summary is visible, so the checks and plan cannot be evaluated.",
+   "key_points": [
+    "Basic Authentication for SuccessFactors APIs is retired on November 12, 2027.",
+    "The title gives May 14, 2027 as the practical deadline for most remediation work.",
+    "The title also names May 21, 2027, but its meaning is not stated in the visible text.",
+    "The post promises eight instance checks and a phased plan; the details are not in the excerpt."
+   ],
+   "technical_details": [
+    "Affected component: SAP SuccessFactors APIs using Basic Authentication",
+    "Key dates: 2027-05-14, 2027-05-21, 2027-11-12"
+   ],
+   "why_it_matters": "Any integration still using Basic Auth against SuccessFactors will break on the retirement date, so the lead time matters for integration owners and ABAP or CPI teams that call these APIs.",
+   "is_release_or_announcement": true,
+   "developer_problem": "",
+   "teaching_angle": "Use it as a deprecation-planning exercise: have trainees list every integration that uses Basic Auth, rank them by risk, and build a dated migration plan. Check the dates and the required replacement authentication against SAP's official SuccessFactors notices, because the excerpt does not give them.",
+   "quality": 2
+  },
+  "14": {
+   "summary": "This post argues that connecting LLMs straight to ERP APIs is risky, and proposes wrapping S/4HANA OData services in a read-first Model Context Protocol (MCP) server. The design named in the abstract includes schema validation, token-scoped permissions, and deterministic human-in-the-loop handoffs. The excerpt is only the abstract, so there is no code, schema, or implementation detail to check.",
+   "key_points": [
+    "Direct LLM-to-ERP API access is easy to demo but hard to justify in production.",
+    "Proposed pattern: an MCP server in front of S/4HANA OData services.",
+    "The server is read-first, so write operations are deliberately restricted.",
+    "Controls named: schema validation, token-scoped permissions, and deterministic human-in-the-loop handoffs."
+   ],
+   "technical_details": [
+    "S/4HANA OData services as the wrapped backend",
+    "Model Context Protocol (MCP) server",
+    "Token-scoped permissions (OAuth-style scopes assumed; not confirmed in excerpt)"
+   ],
+   "why_it_matters": "ABAP teams are being asked to expose business data to AI agents. The security pattern of least privilege, validated inputs, and explicit approval before writes is the correct starting point, but the excerpt does not show how it is built.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Good discussion topic for an architecture session on AI-to-ERP integration. Ask trainees to list which controls belong in the MCP layer, which belong in SAP authorizations (PFCG/roles), and which belong in the OData service. Verify the author's actual implementation before reusing it.",
+   "quality": 2
+  },
+  "17": {
+   "summary": "The third part of a comparison series in which the author rebuilt a SAP Datasphere review agent in the new Joule Studio. They report that Joule Studio generated a tested Python agent in about 90 minutes and passed the user's identity through end to end. As of December 2026 they say it cannot call their own MCP server or Datasphere's APIs. The post lists ten pitfalls and a scorecard comparing three build approaches, but the excerpt contains only the abstract.",
+   "key_points": [
+    "Joule Studio produced a tested Python agent in roughly 90 minutes.",
+    "User identity was carried through the whole agent flow.",
+    "Stated limitation as of December 2026: no calls to a custom MCP server or to Datasphere APIs.",
+    "Ten pitfalls and a scorecard across three approaches are promised.",
+    "The author gives a recommendation on which approach to use today."
+   ],
+   "technical_details": [
+    "Joule Studio (new), generating a Python agent",
+    "SAP Datasphere review agent used as the test case",
+    "Limitation: custom MCP server and Datasphere API calls not supported as of Dec 2026"
+   ],
+   "why_it_matters": "The limitation is the decisive practical point. If Joule Studio cannot reach your own MCP server or Datasphere APIs, it cannot serve as the integration layer for many real projects yet.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Useful for an 'agent platform selection' lab: compare the same use case built in Joule Studio, a code-first approach, and a third option, using a scorecard. Have trainees check the stated limitations against current documentation before accepting them.",
+   "quality": 3
+  },
+  "29": {
+   "summary": "The author tests three ways to connect SAP Datasphere to the nuwacom AI platform through MCP: a slim custom MCP server, the MCP Gateway in SAP Integration Suite, and principal propagation using SAML bearer assertions. The smallest option, the slim MCP server, won. The post is about ensuring each AI user sees only the SAP data they are authorized to see. The excerpt does not give the evaluation criteria or results.",
+   "key_points": [
+    "Problem focus: per-user data authorization for an enterprise AI platform.",
+    "Option 1: slim MCP server.",
+    "Option 2: MCP Gateway of SAP Integration Suite.",
+    "Option 3: principal propagation with SAML bearer flow.",
+    "Conclusion stated: the slim MCP server was the winner."
+   ],
+   "technical_details": [
+    "SAP Datasphere as the data source",
+    "nuwacom as the AI platform",
+    "MCP server, MCP Gateway (SAP Integration Suite), SAML bearer principal propagation"
+   ],
+   "why_it_matters": "Per-user authorization is the hard part of enterprise AI. Pushing the user's identity through to the data layer is necessary to avoid a shared service account seeing everything.",
+   "is_release_or_announcement": false,
+   "developer_problem": "How to make an MCP-based AI platform show SAP Datasphere data only to the users entitled to see it.",
+   "teaching_angle": "Compare three identity-propagation patterns in a session: service account with app-level filtering, gateway-mediated access, and SAML bearer principal propagation. Ask trainees what criteria should decide the winner, since the excerpt does not state them.",
+   "quality": 3
+  },
+  "42": {
+   "summary": "A consultant asks how to run a gCTS-based CI/CD process with Azure Repos and Azure DevOps Pipelines on a RISE S/4HANA Cloud Private Edition landscape. The landscape has one shared DEV, one QA, and one PRD system, with an additional SAP GTS (E4H 2023) system. The questions cover parallel project and hotfix work on a single DEV, offline ABAP development, parallel testing on one QA, pipeline YAML examples, and single versus multiple repositories. The post has no answers yet.",
+   "key_points": [
+    "The landscape is restricted to one shared DEV, one QA, and one PRD system.",
+    "The core question is how to run project development and hotfixes in parallel on one DEV system.",
+    "Offline or local ABAP development with gCTS and ADT is asked about but not answered.",
+    "The team asks about isolating QA testing with one QA system.",
+    "Repository model is also open: one repository with branches versus several repositories."
+   ],
+   "technical_details": [
+    "SAP gCTS (Git-enabled Change and Transport System)",
+    "Azure Repos (Git) and Azure DevOps Pipelines",
+    "SAP GTS Edition for HANA (E4H 2023) and S/4HANA Cloud Private Edition on RISE",
+    "ABAP Development Tools (ADT) in Eclipse, mentioned as a possible offline option"
+   ],
+   "why_it_matters": "A single shared DEV system is a common constraint, and gCTS ties the active branch to the system state, so parallel work collides. The question identifies the real design constraint clearly.",
+   "is_release_or_announcement": false,
+   "developer_problem": "How to run parallel project development and urgent hotfixes on one shared SAP DEV system using gCTS branches, without blocking or overwriting work, and how to wire that into Azure DevOps CI/CD.",
+   "teaching_angle": "Use it as a branching-strategy exercise. Have trainees propose a design, such as a short-lived hotfix branch, a separate client or system for hotfix testing, or a separate repository, and list which trade-offs each one brings. Ask them to verify gCTS branch-switch behaviour in SAP's gCTS documentation before deciding.",
+   "quality": 3
+  },
+  "0": {
+   "summary": "A short blog that says it recommends which pipeline to use in SAP Cloud Integration. The excerpt is a single sentence with no pipeline names, decision criteria, or examples. It cannot be assessed on technical content.",
+   "key_points": [
+    "Stated purpose: guidance on choosing which Cloud Integration pipeline to use.",
+    "No pipelines, criteria, or examples are visible in the excerpt."
+   ],
+   "technical_details": [
+    "Topic: SAP Cloud Integration pipelines (named in the title only)"
+   ],
+   "why_it_matters": "The topic is relevant to integration teams, but the excerpt gives no usable content. Read the full post before relying on it.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Too thin to use in class as is. If the full post is available, have trainees build a decision table mapping integration scenarios to pipeline types.",
+   "quality": 1
+  },
+  "5": {
+   "summary": "The author describes sap-btp-rs, a hybrid approach that keeps unmodified CAP Node.js services and @sap/approuter on nodejs_buildpack, and places pure Rust in front of selected data-plane hot paths on Cloud Foundry. The Rust layer covers HANA BLOB streaming, static routing, /img-cdn WebP transcoding, pre-V8 rate limiting, and microsecond SQL/SPARQL/PII guardrails. Auth-sensitive requests fail closed to Node.js, and an environment variable reverts to plain Node.js without redeploying. The post also reports Cloud Foundry benchmarks (up to 10.2x faster warm BLOB hits, 3.4x faster cold fetches) and announces a 5-part Rust on SAP BTP tutorial group.",
+   "key_points": [
+    "Rust is placed only in front of specific hot paths (BLOB streaming, static routing, image transcoding, rate limiting, guardrails); CAP services and approuter stay unmodified on Node.js.",
+    "Auth-sensitive paths fail closed to Node.js rather than being handled in Rust.",
+    "Prebuilt npm platform packages are used so consumers do not need a Rust toolchain.",
+    "A single environment variable switches back to plain Node.js without redeployment, which is a useful rollback lever.",
+    "Benchmark claims (10.2x warm BLOB, 3.4x cold fetch) are given without the workload, payload sizes, or methodology in the text.",
+    "Also covers SAP HANA Cloud and OIDC Trusted Publishing lessons, and a WebAssembly holiday game, which are only mentioned in passing."
+   ],
+   "technical_details": [
+    "Stack: CAP (Node.js), OData v4, CDS modelling, XSUAA session handling, @sap/approuter, nodejs_buildpack on Cloud Foundry.",
+    "Rust components: HANA BLOB streaming, static routing, /img-cdn WebP transcoding, pre-V8 rate limiting, SQL/SPARQL/PII guardrails.",
+    "Distribution: prebuilt npm platform packages (no Rust toolchain for consumers).",
+    "Benchmarks: up to 10.2x faster warm BLOB hits and 3.4x faster cold fetches, measured on Cloud Foundry (conditions not specified in the post).",
+    "Fallback: one environment variable routes traffic back to plain Node.js.",
+    "Content: 5-part Rust on SAP BTP tutorial series."
+   ],
+   "why_it_matters": "It is a concrete pattern for adding native performance to CAP applications without rewriting business logic or auth, with an explicit fallback. The approach is architecturally interesting for BTP teams, but the benchmark numbers need their methodology before they can be trusted or reproduced.",
+   "is_release_or_announcement": true,
+   "developer_problem": "",
+   "teaching_angle": "Use it to discuss where V8/Node.js is a real bottleneck on Cloud Foundry, and how to design fail-closed fallbacks and feature-flag rollbacks around a sidecar-style native component. Ask trainees to list what they would benchmark before accepting a 10x claim.",
+   "quality": 3
+  },
+  "15": {
+   "summary": "This is a short product-update teaser for SAP HANA Cloud's December 2026 release. It names general availability of scale-out and enhanced AI-driven forecasting with SAP-RPT-TS, and says the release covers performance, data integration, security and database administration. The post gives no technical detail, configuration steps, or limits for any of these features.",
+   "key_points": [
+    "Scale-out is reported as generally available in this release.",
+    "Forecasting is enhanced with SAP-RPT-TS.",
+    "Other areas mentioned are performance, data integration, security and database administration, without specifics.",
+    "The post is positioned as a summary; the full feature list is presumably in linked release notes not included here."
+   ],
+   "technical_details": [
+    "Product: SAP HANA Cloud, December 2026 release.",
+    "Named features: scale-out (GA), SAP-RPT-TS forecasting enhancements."
+   ],
+   "why_it_matters": "Scale-out reaching GA matters for architects planning HANA Cloud sizing, but this post alone does not provide enough to act on. Read the official release notes for details.",
+   "is_release_or_announcement": true,
+   "developer_problem": "",
+   "teaching_angle": "Useful as a prompt for trainees to find the primary release notes and identify which items affect their landscape. Not suitable as a technical reference on its own.",
+   "quality": 2
+  },
+  "16": {
+   "summary": "Part 3 of a series on adding SAP CTMS to a colleague's SAP CI/CD pipeline. The author walks through the pipeline before changing it: Cloud Foundry orgs and the 'No orgs found' trap, credentials, what each stage of the Cloud Foundry pipeline template does, and the mta.yaml. The post closes with an interview corner of 12 questions.",
+   "key_points": [
+    "Starts by dissecting the existing pipeline rather than changing it first.",
+    "Flags a 'No orgs found' pitfall related to Cloud Foundry org configuration.",
+    "Explains what each stage of the Cloud Foundry pipeline template does.",
+    "Covers the mta.yaml as part of the pipeline's build and deploy definition.",
+    "Includes an interview corner with 12 questions."
+   ],
+   "technical_details": [
+    "CTMS (SAP Cloud Transport Management service, acronym expanded by reviewer).",
+    "Cloud Foundry org and space targeting, including the 'No orgs found' error.",
+    "Pipeline credentials handling.",
+    "Cloud Foundry pipeline template stages.",
+    "mta.yaml (Multi-Target Application descriptor)."
+   ],
+   "why_it_matters": "Understanding what a pipeline template actually does before modifying it avoids common deployment failures on BTP. The org-targeting trap is a frequent real-world issue.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Good lab exercise: give trainees a Cloud Foundry pipeline template and ask them to trace each stage to the mta.yaml targets. The 12-question interview corner can be reused as a quiz.",
+   "quality": 3
+  },
+  "30": {
+   "summary": "The author describes an integration that connects SAP Cloud ALM Health Monitoring with the GLPI open-source ITSM service desk in both directions. A health monitoring alert creates a GLPI ticket, and when that ticket is solved GLPI closes the alert in Cloud ALM. The setup uses only standard features: an SAP BTP destination secured with OAuth 2.0, a field mapping, and a webhook on each side, with no middleware or custom code.",
+   "key_points": [
+    "Bidirectional sync: Health Monitoring alert opens a GLPI ticket; solved ticket closes the Cloud ALM alert.",
+    "Connection uses an SAP BTP destination authenticated with OAuth 2.0.",
+    "A mapping layer is required between alert and ticket fields.",
+    "A webhook is configured on each side.",
+    "Claims no middleware and no custom code; the exact mapping and webhook payloads are not shown in the excerpt."
+   ],
+   "technical_details": [
+    "SAP Cloud ALM Health Monitoring (alert source).",
+    "GLPI (ticketing target, open-source ITSM).",
+    "SAP BTP destination with OAuth 2.0 authentication.",
+    "Webhooks in Cloud ALM and GLPI, plus a field mapping.",
+    "No middleware, no custom code (per the author)."
+   ],
+   "why_it_matters": "Closing the loop between monitoring and the service desk is a common operations gap, and this shows a pattern that avoids a custom integration layer. Useful for teams running non-SAP ITSM tools alongside Cloud ALM.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "A good case study for a Cloud ALM or BTP operations module: map alert lifecycle states to ticket states, and discuss what breaks when a webhook fires twice or a ticket is reopened.",
+   "quality": 3
+  },
+  "24": {
+   "summary": "An SAP CX Learning announcement for a free beginner course on learning.sap.com about using the spartacus-developer agent skill shipped with SAP Commerce Cloud composable storefront. The course teaches installing the skill, running trigger-guide-verify prompts, the layered backend pipeline, CMS-driven routing and lazy loading, and framework-safe customisation. The post is mostly course marketing and provides little technical content itself.",
+   "key_points": [
+    "Course covers the spartacus-developer agent skill for AI coding assistants.",
+    "Four units, about 2 hours 10 minutes, beginner level, free, with a knowledge badge.",
+    "Topics: skill installation, layered backend pipeline, normalizers, CMS-driven components, lazy loading, outlets, proxy facades, injector overrides, SSR safety and i18n.",
+    "Claims compatibility with Claude Code, Codex and Cursor.",
+    "Post text is mainly promotional; no code or commands are shown."
+   ],
+   "technical_details": [
+    "Agent skill package: @spartacus/skills (written as '@Spartacus /skills' in the post).",
+    "Concepts named: layered backend pipeline, normalizers, state access, CMS-driven routing, lazy-loaded features, outlets, proxy facade pattern, Angular injector overrides, SSR safety.",
+    "Course metadata: beginner level, 4 units, 2h10m, free on learning.sap.com."
+   ],
+   "why_it_matters": "Packaged framework guidance for AI assistants addresses a real problem: generated storefront code drifting from Spartacus conventions. The course itself is light, but the underlying skill is worth evaluating directly.",
+   "is_release_or_announcement": true,
+   "developer_problem": "AI coding assistants generate composable storefront code that conflicts with framework conventions and adds upgrade-hostile technical debt.",
+   "teaching_angle": "Use the skill as a case study in constraining AI output with framework-specific guidance files. Trainees can compare an unguided AI-generated Spartacus extension with one produced under the skill and review the diff for proxy facade and injector use.",
+   "quality": 2
+  },
+  "32": {
+   "summary": "A Japanese-language announcement for an 11-part SAP Integration Suite technical mastery series aimed at SAP partner engineers. The series covers designing system integration across SAP and non-SAP systems, through to connecting AI agents. The post is promotional and does not list the individual episodes or technical topics in the text provided.",
+   "key_points": [
+    "Series has 11 parts, aimed at partner technical staff.",
+    "Covers integration design across SAP and non-SAP systems.",
+    "Positions Integration Suite as the basis for connecting AI agents to enterprise systems.",
+    "Episode list and technical depth are not in the excerpt."
+   ],
+   "technical_details": [
+    "Product: SAP Integration Suite.",
+    "Format: 11-part technical series (Japanese-language post)."
+   ],
+   "why_it_matters": "Relevant for partner engineers who need Integration Suite skills and want to see how AI agent connectivity is framed. The post itself has no technical substance to act on.",
+   "is_release_or_announcement": true,
+   "developer_problem": "",
+   "teaching_angle": "Use the series outline as a syllabus reference once the episode list is available. For trainees, the AI-agent connection angle is a good discussion topic about where integration middleware fits in agentic architectures.",
+   "quality": 2
+  }
+ },
+ "digest": {
+  "headline": "Single-DEV gCTS hotfix design, per-user authorization for AI access, and a 2027 SuccessFactors Basic Auth deadline lead a quiet ABAP day.",
+  "overview": "Today's material has no substantial ABAP language, RAP, CDS or AMDP content. The closest item to daily ABAP work is an unanswered question on running projects and hotfixes through one shared DEV system with gCTS and Azure DevOps. Several posts deal with AI access to SAP data: a read-first MCP server over S/4HANA OData, a test of three identity patterns for Datasphere, and a Joule Studio trial that reports clear integration limits.\n\nThe practical reading: identity, authorization and release discipline are the design problems to solve before adding agents or pipelines. Much of the source material is excerpt-only, so check the full posts and SAP documentation before acting. Integration owners should note the SuccessFactors Basic Authentication retirement on November 12, 2027.",
+  "top_stories": [
+   {
+    "title": "gCTS on RISE PCE: parallel development and hotfixes with one DEV system",
+    "summary": "A consultant asks how to run gCTS with Azure Repos and Azure DevOps Pipelines on a landscape with one DEV, one QA and one PRD, plus an SAP GTS (E4H 2023) system. Open points are hotfixes during project work, offline ABAP development, parallel testing on one QA, pipeline YAML and one versus several repositories. There are no answers yet.",
+    "why_it_matters": "The active branch is tied to the system state, so Git branches alone do not isolate work on a shared DEV system.",
+    "priority": 1,
+    "refs": [
+     42
+    ]
+   },
+   {
+    "title": "SuccessFactors API Basic Authentication ends on November 12, 2027",
+    "summary": "A planning blog says most remediation is due by May 14, 2027. Its title also names May 21, 2027, but the visible text does not explain that date. Eight instance checks and a project plan are promised but not shown.",
+    "why_it_matters": "Integrations still on Basic Auth will break, including any ABAP or CPI callers. Confirm dates and the replacement method against SAP's official notices.",
+    "priority": 1,
+    "refs": [
+     6
+    ]
+   },
+   {
+    "title": "Whose permissions does your AI platform use?",
+    "summary": "Three ways to connect SAP Datasphere to the nuwacom AI platform over MCP were tested: a slim custom MCP server, the MCP Gateway in SAP Integration Suite, and SAML bearer principal propagation. The author says the slim MCP server won. The excerpt gives no criteria or results.",
+    "why_it_matters": "A shared technical user can expose more data than the person asking is allowed to see.",
+    "priority": 1,
+    "refs": [
+     29
+    ]
+   },
+   {
+    "title": "Read-first MCP server in front of S/4HANA OData",
+    "summary": "The author argues against wiring LLMs directly to ERP APIs and proposes an MCP server with schema validation, token-scoped permissions and deterministic human-in-the-loop handoffs. Only the abstract is available, with no code.",
+    "why_it_matters": "ABAP teams asked to expose data to agents need least privilege and explicit approval before writes.",
+    "priority": 2,
+    "refs": [
+     14
+    ]
+   },
+   {
+    "title": "New Joule Studio: fast agent build, limited reach",
+    "summary": "The author reports a tested Python agent in about 90 minutes with user identity passed end to end. As of December 2026, they say it cannot call their own MCP server or Datasphere APIs. The post also lists ten pitfalls and a three-way scorecard.",
+    "why_it_matters": "The reported connectivity limits may rule it out for some projects today. Verify them against current documentation.",
+    "priority": 2,
+    "refs": [
+     17
+    ]
+   },
+   {
+    "title": "Taking a BTP CI/CD pipeline apart before adding CTMS",
+    "summary": "Part 3 of the series covers Cloud Foundry org targeting and the 'No orgs found' trap, credentials, each stage of the pipeline template and `mta.yaml`. It ends with 12 interview questions.",
+    "why_it_matters": "Knowing what a template does before changing it makes deployment failures easier to diagnose.",
+    "priority": 3,
+    "refs": [
+     16
+    ]
+   },
+   {
+    "title": "Cloud ALM Health Monitoring to GLPI, both directions",
+    "summary": "An alert creates a GLPI ticket, and solving the ticket closes the alert. The setup uses a BTP destination with OAuth 2.0, field mapping and a webhook on each side, with no middleware or custom code.",
+    "why_it_matters": "A reusable pattern for teams running a non-SAP service desk next to Cloud ALM.",
+    "priority": 3,
+    "refs": [
+     30
+    ]
+   }
+  ],
+  "releases": [
+   {
+    "title": "SAP HANA Cloud, December 2026",
+    "summary": "Scale-out is reported as generally available, with forecasting enhancements using SAP-RPT-TS. Performance, data integration, security and administration are mentioned without detail. Read the release notes before planning around it.",
+    "refs": [
+     15
+    ]
+   },
+   {
+    "title": "sap-btp-rs: Rust in front of CAP hot paths",
+    "summary": "CAP Node.js services and `@sap/approuter` stay unmodified, while Rust handles selected paths such as HANA BLOB streaming and rate limiting. Auth-sensitive requests fail closed to Node.js, and one environment variable reverts the setup. The claimed speedups (up to 10.2x warm, 3.4x cold) come without stated methodology.",
+    "refs": [
+     5
+    ]
+   },
+   {
+    "title": "Free course: spartacus-developer agent skill",
+    "summary": "A beginner course of about 2 hours 10 minutes on using the skill for SAP Commerce Cloud composable storefront with AI coding assistants. The announcement shows no code.",
+    "refs": [
+     24
+    ]
+   },
+   {
+    "title": "SAP Integration Suite series for partners (Japanese)",
+    "summary": "An 11-part technical series covering SAP and non-SAP integration through to AI agent connectivity. The announcement does not list the episodes.",
+    "refs": [
+     32
+    ]
+   }
+  ],
+  "deep_dives": [
+   {
+    "title": "Projects and hotfixes on one shared DEV system",
+    "explanation": "The question describes a common RISE PCE constraint: one DEV, one QA, one PRD, with gCTS, Azure Repos and Azure DevOps Pipelines on top. It has no answers yet, so what follows is editorial analysis, not a confirmed gCTS recipe.\n\nThe core issue is that a Git branch and an ABAP system are different things. A developer on a laptop can keep two branches apart. A shared DEV system holds one active state of each repository object, and gCTS ties the checked-out branch to that state. Switching branches to build a hotfix therefore changes what every developer on the system sees. Verify the exact switch behaviour in SAP's gCTS documentation.\n\nThe design options each carry a cost. A short-lived hotfix branch needs a controlled window on DEV. Splitting into several repositories can reduce collisions between unrelated areas, but it does not help when project and hotfix touch the same `CLAS` or `DDLS`. A separate client does not isolate repository objects such as classes, which are cross-client. A separate maintenance system gives real isolation but the landscape in the question does not have one.\n\nA single QA system has the same problem. Whatever is imported is what gets tested, so define which changes may be in QA at once and how unfinished project code stays inactive in business terms, for example behind a switch. Settle these rules before writing pipeline YAML, because a pipeline automates the rules and does not create isolation.",
+    "key_concepts": [
+     "gCTS active branch versus Git branch",
+     "Shared repository object state in DEV",
+     "Hotfix window and merge-back",
+     "Repository granularity",
+     "Feature switches for unfinished work"
+    ],
+    "refs": [
+     42
+    ]
+   },
+   {
+    "title": "Exposing S/4HANA OData to agents: where each control belongs",
+    "explanation": "One post proposes a read-first MCP server over S/4HANA OData services, with schema validation, token-scoped permissions and deterministic human-in-the-loop handoffs. Only the abstract is available, so there is no implementation to review. The layering below is editorial guidance.\n\nThe MCP layer decides which tools an agent can see. Expose a small set of read operations with typed parameters, reject anything outside the schema, and limit result size. A generic tool that accepts any entity set and any `$filter` defeats the purpose.\n\nThe ABAP backend must remain the authority. An MCP token scope does not replace authorization checks in the service. For CDS-based services, row restrictions belong in access controls (`DCL`), and for RAP business objects, operation permissions belong in authorization handling in the behavior definition and implementation. Publish a dedicated service definition with only the entities the agent needs rather than reusing a broad UI service.\n\nWrites need a separate path. The model may propose a change, but a person approves it and deterministic code executes exactly what was approved. A second post reports that Joule Studio, as of December 2026, could not call the author's own MCP server, so check that your agent platform can reach this layer before you design around it.",
+    "key_concepts": [
+     "Read-first tool design",
+     "Least-privilege service definition",
+     "CDS access control",
+     "RAP authorization",
+     "Human approval before writes"
+    ],
+    "refs": [
+     14,
+     17
+    ]
+   },
+   {
+    "title": "Identity propagation versus technical users",
+    "explanation": "A test of Datasphere with the nuwacom platform compares three routes over MCP: a slim custom server, the MCP Gateway in SAP Integration Suite, and SAML bearer principal propagation. The author names the slim server as the winner. The excerpt does not say why, so do not carry that verdict into your own landscape without reading the criteria.\n\nThe question to ask of any design is simple: which user does the data layer see? With a shared technical user, every authorization decision moves into the middle layer, and a mistake there exposes everything that user can read. With propagated identity, the backend can apply its own rules per person.\n\nFor ABAP developers this has a direct consequence, offered here as general guidance. CDS access controls evaluate the authorizations of the current ABAP user. If a service call arrives under a technical user, the `DCL` filters for that technical user, not for the person typing the prompt.\n\nTest it with two users who have different organisational authorizations, send the same prompt, and compare the rows returned. The Joule Studio report that identity was passed end to end is also worth confirming this way.",
+    "key_concepts": [
+     "Principal propagation",
+     "SAML bearer assertion",
+     "Technical user risk",
+     "CDS DCL evaluation",
+     "Negative authorization testing"
+    ],
+    "refs": [
+     29,
+     17
+    ]
+   }
+  ],
+  "trending_problems": [
+   {
+    "theme": "Per-user authorization for AI access",
+    "description": "Teams need AI platforms to return only the data the asking user may see, and need controls between LLMs and ERP APIs.",
+    "teaching_tip": "Run the same query as two users with different authorizations and trace where the filtering happens.",
+    "refs": [
+     29,
+     14
+    ]
+   },
+   {
+    "theme": "Parallel work on a single DEV system",
+    "description": "Project development and urgent fixes collide when gCTS branches meet one shared system and one QA.",
+    "teaching_tip": "Have trainees draw the object state in DEV at each step of a hotfix, not only the Git graph.",
+    "refs": [
+     42
+    ]
+   },
+   {
+    "theme": "Understanding CI/CD before changing it",
+    "description": "Pipeline templates hide targeting, credentials and stage behaviour, leading to problems such as 'No orgs found'.",
+    "teaching_tip": "Ask trainees to map each stage to its inputs, credentials and `mta.yaml` entries before editing anything.",
+    "refs": [
+     16
+    ]
+   },
+   {
+    "theme": "Agent platform limits",
+    "description": "A platform can build an agent quickly yet be unable to reach the MCP server or APIs the project depends on.",
+    "teaching_tip": "Make a connectivity and identity check the first gate in any platform scorecard.",
+    "refs": [
+     17
+    ]
+   },
+   {
+    "theme": "AI-generated code drifting from framework conventions",
+    "description": "Assistants can produce storefront code that conflicts with Spartacus conventions and complicates upgrades.",
+    "teaching_tip": "Compare guided and unguided output in a code review and apply the same method to ABAP Cloud rules.",
+    "refs": [
+     24
+    ]
+   }
+  ],
+  "post_drafts": [
+   {
+    "title": "gCTS hotfix on a single DEV",
+    "text": "*One DEV system + gCTS: how do you hotfix mid-project?* 🤔\n\nA community member on RISE PCE asks exactly this. No answers yet.\n\nRemember:\n• A Git branch is not a separate ABAP system\n• DEV holds one active state per object\n• Switching branches affects everyone on DEV\n\n*Takeaway:* agree the hotfix and merge-back rules first, then write the pipeline.\n\nHow do you handle it? Reply here 👇\n\nhttps://community.sap.com/t5/technology-q-a/sap-gcts-azure-devops-ci-cd-on-rise-pce-parallel-development-and-hotfix/qaq-p/14547360"
+   },
+   {
+    "title": "AI and SAP authorizations",
+    "text": "*Whose permissions does your AI agent use?*\n\nIf every call runs as one technical user, your CDS access control filters for that user, not the person asking.\n\nA recent test compared 3 MCP routes to Datasphere:\n• Slim custom MCP server (author's pick)\n• Integration Suite MCP Gateway\n• SAML bearer principal propagation\n\n*Takeaway:* test with 2 users who have different rights. Same prompt, compare the rows.\n\nhttps://community.sap.com/t5/technology-blog-posts-by-members/whose-permissions-does-your-ai-platform-use-sap-datasphere-nuwacom-and-mcp/ba-p/14547222"
+   },
+   {
+    "title": "SuccessFactors Basic Auth deadline",
+    "text": "⏰ *SuccessFactors APIs: Basic Auth ends 12 Nov 2027*\n\nA planning blog puts most of the fix work by *14 May 2027*.\n\nStart now:\n• List every caller (CPI, ABAP, scripts, 3rd party)\n• Find the ones using Basic Auth\n• Assign an owner and a date to each\n\n*Takeaway:* check dates and the replacement method in SAP's official notices.\n\nhttps://community.sap.com/t5/human-capital-management-blog-posts-by-members/the-2027-sap-successfactors-cutover-playbook-planning-around-may-14-may-21/ba-p/14547138"
+   }
+  ],
+  "interview_questions": [
+   {
+    "question": "Your landscape has one shared DEV system using gCTS. A production defect appears while unfinished project changes sit in DEV. How do you handle it?",
+    "answer": "First I check whether the fix touches any object the project has changed, because DEV holds only one active state of each object. A Git hotfix branch does not isolate that by itself, since switching branches on the shared system changes it for everyone. If there is no overlap, I make a narrowly scoped change and verify that only it moves to QA and production. If there is overlap, I need an agreed window in which the project state is set aside or a separate maintenance system, followed by an explicit merge of the fix back into the project line. I also confirm what else is already in QA, so that the hotfix test is not influenced by unreleased code.",
+    "level": "Architect",
+    "refs": [
+     42
+    ]
+   },
+   {
+    "question": "An AI platform reads SAP data through a middle layer. Why is a single technical user risky, and what do you propose?",
+    "answer": "The backend sees only the technical user, so its authorization checks and CDS access controls are evaluated for that account. Every end user can then potentially see whatever the account can see, unless the middle layer re-implements the filtering correctly. I would propagate the user's identity to the data layer, for example through principal propagation with a SAML bearer flow where the platforms support it. I would keep the exposed service narrow as a second control. I would prove the result with negative tests using users who have different authorizations.",
+    "level": "Senior",
+    "refs": [
+     29
+    ]
+   },
+   {
+    "question": "How would you expose an S/4HANA OData service to an LLM agent without letting it make uncontrolled changes?",
+    "answer": "I would put a controlled layer such as an MCP server in front and expose only specific read operations first. Inputs are validated against a schema and token permissions are scoped tightly. The ABAP service still enforces its own authorization, and I would publish only the entities the agent needs. Any write goes through a deterministic step where a person approves the exact payload before it executes.",
+    "level": "Senior",
+    "refs": [
+     14
+    ]
+   }
+  ],
+  "class_idea": {
+   "title": "Hotfix while a project is in flight: single-DEV release discipline for ABAP with gCTS",
+   "why_now": "An open community question shows the difficulty of running projects and hotfixes through one DEV and one QA system with gCTS, and no answer has been posted yet.",
+   "outline": [
+    "Landscape constraints: one DEV, one QA, one PRD",
+    "Git branch state versus ABAP system state",
+    "Where project and hotfix collide: same object, dependent objects",
+    "Options: hotfix window, repository split, maintenance system, and their costs",
+    "Keeping unfinished code inactive with feature switches",
+    "Merge-back and QA entry rules",
+    "Which of these rules a pipeline can enforce",
+    "Verify gCTS branch behaviour against SAP documentation"
+   ],
+   "exercise": "In ADT, create a class `ZCL_PRICE_CALC` with an ABAP Unit test in a transportable package and release it. Start a half-finished project change in a new request, then introduce an urgent defect fix in the same class. Use ADT version compare and the transport views to show why the two changes cannot be moved separately as they stand. Then restructure the project change behind a switch or a separate implementation class, rerun the tests, and write a one-page hotfix and merge-back runbook for a gCTS setup.",
+   "refs": [
+    42
+   ]
+  },
+  "whatsapp_highlights": "gCTS on one DEV system: how to hotfix mid-project? (open question) | SuccessFactors API Basic Auth ends 12 Nov 2027 | AI + SAP data: check whose permissions the agent uses | HANA Cloud Dec 2026: scale-out reported GA"
+ }
+}
