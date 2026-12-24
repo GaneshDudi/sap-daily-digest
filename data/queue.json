@@ -1,1 +1,46 @@
-[]
+[
+ {
+  "key": "dd4896904a091aa7",
+  "title": "From production to warehouse: receiving that fits your operations",
+  "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-sap/from-production-to-warehouse-receiving-that-fits-your-operations/ba-p/14547438",
+  "published": "2026-12-24T10:07:27+00:00",
+  "author": "AnnaZhang",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Finished products are ready to leave production—but how should your warehouse receive them? Discover how SAP Logistics Management connects receiving directly to manufacturing orders and lets you choose between separate steps and combined actions for goods receipt and putaway."
+ },
+ {
+  "key": "e538f30dab576130",
+  "title": "Reusing SAP ECC OData Services in SAP Build Process Automation and Integrating with SAP BWZ",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/reusing-sap-ecc-odata-services-in-sap-build-process-automation-and/ba-p/14547535",
+  "published": "2026-12-24T09:59:19+00:00",
+  "author": "Srivatsa",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Recently, I started exploring SAP Build Process Automation to understand how we can leverage its capabilities with an existing SAP ECC landscape. \n As an ABAP developer, I was particularly interested in understanding whether we could reuse our existing custom OData services, which are already being consumed by Fiori applications, rather than developing new interfaces specifically for SAP Build. \n Most of the examples I came across were based on SAP S/4HANA Cloud and standard APIs. Since we are still working with SAP ECC, I wanted to try the integration with an on-premise ECC system connected to SAP BTP through Cloud Connector. \n My initial requirement was quite simple. I wanted to enter a purchase order number, retrieve the purchase order details from ECC and use those details in a business process. \n What started as a simple API integration exercise eventually helped me understand several capabilities of SAP Build Process Automation, including Actions, OpenAPI specifications, API triggers, form triggers, environment variables, service keys, OAuth authentication, API keys, Decision Tables, Script Tasks and integration with SAP Build Work Zone. \n During this implementation, I encountered several challenges, particularly with OData metadata, Cloud Connector mappings and authentication. \n In this blog, I would like to share the complete implementation experience, including the issues I faced and how I resolved them. \n The entire implementation was achieved without SAP API Management, Joule or migration to SAP S/4HANA."
+ },
+ {
+  "key": "bb6d24b8dd4bdf39",
+  "title": "A",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/a/ba-p/14547532",
+  "published": "2026-12-24T10:00:43+00:00",
+  "author": "Srivatsa",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": ""
+ },
+ {
+  "key": "ebae4ea744226e58",
+  "title": "SAP SuccessFactors Total Rewards Statement: A Practical Setup and Release Guide",
+  "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-members/sap-successfactors-total-rewards-statement-a-practical-setup-and-release/ba-p/14546200",
+  "published": "2026-12-24T08:22:21+00:00",
+  "author": "Santosh_Ramdas_Shivane",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Merit worksheets and bonus programs, set up and run in a clear order. This guide covers the Total Rewards Statement that follows: templates, groups, permissions, generation and release."
+ }
+]
