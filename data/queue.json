@@ -42,5 +42,203 @@
   "feed": "SAP Community blog posts",
   "kind": "blog",
   "text": "Merit worksheets and bonus programs, set up and run in a clear order. This guide covers the Total Rewards Statement that follows: templates, groups, permissions, generation and release."
+ },
+ {
+  "key": "0054f9c2dbf2632f",
+  "title": "Rethinking Truck and Goods Handling in SAP S/4HANA EWM Using Nested Handling Units",
+  "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-members/rethinking-truck-and-goods-handling-in-sap-s-4hana-ewm-using-nested/ba-p/14547475",
+  "published": "2026-12-24T18:02:28+00:00",
+  "author": "RAHUL-MANYAT01",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "What if a truck and its goods could be managed through one Parent–Child HU structure while following separate warehouse processes? This article explores how nested Handling Units, POSC and deconsolidation can support inbound operations and standalone outbound execution in SAP S/4HANA EWM."
+ },
+ {
+  "key": "a2dbd94c83e03f2a",
+  "title": "SAP CI/CD + CTMS, Part 4: Node settings and the role behind each button",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/sap-ci-cd-ctms-part-4-node-settings-and-the-role-behind-each-button/ba-p/14547732",
+  "published": "2026-12-24T17:40:16+00:00",
+  "author": "AbhishekKumar_SAP",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Virtual node or physical node, the four forward modes, why I could see the import queue but not import, and what still has to happen in the target subaccount after a successful import. With an interview corner of 12 questions."
+ },
+ {
+  "key": "0126bfec1fb8a1cd",
+  "title": "Employee data replication issue",
+  "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-members/employee-data-replication-issue/ba-p/14449861",
+  "published": "2026-12-24T17:02:33+00:00",
+  "author": "Srismart_10-09-2001",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Introduction: \n Replication of employees from SAP SuccessFactors to SAP S/4HANA (or SAP ECC) is one of the key processes which ensures synchronization of employee master, Org and Time data between systems. Although replication errors are mostly due to data consistency or configuration problems, incorrect data maintenance in SF, sometimes the problem may be due to system locks, which can easily be overlooked when debugging. \n During my recent work, I came across an interesting problem while trying to manually replicate an employee in SAP SuccessFactors. Despite the correct employee data and integration configuration, the replication failed multiple times with the error message \"Employee ID External XXXXXXXX could not be locked.\" It was not related to replication at all but to the system record lock. \n In this blog, I will describe the error message, the analysis that was done, and the simple solution. This will allow consultants to identify the problem quickly without wasting time on analyzing the integration configuration. \n Error: \n Employee id external xxxxxxxx could not be locked - Message no. ECPAO_IN_PROCESSING062 \n Error Image: \n\n System Behavior: \n Lets take a normal case directly in ECC without triggering replication. Here I am trying to open a employee in PA30 screen who is being already open in another screen in edit mode. The system says that the person is already being processed by user XXXX. \n\n Similarly during data replication while trying to update entries/ changes made in SF-EC and the employee is opened or processed in any other screens such as: \n PA30- Maintain HR Master data \n PUOC_XX - Off-cycle payroll \n PU03 - Change payroll status \n PU01 - Delete Current Payroll Result \n Data Replication flow: \n When the program is triggered in ECC or S/4Hana the query hits SF EC via CPI , brings the data changes from SF EC and updates in ECC or S/4Hana. \n\n Analysis: \n 1.Check for employee whether open in any maintenance screen such as PA30, PUOC_XX, PU03, PU01, etc. \n 2. Check for any locks in SM12 transaction for that user \n Solution: \n 1.Close all the maintenance screens if open any for this employee \n 2.clear locks in SM12 transaction code. \n Conclusion: \n When you are troubleshooting issues with employee replication, do not forget about system-level locks along with data and integration verification. The message \"Employee ID External could not be locked\" is most likely the result of the existence of lock on the employee, not the failure of the replication itself. \n Prior to investigating middleware logs and replication configurations, make sure that the employee record is opened within maintenance transactions like PA30, and there are locks on the record in transaction SM12. It will help you resolve the issue. \n Using lock validation in your troubleshooting routine will save you time on issue resolution and contribute to successful employee data replication from SAP SuccessFactors to SAP S/4HANA or SAP ECC."
+ },
+ {
+  "key": "bc446bab6ecb9808",
+  "title": "Flexible Workflow for Purchase Orders in SAP S/4HANA: Start Conditions, Steps and Common Pitfalls",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/flexible-workflow-for-purchase-orders-in-sap-s-4hana-start-conditions-steps/ba-p/14547649",
+  "published": "2026-12-24T16:04:55+00:00",
+  "author": "Mohamedashraf37282024",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Flexible workflow lets you set up purchase order approvals in a Fiori app instead of classic release strategies. Here is how it is built and what to check when a purchase order doesn't reach the approver you expect."
+ },
+ {
+  "key": "14e4a8a228955851",
+  "title": "Ind AS 118 Transition in SAP: A Practical Guide to Classification and Comparative Reporting",
+  "link": "https://community.sap.com/t5/financial-management-blog-posts-by-sap/ind-as-118-transition-in-sap-a-practical-guide-to-classification-and/ba-p/14547655",
+  "published": "2026-12-24T13:25:05+00:00",
+  "author": "rosalinnayak01",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Introduction The way Indian companies present their statement of profit and loss is changing. The Ministry of Corporate Affairs notified Ind AS 118, Presentation and Disclosure in Financial Statements , on 16 December 2026 (G.S.R. 1068(E)). It replaces Ind AS 1 for annual periods beginning on or after 1 April 2027, and early application is not permitted. Comparatives must be restated, so FY 2026-27 is already in scope. If you have not started, the question is no longer only how to post from April 2027, but also how to re-present the year that is about to close. This blog covers what changes, how to classify in SAP, how to build comparative P&L reports and relevant notes to refer ."
+ },
+ {
+  "key": "49b3b2eff9428fef",
+  "title": "5 Bugs I Caught Reviewing AI-Generated SAP Test Scripts",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/5-bugs-i-caught-reviewing-ai-generated-sap-test-scripts/ba-p/14547613",
+  "published": "2026-12-24T11:55:28+00:00",
+  "author": "AswinKumar_K",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "AI-generated SAP test scripts can look clean in Excel while hiding wrong screens, empty negative tests, and out-of-scope templates. Here are five real mistakes caught during review before testing started."
+ },
+ {
+  "key": "78c5c421a6f4d0ef",
+  "title": "One GitHub Repository, Multiple PPMS SCVs - Branch-Level Mapping in Hyperspace Explained",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/one-github-repository-multiple-ppms-scvs-branch-level-mapping-in-hyperspace/ba-p/14547581",
+  "published": "2026-12-24T11:42:48+00:00",
+  "author": "ranisayel",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Most Hyperspace onboarding guides describe a one-to-one relationship between a GitHub repository and a PPMS Software Component Version. The actual mapping unit is the branch, meaning one repository can serve multiple SCVs simultaneously. \n This post explains the architecture, the security findings implications, and the step-by-step configuration."
+ },
+ {
+  "key": "6186cda79380247c",
+  "title": "Mass Creation of Overhead Allocation Cycles in S/4HANA via spreadsheet template",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/mass-creation-of-overhead-allocation-cycles-in-s-4hana-via-spreadsheet/ba-p/14536803",
+  "published": "2026-12-24T11:10:58+00:00",
+  "author": "leonard_",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Learn how to streamline the creation and maintenance of Overhead Allocation Cycles in SAP S/4HANA using Universal Allocation Fiori apps and Excel templates"
+ },
+ {
+  "key": "a65a6be847b87e2d",
+  "title": "PM form not transferring to new manager in SuccessFactors? How to fix it",
+  "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-members/pm-form-not-transferring-to-new-manager-in-successfactors-how-to-fix-it/ba-p/14546201",
+  "published": "2026-12-24T10:46:52+00:00",
+  "author": "AbdulWahabSAP",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Employee has a new manager, but the performance form is still with the old one? Here's a simple way to find these forms using a report and Excel, and route them to the right person."
+ },
+ {
+  "key": "6de64c5fedb7a7d9",
+  "title": "Showing Only Vacant Positions in the Job Requisition Position Dropdown Using Field Criteria",
+  "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-members/showing-only-vacant-positions-in-the-job-requisition-position-dropdown/ba-p/14532819",
+  "published": "2026-12-24T10:21:39+00:00",
+  "author": "npavithra",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Introduction \n On one of my customer projects, the business wanted the Position dropdown on the job requisition to show only vacant positions. Field criteria can filter an object field such as std_position_obj, but it compares object fields, and the standard To Be Hired field on Position is a Boolean. I solved this with a small custom MDF object that carries the vacancy status. This post walks through the setup. \n The Business Scenario \n When recruiters create a requisition, the Position dropdown can list positions that are already occupied. A recruiter can then pick the wrong one, and the requisition has to be corrected later. \n The customer requirement was simple: \n 1. Only positions marked To Be Hired = Yes should appear in the Position dropdown. \n 2. Recruiters should not have to set any filter themselves. \n What Is Field Criteria? \n Just as cascading picklists filter the values of one field based on another, field criteria filters Foundation Objects and Generic Objects. Here it needs an object field on Position (the source) and a matching object field on the job requisition (the destination). \n How the Configuration Flows \n\n Configuration \n Step 1: Create the custom MDF object \n 1. Go to Admin Center > Configure Object Definitions. \n 2. Select Create New > Object Definition and enter the values shown below. \n 3. Check that externalCode and externalName (both Boolean) are present. \n 4. In the Security section, set Secured to No, so no extra RBP permission blocks Recruiting from reading this helper object. Then save. \n\n Step 2: Create the two records \n Go to Admin Center > Manage Data, choose Vacancy Status under Create New, and save two records: Yes for vacant and No for occupied. \n\n Step 3: Add the field and sync rule to Position \n 1. In Configure Object Definitions, open Position and choose Take Action > Make Correction. \n 2. Add the custom field cust_vacancyFilter as shown below and save. \n\n Position Object - Field - cust_vacancyFilter \n\n Next, create a business rule (Rules for MDF Objects, base object Position) that keeps the new field in step with To Be Hired. \n\n Assign the rule under Configure Object Definitions > Position > Save Rules. \n\n Positions created before this rule will have an empty Vacancy Filter until they are saved again or updated through Import and Export Data. Do this before testing, or vacant positions will be missing from the dropdown. \n\n Step 4: Update the Job Requisition template XML \n Export the template from Provisioning > Managing Recruiting > Import/Update/Export Job Requisition Template. \n Add the new field: <field-definition id=\"cust_reqVacancyFilter\" type=\"object\" required=\"false\"\n custom=\"true\" object-type=\"cust_VacancyStatus\" multiselect=\"false\">\n <field-label><![CDATA[Vacancy Filter]]></field-label>\n <field-description><![CDATA[Filters Position to vacant only]]></field-description>\n</field-definition> \n\n Then add the field criteria to std_position_obj: <field-definition id=\"std_position_obj\" type=\"object\" required=\"false\"\n custom=\"false\" object-type=\"Position\" multiselect=\"false\">\n <field-label><![CDATA[Position]]></field-label>\n <field-description><![CDATA[Position]]></field-description>\n <field-criteria sourceFieldName=\"cust_vacancyFilter\"\n destinationFieldValue=\"cust_reqVacancyFilter\"/>\n</field-definition> \n Add field permissions giving the requisition creator and recruiter roles write access to cust_reqVacancyFilter, so the default rule can fill it. Then import the XML back. \n\n Step 5: Default the requisition field to YES \n Create a business rule on Job Requisition that always sets Vacancy Filter to Yes. \n\n In Manage Rules in Recruiting, select your template and asign the rule as an initialization (onInit) rule. \n\n Testing the Result \n 1. Go to Recruiting and create a new job requisition. \n 2. Check that Vacancy Filter shows Yes (Yes) by default. \n\n 3. Open the Position dropdown and confirm that only positions with To Be Hired = Yes appear. \n\n Points to Remember \n 1. If a vacant position is missing, check its Vacancy Filter value first. \n 2. Check that Position Management settings update To Be Hired when incumbents are assigned or removed. \n 3. If recruiters also create requisitions from the Position Org Chart, test that the default works with a prefilled position. \n\n Conclusion \n A small helper object, one field on Position, one field on the requisition and two business rules are enough to show only vacant positions. The same pattern can work when you need to filter an object field on a value that is not itself an object. Test it with one vacant and one occupied position before rolling it out. \n\n About the Author \n I'm Pavithra N, an SAP SuccessFactors consultant who enjoys turning tricky business requirements into clean, working configurations. I'm SAP certified in Employee Central, Recruiting Management, Onboarding, Performance and Goals Management (PMGM) and Learning Management System (LMS). The best solutions I've built came from a customer asking, \"Can the system do this?\", and I started writing to share those answers. I'd love to hear how you handled similar requirements."
+ },
+ {
+  "key": "57818edac267961e",
+  "title": "Employee Email ID Not Updating in Existing BP from IT0105 – S/4HANA",
+  "link": "https://community.sap.com/t5/human-capital-management-q-a/employee-email-id-not-updating-in-existing-bp-from-it0105-s-4hana/qaq-p/14547725",
+  "published": "2026-12-24T17:18:37+00:00",
+  "author": "Rithika_M21",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "I am working in an S4 Hana system now and I have BPs set up for the employees. I need to add a phone number and an email id to a BP that already exists. \n For the phone number, I put the record in infotype 0006 in the telephone number field. When I did that, the BP picked up the phone number. So for the email id, I did the kind of thing in infotype 0105 Communication.. The email id did not show up in the BP that was already there. \n Please provide me a solution for syncing the email id to the existing BP"
+ },
+ {
+  "key": "6efd83cae3bb0557",
+  "title": "Wrong team members under Team Calendar ESS",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/wrong-team-members-under-team-calendar-ess/qaq-p/14547658",
+  "published": "2026-12-24T13:22:44+00:00",
+  "author": "PTecnico",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Dear All, \n Can anyone help, Currently I have made the settings in IMG and the team view in team calendar is icking up the employees in the Same Organisation unit. The requirement is to pick the Direct reports. \n Based on the application that I am using hress_a_ptarq_leavreq_appl. When a user runs this application, the system treats it as an employee creating their own leave request; therefore, the role used is R requester and it uses the corresponding entry of V_PTREQ_TEAM, requester mode. In the default configuration, this is ESS_LEA_EE. \n This is configuration in my system: \n SM30 Group of Organizational Views View Object Selection Rule for Root Objects Path Evaluation Rule for Target Objects Path Evaluation \n V_PTREQ_TEAM ESS_LEA_EE \n V_TWPC_ORGVWG_P ESS_LEA_EE ESS_LEA_EE_DIR \n V_TWPC_ORGVW ESS_LEA_EE_DIR ESS_LEA_EE_DIR \n V_TWPC_OBJSEL ESS_LEA_EE_DIR ESS_LEA_RULE1 ESS_LEA_RULE5 \n V_TWPC_OBJSELRUL ESS_LEA_RULE1 PTXSSORG ESS_LEA_RULE5 PTXSSDIR \n I have checked the following documentation: \n https://me.sap.com/notes/0001827997/e \n https://me.sap.com/notes/3039476/e \n https://help.sap.com/docs/SUPPORT_CONTENT/erphcm/3354687614.html?locale=en-US \n This is my scenarie and with the current configuration appear only the Employee 1, but not appear the Boss Manager2. \n\n My question is: \n 1. Is possible get this using a path evaluation? or the only option is using a Custom Function Module? \n If there were to be an evaluation path, how would it be to create it in the OOAW transaction \n\n Regards"
+ },
+ {
+  "key": "4a7088be84871050",
+  "title": "Story Reports - Historical headcount changes after a backdated transfer",
+  "link": "https://community.sap.com/t5/human-capital-management-q-a/story-reports-historical-headcount-changes-after-a-backdated-transfer/qaq-p/14547612",
+  "published": "2026-12-24T11:55:23+00:00",
+  "author": "AMIT_SHARMA01",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "We run a month-end headcount report by department. An employee was in Finance on September 30, but HR entered a transfer to Operations on October 15, effective October 1. \n When we rerun the September report, the employee appears under Operations. The report uses a September 30 date filter, and the employee’s Job Information history shows the correct effective dates. \n Question: In a Story Report, how can we make the department join resolve as of the reporting date rather than the current assignment? Which date settings or join paths should we check when the headcount date filter is correct but the department is not?"
+ },
+ {
+  "key": "82621ccdc6669b91",
+  "title": "Employee Central - Workflow Bypass During Integration Updates",
+  "link": "https://community.sap.com/t5/human-capital-management-q-a/employee-central-workflow-bypass-during-integration-updates/qaq-p/14547608",
+  "published": "2026-12-24T11:48:25+00:00",
+  "author": "AMIT_SHARMA01",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Scenario: \n A customer has an inbound integration from an external HR system. \n Employee records are updated through OData APIs. \n The customer wants the following behavior: \n\n HR-initiated changes should trigger approval workflows. \n\n Integration-initiated changes should not trigger workflows. \n\n Certain integration updates, such as Department and Position changes, should still require approval. \n The integration team wants to avoid maintaining separate API processes for every field."
+ },
+ {
+  "key": "3753b284068439e3",
+  "title": "SAP MDK Cloud Build Failing: No Available Build Servers for Assigned Build Stack (HTTP 400)",
+  "link": "https://community.sap.com/t5/technology-q-a/sap-mdk-cloud-build-failing-no-available-build-servers-for-assigned-build/qaq-p/14547550",
+  "published": "2026-12-24T11:14:59+00:00",
+  "author": "Sourabh1",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hi SAP Community and @Jitendra_Kansal , \n I am facing an issue while performing an Android Cloud Build using SAP Mobile Development Kit (MDK) . \n Operating System: Android Minimum Platform Version: 8.0 SDK Version: 25.9.6 \n The cloud builds process fails with the following error: \n Error Message: Error occurred while processing the cloud build service 'POST' task. Request URL: https://cbsprod.cert.ap1.hana.ondemand.com/buildservice/buildjobs/944e3c6d1d014b1bb5ddc693eb59005e/startBuild?platform=ANDROID CBS return status code: 400 Response Body: { \"code\": 1, \"type\": \"error\", \"message\": \"No available build servers for assigned build stack '315f2c843a0651bd7c0c4e973fb0e916'\" } \n\n Issue Description: \n The build fails when initiating the Android Cloud Build through SAP MDK. \n The error indicates that no build servers are available for the assigned build stack. \n Any suggestions or guidance would be appreciated. \n Thanks."
+ },
+ {
+  "key": "bf2200d8005d6062",
+  "title": "Issue at the time of releasing the settlement document to accounting",
+  "link": "https://community.sap.com/t5/technology-q-a/issue-at-the-time-of-releasing-the-settlement-document-to-accounting/qaq-p/14547492",
+  "published": "2026-12-24T08:25:59+00:00",
+  "author": "Manikanta_Perumalla",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hi communitors, \n I have started working for the CCM module recenlty and there is an issue rasied that the settlement document is not getting released to accounting for an error message \"GLOBAL OFFICIAL NUMBERING: INPUT PARAMETER INCOMPLETE\" i believe this is something that needs to maintain the nu,ber ranges for INDIA GST ODN ranges. \n I tried to identify the ODN GROUPs mapped for the INDIA region and how can I maintain this in SNRO with the GROUP name ? \n My question is specific is like, who will provide us the number ranges like 26XXXXXX to 26XXXXXXX for the FY year 2026/2027 like this !??? \n Can someone help me with the steps that to follow in this case ?? \n\n Thanks in ADv!"
+ },
+ {
+  "key": "81a2b1b262fda48c",
+  "title": "Test Automation Tool, SAP S/4HANA Cloud Public Edition Finance, API",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/test-automation-tool-sap-s-4hana-cloud-public-edition-finance-api/qaq-p/14547490",
+  "published": "2026-12-24T08:17:31+00:00",
+  "author": "Lucie4",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "We are trying to automate a regression test (Post Upgrade Test) for the synchronous SOAP API Journal Entry – Post (JournalEntryCreateRequestConfirmation_In, SAP_COM_0002) using an API step in the Test Automation Tool (Manage Your Test Processes) in SAP S/4HANA Cloud Public Edition (release 2608). \n Symptom \n When we paste our payload into the API step (step 4 \"Required parameters or payload\") and click \"Generate Test\", the step cannot be created. In Smart View, the field GLAccount is marked red with the message \"Expected length: 1 to 4\" (Japanese UI: 期待値長さ：1から4). Our G/L accounts have 7 digits (e.g. 8333000). \n\n According to the WSDL downloaded from our tenant, both GLAccount and AltvRecnclnAccts use type ChartOfAccountsItemCode : the value has maxLength=10 , and only the listID attribute has maxLength=4 . So it looks like the attribute's length check is being applied to the element value. \n The exact same payload , sent directly to the endpoint ( /sap/bc/srt/scs_ext/sap/journalentrycreaterequestconfi ) with Postman, works fine: simulation returns RW614 \"Document check – no errors\", and the real posting returns RW605 \"Document posted successfully\". \n\n Questions \n Is this a known issue or limitation of the Test Automation Tool for this API? Is there an SAP Note or KBA? \n Also, can custom fields (YY1_ namespace) in the SOAP payload be used in a Test Automation Tool API step? <soapenv:Envelope xmlns:sfin=\"http://sap.com/xi/SAPSCORE/SFIN\" xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\">\n <soapenv:Header/>\n <soapenv:Body>\n <sfin:JournalEntryBulkCreateRequest>\n <MessageHeader>\n <CreationDateTime>2026-11-10T03:00:00Z</CreationDateTime>\n <TestDataIndicator>true</TestDataIndicator>\n </MessageHeader>\n <JournalEntryCreateRequest>\n <MessageHeader><CreationDateTime>2026-11-10T03:00:00Z</CreationDateTime></MessageHeader>\n <JournalEntry>\n <OriginalReferenceDocumentType>BKPFF</OriginalReferenceDocumentType>\n <BusinessTransactionType>RFBU</BusinessTransactionType>\n <AccountingDocumentType>KR</AccountingDocumentType>\n <CreatedByUser>XXXXXXXX</CreatedByUser>\n <CompanyCode>XXXX</CompanyCode>\n <DocumentDate>2026-11-10</DocumentDate>\n <PostingDate>2026-11-10</PostingDate>\n <Item>\n <ReferenceDocumentItem>1</ReferenceDocumentItem>\n <GLAccount listID=\"YCOA\">8333000</GLAccount>\n <AmountInTransactionCurrency currencyCode=\"JPY\">100000</AmountInTransactionCurrency>\n <DebitCreditCode>S</DebitCreditCode>\n <AccountAssignment><CostCenter>XXXXXXXXXX</CostCenter></AccountAssignment>\n </Item>\n <CreditorItem>\n <ReferenceDocumentItem>2</ReferenceDocumentItem>\n <Creditor>XXXXXX</Creditor>\n <AmountInTransactionCurrency currencyCode=\"JPY\">-100000</AmountInTransactionCurrency>\n <DebitCreditCode>H</DebitCreditCode>\n <AltvRecnclnAccts listID=\"YCOA\">4149900</AltvRecnclnAccts>\n </CreditorItem>\n </JournalEntry>\n </JournalEntryCreateRequest>\n </sfin:JournalEntryBulkCreateRequest>\n </soapenv:Body>\n</soapenv:Envelope>​"
+ },
+ {
+  "key": "396e740801157f1b",
+  "title": "Severe performance degradation after lift-and-shift ATL migration from SAP Data Services 4.2",
+  "link": "https://community.sap.com/t5/technology-q-a/severe-performance-degradation-after-lift-and-shift-atl-migration-from-sap/qaq-p/14547486",
+  "published": "2026-12-24T08:05:14+00:00",
+  "author": "ashishjayswal-10_8871",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hi Experts, We recently built a new SAP Data Services 2025 server and performed a lift-and-shift migration of our jobs from our existing SAP Data Services 4.2 environment using ATL file export/import . Current Behavior: \n The migrated jobs complete successfully without any errors or warnings. \n However, execution times on the new DS 2025 server are significantly slower compared to the old 4.2 server for the exact same data volume. What We Have Already Checked: \n DSConfig.txt: Compared the AL_Engine parameters between the 4.2 and 2025 servers, and the settings are nearly identical. \n Job Logic: No changes were made to the dataflows, transforms, or scripts during the ATL migration. Environment & Job Details: \n Source Environment: SAP Data Services 4.2 on Windows Server 2016 \n Target Environment: SAP Data Services 2025 on Azure Cloud Windows Server \n Source / Target Systems: Oracle / SQL Server / Flat Files \n Job Execution Runtime: Increased from ~15 mins on 4.2 to ~120 mins on 2025 \n Monitor Log Observation: Slowness occurs during join / Merge / cache buildup / target load Could you please advise what else we should compare or tune on the new DS 2025 environment (such as database drivers, pushdown behavior, pageable cache disk I/O, or repository statistics) to bring performance back in line with 4.2? Thanks in advance for your help!"
  }
 ]
