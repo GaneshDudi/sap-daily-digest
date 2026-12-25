@@ -240,5 +240,49 @@
   "feed": "SAP Community questions",
   "kind": "question",
   "text": "Hi Experts, We recently built a new SAP Data Services 2025 server and performed a lift-and-shift migration of our jobs from our existing SAP Data Services 4.2 environment using ATL file export/import . Current Behavior: \n The migrated jobs complete successfully without any errors or warnings. \n However, execution times on the new DS 2025 server are significantly slower compared to the old 4.2 server for the exact same data volume. What We Have Already Checked: \n DSConfig.txt: Compared the AL_Engine parameters between the 4.2 and 2025 servers, and the settings are nearly identical. \n Job Logic: No changes were made to the dataflows, transforms, or scripts during the ATL migration. Environment & Job Details: \n Source Environment: SAP Data Services 4.2 on Windows Server 2016 \n Target Environment: SAP Data Services 2025 on Azure Cloud Windows Server \n Source / Target Systems: Oracle / SQL Server / Flat Files \n Job Execution Runtime: Increased from ~15 mins on 4.2 to ~120 mins on 2025 \n Monitor Log Observation: Slowness occurs during join / Merge / cache buildup / target load Could you please advise what else we should compare or tune on the new DS 2025 environment (such as database drivers, pushdown behavior, pageable cache disk I/O, or repository statistics) to bring performance back in line with 4.2? Thanks in advance for your help!"
+ },
+ {
+  "key": "345b56af2065eca2",
+  "title": "2 hours to convince an AI you know clean core: the new ABAP certification C_ABAPX (EN/PT)",
+  "link": "https://community.sap.com/t5/abap-blog-posts/2-hours-to-convince-an-ai-you-know-clean-core-the-new-abap-certification-c/ba-p/14547749",
+  "published": "2026-12-24T22:05:54+00:00",
+  "author": "AlexandrePassarelli",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "The new ABAP Clean Core Extensibility Architect certification is out. How it works, what I would study and how I would prepare for the conversation, in English and Portuguese."
+ },
+ {
+  "key": "721d8d72d1b3fd91",
+  "title": "SAP Disaster Recovery (DR) on GCP – Building App Servers from Scratch and Saving Costs",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/sap-disaster-recovery-dr-on-gcp-building-app-servers-from-scratch-and/ba-p/14547424",
+  "published": "2026-12-24T20:38:24+00:00",
+  "author": "jrajaram",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Migrating SAP to GCP is only half of the story. Once production is running in the Cloud, the next question is how to protect it against a site or region failure without paying for a second full-size landscape. This section covers why DR matters, the general challenges, and a cost-effective DR approach on GCP where the database is replicated to a smaller DR footprint and the application servers are launched from scratch from snapshots of the production application servers. \n Note: If you are interested in knowing more about the migration of SAP to GCP, please refer to the other blog titled \"SAP Migration to GCP - What it takes for a Successful Migration\" ."
+ },
+ {
+  "key": "c5af20f0411d1bed",
+  "title": "Understanding DIFW in SAP EWM: Business Scenarios, RF Execution, and Difference Posting",
+  "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-members/understanding-difw-in-sap-ewm-business-scenarios-rf-execution-and/ba-p/14547533",
+  "published": "2026-12-24T20:33:49+00:00",
+  "author": "SreeEWM",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "1. Understanding Exception code DIFW: DIFW is useful when a discrepancy is discovered during or shortly after HU movement, and the business wants to correct the HU quantity in the context of a confirmed warehouse task immediately after putaway. DIFW – Difference as Charges for Warehouse: During the put away process, a product may accidentally fall from the pallet and become unusable. Since the supplier delivered the correct quantity, the resulting stock difference is considered warehouse-related damage and supplier should not be penalized. The discrepancy is recorded using exception code DIFW and posted to the designated difference account. \n 2. Business Advantage \n The warehouse can correct the discrepancy without creating a separate PI counting process. However, this scenario raises an important question: \n Why would an operator open cartons after putting away? \n 3. Three Practical Business Scenarios \n A. Sampling Inspection After Putaway B. Shortage Discovered During Unpacking Nested HU for consumption C. Post-Put away Verification \n 4. Difference between DIFW and RF Ad hoc PI \n Criteria DIFW RF Ad Hoc PI \n Primary purpose Post an HU quantity discrepancy Verify physical inventory \n Business trigger Difference discovered in relation to an HU movement Inventory discrepancy or stock verification \n Confirmed WT required Yes Not generally \n HU-level processing Yes Depends on PI procedure \n PI document required No separate PI document for the DIFW transaction Yes \n Supports formal counting Limited to HU difference entry Yes \n Recount process Not a standard PI recount workflow Supported through PI processes \n Suitable immediately after putaway Yes Yes, but more procedural \n Suitable for cycle counting No Yes \n 5. Configuration & Testing \n Ensure DIFW is defined for business context TIM and execution step A2 (RF unspecific) to be used in the RF transaction. (SAP KBA 3601355). Difference category is maintained as \" Difference to Difference Account\" so that we can clear the differences later in difference analyzer. \n\n Scenario 1: Post put away verification Let's take below inbound delivery which is completed. \n\n Logon to RFUI, Test RF Environment app. \n Internal Processes->Post HU differences. \n\n Scan HU and enter WT. \n\n To get last HU WT, which was posted for the HU, go to Queries in RF. \n\n Enter HU and select Source. \n Get WT details. \n Now come back to Internal Processes-Post HU Differences. \n Enter HU and WT and specify Exception code DIFW. \n Hit Enter. \n Enter 1 to navigate to product level details, if nested HU exists, then multiple product line items exist and can be navigated accordingly. \n\n Enter actual quantity as 14 PC instead of 15 PC since 1 PC got damaged due to physical handling within warehouse. \n Check App \"Pack handling units Advanced\" on the stock quantity and serial numbers. \n\n Scan serial number (if applicable) and save. \n\n Press Save. \n\n The WT which was entered in the starting of transaction is now updated with exception code DIFW for put away line item. Two additional line items are updated for same WT with Warehouse process category as Physical inventory. \n Quantity is also updated with 14 PC for HU. \n Now go to difference analyser and clear the differences. (I will show this step in the end). \n Scenario 2: Shortage discovered during unpacking/repacking. \n Let's say we have moved a pallet containing 14 PC's to staging/repacking station for further processing. \n Let's run through applying exception code the same way as above. \n Enter HU and latest HU WT. \n\n In this case as well the exception code is updated for the HU WT which was entered in the initial screen. \n Final step is to clear the difference analyser. \n\n Open Material documents overview app. \n\n 6. Quick Recap \n Identify: Detect a quantity discrepancy after HU movement or during unpacking. \n Navigate: Open RFUI → Internal Processes → Post HU Differences. \n Enter: Scan the HU, provide the confirmed WT, and enter exception code DIFW. \n Adjust: Enter the actual quantity and save the difference. \n Clear: Review and clear the discrepancy using the Difference Analyzer. \n Key Takeaway: DIFW provides a quick, HU-specific approach to handling warehouse quantity discrepancies without creating a separate PI document. \n 7. Conclusion \n Not every stock discrepancy requires a Physical Inventory count! \n DIFW in SAP EWM offers a simpler approach to correcting HU-level quantity differences discovered after put away or during warehouse operations. \n By leveraging the confirmed warehouse task, operators can post discrepancies directly through RF, reducing additional counting activities and simplifying exception handling. \n Remember: Use DIFW for operational HU differences and Ad Hoc PI for formal inventory verification. \n The right exception-handling process can make warehouse operations more efficient while maintaining inventory accuracy. \n Above scenario was tested in Public Cloud WM. \n Please feel free to let me know your thoughts/comments. \n Thanks, \n Sreeram G"
+ },
+ {
+  "key": "975269f14b678226",
+  "title": "Enable SAP Cloud ALM Monitoring for SAP Web Dispatcher",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/enable-sap-cloud-alm-monitoring-for-sap-web-dispatcher/ba-p/14547696",
+  "published": "2026-12-24T18:41:32+00:00",
+  "author": "sudhir_kumar22",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "SAP Web Dispatcher plays a critical role in SAP landscapes by acting as a reverse proxy, handling incoming HTTP/HTTPS requests, performing load balancing, and routing traffic to backend SAP systems. With this integration, SAP Basis administrators can proactively monitor the health of standalone SAP Web Dispatcher instances directly from SAP Cloud ALM."
  }
 ]
