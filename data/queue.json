@@ -53,5 +53,16 @@
   "feed": "SAP Community questions",
   "kind": "question",
   "text": "Hi! \n I am sorry if this has been asked before and I am aware of this document: https://www.sap.com/documents/2015/07/368edae4-597c-0010-82c7-eda71af511fa.html \n It is still confusing though. To the best of my understanding, CR for VS allows you to develop an application with Visual Studio and resell that, but if the customer (not developer) elects to run that on a TerminalServer and not on a local PC, they need a \"CR Viewer\" license, yet no such license exists so should I understand that as every user of that application (if few) needs to have a $495 license?"
+ },
+ {
+  "key": "7fd469208f3ea427",
+  "title": "What can I do for you",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/what-can-i-do-for-you/ba-p/14548022",
+  "published": "2026-12-26T18:09:08+00:00",
+  "author": "Ari",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Dear SAP Business One community Today I want to talk about how you could leverage the AI user defined query functionality within the web client . Let’s look at this video to learn more: \n\n You can find additional information in the SAP Business One Web client user guide and the Learning journey . \n Best wishes, Ari"
  }
 ]
