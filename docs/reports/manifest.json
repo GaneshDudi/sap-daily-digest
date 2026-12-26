@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-12-26",
+  "label": "Saturday, 26 December 2026",
+  "headline": "No usable source material today: 4 items were counted, but none reached this briefing.",
+  "items": 4,
+  "deep": 0
+ },
+ {
   "date": "2026-12-25",
   "label": "Friday, 25 December 2026",
   "headline": "A thin day for core ABAP: the best item is a test tool rejecting a payload that the S/4HANA Cloud SOAP endpoint accepts.",

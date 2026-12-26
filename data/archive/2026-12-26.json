@@ -1,0 +1,97 @@
+{
+ "items": [
+  {
+   "key": "89e84ac0d981829c",
+   "title": "How to limit Plant field in \"Manage Project Demand\" app?",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/how-to-limit-plant-field-in-quot-manage-project-demand-quot-app/ba-p/14547896",
+   "published": "2026-12-25T22:32:42+00:00",
+   "author": "dianne_ji",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "We received case with business requirement for preventing users from creating demands for Plants. \n As in the project demand authorization object KOKRS_PRCTR, the only supported restriction fields are 'Controlling Area' and 'Profit Center', it's not possible to achieve the requirement through restriction in \"Manage Project Demand\" app. There is no any BADI from project demand to support this as well. \n However, if you create Material demand with Demand Type 'Project Stock, Direct Purchasing', the PR and PR item will be automatically generated. So the BADI for PR Item MM_PUR_S4_PR_CHECK can help achieve this requirement. \n Refer to help document: \n https://help.sap.com/docs/SAP_S4HANA_CLOUD/0e602d466b99490187fcbb30d1dc897c/5ad74a497e8b4c8c8f1b10f705fe4e00.html?locale=en-US&version=LATEST \n Here I document my testing in my internal system. \n Please note I provide a sample code in this blog, you can use it for test. \n But you must update the code based on your own business requirement and throughly test before you transport it to Production system. How to write the code is out of SAP Support's responsibility. \n 1. In \"Custom Logic\" app, create YY1 custom logic with Extension Point MM_PUR_S4_PR_CHECK. \n\n 2. Update the code based on your business requirement. \n Here is a sample: \n ------------------------------------------------------------------------------------- \n DATA ls_message LIKE LINE OF messages. \n LOOP AT purchaserequisitionitem_table INTO DATA(ls_item). \n IF ls_item-plant = '1010'. \n CLEAR ls_message. \n ls_message-messagetype = 'E'. \n ls_message-messageid = 'DUMMY'. \n ls_message-messagenumber = '001'. \n ls_message-messagevariable1 = 'Plant 1010 is not permitted'. \n APPEND ls_message TO messages. \n purchaserequisitionhaserror = abap_true. \n RETURN. \n ENDIF. \n ENDLOOP. \n ------------------------------------------------------------------------------------ \n\n 3. Create Material demand with Demand Type 'Project Stock, Direct Purchasing', fill in 1010 in 'Plant' field, click Save, you'll see error:"
+  },
+  {
+   "key": "547c7d844e73ce55",
+   "title": "ECP 2H 2026: Concurrent Employment in PCC. Are Two PERNRs Independent?",
+   "link": "https://community.sap.com/t5/mid-atlantic-discussions/ecp-2h-2026-concurrent-employment-in-pcc-are-two-pernrs-independent/m-p/14547887#M203",
+   "published": "2026-12-25T19:27:40+00:00",
+   "author": "AbdulWahabSAP",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "In 2H 2026, Concurrent Employment is now supported in PCC Manage Payroll Activities. \n Our live case: One person, 2 employments UAE (U1) + KSA (K1), 2 PERNRs. \n When retro triggers in Employment 1, does it also trigger retro in Employment 2? \n And in Stand-Alone PCC Dashboard, does it show alerts per Payroll Area, or combined for the Person? \n Has anyone tested this in 2H 2026?"
+  },
+  {
+   "key": "c6207da6aaf38b04",
+   "title": "Board says: \"Use Joule, use AI, automate payroll.\"",
+   "link": "https://community.sap.com/t5/mid-atlantic-discussions/board-says-quot-use-joule-use-ai-automate-payroll-quot/m-p/14547886#M202",
+   "published": "2026-12-25T19:16:23+00:00",
+   "author": "AbdulWahabSAP",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "Board says: \"Use Joule, use AI, automate payroll.\" \n But payroll is not like recruitment. In recruitment, a wrong AI suggestion is okay. In payroll, a wrong AI suggestion means someone's salary is wrong. \n So the real question is not \"Can Joule do payroll?\" It is \"Can we trust Joule with payroll?\" \n My view: AI should _ recommend _ , human should _ approve _ . At least for the next 3 years."
+  },
+  {
+   "key": "d4dc8bbbcd7b53f3",
+   "title": "SAP QM_EWM E2E Business process and integration",
+   "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-members/sap-qm-ewm-e2e-business-process-and-integration/ba-p/14547925",
+   "published": "2026-12-26T03:43:56+00:00",
+   "author": "lakshmi_prasad7",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "SAP QM_EWM E2E Business process and integration"
+  }
+ ],
+ "triage": {
+  "0": {
+   "i": 0,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Asks how to restrict plant-level demand creation in Manage Project Demand, since authorization object KOKRS_PRCTR only supports controlling area and profit center."
+  },
+  "1": {
+   "i": 1,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Payroll configuration question on whether retro and alerts apply across two concurrent employments (PERNRs) in SAP PCC for UAE and KSA."
+  },
+  "2": {
+   "i": 2,
+   "category": "AI & Joule",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Opinion piece on whether Joule and AI can be trusted with payroll, where errors affect salaries; not a developer-focused technical topic."
+  },
+  "3": {
+   "i": 3,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Vague title-only blog on end-to-end QM and EWM business process and integration, with no technical content or code shown."
+  }
+ },
+ "deep": {},
+ "digest": {
+  "headline": "No usable source material today: 4 items were counted, but none reached this briefing.",
+  "overview": "The collection reports 4 items for Saturday, 26 December 2026, but both the full-text list and the headline list are empty, and there are no links. There is nothing to summarise or cite.\n\nStories, releases, deep dives, problem themes, post drafts and interview questions are left empty rather than filled from background knowledge. This does not mean SAP had no news today. Check the collection and filtering steps to see why the 4 items were dropped, then re-run the briefing.",
+  "top_stories": [],
+  "releases": [],
+  "deep_dives": [],
+  "trending_problems": [],
+  "post_drafts": [],
+  "interview_questions": [],
+  "class_idea": {
+   "title": "No class idea today",
+   "why_now": "No source items were provided, so no topic can be tied to today's material.",
+   "outline": [],
+   "exercise": "None proposed. Re-run the briefing once the source items are available.",
+   "refs": []
+  },
+  "whatsapp_highlights": "No SAP highlights today: the source items did not come through to the briefing."
+ }
+}
