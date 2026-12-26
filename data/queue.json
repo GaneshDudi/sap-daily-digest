@@ -31,5 +31,27 @@
   "feed": "SAP Community questions",
   "kind": "question",
   "text": "We use maintenance orders below WBSs across the company - also for our investment projects. With have this 1 way of working across because more mature EAM (cost/backlog) apps and maintenance orders have option for delegated budget holders for service entry approvals (maintenance order reps person) \n We are now leaning towards hybrid model of using manage project demand for materials also as that route enables order as project stock and ordering on SLOCs not connected to WBS plant. UX seems pretty simple also. We do really lack the option to add attachments though to manage project demand. Are we missing something or others observe the same. is there an option for this or is it best practise to only add attachments to PR once generated and not to the demand itself? if so then expectation requestor and not purchaser to update this in PR? Think it makes sense attachments initially added to demand and then (if needed) cascading to PR>PO as sometimes already quote available \n Anything coming available for this in 2702"
+ },
+ {
+  "key": "9de709efcc9912b3",
+  "title": "SAP Joule: The Guide to SAP's AI — Versions and Capabilities",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-joule-the-guide-to-sap-s-ai-versions-and-capabilities/ba-p/14547982",
+  "published": "2026-12-26T10:01:27+00:00",
+  "author": "ssandepogu",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Introduction \n When SAP announced Joule , it was positioned as a generative AI copilot — a chat panel that could answer questions and help navigate SAP applications. Years on, Joule has evolved into something far more ambitious: the central AI layer through which SAP wants enterprises to run their business operations autonomously. \n Today, Joule is not a single product. It is a stack — comprising an end-user interface, a builder platform, embedded AI inside SAP apps, intelligent assistants, and autonomous agents. Understanding each layer is essential for any SAP professional planning their AI journey. \n This blog breaks down each version and component of Joule, what it does, and how they all fit together."
+ },
+ {
+  "key": "8ab3493eeb2bf275",
+  "title": "CR for VS licensing in 2027?",
+  "link": "https://community.sap.com/t5/technology-q-a/cr-for-vs-licensing-in-2027/qaq-p/14547994",
+  "published": "2026-12-26T11:19:41+00:00",
+  "author": "AndersG",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hi! \n I am sorry if this has been asked before and I am aware of this document: https://www.sap.com/documents/2015/07/368edae4-597c-0010-82c7-eda71af511fa.html \n It is still confusing though. To the best of my understanding, CR for VS allows you to develop an application with Visual Studio and resell that, but if the customer (not developer) elects to run that on a TerminalServer and not on a local PC, they need a \"CR Viewer\" license, yet no such license exists so should I understand that as every user of that application (if few) needs to have a $495 license?"
  }
 ]
