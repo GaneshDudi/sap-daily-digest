@@ -1,1 +1,13 @@
-[]
+[
+ {
+  "key": "d3b1c5c3169758b5",
+  "title": "SF Story Report: How to display only the date from a DateTime field?",
+  "link": "https://community.sap.com/t5/human-capital-management-q-a/sf-story-report-how-to-display-only-the-date-from-a-datetime-field/qaq-p/14548087",
+  "published": "2026-12-27T09:15:44+00:00",
+  "author": "AMIT_SHARMA01",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hello experts, \n In a SAP SuccessFactors Story report on Time Management data, the Start Date field displays with a time: \n\n Current output: Jul 5, 2026 3:00:00 AM \n Required output: Jul 5, 2026 \n We work in GMT+3, so 3:00 AM appears to be midnight UTC converted to local time. \n What is the recommended way to show only the date in a calculated column or column format? \n Could the time zone conversion shift the date to the wrong day for some users? \n Thank you, \n Amitkumar"
+ }
+]
