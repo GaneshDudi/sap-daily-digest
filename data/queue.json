@@ -64,5 +64,16 @@
   "feed": "SAP Community blog posts",
   "kind": "blog",
   "text": "Dear SAP Business One community Today I want to talk about how you could leverage the AI user defined query functionality within the web client . Let’s look at this video to learn more: \n\n You can find additional information in the SAP Business One Web client user guide and the Learning journey . \n Best wishes, Ari"
+ },
+ {
+  "key": "153f55c6a6fac591",
+  "title": "unixODBC connection fails with weird error",
+  "link": "https://community.sap.com/t5/technology-q-a/unixodbc-connection-fails-with-weird-error/qaq-p/14548047",
+  "published": "2026-12-27T03:21:25+00:00",
+  "author": "oneeyeman1",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hi, ALL. \n\n [code] \n WaylandGnome /home/igor/dbhandler/Debug # cat /etc/unixODBC/odbcinst.ini \n [ODBC] \n Trace=Yes \n TraceFile=/var/log/unixodbc.log \n [postgres] \n Description=Postgres ODBC Driver \n Driver=/usr/lib64/psqlodbcw.so \n FileUsage=1 \n [myodbc-8.0] \n Description=MySQL ODBC 8.0 Driver \n Driver=/usr/lib64/myodbc-8.0/libmyodbc8w.so \n UsageCount=2 \n [SQL Server] \n Description=SQL Server FreeTDS driver \n Driver=/usr/lib64/libtdsodbc.so \n [SQL Anywhere 32 bit] \n Description=SQL Anywhere 17 Driver 32 bit \n Driver=/opt/sqlanywhere17/lib32/libdbodbc17.so \n [SQL Anywhere 64 bit] \n Description=SQL Anywhere 17 Driver 64 bit \n Driver=/opt/sqlanywhere17/lib64/libdbodbc17.so \n WaylandGnome /home/igor/dbhandler/Debug # cat /etc/unixODBC/odbc.ini \n [postgres] \n Driver=postgres \n Description=Postgres ODBC Driver \n UserId=postgres \n Password=wasqra123 \n Servername=localhost \n Database=draft \n Port=5432 \n [ODBC] \n Trace = Yes \n TraceFile = /home/igor/odbc.log \n [ODBC Data Sources] \n myodbc-8.0-test=MySQL ODBC 8.0 Driver Testing DSN \n SQL Server=SQL Server testing \n postgres=postgres \n SQL Anywhere 64 bit = SQL Anywhere \n [myodbc-8.0-test] \n Description=MySQL ODBC 8.0 Driver Testing DSN \n Driver=myodbc-8.0 \n #Socket=/var/run/mysqld/mysqld.sock \n Server=localhost \n UID=root \n PWD=wasqra123 \n Database=draft \n Option=4 \n Port=3306 \n [SQL Server DSN] \n Driver=SQL Server \n Description=SQL Server DSN testing \n Port=1433 \n Server=192.168.1.134 \n User=sa \n Database=draft \n TDS_Version=7.1 \n Trace=Yes \n MARS_Connection=Yes \n [SQL Anywhere 32 bit] \n Driver=SQL Anywhere 32 bit \n Description=SQL Anywhere 32 bit \n UserId=dba \n Database=draft \n PWD=sql \n Host=10.0.0.162 \n Port=2638 \n [SQL Anywhere 64 bit] \n Driver=SQL Anywhere 64 bit \n Description=SQL Anywhere 64 bit \n UserId=dba \n Database=draft \n PWD=sql \n Host=10.0.0.162 \n Port=2638 \n Authentication=Database \n Encode Password=None \n WaylandGnome /home/igor/dbhandler/Debug # \n [/code] \n\n However, \n [cpde] \n igor@WaylandGnome ~ $ isql -v -k \"DSN=SQL Anywhere 64 bit;UID=dba;PWD=sql\" \n [08004][SAP][ODBC Driver][SQL Anywhere]Parse error: DSN 'SQL Anywhere 64 bit' does not exist \n [ISQL]ERROR: Could not SQLDriverConnect \n [/code] \n\n What do I do in this case? \n\n Thank you."
  }
 ]
