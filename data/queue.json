@@ -64,5 +64,27 @@
   "feed": "SAP Community blog posts",
   "kind": "blog",
   "text": "Introduction: \n When we replicate employee master data from SAP SuccessFactors Employee Central (SF EC) to Employee Central Payroll (ECP), we ran into an error with the Religion field for Qatar.Even though the religion value was in ECP and the two‑character mapping entries existed, the replication for that employee failed. We found that the Religion field was set up differently for Qatar and UAE in SF EC. This blog explains what caused the problem, how we investigated it and what we changed to fix it. \n Issue: \n\n During the copy from SF EC to ECP we got the error: \n \"Max length 2 of target field exceeded. Source field personal_information_qat genericString5 CHRISTIAN” \n\n Analysis: \n 1. Checked Religion field in infotype 0002 (SF ECP) . All religions (Hindu, Muslim, Christian, Islamic, etc.) are listed. \n 2. Checked the master record in table PA0002. Values are stored as two‑character keys. \n 3. Checked PTP replication code value mapping for Religion. Keys are mapped as two characters. \n 4. Checked the employee’s master data in SF EC. The record is stored in the country information but not in picklist format. For employee 36794 it looks manually typed. \n\n 5. Checked the picklist record in Manage Business Configuration. \n T‑code: Manage business configuration → HRIS Elements → Globalinfo → Country information \n Field : Religion → Details → Picklist → RELIGION_ARE \n T‑code: Picklist Center → RELIGION_ARE \n\n The id's are maintained in the picklist as shown in the above screenshot. \n 6. Checked a positive case in the SF EC Master data in the personal information. Employee 47795 (UAE) shows a dropdown for Religion. \n Successful case : \n\n The difference is that employee 47795 is in UAE, while the failed case is in Qatar. \n 7. Data type differences: \n Case (Qatar): Religion field is a string. \n\n Successful case (UAE): Religion field is a Picklist with value RELIGION_ARE \n\n The picklist exists for UAE. Not for Qatar. \n Solution: \n 1. Create a picklist for the Qatar entity and assign it to globalinfo_QAT in the Religion field. \n 2. Replicate the employee again – the replication succeeds. \n Key takeaway: \n For a SF EC to ECP replication, country‑specific fields must use the correct data types and have the proper picklist values. Consistent configuration and validation of picklist assignments across countries stops errors. \n Conclusion: \n The root cause was a configuration mismatch in the Religion field for Qatar (globalinfo_QAT). Unlike UAE (globalinfo_ARE), where Religion's a Picklist using RELIGION_ARE, Qatar’s Religion was a plain string. Thus the employee’s religion value was sent as \"CHRISTIAN\" of a two‑character key, causing the replication to fail. \n By creating a picklist for Qatar and assigning it to the Religion field in globalinfo_QAT, we fixed the issue. After this change, the employee replicated successfully from SF EC to ECP."
+ },
+ {
+  "key": "b64c22b19a89b66a",
+  "title": "BRH for Pharma",
+  "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-members/brh-for-pharma/ba-p/14548162",
+  "published": "2026-12-27T20:32:09+00:00",
+  "author": "lakshmi_prasad7",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Pharmaceutical batch release requires a controlled assessment of manufacturing records, laboratory results, deviations, genealogy and applicable market requirements. SAP Batch Release Hub for Life Sciences (BRH) provides a centralized environment for release assessment and decision-making using information from integrated source systems. \n The objective is not simply to automate a release decision, but to provide the right evidence to an authorized person at the right time."
+ },
+ {
+  "key": "e42f6aa928c4e9d3",
+  "title": "How to create a module-wise folder structure in the SAP DMS Document Browser using SAPContentServer",
+  "link": "https://community.sap.com/t5/technology-q-a/how-to-create-a-module-wise-folder-structure-in-the-sap-dms-document/qaq-p/14548164",
+  "published": "2026-12-27T21:36:50+00:00",
+  "author": "Pavan9",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "We have a requirement to Create Module Wise Folder Structure in SAP DMS Content Server. \n Additionally, please confirm whether it is possible to automatically assign documents created through transaction code CV01N to their respective module-specific folders in SAP DMS. \n We require this Under Document Browser \n Note : We do not have SAP PLM Module and Not in Easy DMS \n Database : MAX DB \n OS : RHEL 9.6 \n Regards, \n Pavan"
  }
 ]
