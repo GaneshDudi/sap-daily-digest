@@ -1,1 +1,200 @@
-[]
+[
+ {
+  "key": "88995dbda0bc93d9",
+  "title": "Adding an Attachment to an SRM Purchase Order During Approval Without Changing Its Status",
+  "link": "https://community.sap.com/t5/abap-blog-posts/adding-an-attachment-to-an-srm-purchase-order-during-approval-without/ba-p/14548322",
+  "published": "2026-12-28T11:02:19+00:00",
+  "author": "mithiljain",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Why This Blog \n I worked on a requirement where an approver had to be able to upload an attachment to a Purchase Order directly from the Work Overview (POWL) while the PO was in approval. The upload came from a custom app through an OData media entity ( CREATE_STREAM ), and the PO had to stay exactly where it was in the workflow: same status, same open work item. \n My first attempt was the obvious one: update the PO with BBP_PD_PO_UPDATE . It did add the attachment, but in my testing it also changed the status of the document , which is exactly what I couldn't allow while the approval was still running. I ended up using the PDO layer (the object-oriented API behind the SRM UI) in approval mode , and submit_update instead. This post explains that approach and what I'd watch out for. \n When I searched SAP Community first, I found a few Q&As about attaching documents to a PO with the PDO classes and about adding notes during approval, but nothing describing an upload during approval that keeps the workflow intact. That is why I'm sharing it."
+ },
+ {
+  "key": "8b0d5d7316cbb57b",
+  "title": "How to Enable and Use User Level Analytics in SAP Joule for Consultants (in new UI)",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/how-to-enable-and-use-user-level-analytics-in-sap-joule-for-consultants-in/ba-p/14548275",
+  "published": "2026-12-28T10:40:36+00:00",
+  "author": "YihsuanLin",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "If you manage SAP Joule for Consultants tenant in your organization, you may want to understand how your users actually uses it — which users are active, how many messages they send, and whether adoption is growing over time. Especially if your user based are across teams. SAP Joule for Consultants includes a built-in User Level Analytics feature that makes this possible. \n In this post, I'll walk you through what this feature does, how to enable it step by step in new UI, how to export and interpret the data, and what your users experience along the way. \n You can access new UI by clicking \"Try New Experience\" at the welcome page."
+ },
+ {
+  "key": "d0f852bde01af0a8",
+  "title": "How to Read XSUAA Custom Attributes in SAP CAP Using Role Collection",
+  "link": "https://community.sap.com/t5/sap-cap-blog-posts/how-to-read-xsuaa-custom-attributes-in-sap-cap-using-role-collection/ba-p/14530989",
+  "published": "2026-12-28T10:35:45+00:00",
+  "author": "Gayathri_Vedagiri",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Learn how to configure XSUAA custom attributes in SAP BTP, assign them through Role Collections, and access them in an SAP CAP Node.js application using req.user.attr . This blog walks through the security configuration, role template setup, attribute assignment in BTP Cockpit, and practical implementation of user-specific business authorization."
+ },
+ {
+  "key": "3dcefa1d7c55e426",
+  "title": "Stock Transfers in SAP S/4HANA: One-Step, Two-Step or Stock Transport Order?",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/stock-transfers-in-sap-s-4hana-one-step-two-step-or-stock-transport-order/ba-p/14547987",
+  "published": "2026-12-28T09:56:19+00:00",
+  "author": "Mohamed_Ashraf_Official",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Moving stock between storage locations or plants looks simple, but the procedure you choose decides how many postings you make, when the value moves and where the stock shows while it is on the way. Here is how the options compare."
+ },
+ {
+  "key": "751b128ca68323d6",
+  "title": "DRC Cloud Edition: Minimum Authorizations for SAF-T Poland Online Submission (Sign & Submit)",
+  "link": "https://community.sap.com/t5/financial-management-blog-posts-by-sap/drc-cloud-edition-minimum-authorizations-for-saf-t-poland-online-submission/ba-p/14545780",
+  "published": "2026-12-28T09:25:01+00:00",
+  "author": "kmitrofanov",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "During a recent engagement with a customer implementing SAF-T reporting in Poland using SAP S/4HANA and DRC Cloud Edition, I received a very specific and well-researched question: which DRC Cloud role template does a Polish business user actually need to sign and submit the metadata file and is DRCcDigitalSignatureAdmin sufficient on its own? \n The question was legitimate. The SAP Help Portal documents the available role templates, but does not map them to specific country submission workflows. The result is that customers are left to experiment or raise a support ticket to find the answer. \n If you encounter the same issue, I hope these findings will help you resolve it without spending time experimenting or raising a support ticket."
+ },
+ {
+  "key": "906d1533c9778fab",
+  "title": "Reconciling PRCD_ELEMENTS Pricing Variances Without Falling Into Excel Traps",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/reconciling-prcd-elements-pricing-variances-without-falling-into-excel/ba-p/14547814",
+  "published": "2026-12-28T09:17:24+00:00",
+  "author": "palharevallabh1111",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Why a +50.00 EUR net delta in SE16N PRCD_ELEMENTS exports can hide a 550.00 EUR swing across inactive (KINAK), missing, and cascading MWST lines—plus a 4-step reconciliation method."
+ },
+ {
+  "key": "b8143f4f03eff239",
+  "title": "From System Slowness to HANA Speed: Lessons Learned Migrating from Classic MRP (MD50) to MRP Live",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/from-system-slowness-to-hana-speed-lessons-learned-migrating-from-classic/ba-p/14547884",
+  "published": "2026-12-28T09:10:21+00:00",
+  "author": "Hassan_SAPSCM",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "In short: Our planners were running classic MRP (MD50) across 5,000+ variant line items every day, and the system was paying for it. This post covers how we moved to MRP Live (MD01N) with regenerative planning in a Make-to-Order garment environment, and the four problems we hit along the way: a massive EBAN/EBKN Purchase Requisition explosion caused by a 999-day rescheduling horizon trap, a transport that silently left settings behind, an ABAP dump on number ranges, and BOMs that refused to explode."
+ },
+ {
+  "key": "1e68c21783163883",
+  "title": "What is a YubiKey and Why It's Needed Now Amid Rising Cyber Attacks - Part 1",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/what-is-a-yubikey-and-why-it-s-needed-now-amid-rising-cyber-attacks-part-1/ba-p/14548264",
+  "published": "2026-12-28T09:27:33+00:00",
+  "author": "Yogananda",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Also covers: SAP Cloud Identity Services (IAS) now supports YubiKey as phishing-resistant 2FA/MFA - Part 2 \n\n In an era of relentless cyber threats—phishing campaigns, credential stuffing, adversary-in-the-middle (AiTM) attacks, and data breaches affecting millions—traditional passwords and even many forms of multi-factor authentication (MFA) are no longer enough. Enter the YubiKey: a small, durable hardware security key from Yubico that delivers phishing-resistant authentication and has become one of the strongest practical defenses available for individuals and organizations . \n What Exactly Is a YubiKey? \n A YubiKey is a physical hardware authenticator that looks like a compact USB drive (available in USB-A, USB-C, NFC, and Lightning variants). Manufactured by Yubico, it acts as a \"something you have\" factor in multi-factor or passwordless authentication. \n Unlike SMS codes, authenticator apps, or push notifications, the YubiKey stores cryptographic private keys in a secure element on the device itself. These keys never leave the hardware. When you log in: \n You enter your username (and sometimes password, depending on the setup). \n The service challenges the key. \n You plug it in (or tap via NFC) and touch the gold contact. \n The key cryptographically signs the challenge, proving possession of the private key bound specifically to that legitimate website or service. \n It supports multiple protocols in one device, including: \n FIDO2 / WebAuthn (modern standard for passkeys and phishing-resistant MFA or passwordless login) \n FIDO U2F (earlier second-factor standard) \n One-time passwords (Yubico OTP, OATH-HOTP/TOTP) \n Smart card (PIV) \n OpenPGP \n The flagship YubiKey 5 Series is multi-protocol, water-resistant (IP68), crush-resistant, battery-free, and works across computers, phones, and tablets. There are also simpler Security Key models focused on FIDO, biometric YubiKey Bio options, and FIPS-certified versions for regulated environments. \n No software installation is required for basic use—just register the key with supported services (SAP, Google, Microsoft, GitHub, Dropbox, many banks, enterprise SSO like Okta, and hundreds more). \n\n How YubiKeys Stop Modern Attacks That Defeat Other MFA \n Not all MFA is equal. SMS can be SIM-swapped. Authenticator app codes or push approvals can be phished in real time (AiTM attacks) or defeated by MFA fatigue (bombarding users until they approve). Shared secrets can be stolen from servers or intercepted. \n YubiKeys are different by design: \n Defence How it works \n Origin binding The credential is cryptographically tied to the legitimate domain. A fake phishing site cannot use a response meant for the real one. \n Hardware-bound private keys Malware cannot extract or copy them. \n Physical presence required Touch confirmation prevents remote or automated abuse. \n No shared secrets transmitted Unlike OTPs that can be relayed. \n Google famously reported zero successful phishing attacks on employee accounts after rolling out hardware security keys to its workforce. Independent analyses and Yubico data highlight near-total resistance to account takeover via phishing and credential stuffing when properly deployed. \n In short: even if attackers steal your password or intercept a code, they still need the physical key in their possession (and usually your PIN). \n Why YubiKeys Are Especially Needed Right Now \n Cyber attacks in 2025–2026 continue at high volume and sophistication. Recent incidents include data breaches at banks, health organizations, airports, government systems, and major platforms, often involving credential compromise, phishing, or stolen tokens. Phishing remains a top initial access vector; adversary-in-the-middle kits and AI-assisted social engineering make traditional MFA increasingly fragile. Infostealers dump billions of credentials, and session cookie theft allows attackers to bypass some protections. \n Key trends driving the need: \n Credential-based attacks dominate — Password spraying, stuffing, and phishing remain highly effective. \n Phishable MFA is routinely bypassed — Real-time relay attacks and fatigue campaigns succeed against SMS, TOTP, and push. \n Rising regulatory and Zero Trust pressure — Higher assurance (phishing-resistant) authentication is increasingly required or strongly recommended for privileged access, critical infrastructure, and sensitive data. \n Passwordless and passkey momentum — Device-bound hardware passkeys (as on a YubiKey) offer stronger security than synced cloud passkeys for high-value accounts. \n Enterprise scale and legacy support — One key works for modern FIDO2, older systems, SSH, code signing, privileged access, and more. \n For individuals : protect email, banking, social media, crypto, and cloud accounts that hold the keys to your digital life. \n For organizations : reduce account takeovers, lower helpdesk costs from password resets, meet compliance needs, and build a phishing-resistant workforce—especially for admins and privileged users. \n Getting Started and Practical Considerations \n Register the key with major services via their security settings (look for \"security key,\" \"FIDO2,\" or \"passkey\"). \n Buy at least two keys (primary + backup) and store the backup securely. \n Set a strong PIN on the key. \n Prefer FIDO2/WebAuthn where available; fall back to OTP for older systems. \n For enterprises, look at bulk deployment options and FIPS models if required. \n YubiKeys are not magic—they don't replace good hygiene, endpoint security, or least privilege—but they close one of the biggest and most exploited gaps in modern authentication. \n The Bottom Line \n Passwords alone failed years ago. Weak MFA is failing now. As attackers scale phishing, AiTM kits, and credential theft with AI assistance, hardware-backed, phishing-resistant authentication like the YubiKey has moved from \"nice-to-have for the paranoid\" to a practical necessity for anyone serious about security. \n A small key on your keychain can stop attacks that defeat far more complex (and expensive) software defenses. In today's threat landscape, that physical second factor is one of the highest-leverage security upgrades available. \n Stay safe—touch that key. \n Watch out for next blog on how SAP Cloud Identity Services - SAP IAS can support Yubikey for 2FA"
+ },
+ {
+  "key": "ad6aa9381f666453",
+  "title": "Connecting Claude to SAP Gateway with an MCP server",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/connecting-claude-to-sap-gateway-with-an-mcp-server/ba-p/14545180",
+  "published": "2026-12-28T08:31:16+00:00",
+  "author": "Schaeberle",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "I wanted to find out how Claude and SAP can communicate with each other. That's when I noticed there is something called MCP, the Model Context Protocol."
+ },
+ {
+  "key": "b4c40240a59e45bd",
+  "title": "FSV samples “YPL0” and “YPL1” (compliant with IFRS 18)",
+  "link": "https://community.sap.com/t5/questions-about-sap-websites/fsv-samples-ypl0-and-ypl1-compliant-with-ifrs-18/qaq-p/14548300",
+  "published": "2026-12-28T10:18:57+00:00",
+  "author": "tlopes28",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hello, \n Without access to the “Manage Global Hierarchy” FIORI app, how can I see the “YPL0” and “YPL1” Financial Statement Version (FSV) samples provided by SAP to be compliant with IFRS 18? \n I need to check these “YPL0” and “YPL1” FSV samples in order to create in SAP tcode OB58 a new FSV compliant with the IRFS 18 standard. \n Thanks in advance."
+ },
+ {
+  "key": "28de067d0c8fa0db",
+  "title": "CBS e IBS ficam não estatísticos em devoluções sem ITMREF",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/cbs-e-ibs-ficam-n%C3%A3o-estat%C3%ADsticos-em-devolu%C3%A7%C3%B5es-sem-itmref/qaq-p/14548297",
+  "published": "2026-12-28T10:17:32+00:00",
+  "author": "renanwagnerreal",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Bom dia, pessoal! \n Durante os testes da reforma tributária, encontrei um problema que parece relacionado à SAP Note 3836725, que trata as NF-es de devolução emitidas em 2027 referentes a vendas de 2026, com CBS e IBS estatísticos. \n No método IS_STATISTIC_FLAG_TAX (classe LOGBR_NF_STATISTIC_BY_REF), o sistema usa a referência à NF original para decidir se o imposto é estatístico. No meu cenário o ITMREF chega zerado (000000) por causa da divisão de lote na venda: \n a fatura tem o item principal e o subitem de lote; \n a NF original tem só o item principal; \n a devolução referencia o subitem de lote, que não é encontrado na NF. \n Com isso, CBS e IBS saem como não estatísticos na NF de devolução, mesmo estando estatísticos na fatura. \n Alguém mais enfrentou esse efeito com a SAP Note 3836725? Resolveram com alguma nota complementar ou com enhancement?"
+ },
+ {
+  "key": "ca6ab0e59e23aaca",
+  "title": "Joule Studio Developer (C_JSD)",
+  "link": "https://community.sap.com/t5/technology-q-a/joule-studio-developer-c-jsd/qaq-p/14548294",
+  "published": "2026-12-28T10:16:06+00:00",
+  "author": "Aero_Partha1",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Dear Aspirants, \n Happy to share that I have cleared the Certification with 80% score. It was a great experience. You must claim your free voucher for his attempt before you hit for the free practice attempt otherwise you lose precious time. Speak to the AI Examiner candidly and interact with him ethically while explaining him any technical issues that you face during the interview. While answering the last 8 fundamental questions,halt and answer in detail,elaborating the points and not in Yes/no prompts.If you face issues like logs/traces not showing up,do not panic,speak to him and the AI examiner moves on to connected/next questions. Wish you all the very best and yes the last date of attempt has been pushed till 31st of Jan.2027 for some. Regards, Partha Sinha"
+ },
+ {
+  "key": "eefc23a222c91ff1",
+  "title": "Customer Returns with Batch-Specific Valuation in SAP S/4HANA",
+  "link": "https://community.sap.com/t5/supply-chain-management-q-a/customer-returns-with-batch-specific-valuation-in-sap-s-4hana/qaq-p/14548290",
+  "published": "2026-12-28T10:08:59+00:00",
+  "author": "AAkash1",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hi Experts, \n We have a customer-return scenario in SAP S/4HANA with batch-specific valuation. \n A customer returns partially used material, requiring new batches to be created. The returned material is received into blocked stock, but quality inspection may take place several weeks after goods receipt. \n I would like to understand the standard SAP approach: \n Should the newly created batches use the original batch's valuation type, or should they have separate valuation types? \n If the actual value is unknown at goods receipt, how should the returned batches be initially valued and subsequently revalued after quality inspection? \n Thank you."
+ },
+ {
+  "key": "e3b15657aaad7674",
+  "title": "change position number on already active JR in RSC",
+  "link": "https://community.sap.com/t5/human-capital-management-q-a/change-position-number-on-already-active-jr-in-rsc/qaq-p/14548282",
+  "published": "2026-12-28T09:27:06+00:00",
+  "author": "BCannaadamowicz",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hello, \n is it possible to change position number on already active JR in RSC? Or is the best practice is to create new JR on new position? \n\n thanks, \n A,"
+ },
+ {
+  "key": "28c7266156d5d489",
+  "title": "New subscription: permission issue",
+  "link": "https://community.sap.com/t5/sap-learning-q-a/new-subscription-permission-issue/qaq-p/14548257",
+  "published": "2026-12-28T08:33:23+00:00",
+  "author": "tafkap95",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hello, \n On December 20th, I subscribed to the SAP Learning Hub to train myself on SAP BTP, as the trial solution is currently out of service. \n SAP has assigned me a new User ID that is associated with my Universal ID. \n When I log in to https://learning.sap.com/practice-systems with my Universal ID, I don’t have access to any test environment; it seems that my subscription has not been taken into account. \n Who should I turn to? \n Thank you for your help. \n Best regards, \n Eric C."
+ },
+ {
+  "key": "b37a03f057ec74ee",
+  "title": "1000 The group transfer accounts have not been defined.",
+  "link": "https://community.sap.com/t5/questions-about-sap-websites/1000-the-group-transfer-accounts-have-not-been-defined/qaq-p/14548241",
+  "published": "2026-12-28T07:58:49+00:00",
+  "author": "Mohamed227",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Can I have your support here please. \n\n 1000 The group transfer accounts have not been defined. \n\n I'm getting the above message on SAP Ariba Supplier portal while submitting invoice on an PO. \n\n What is the solution you think ?"
+ },
+ {
+  "key": "4bcd4daccdd2a83a",
+  "title": "SAP B1 Hana 2611 and problems with analytics after upgrade",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/sap-b1-hana-2611-and-problems-with-analytics-after-upgrade/qaq-p/14548095",
+  "published": "2026-12-27T09:04:47+00:00",
+  "author": "Tasagore",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hi \n I've upgraded my installation from Hana 2 Rev50 to Hana 2 Rev 89.05 and Sap B1 from 2405 to 2611, all runs fine but now I must upgrade the analytics in some companies. \n I open https://myhost:40020/Enablement and it shows that I must upgrade 5 companies, choose one and launch the upgrade The process starts but after a few seconds I can't access anymore to the Enablement page due a timeout failure (the ControlCenter runs fine), I wait for more than 10 hours but nothing seems to change so I restarted the service. The comany shows that is in the upgrading process but I guess that it's stuck at some point, it's a small database (700Mb) so it should be a fast process (I've restarted a snapshot and tried with other companies, same behaviour). \n I can't see any recent log at /var/log/SAPBusinessOne/AnalyticsPlatform, any idea about what's happening? \n Regards"
+ },
+ {
+  "key": "972b818c02884b43",
+  "title": "Encrypt SOAP message, SAP S/4HANA to SAP Cloud Integration, how to do authentication with X.509",
+  "link": "https://community.sap.com/t5/integration-forum/encrypt-soap-message-sap-s-4hana-to-sap-cloud-integration-how-to-do/m-p/14548314#M404",
+  "published": "2026-12-28T10:34:21+00:00",
+  "author": "wilbertkarremans",
+  "tags": [],
+  "feed": "SAP Community discussions",
+  "kind": "discussion",
+  "text": "Scenario: S/4HANA Private edition 2025 FPS01 and SOAP message to Integration suite - cloud integration with SOAP Sender adapter. I defined an asynchronous consumer service on S/4HANA. I downloaded WSDL and enriched it with AsymmetricBinding (see attachment for WS-Security details). Within SOAMANAGER I perform WSDL based configuration. By doing this I get the options to define the related PSE's for encryption (WSSCRT) and signing (WSSKEY). The issue I experience is, that I cannot specify authentication like sapsp:HTTPX509. We use authentication using HTTPS TLS using X.509 certificate for all other SOAP message without encryption (so not on the SOAP header). The result of SOAMANAGER is: Authentication method sapsp:None . If I update WSDL with sapsp:HTTPBasic or sapsp:HTTPX509 info, the fields to define the PSE's are dropped. \n\n Q: Does anyone have a working scenario like above where SOAP (SRT runtime) messages are encrypted from SAP ERP to SAP CI? \n\n Wilbert Karremans \n SAP Integration Architect at vidaXL"
+ }
+]
