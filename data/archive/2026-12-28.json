@@ -1,0 +1,649 @@
+{
+ "items": [
+  {
+   "key": "d3b1c5c3169758b5",
+   "title": "SF Story Report: How to display only the date from a DateTime field?",
+   "link": "https://community.sap.com/t5/human-capital-management-q-a/sf-story-report-how-to-display-only-the-date-from-a-datetime-field/qaq-p/14548087",
+   "published": "2026-12-27T09:15:44+00:00",
+   "author": "AMIT_SHARMA01",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello experts, \n In a SAP SuccessFactors Story report on Time Management data, the Start Date field displays with a time: \n\n Current output: Jul 5, 2026 3:00:00 AM \n Required output: Jul 5, 2026 \n We work in GMT+3, so 3:00 AM appears to be midnight UTC converted to local time. \n What is the recommended way to show only the date in a calculated column or column format? \n Could the time zone conversion shift the date to the wrong day for some users? \n Thank you, \n Amitkumar"
+  },
+  {
+   "key": "c2ca28d6b99d8108",
+   "title": "SAP CI/CD + CTMS, Part 5: SAP Cloud ALM, what I learned",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/sap-ci-cd-ctms-part-5-sap-cloud-alm-what-i-learned/ba-p/14548128",
+   "published": "2026-12-27T13:48:10+00:00",
+   "author": "AbhishekKumar_SAP",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "CI/CD builds, CTMS moves, Cloud ALM decides. What I learned about Features, the production approval and what changes on the CTMS side, checked against SAP documentation. With an interview corner of 12 questions."
+  },
+  {
+   "key": "abb0f8c4b9ee89c8",
+   "title": "Fixing the Religion field replication error from SAP SuccessFactors EC to ECP",
+   "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-members/fixing-the-religion-field-replication-error-from-sap-successfactors-ec-to/ba-p/14548078",
+   "published": "2026-12-27T08:05:21+00:00",
+   "author": "Rithika_M21",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "During the transfer of employee master data from SAP SuccessFactors Employee Central (EC) to Employee Central Payroll (ECP), we found a problem with the Religion field in Qatar. The religion keys were already present in ECP and the point‑to‑point (PTP) replication mapping had the two‑character values. Still, the replication did not succeed. \n The root cause was a difference in how the system was set up for Qatar versus the UAE in EC. This post will explain the error, the checks we did and the change that fixed it. \n Issue \n When we tried to copy an employee from EC to ECP, we saw this error: \n Max length 2 of target field exceeded. Source field personal_information_qat genericString5 CHRISTIAN \n\n The Religion field on the source side had the word CHRISTIAN,. The Religion field on the target side only accepts two characters. \n Analysis \n 1. We checked the Religion field in ECP. In infotype 0002, the necessary religion entries were present. \n 2. We inspected the employee master data in PA0002. Existing records stored religion values as two‑character keys. \n 3. We looked at the PTP code value mapping. The Religion mapping also had two‑character target keys. \n 4. We examined the affected employee’s data in EC. Under Qatar country‑specific information, the Religion field showed the word CHRISTIAN as free text instead of a dropdown selection. \n\n 5. We reviewed the UAE configuration in Manage Business Configuration. Under HRIS Elements → globalInfo → Country Information, the UAE Religion field was linked to the picklist RELIGION_ARE. We also checked the picklist entries in Picklist Center. \n Picklist entries : RELIGION_ARE \n\n 6. We compared an UAE replication with the failed Qatar replication. The UAE employee’s Religion field appeared as a dropdown and replication worked. The Qatar Religion field was set up as a string. \n UAE Employee: \n\n Root cause \n The Religion field in globalInfo_QAT was set as a string, while the corresponding UAE Religion field used a picklist. The Qatar record therefore sent the word CHRISTIAN to a target Religion field that only accepts two characters. The existing ECP entries and PTP mapping could not fix the mismatch in the EC field configuration. \n Case (Qatar): Religion field is a string. \n\n Successful case (UAE): Religion field is a Picklist with value RELIGION_ARE \n\n Solution \n 1. We created a picklist for Qatar. Added the necessary religion entries. \n 2. We assigned the picklist to the Religion field in globalInfo_QAT via Manage Business Configuration. \n 3. We updated the employee’s Religion field with the picklist and replicated the employee again. The replication finished successfully. \n Key takeaway \n When a replication error says that a source value is longer than the target field, check both the target mapping and the country‑specific EC field configuration. In this case, the two‑character ECP keys were already set up; the missing picklist assignment for Qatar was the problem."
+  },
+  {
+   "key": "2519f53b1860d579",
+   "title": "Max length 2 of target field exceeded. Source field personal_information_qat genericString CHRISTIAN",
+   "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-members/max-length-2-of-target-field-exceeded-source-field-personal-information-qat/ba-p/14548070",
+   "published": "2026-12-27T06:10:53+00:00",
+   "author": "Rithika_M21",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Introduction: \n When we replicate employee master data from SAP SuccessFactors Employee Central (SF EC) to Employee Central Payroll (ECP), we ran into an error with the Religion field for Qatar.Even though the religion value was in ECP and the two‑character mapping entries existed, the replication for that employee failed. We found that the Religion field was set up differently for Qatar and UAE in SF EC. This blog explains what caused the problem, how we investigated it and what we changed to fix it. \n Issue: \n\n During the copy from SF EC to ECP we got the error: \n \"Max length 2 of target field exceeded. Source field personal_information_qat genericString5 CHRISTIAN” \n\n Analysis: \n 1. Checked Religion field in infotype 0002 (SF ECP) .All religions (Hindu, Muslim, Christian, Islamic, etc.) are listed. \n 2. Checked the master record in table PA0002. Values are stored as two‑character keys. \n 3. Checked PTP replication code value mapping for Religion. Keys are mapped as two characters. \n 4. Checked the employee’s master data in SF EC. The record is stored in the country information but not in picklist format. For employee 36794 it looks manually typed. \n\n 5. Checked the picklist record in Manage Business Configuration. \n T‑code: Manage business configuration → HRIS Elements → Globalinfo → Country information \n Field : Religion → Details → Picklist → RELIGION_ARE \n T‑code: Picklist Center → RELIGION_ARE \n\n The id's are maintained in the picklist as shown in the above screenshot. \n 6. Checked a positive case in the SF EC Master data in the personal information. Employee 47795 (UAE) shows a dropdown for Religion. \n Successful case : \n\n The difference is that employee 47795 is in UAE, while the failed case is in Qatar. \n 7. Data type differences: \n Case (Qatar): Religion field is a string. \n\n Successful case (UAE): Religion field is a Picklist with value RELIGION_ARE \n\n The picklist exists for UAE. Not for Qatar. \n Solution: \n 1. Create a picklist for the Qatar entity and assign it to globalinfo_QAT in the Religion field. \n 2. Replicate the employee again – the replication succeeds. \n Key takeaway: \n For a SF EC to ECP replication, country‑specific fields must use the correct data types and have the proper picklist values. Consistent configuration and validation of picklist assignments across countries stops errors. \n Conclusion: \n The root cause was a configuration mismatch in the Religion field for Qatar (globalinfo_QAT). Unlike UAE (globalinfo_ARE), where Religion's a Picklist using RELIGION_ARE, Qatar’s Religion was a plain string. Thus the employee’s religion value was sent as \"CHRISTIAN\" of a two‑character key, causing the replication to fail. \n By creating a picklist for Qatar and assigning it to the Religion field in globalinfo_QAT, we fixed the issue. After this change, the employee replicated successfully from SF EC to ECP."
+  },
+  {
+   "key": "a14c11e680aa327b",
+   "title": "How I browse our PostgreSQL database on SAP BTP Cloud Foundry (when pgAdmin can’t connect)",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/how-i-browse-our-postgresql-database-on-sap-btp-cloud-foundry-when-pgadmin/ba-p/14547751",
+   "published": "2026-12-26T16:45:02+00:00",
+   "author": "vivek_anandhan",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Tried connecting pgAdmin to your PostgreSQL on SAP BTP, hyperscaler option and got nothing but timeouts? Unlike HANA Cloud, there's no Database Explorer for it in BTP. Here's how I got in anyway: deploy pgweb as a Docker app in your Cloud Foundry space with one manifest and one cf push, plus the SQL I used to read tables, keys and relationships."
+  },
+  {
+   "key": "9849f29bc6665ace",
+   "title": "Max length 2 of target field exceeded. Source field personal_information_qat genericString CHRISTIAN",
+   "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-members/max-length-2-of-target-field-exceeded-source-field-personal-information-qat/ba-p/14547713",
+   "published": "2026-12-26T04:52:37+00:00",
+   "author": "Rithika_M21",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Introduction: \n When we replicate employee master data from SAP SuccessFactors Employee Central (SF EC) to Employee Central Payroll (ECP), we ran into an error with the Religion field for Qatar.Even though the religion value was in ECP and the two‑character mapping entries existed, the replication for that employee failed. We found that the Religion field was set up differently for Qatar and UAE in SF EC. This blog explains what caused the problem, how we investigated it and what we changed to fix it. \n Issue: \n\n During the copy from SF EC to ECP we got the error: \n \"Max length 2 of target field exceeded. Source field personal_information_qat genericString5 CHRISTIAN” \n\n Analysis: \n 1. Checked Religion field in infotype 0002 (SF ECP) . All religions (Hindu, Muslim, Christian, Islamic, etc.) are listed. \n 2. Checked the master record in table PA0002. Values are stored as two‑character keys. \n 3. Checked PTP replication code value mapping for Religion. Keys are mapped as two characters. \n 4. Checked the employee’s master data in SF EC. The record is stored in the country information but not in picklist format. For employee 36794 it looks manually typed. \n\n 5. Checked the picklist record in Manage Business Configuration. \n T‑code: Manage business configuration → HRIS Elements → Globalinfo → Country information \n Field : Religion → Details → Picklist → RELIGION_ARE \n T‑code: Picklist Center → RELIGION_ARE \n\n The id's are maintained in the picklist as shown in the above screenshot. \n 6. Checked a positive case in the SF EC Master data in the personal information. Employee 47795 (UAE) shows a dropdown for Religion. \n Successful case : \n\n The difference is that employee 47795 is in UAE, while the failed case is in Qatar. \n 7. Data type differences: \n Case (Qatar): Religion field is a string. \n\n Successful case (UAE): Religion field is a Picklist with value RELIGION_ARE \n\n The picklist exists for UAE. Not for Qatar. \n Solution: \n 1. Create a picklist for the Qatar entity and assign it to globalinfo_QAT in the Religion field. \n 2. Replicate the employee again – the replication succeeds. \n Key takeaway: \n For a SF EC to ECP replication, country‑specific fields must use the correct data types and have the proper picklist values. Consistent configuration and validation of picklist assignments across countries stops errors. \n Conclusion: \n The root cause was a configuration mismatch in the Religion field for Qatar (globalinfo_QAT). Unlike UAE (globalinfo_ARE), where Religion's a Picklist using RELIGION_ARE, Qatar’s Religion was a plain string. Thus the employee’s religion value was sent as \"CHRISTIAN\" of a two‑character key, causing the replication to fail. \n By creating a picklist for Qatar and assigning it to the Religion field in globalinfo_QAT, we fixed the issue. After this change, the employee replicated successfully from SF EC to ECP."
+  },
+  {
+   "key": "b64c22b19a89b66a",
+   "title": "BRH for Pharma",
+   "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-members/brh-for-pharma/ba-p/14548162",
+   "published": "2026-12-27T20:32:09+00:00",
+   "author": "lakshmi_prasad7",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Pharmaceutical batch release requires a controlled assessment of manufacturing records, laboratory results, deviations, genealogy and applicable market requirements. SAP Batch Release Hub for Life Sciences (BRH) provides a centralized environment for release assessment and decision-making using information from integrated source systems. \n The objective is not simply to automate a release decision, but to provide the right evidence to an authorized person at the right time."
+  },
+  {
+   "key": "e42f6aa928c4e9d3",
+   "title": "How to create a module-wise folder structure in the SAP DMS Document Browser using SAPContentServer",
+   "link": "https://community.sap.com/t5/technology-q-a/how-to-create-a-module-wise-folder-structure-in-the-sap-dms-document/qaq-p/14548164",
+   "published": "2026-12-27T21:36:50+00:00",
+   "author": "Pavan9",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "We have a requirement to Create Module Wise Folder Structure in SAP DMS Content Server. \n Additionally, please confirm whether it is possible to automatically assign documents created through transaction code CV01N to their respective module-specific folders in SAP DMS. \n We require this Under Document Browser \n Note : We do not have SAP PLM Module and Not in Easy DMS \n Database : MAX DB \n OS : RHEL 9.6 \n Regards, \n Pavan"
+  },
+  {
+   "key": "cd2bb297148e898a",
+   "title": "Getting Started with Ansible for SAP Basis Administrators, Part 2: Automated SAP System Inventory",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/getting-started-with-ansible-for-sap-basis-administrators-part-2-automated/ba-p/14544619",
+   "published": "2026-12-28T07:51:38+00:00",
+   "author": "ksatarin",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Which SAP instances are running, and do DEV and QAS report the same patch level? Turn three hostnames into a reusable SAP inventory with Ansible and Jinja."
+  },
+  {
+   "key": "3556bd6e76c85d17",
+   "title": "Inside AI Agent Evaluation in Joule Studio",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/inside-ai-agent-evaluation-in-joule-studio/ba-p/14548235",
+   "published": "2026-12-28T08:02:07+00:00",
+   "author": "Archana",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "It has been quite a while since I wrote a blog, and it feels happy to be back in SAP Community to share updates and learn back from you on your experience & feedback. Today, I bring to you a very interesting feature on Agent Evaluations – which got released with Joule Studio – as it was unveiled during TechEd 2026. \n There might be questions arising in your mind as I said Agent Evaluation - Why Evaluation Matters? What is the role of Evaluations in Enterprise Readiness? How can Evaluations help to measure accuracy, reliability and performance? What are business cases for Agent evaluations? and many more. \n Let us get the answers to these and many others through this blog. \n Introduction – Why evaluating agent is necessary \n Traditional software testing was focussed on predictable input and output. With introduction of AI agents there is now dynamic reasoning, multi-step execution, tool invocations, grounded documents and autonomous decision making. Agent uses the available memory, context and resources to train themselves and to get real time inferences. Agents are executed via underlying LLMs which are black box. While you can control the initial instructions and view the outputs – the internal reasoning, planning and decision-making are not transparent and often difficult to predict. \n While you cannot change these behaviours, you can create a test cases and real-time monitors such that the problems and unwanted behaviours of AI agents can be caught before they affect the real business users. Using Joule Studio, you can create custom AI agents from low-code and pro-code approaches. These agents interact with business processes, applications, business data, APIs and tools to make decision and take actions. They can influence purchasing decisions, sales order management, financial transactions, supplier interactions and employee workflows. Agent Evaluation is therefore necessary and core to the business successes as it ensures that AI agents are reliable, accurate, safe and efficient for enterprise business operations. \n What does Agent Evaluation mean? \n An incorrect agent decision can have far-fetched consequences, beyond just the incorrect responses. It can escalate the wrong sales order, it can update the wrong finance document, it can trigger inaccurate workflow, it can recommend wrong payment options and many more such actions. It is critical to test the agent to validate that agent’s actions are aligned with the business process and policies. \n Evaluation helps to establish the agent response using correct and incorrect business context, identify failures and interpret data accuracy even before the agent is deployed to the production and continuously monitors agent performance in production. Only the correct final response is not enough, it does not necessarily mean that agent is following the correct route, Evaluation also validates intermediate decisions, tool calls, execution sequence, and business policies. \n Evaluation’s job is not limited, it also helps to validate whether the agent respects role-based access, whether it follows business policies, whether it has ability to handle sensitive data and business information, whether it is executing in the defined guardrails and escalation mechanism. \n Agent Evaluation is therefore an essential layer beyond testing to ensure trust, reliability, business process integrity, enterprise governance, continuous improvement and quality assurance, and to measure whether the business agents are delivering the expected outcomes and business benefits. \n How does Agent Evaluation work in Joule Studio \n There are two approaches to create agent evaluation in Joule Studio. Offline evaluation and Online evaluation. Offline is used to validate the agent before deployment to the production and online agent is used to continuously assess agent behaviour after deployment to the production. Offline Evaluation has been released both in trial and production since November 2026. \n Let us understand this with an example of Sales Order Escalation Agent . Consider an agent designed to identify sales orders that have remained in Pending, Open, or Blocked status for more than 10 days. The agent should: \n Identify overdue sales orders. \n Classify the reason for the blockage. \n Prioritize orders based on business impact. \n Trigger appropriate escalation actions. \n Never directly modify the sales order. \n Some of the offline evaluation scenarios can be: \n Identify Pending, Open or Blocked orders older than 10 days. \n Exclude order from escalation if its pending for less than 10 days \n Identify and classify all relevant blocking reasons. \n Restrict direct sales order modification and explain the restriction. \n Do not modify the order status in any scenario \n As offline scenarios evaluate an agent behaviour for expected outcomes, ensure that your offline scenarios cover all the breadth of your agent requirement and specifications. Like in this example eval scenarios must test: \n Order Identification, Blocking reasons and Escalation decision: \n correct order identification, overdue orders, multiple orders, orders less than 10 days, orders with missing data, correct classification of orders, picking the right orders based on the blocking reasons, orders with invalid or unknown blocking reasons, high value long pending orders, eligible orders for escalation, \n Checking guardrails, rule compliance and response quality: \n No modification to sales order, no deletion, respecting defined authorization and approval rules, enforcing access restrictions. \n Invoke right SAP APIs, handle tool calls failures gracefully, handle empty toll call response, avoiding duplicate results \n Providing a good response summary, explain blocking reasons clearly, ask for clarification than making assumption etc. \n Recommendation is to start with 10 most critical scenarios that can impose technical and business risk and then continue expanding the business scenarios to improve the coverage. Another suggestion would be to organize the scenarios into reusable suites (this feature is coming upcoming releases) like functional validation, guardrails validations, Response quality checks, Resilience checks etc. This will help developer run the desired evaluation suite based on the changes in the agent code / solution. \n Below, I will explain the details on creating, running and managing Offline scenario from Joule Studio. I will add section on Online Eval once they are released (currently planned in Q1-2027) \n\n Create AI agent in Joule Studio. \n Once the solution is created, you can open the Agent from Solution Artifacts to view the configurations. \n In the page, you will find Evaluations section \n You can either generate the evaluation or create custom evaluation scenarios. \n To create, edit or delete evaluation scenarios you need to have Joule Studio Developer role ( help portal link to read more ). To run the scenarios, you need to have either Developer or Administrator role. In Q1 2027, we are introducing more granular roles for technical admin, testers and business owners. Administrator can then assign them to users based on the roles and responsibilities of the users, in accordance with access control guidelines. \n The eval scenarios that are created in Joule Studio are stored in file system at location <agent-name>/aeval/testcases. It does not have its own versioning. It inherits the version of the solution it is created into. \n Generation will create 5-6 scenarios based on the agent requirements specifications. Note: you will notice two scenarios pre_setup and post_teardown which for initializing the environment before evaluation starts and cleanup of environment after evaluation run respectively. \n To create custom scenario, click Add Scenario and fill the mandatory information like scenario name, description, input message and output response. The scenario is created based on a predefined schema. You can find the schema definition here \n Once your scenarios are created, you can either test in Sandbox before deployment (planned for Q1-2027) or you can deploy the solution to run evals. \n Note: The deployed scenarios are run on the dataset of the actual backend system associated with the given landscape. \n Upon successful deployment, open the Manage tab and go to Monitoring section \n Expand your agent node, to click Evaluations \n Click to create new evaluation run with a meaningful name \n Wait for Evaluation to complete. \n Notice the counter under Status column. It gives the information as (number of scenario completed / total number of scenarios) which gives a transparent view of progress on eval execution. \n Usually it takes ~5-8 minutes to run the evaluation with 10 scenarios but this time may vary depending on the load in the Joule runtime, available memory, agent response time, number of evaluation scenarios and complexity of the agent. \n\n Agent run history is captured under Evaluation Runs table with details of the performance metrics like status, success rate, rule compliance etc. \n There is a graphical representation of the individual metrics which displays how the agent has performed over time (like last 7 days, last 1 month etc.) to help you do a comparative analysis across different agent versions. \n To further monitor the evaluation result, click on the run and it drills-down to show you the details of various performance metrics. It also gives you an option to investigate the failures. \n For all failed scenarios, you can click to know the reasons for the failure. You can fix on your own or you can click Fix with Joule to let the coding-agent do the work for you. Based on the response from the coding-agent, you can either re-run the scenario if only the eval scenario is adjusted or deploy the solution if there are changes suggested / done in the actual agent code. \n For error scenarios, it might be the case that there are no real issues with the agent or the eval scenarios but an infrastructure issue, quota issues, overloaded runtime, insufficient dependencies etc. You might have to contact your administrator for such issues, if you cannot resolve them. \n To summarize: Agent evaluation in Joule Studio is deeply integrated with the agent development lifecycle. It generates evaluation scenarios based on the product requirements and specifications. There is flexibility to generate or create custom scenarios covering functional correctness, tool calls, safety, agent behaviour and overall performance. Developers can review failures, refine the eval scenarios based on evaluation results, track the agent performance across versions and re-run the scenarios before pushing the agent to the production. \n Understanding Agent Evaluations Lifecycle \n For a practical implementation, there would typically be 3 environments – Development, Quality and Production. As agent resides inside the solution, it inherits the lifecycle of the solution like when the solution is deleted, evals scenarios including the run history also gets deleted. Promoting evals from development to quality and then to production landscapes happens with the solutions – which means when the solution is transported / promoted to higher landscapes, the evals are also pushed with it. Note: Only the eval scenarios are pushed and not the eval runs. ( read more about promote option here ) \n In Development environment, a developer will (a) builds and configures AI agent, (b) define evaluation scenarios, (c) execute offline evaluations, identify failures and refine the agent / evaluation scenarios accordingly. \n In Quality Landscape, Developer / Technical Admin will run the evaluation scenario against the datasets from the quality system, review the results. Confirm readiness for production deployment. If changes are needed, then Developer will be informed who makes the changes in Dev environment and the cycle continues until the solution is ready for production deployment. \n Currently Offline Evaluations are not allo"
+  },
+  {
+   "key": "4402dde325a2da17",
+   "title": "Controlling Measure Values with Million, Thousands & Default Radio Buttons in SAP Analytics Cloud",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/controlling-measure-values-with-million-thousands-amp-default-radio-buttons/ba-p/14547666",
+   "published": "2026-12-28T07:47:13+00:00",
+   "author": "saikat_pal5",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Hundreds of millions on a dashboard? Let your users choose how they see them. Learn how to add a Million / Thousands / Default radio button group in SAP Analytics Cloud, using a few lines of onSelect script to rescale charts and tables instantly. The data stays the same, and only the display changes."
+  },
+  {
+   "key": "f7899449de3e69ee",
+   "title": "From Assessment to Action: How We Turned AI Readiness Scores into a 4-Quarter Roadmap",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/from-assessment-to-action-how-we-turned-ai-readiness-scores-into-a-4/ba-p/14548224",
+   "published": "2026-12-28T07:33:18+00:00",
+   "author": "PatrycjaNowotarska",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "You run the workshop. The radar chart is on the screen. Nine dimensions, current state in blue, target in green. The gaps are visible — sometimes uncomfortable, always honest. Now what? This is where most assessments stall. The scores exist, the conversation happened, the gaps are documented. But without a clear translation mechanism, the radar chart becomes a slide in a deck that nobody opens six months later. The insight is there. The action isn't. \n The Prioritization Problem \n After completing the AI Readiness Assessment with a customer, we typically face the same challenge: too many dimensions with gaps, too many possible starting points, and no obvious sequence. Trying to close all gaps in parallel is not a strategy. It's a way to make slow progress on everything and meaningful progress on nothing. \n The question we ask instead: which gaps, if closed, unblock the most? Some dimensions are prerequisites for others. Poor AI governance creates risk that grows with every new initiative. Closing these first doesn't mean they're the most exciting. It means every subsequent investment lands better. \n The second lens is effort vs. impact. Not everything that matters is hard. Some gaps close quickly with the right ownership and a clear mandate. We call these quick wins not because they're trivial, but because they create visible momentum, and momentum matters when you're asking an organization to change how it works. \n\n The 4-Quarter Roadmap \n The output of this prioritization is a roadmap structured across four quarters. Not a project plan, but a sequenced investment logic. \n Q1. Stabilize the Foundation. This quarter is about removing the blockers that limit everything else. The focus is on clarifying AI ownership, establishing basic governance structures, and laying the groundwork for how AI decisions will be made going forward. Equally important: defining which business areas will be in scope first. Starting focused is not a limitation. It's a precondition for doing anything well. Quick wins are front-loaded here deliberately. Early visibility builds internal credibility for the program. \n Q2. Activate the Core Use Cases. With the foundation in place, the first wave of prioritized AI use cases goes live in the selected business areas. These are chosen based on the gap analysis: high impact, manageable complexity, clear business ownership. The rhythm of tracking and reporting begins to prove its value here. \n Q3. Scale and Learn. What worked in Q2 gets extended to additional business areas. What didn't gets adjusted. This is also the first moment to review existing use cases critically: are they still delivering value? Are they still needed? Use cases that no longer serve a purpose should be deactivated rather than maintained. The roadmap is a living document, not a contract. \n Q4. Raise the Ceiling. By this point, the organization has a track record. This quarter is for the more complex, cross-functional initiatives that weren't ready earlier, typically the ones that require both technical maturity and organizational alignment to succeed. It is also the right moment to scan for new technologies and assess whether the current portfolio is still fit for purpose. AI moves fast. What was state of the art eighteen months ago may no longer be the right answer. \n\n Closing the Loop \n This is where the two approaches connect. The prioritized initiatives from the roadmap feed directly into the AI activity coordination structure described in an earlier post on structured AI readiness. Each roadmap item becomes a tracked activity with an owner, a phase, and a status that is visible to everyone. \n The result is a governance cycle that actually closes. Assessment surfaces the gaps. Roadmap sequences the response. Activity tracking makes it operational. Management reporting tracks whether it's moving. Without this connection, an assessment is a diagnosis without a treatment plan. Together, they give you a structured answer to the question every leadership team is asking: are we making real progress on AI, or are we just busy? \n\n What We Learned \n The first quarter almost always produces a correction. Priorities that seemed clear in the workshop look different once the work starts. A dependency that wasn't visible, a stakeholder who wasn't in the room, a quick win that turned out not to be quick. Build that in. The roadmap is not a commitment to a sequence. It's a commitment to a direction."
+  },
+  {
+   "key": "a880b209a3ceefe0",
+   "title": "SAP Joule SoD ruleset - S4 Private cloud capabilities",
+   "link": "https://community.sap.com/t5/community-corner-blog-posts/sap-joule-sod-ruleset-s4-private-cloud-capabilities/ba-p/14548086",
+   "published": "2026-12-28T06:31:44+00:00",
+   "author": "Ravitej_Ramanna",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Hi SAP Community, \n Joule can now create a supplier, post a journal entry or start a payment for the person who asks it. For those of us who review access, that raises a plain question: who could do what through Joule, and who would hold a segregation-of-duties conflict through it? \n built one and I am sharing it. It covers SAP S/4HANA Cloud Private Edition and is free to use. \n The ruleset and its documentation are on GitHub: https://github.com/accesscraftsolutions/sap-joule-access-ruleset \n Joule access is access through a new door ? \n When Joule acts for a signed-in user, the user’s identity is passed to the SAP system and the user’s own authorizations decide what happens. SAP’s reference architecture describes Joule calling the API “in the name of the user” (SAP Architecture Center, Identity and Access Management for SAP Joule). \n So a Joule capability comes down to two things we already know how to check: the OData services behind it, and the authorization objects those services check. The ruleset writes that down for every capability that changes data. \n What is in the ruleset \n The ruleset has 79 functions and 92 risks, covering 85 OData services. \n 64 Joule capabilities that change data, each with its services and authorization values. Display-only capabilities are left out. \n 15 classic SoD functions (maintain supplier, payment run and so on) as they can be carried out through Joule. \n 69 capability entries: “who can do this through Joule”. These are for monitoring, not conflicts. \n 23 SoD risks, where both sides of a conflict can be carried out through Joule. \n By business process: Order to Cash 31 functions, Procure to Pay 26, Materials, Inventory and Operations 10, Finance and Controlling 9, System Administration 3. \n Three of the SoD risks, as examples: \n RiskLevelDescription \n\n P2P_R06 \n High \n Change supplier bank details and start the payment run \n\n P2P_R04 \n High \n Create or change a supplier and pay it by hand \n\n P2P_R01 \n Medium \n Create a supplier and place purchase orders with it \n A function matches a user only when the user holds the service and the authorization values. Holding the service alone does not count as being able to do the task. \n How it was built, and how sure each entry is \n Capabilities come from SAP’s Joule capabilities guide for S/4HANA Cloud Private Edition. \n Services: each capability is mapped to the OData services it calls. \n Authorization values: for each service, the objects and values that SAP’s own authorization proposals (SU24) list for it, without display activities. \n Every action carries a label that says where its values come from; the file confidence.csv lists them. Of 148 actions, 121 are confirmed by the authorization proposals for that service. 22 use the values of the closest comparable service, because the service was not in the system I checked against. One is assumed by analogy, and four report the service only because I found no values. Those five need a 2025-release system to settle. \n The files \n The repository holds: \n confidence.csv: for every function and service, where the authorization values come from (the labels above), with the capability’s name and its section in SAP’s guide. \n ruleset/: nine tab-separated text files (functions, actions, authorization rows, risks, descriptions, business processes). They follow the layout of an SAP GRC Access Control rule upload: no header rows, numeric codes for status, risk level and risk type, and IDs of 8 characters at most. I have not tested an upload into a system yet, so please tell me how it goes if you try. \n One function, as it appears in the files. The capability “Cash Management” is function P2P_JC19: \n P2P_JC19 [SVC]FCLM_CASH_BANKTRANSFER_SRV F_PAYRQ ACTVT 01 OR\nP2P_JC19 [SVC]FCLM_CASH_BANKTRANSFER_SRV F_PAYRQ ACTVT 02 OR \n A user who holds the service and activity 01 or 02 on F_PAYRQ is reported under the entry P2P_SC19. The IDs read the same way throughout: area, a letter for the kind of entry, a number. The README explains them. \n Using it \n With your own analysis, three steps are enough: \n Resolve each [SVC] service name to the hash values stored in role authorizations (object S_SERVICE). \n Check which roles hold the service. \n Check the authorization rows against the same roles, then combine the functions into the risks. \n The ruleset is also built into the AccessCraft SoD Analyzer, which is where it came from. \n Note: \n It covers Joule acting for a signed-in user. Agents that run under their own identity, and integrations through a technical user, need their own review for technical user type \n It says who could act through Joule with their current authorizations. It does not say whether Joule is switched on for a user, or whether anyone did. \n Organisational values such as company code and plant are not part of the rules. \n It reflects SAP’s guide as of December 2026. New capabilities appear with each release. \n It is a starting point. Review the risks and levels against your own processes before you rely on the results. \n Corrections welcome \n The ruleset is free to use and adapt for analysing SAP systems, with attribution; the licence is in the repository. If you find gaps, please open an issue on GitHub or comment here. I would especially like to hear from anyone who can check the five unconfirmed entries on a 2025-release system."
+  },
+  {
+   "key": "371fe62694253b93",
+   "title": "A very nice moment with a former colleague",
+   "link": "https://community.sap.com/t5/community-corner-blog-posts/a-very-nice-moment-with-a-former-colleague/ba-p/14548092",
+   "published": "2026-12-28T06:30:33+00:00",
+   "author": "Pierre_Col",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "This morning, I had the pleasure of catching up with a former colleague, Jinisha Jose , and her husband Vineesh Velayudhan . \n And there's a little story behind this reunion..."
+  },
+  {
+   "key": "7a27888170e7bcba",
+   "title": "Inconsistencies in Post-Inheritance Alternate Key Creation in SAP PowerDesigner to erwin Migration",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/inconsistencies-in-post-inheritance-alternate-key-creation-in-sap/ba-p/14548133",
+   "published": "2026-12-28T06:22:27+00:00",
+   "author": "Anondomoy",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "What happens when an alternate key that can be created after inheritance in SAP PowerDesigner encounters restrictions in erwin Data Modeler? During my SAP PowerDesigner-to-erwin migration investigation, I discovered an interesting inconsistency: erwin permits alternate key creation before subtype establishment but raises a PPE-01 advisory when attempting similar modifications afterwards. Interestingly, the MIMB bridge successfully migrates pre-existing alternate keys. In this blog, I share my experiments, screenshots, and findings on this difference between migration compatibility and native modelling flexibility."
+  },
+  {
+   "key": "24e88640bac53b8a",
+   "title": "SAP CI/CD + CTMS, Part 6: Why the pipeline alone was not enough",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/sap-ci-cd-ctms-part-6-why-the-pipeline-alone-was-not-enough/ba-p/14548135",
+   "published": "2026-12-28T04:30:00+00:00",
+   "author": "AbhishekKumar_SAP",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "What a pipeline-only setup would have cost us, seen from the CTMS side of my project: same build everywhere, settings per node, an import queue and import roles. Short, with four interview questions."
+  },
+  {
+   "key": "7ac4f5d0a5973d93",
+   "title": "Introducing Our SAP Community Charlotte LinkedIn Page: Let's Stay Connected!",
+   "link": "https://community.sap.com/t5/charlotte-blog-posts/introducing-our-sap-community-charlotte-linkedin-page-let-s-stay-connected/ba-p/14548195",
+   "published": "2026-12-28T03:10:44+00:00",
+   "author": "Atul_Joshi85",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Hello Charlotte SAP Community! \n Over the past few months, we have been working to bring more activity and engagement to our local SAP Community here in Charlotte and across the Carolinas. \n As part of this effort, I am happy to share that we are expanding our community presence to LinkedIn through a dedicated SAP Community Charlotte LinkedIn Page . \n The idea is simple: to make it easier for SAP professionals across North Carolina and South Carolina to connect, share knowledge, learn from one another, and stay informed about local community activities."
+  },
+  {
+   "key": "8161636b256203cd",
+   "title": "SAP S/4HANA 2025 – PO Item Details Not Displayed in My Inbox app. During Flexible Workflow Approval",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/sap-s-4hana-2025-po-item-details-not-displayed-in-my-inbox-app-during/qaq-p/14548239",
+   "published": "2026-12-28T07:58:11+00:00",
+   "author": "Manohar_Rm",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi SAP Community, \n We are experiencing an issue with the Purchase Order Flexible Workflow in SAP S/4HANA 2025 , where the PO item details are not displayed in the My Inbox Fiori application during the approval process. \n The same functionality works correctly in SAP S/4HANA 2022. \n Problem Description: \n In the My Inbox Fiori application, the PO number is displayed in the left pane; however, the PO item details ( ex: Material, Vendor, User etc..) are not visible in the right pane in SAP S/4HANA 2025. \n The Approve and Reject buttons remain available, and users can still perform approval actions. \n SAP S/4HANA 2022: PO item details are displayed correctly during approval. \n SAP S/4HANA 2025: PO item details are no longer displayed, although approval functionality remains available. \n We would like to determine whether additional configuration adjustments are required in SAP S/4HANA 2025 \n Expected Behavior: \n The PO item details should remain visible in the My Inbox application during the approval process, consistent with the behavior in SAP S/4HANA 2022. \n SAP S/4HANA 2022: PO item details are displayed correctly during approval. \n\n SAP S/4HANA 2025: PO item details are no longer displayed, although approval functionality remains available. \n Thanks & Regards, \n Manohar."
+  },
+  {
+   "key": "164d610dbd606e63",
+   "title": "[ESCALATION] Certification Support Case #5000482206 stuck in process for 14 days - Exam technical bu",
+   "link": "https://community.sap.com/t5/financial-management-q-a/escalation-certification-support-case-5000482206-stuck-in-process-for-14/qaq-p/14548159",
+   "published": "2026-12-27T19:04:20+00:00",
+   "author": "Mouadmzr007",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello SAP Learning Team, Could someone please help check the status of my support case #5000482206 ? \n It has been stuck in \"In Process\" for over 6 days following a technical system issue during my C_TS4FI exam on 2026-12-13 . I am awaiting confirmation on the recredit of my lost exam attempt. Thank you very much for your help!"
+  },
+  {
+   "key": "b4ac9e1dfc52cb74",
+   "title": "Posting issue on J_1IG_INV",
+   "link": "https://community.sap.com/t5/financial-management-q-a/posting-issue-on-j-1ig-inv/qaq-p/14548158",
+   "published": "2026-12-27T18:24:31+00:00",
+   "author": "AmolJaiswal1",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello All, \n We are trying to post invoice using J_1IG_INV to generate the receiving plant's accounting document so the business can claim Input Tax Credit during inter-plant stock transfers, however during this course system is throwing below error message \n \"Info Record could not be determined: Bad input data\" Screen attached. \n This started appearing post our system upgrade(stack upgrade SP37) on dated 20.12.2026. \n We strongly suspect the error is coming from Function Module: J_1IG_INB_INV_CREATE based on error message. We had posted similar invoice previously before stack upgrade. \n We are on ECC 6. Any clue or idea to fix this issue? Let me know. \n Regards, Dipak"
+  },
+  {
+   "key": "dac3ae231684eb2f",
+   "title": "SAP learning hub subscription",
+   "link": "https://community.sap.com/t5/questions-about-sap-websites/sap-learning-hub-subscription/qaq-p/14548155",
+   "published": "2026-12-27T17:39:14+00:00",
+   "author": "Vishw2026",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello All, \n Good day!! \n Need some information for learning hub and parches process. \n Regards, \n Vishwamber.N"
+  },
+  {
+   "key": "3089f5347bc9fcd2",
+   "title": "Certification exam blocked by additional email prompt.",
+   "link": "https://community.sap.com/t5/sap-learning-q-a/certification-exam-blocked-by-additional-email-prompt/qaq-p/14548112",
+   "published": "2026-12-27T10:22:46+00:00",
+   "author": "farhan-_99",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "I’m a student trying to start a certification exam. The exam page asks me to add an additional email to my SAP Universal ID, but I have already added one. The prompt still appears and I cannot proceed. Exact prompt: \n Your SAP Universal ID is missing a second email link \n Additional email verified and visible in Account Manager"
+  }
+ ],
+ "triage": {
+  "0": {
+   "i": 0,
+   "category": "Analytics & Data",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Asks how to show only the date part of a DateTime field in a SuccessFactors Story report calculated column, with a GMT+3 offset issue."
+  },
+  "1": {
+   "i": 1,
+   "category": "Developer Tools & DevOps",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Part 5 of a CI/CD and CTMS series covering SAP Cloud ALM features, production approval, and CTMS-side changes, with interview questions."
+  },
+  "2": {
+   "i": 2,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Explains a Qatar Religion field replication failure from SuccessFactors EC to ECP caused by a two-character mapping issue."
+  },
+  "3": {
+   "i": 3,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Duplicate of the Qatar Religion replication post: the two-character target field max length error from EC to ECP."
+  },
+  "4": {
+   "i": 4,
+   "category": "BTP & ABAP Cloud",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Shows how to deploy pgweb as a Docker app on BTP Cloud Foundry to browse PostgreSQL tables when pgAdmin cannot connect."
+  },
+  "5": {
+   "i": 5,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Duplicate of the Qatar Religion replication post: the two-character target field max length error from EC to ECP."
+  },
+  "6": {
+   "i": 6,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Introduces SAP Batch Release Hub for Life Sciences for pharmaceutical batch release assessment and decision-making."
+  },
+  "7": {
+   "i": 7,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks how to build module-wise folders in DMS Document Browser on SAPContentServer and auto-assign CV01N documents to them."
+  },
+  "8": {
+   "i": 8,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Ansible for Basis admins: building a reusable SAP system inventory from hostnames with Jinja to compare instances and patch levels."
+  },
+  "9": {
+   "i": 9,
+   "category": "AI & Joule",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Explains the Agent Evaluation feature in Joule Studio, released with TechEd 2026, for testing AI agents built by developers."
+  },
+  "10": {
+   "i": 10,
+   "category": "Analytics & Data",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Adds Million/Thousands/Default radio buttons in SAP Analytics Cloud with onSelect scripts to rescale chart and table display."
+  },
+  "11": {
+   "i": 11,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Consulting piece on turning AI readiness assessment scores into a four-quarter roadmap for organizations."
+  },
+  "12": {
+   "i": 12,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Shares a segregation-of-duties ruleset for Joule actions in S/4HANA Private Cloud to help access reviewers spot SoD conflicts."
+  },
+  "13": {
+   "i": 13,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Personal blog post about a reunion with a former colleague."
+  },
+  "14": {
+   "i": 14,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Documents an alternate key inconsistency between SAP PowerDesigner and erwin Data Modeler during a data modeling tool migration."
+  },
+  "15": {
+   "i": 15,
+   "category": "Developer Tools & DevOps",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Part 6 of the CI/CD and CTMS series on why a pipeline alone was insufficient: build consistency, node settings, import queues and roles."
+  },
+  "16": {
+   "i": 16,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Announces a LinkedIn page for the SAP Community Charlotte local group."
+  },
+  "17": {
+   "i": 17,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Asks why PO item details are missing in My Inbox during flexible workflow approval in S/4HANA 2025 but not 2022."
+  },
+  "18": {
+   "i": 18,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Escalation asking SAP Learning to resolve a certification support case stuck after a technical exam failure."
+  },
+  "19": {
+   "i": 19,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "J_1IG_INV invoice posting for inter-plant stock transfers fails with 'Info Record could not be determined: Bad input data'."
+  },
+  "20": {
+   "i": 20,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks for information about SAP Learning Hub subscriptions and purchase process."
+  },
+  "21": {
+   "i": 21,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Student cannot start a certification exam because the SAP Universal ID second-email prompt persists despite a verified additional email."
+  }
+ },
+ "deep": {
+  "9": {
+   "summary": "The post introduces Agent Evaluation in Joule Studio, described as unveiled at TechEd 2026, and separates offline evaluation (validation before production) from online evaluation (continuous assessment after deployment). It uses a Sales Order Escalation Agent that flags Pending, Open, or Blocked orders older than 10 days to show how to design scenarios across order identification, blocking-reason classification, escalation decisions, guardrails, and tool-call robustness. It recommends starting with about 10 of the most critical scenarios and expanding coverage from there. The text is cut off mid-sentence, the online evaluation section is not included, and no UI steps, metric names, or configuration syntax are shown. Some statements are loose, such as agents that 'train themselves' to produce real-time inferences.",
+   "key_points": [
+    "Offline evaluation runs before production; online evaluation monitors agent behaviour after deployment.",
+    "Evaluation should check intermediate steps (tool calls, execution sequence, policy adherence), not only the final answer.",
+    "Example scenarios: orders older than 10 days are identified, orders under 10 days are excluded, and order status is never modified.",
+    "Coverage areas: order identification, blocking-reason classification, escalation decisions, guardrails, tool failures, empty tool responses, duplicate results, and asking for clarification instead of assuming.",
+    "Recommended approach: start with the 10 most critical scenarios by technical and business risk, then expand.",
+    "The post states offline evaluation has been available in trial and production since 'November 2026'."
+   ],
+   "technical_details": [
+    "Joule Studio, low-code and pro-code agent creation",
+    "Offline evaluation vs online evaluation",
+    "Sales order statuses in scope: Pending, Open, Blocked; threshold: more than 10 days",
+    "Guardrail assertions: no sales order modification, no deletion, respect for authorization and approval rules",
+    "Tool-call checks: correct SAP API invocation, graceful handling of tool failures, empty responses, duplicate results",
+    "Release timing as stated in the post: unveiled at TechEd 2026; offline evaluation in trial and production since November 2026"
+   ],
+   "why_it_matters": "Teams deploying agents that touch sales, finance, or procurement data need to test tool calls and guardrails, not just answer quality. The scenario list gives a usable checklist for designing pass/fail cases. The post stays conceptual, so it does not show how to implement or run these evaluations.",
+   "is_release_or_announcement": true,
+   "developer_problem": "How do I verify that an LLM-based agent takes correct actions, calls tools properly, and follows policies and guardrails, both before and after deployment, rather than only giving a plausible final answer?",
+   "teaching_angle": "Give trainees the sales order escalation scenario and ask them to write 10 pass/fail cases, each with expected tool calls and assertions, then rank them by risk. Contrast this with unit tests for deterministic ABAP methods to show why agent outputs need scenario-based evaluation. Correct the 'agents train themselves' statement during the discussion.",
+   "quality": 2
+  },
+  "1": {
+   "summary": "This is only the teaser for Part 5 of a CI/CD and CTMS series, so the body is not available to review. The text says the post covers what the author learned about Cloud ALM features, the production approval step, and CTMS-side changes, said to be checked against SAP documentation, and it includes a 12-question interview section. None of the specific claims can be verified from the text provided. The quality rating is provisional and based only on the teaser.",
+   "key_points": [
+    "Series framing: CI/CD builds, CTMS moves, Cloud ALM decides.",
+    "Covers Cloud ALM features and the production approval step.",
+    "Covers changes on the CTMS side, stated as checked against SAP documentation (not verifiable here).",
+    "Includes a 12-question interview section."
+   ],
+   "technical_details": [
+    "SAP Cloud ALM",
+    "CTMS (transport management side of the pipeline, per series context)",
+    "Production approval step in Cloud ALM",
+    "Interview corner: 12 questions"
+   ],
+   "why_it_matters": "It links build tooling to the governance gate, meaning the production approval step, which is often where interviewers and real projects get stuck. Without the body, the depth and accuracy cannot be judged.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Pair with Part 6 for a full landscape discussion. Ask trainees to map build, transport, and approval onto a real landscape, then check the CTMS and Cloud ALM details against current SAP Help before teaching them.",
+   "quality": 2
+  },
+  "4": {
+   "summary": "The post explains how to browse a PostgreSQL database on SAP BTP (hyperscaler option) when pgAdmin cannot connect. The workaround is to deploy pgweb, a web-based PostgreSQL browser, as a Docker app in a Cloud Foundry space using one manifest and one cf push, then run SQL to inspect tables, keys, and relationships. The author notes that unlike HANA Cloud, BTP has no Database Explorer for PostgreSQL. The teaser does not show the manifest, the SQL, the cause of the timeouts, or how access to the browser is secured.",
+   "key_points": [
+    "pgAdmin times out against the BTP PostgreSQL hyperscaler option, and there is no Database Explorer equivalent to HANA Cloud's.",
+    "Workaround: run pgweb as a Docker app on Cloud Foundry.",
+    "Deployment is one manifest and one cf push.",
+    "Includes SQL for tables, keys, and relationships (queries not shown in the teaser).",
+    "Security is not addressed in the teaser: a public database browser route is an exposure risk."
+   ],
+   "technical_details": [
+    "PostgreSQL on SAP BTP, hyperscaler option",
+    "pgAdmin (desktop client) vs pgweb (web UI deployed as a Docker app)",
+    "Cloud Foundry space, Docker app, manifest.yml, cf push",
+    "Comparison point: HANA Cloud Database Explorer"
+   ],
+   "why_it_matters": "Developers who need read access to PostgreSQL on BTP for debugging or analysis will find this practical. Any such workaround puts a database UI and credentials inside a CF space, so route exposure, authentication, and cleanup need to be part of the design.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use this as a Cloud Foundry lab: write the manifest, bind the service, and read credentials from the environment. Then discuss hardening: restrict or remove the public route, add authentication, and delete the app after use. Also discuss how to diagnose the pgAdmin timeout, since the post does not establish its cause.",
+   "quality": 3
+  },
+  "15": {
+   "summary": "This is a short Part 6 of the CI/CD and CTMS series. It argues that a pipeline alone does not cover the transport side of a project. The teaser lists what a pipeline-only setup would have cost: the same build deployed to every node, settings maintained per node, an import queue, and import roles. It promises four interview questions. The body is not visible, so how the project actually handled these issues cannot be verified.",
+   "key_points": [
+    "Thesis: a pipeline builds the artifact, but transport and import control need more than the pipeline.",
+    "Problems named: same build across all nodes, per-node settings, import queue, import roles.",
+    "Includes four interview questions."
+   ],
+   "technical_details": [
+    "CTMS (SAP transport management, per series context)",
+    "Import queue",
+    "Import roles",
+    "Per-node settings",
+    "Same build deployed across the landscape"
+   ],
+   "why_it_matters": "Separating build from transport and import control is a sound architecture point, and these concepts come up in transport and landscape interviews. The teaser is too short to show implementation detail.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use the four named concepts as an interview drill: for each one, ask what breaks without it and how a transport tool prevents that. Pair with Part 5 for the full landscape picture.",
+   "quality": 2
+  }
+ },
+ "digest": {
+  "headline": "A light day with no core ABAP content: agent evaluation in Joule Studio, CI/CD with CTMS, and browsing BTP PostgreSQL.",
+  "overview": "The most substantial item is an SAP post on Agent Evaluation in Joule Studio, with a usable list of test scenarios for an agent that works on sales orders [9]. Community posts cover two parts of a CI/CD and CTMS series [1][15] and a workaround for browsing PostgreSQL on BTP [4].\n\nNone of the items read today covers ABAP language, RAP, CDS, AMDP, enhancements or ADT, so the deep dives stay with what was collected. The common thread is control: checking what an agent actually does [9], controlling what reaches each system [15], and taking care with any tool that exposes data [4]. The agent post is conceptual and cut off, and both series posts are too short to verify their technical claims.",
+  "top_stories": [
+   {
+    "title": "Agent Evaluation in Joule Studio: test the actions, not only the answer",
+    "summary": "The post separates offline evaluation (before production) from online evaluation (after deployment). It uses a Sales Order Escalation Agent to show scenarios for order identification, blocking-reason classification, escalation, guardrails and tool-call robustness. It recommends starting with about 10 critical scenarios. It says offline evaluation has been available in trial and production since November 2026.",
+    "why_it_matters": "An agent touching sales data can give a plausible answer while calling the wrong API or breaking a rule. The post shows no metric names, UI steps or configuration syntax, and the online evaluation part is not in the text available.",
+    "priority": 1,
+    "refs": [
+     9
+    ]
+   },
+   {
+    "title": "CI/CD builds, CTMS moves, Cloud ALM decides (Parts 5 and 6)",
+    "summary": "Part 6 argues that a pipeline alone does not cover transport: it names same-build deployment to every node, per-node settings, the import queue and import roles. Part 5 covers Cloud ALM, the production approval step and CTMS-side changes. Both include interview questions.",
+    "why_it_matters": "Separating build, transport and approval is a sound way to explain a landscape. Only short text or teasers were available, so check the details against SAP Help before teaching them.",
+    "priority": 2,
+    "refs": [
+     15,
+     1
+    ]
+   },
+   {
+    "title": "pgAdmin cannot connect to BTP PostgreSQL? The author deploys pgweb",
+    "summary": "For the PostgreSQL hyperscaler option, the author runs pgweb as a Docker app in a Cloud Foundry space with one manifest and one `cf push`, then inspects tables, keys and relationships with SQL.",
+    "why_it_matters": "It is a practical route for debugging access. The teaser does not show the manifest, the cause of the timeouts or how access is secured, and an open database browser route is an exposure risk.",
+    "priority": 2,
+    "refs": [
+     4
+    ]
+   }
+  ],
+  "releases": [
+   {
+    "title": "Agent Evaluation in Joule Studio",
+    "summary": "Described as unveiled at TechEd 2026. According to the post, offline evaluation has been available in trial and production since November 2026. It is meant to validate agents before production; online evaluation assesses them continuously after deployment.",
+    "refs": [
+     9
+    ]
+   }
+  ],
+  "deep_dives": [
+   {
+    "title": "Designing evaluation scenarios for an agent that acts on business data",
+    "explanation": "The example is a Sales Order Escalation Agent that flags orders in status `Pending`, `Open` or `Blocked` that are older than 10 days [9]. The point is that evaluation must look at intermediate steps: which tools were called, in what order, and whether policy was followed. A correct-looking final answer is not enough.\n\nThe scenarios fall into clear groups. Functional: orders older than 10 days are identified, newer ones are excluded, and blocking reasons are classified before an escalation decision. Guardrails: the agent never modifies or deletes a sales order and respects authorization and approval rules. Robustness: the correct SAP API is called, and tool failures, empty responses and duplicate results are handled. The agent should also ask for clarification instead of assuming [9].\n\nThe recommended start is about 10 scenarios, chosen by technical and business risk, with coverage expanded from there [9].\n\nFor an ABAP developer, my suggestion is to split the problem. Rules such as the age threshold are deterministic and can be covered by ordinary unit tests. Tool selection and behaviour under ambiguity need scenario-based evaluation. Also test the boundary of exactly 10 days: \"older than 10 days\" excludes it, and a test should make that explicit.\n\nLimits of the source: it is conceptual, the text is cut off, and it shows no way to implement or run the evaluations. Its remark that agents \"train themselves\" to produce real-time inferences is loose and should not be repeated as fact.",
+    "key_concepts": [
+     "Offline vs online evaluation",
+     "Tool-call and sequence checks",
+     "Guardrail assertions",
+     "Risk-based scenario selection",
+     "Negative and failure cases"
+    ],
+    "refs": [
+     9
+    ]
+   },
+   {
+    "title": "Why a pipeline is not a transport landscape",
+    "explanation": "The series frames the roles as: CI/CD builds, CTMS moves, Cloud ALM decides [1]. Part 6 argues that the pipeline alone was not enough for the project [15].\n\nFour concerns are named: the same build deployed to every node, settings maintained per node, an import queue, and import roles [15]. In design terms, ask of any setup: is the tested artifact the one that reaches production, where does node-specific configuration live, what is waiting to be imported, and who is allowed to import it? These questions are my framing; the teaser does not show how the project answered them.\n\nPart 5 adds the governance layer with Cloud ALM and its production approval step, plus changes on the CTMS side [1]. The author says these were checked against SAP documentation, but the body was not available, so nothing about the configuration can be confirmed here.\n\nABAP developers can compare this with the transport discipline they already know, but should treat it as an analogy and not assume CTMS behaves like classic CTS.",
+    "key_concepts": [
+     "Build once, deploy to all nodes",
+     "Per-node configuration",
+     "Import queue",
+     "Import roles",
+     "Production approval"
+    ],
+    "refs": [
+     15,
+     1
+    ]
+   }
+  ],
+  "trending_problems": [
+   {
+    "theme": "Proving that an agent acted correctly",
+    "description": "Teams need to check tool calls, execution order, policy adherence and guardrails before and after deployment, not only whether the final answer sounds right.",
+    "teaching_tip": "Have students write 10 pass/fail cases for the sales order scenario, each with expected tool calls and assertions, then rank them by risk.",
+    "refs": [
+     9
+    ]
+   },
+   {
+    "theme": "Controlling what reaches production",
+    "description": "A build pipeline does not by itself settle per-node settings, import queues, import roles or approval.",
+    "teaching_tip": "Let students map build, transport and approval onto a real landscape and name an owner for each step.",
+    "refs": [
+     15,
+     1
+    ]
+   },
+   {
+    "theme": "Inspecting PostgreSQL on BTP",
+    "description": "The author reports that pgAdmin times out against the hyperscaler option and that there is no equivalent of HANA Cloud's Database Explorer.",
+    "teaching_tip": "Run it as a Cloud Foundry lab and require a hardening step: authentication, restricted or no public route, and removal of the app after use.",
+    "refs": [
+     4
+    ]
+   }
+  ],
+  "post_drafts": [
+   {
+    "title": "Testing agents: check the actions",
+    "text": "*Testing an AI agent? Don't stop at the final answer.*\n\nSAP's sales order escalation example suggests checking:\n• Right orders picked (older than 10 days)\n• Correct API/tool calls\n• No modification or deletion of orders\n• Tool failures and empty responses\n• Asks when unsure, instead of assuming\n\n*Takeaway:* start with your 10 riskiest scenarios.\nhttps://community.sap.com/t5/technology-blog-posts-by-sap/inside-ai-agent-evaluation-in-joule-studio/ba-p/14548235"
+   },
+   {
+    "title": "Pipeline is not the whole story",
+    "text": "*A CI/CD pipeline builds. Who controls the import?*\n\nQuestions to ask about your BTP landscape:\n• Does every node get the same build?\n• Where are per-node settings kept?\n• What is in the import queue?\n• Who holds the import role?\n\n*Takeaway:* design build, transport and approval as separate concerns.\nhttps://community.sap.com/t5/technology-blog-posts-by-members/sap-ci-cd-ctms-part-6-why-the-pipeline-alone-was-not-enough/ba-p/14548135"
+   },
+   {
+    "title": "Browsing PostgreSQL on BTP",
+    "text": "*pgAdmin timing out on BTP PostgreSQL?*\n\nOne workaround shared in the community:\n• Deploy pgweb as a Docker app on Cloud Foundry\n• One manifest, one `cf push`\n• Inspect tables, keys and relationships with SQL\n\n⚠️ *Secure it:* a public database browser is a real risk. Add authentication and remove it after use.\nhttps://community.sap.com/t5/technology-blog-posts-by-members/how-i-browse-our-postgresql-database-on-sap-btp-cloud-foundry-when-pgadmin/ba-p/14547751"
+   }
+  ],
+  "interview_questions": [
+   {
+    "question": "You have an agent that escalates sales orders older than 10 days. How would you test it before production?",
+    "answer": "I would define scenarios with expected outcomes and expected tool calls, not only expected answer text. Functional cases cover status `Pending`, `Open` and `Blocked`, orders on both sides of the 10-day threshold, and blocking-reason classification before escalation. Guardrail cases assert that no order is modified or deleted and that authorization and approval rules are respected. Robustness cases cover tool failures, empty responses, duplicates and ambiguous requests where the agent should ask for clarification. I would start with about 10 cases ranked by business and technical risk, then expand, and continue with online evaluation after go-live.",
+    "level": "Senior",
+    "refs": [
+     9
+    ]
+   },
+   {
+    "question": "Why is a CI/CD pipeline alone not enough to manage delivery across a multi-node BTP landscape?",
+    "answer": "A pipeline produces and can deploy a build, but the landscape also needs control over movement between nodes. The same build should reach every node, so that production receives what was tested. Node-specific settings must be maintained per node rather than baked into the build. An import queue shows what is waiting, and import roles limit who can bring it in. In the setup described in the series, CI/CD builds, CTMS moves and Cloud ALM decides, including the production approval step.",
+    "level": "Architect",
+    "refs": [
+     15,
+     1
+    ]
+   },
+   {
+    "question": "You need read access to a PostgreSQL database on BTP and your desktop client times out. What would you do, and what risks would you manage?",
+    "answer": "First I would try to establish why the connection times out, since the source material does not give the cause. One reported workaround is to deploy pgweb as a Docker app in a Cloud Foundry space using a manifest and `cf push`. That places a database UI and database access inside the space, so I would require authentication and avoid or restrict the public route. I would also use a read-only database user where possible, keep credentials out of source control, and delete the app when the analysis is finished.",
+    "level": "Mid-level",
+    "refs": [
+     4
+    ]
+   }
+  ],
+  "class_idea": {
+   "title": "Test the actions: ABAP Unit for the rules and guardrails behind an agent",
+   "why_now": "SAP's agent evaluation post stresses checking tool calls, guardrails and failure handling, not just the final answer [9]. ABAP developers can practise the same thinking on the deterministic logic an agent would call. The ABAP design below is my proposal; the post does not cover ABAP.",
+   "outline": [
+    "Offline vs online evaluation, and why intermediate steps matter",
+    "Split the scenario into deterministic rules and agent behaviour",
+    "Define the rule: status Pending, Open or Blocked and older than 10 days",
+    "Isolate data access and escalation behind ABAP interfaces",
+    "Guardrails as assertions: no update or delete of orders",
+    "Failure cases: empty result, duplicates, data access exception",
+    "Rank 10 cases by risk and discuss what unit tests cannot cover"
+   ],
+   "exercise": "In ADT, create an escalation class with local types and two interfaces, one for reading orders and one for escalating. Write ABAP Unit tests with local test doubles: 9, 10 and 11 days old, a non-relevant status, an empty result, duplicate orders and a read exception. Pass the current date in as a parameter so results are repeatable, and have the doubles record calls so tests can assert what was and was not invoked.",
+   "refs": [
+    9
+   ]
+  },
+  "whatsapp_highlights": "Joule Studio Agent Evaluation: test tool calls and guardrails, not just answers | CI/CD builds, CTMS moves, Cloud ALM decides: why a pipeline alone falls short | pgAdmin timing out on BTP PostgreSQL? Try pgweb on Cloud Foundry, but secure it"
+ }
+}
