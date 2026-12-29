@@ -405,5 +405,181 @@
   "feed": "SAP Community discussions",
   "kind": "discussion",
   "text": "Starting next week, SAP ERP 6.0 (EhP 6–8) enters its final year of mainstream maintenance. On slides, the direction is clear—clean core, standard processes, S/4HANA. In actual SD/OTC projects, it rarely feels that tidy. \n For those still on ECC or mid-transition, what has been the toughest call so far: retiring years of custom Z-code, getting business sign-off to let go of old workarounds, dealing with reporting/historical data, or just lining up testing bandwidth?"
+ },
+ {
+  "key": "49ddc4c12ccc179e",
+  "title": "Counting Additional Stock in Product-Based Physical Inventory in Embedded EWM",
+  "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-members/counting-additional-stock-in-product-based-physical-inventory-in-embedded/ba-p/14548683",
+  "published": "2026-12-29T06:54:05+00:00",
+  "author": "Asmithaa",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Introduction \n Physical inventory is one of the key activities in EWM, as it keeps system stock in line with what is physically in the warehouse. It also varies drastically from business to business, and different processes bring different challenges. In this post, I address one that we came across in our business: how to record stock that is physically found during a product-based count but has zero stock in the system. \n In this case, the products were divided into categories A, B and C by value, with A being the highest. A physical inventory document was created for the category being counted, and all the bins holding Category A products were counted as well. This combined product-specific and bin-specific counting. Since the product was the focus, we used product-based counting. The category division was a separate customization and is not the subject of this post. \n The challenge \n During counting, we found products in the bins that were not in the system. Their stock in EWM was zero, so there was no physical inventory item to count them against. \n Product-based counting: This procedure verifies or records whether the expected product is present in the storage bin, so a different product with zero stock cannot be added to the current document. \n Bin-based counting for the affected bins: With this procedure, we cannot add only the additionally found product. All the products in the storage bin must be counted again. If only the missing product is counted and the counts of the other products are not recorded, the stock of the remaining products is lost. The example below shows this. \n Stock in the storage bin before counting: \n\n Count results entered in the physical inventory document only for the additionally found product: \n\n Stock in the storage bin after posting the document: \n\n This is how bin-specific counting works in EWM: all the stock in the bin has to be counted as a whole. If only the missing product is counted, the system treats it as the only stock present in the bin, so the stock of the existing product is lost, as the screenshots above show. \n Neither option lets us record the found stock as a normal physical inventory difference. The table below summarizes the options. \n\n Option \n Can add found stock? \n Effect on existing stock \n Result \n\n Product-based count \n No \n No effect \n Cannot add the missing product \n\n Bin-based count of the original bin \n Yes \n All products in the bin must be counted again \n Stock of uncounted products is lost \n\n Count in a dedicated PHYINV bin (this post) \n Yes \n None \n Found stock posts as a PI difference \n The workaround \n We first ran the product-based count as usual. For the products found without system stock, we ran a separate bin-based count in a dedicated bin that is kept empty. This way, the found stock posts as a regular physical inventory difference in both EWM and ERP. \n Note that PHYINV is a virtual bin used only in the system. The found products stay in the bins where they were found during the audit and are not physically moved. Because such products cannot be added to the count directly, the virtual bin lets us create a physical inventory document for them. \n Prerequisites \n A dedicated storage type (EXES) is created for the counting bin. It is not included in the storage type search strategies for putaway or stock removal, which keeps the stock from being used while it waits to be moved. In addition, the storage bin is blocked for both putaway and stock removal. \n Assign the storage type to a physical inventory area so that physical inventory can be performed for the bin. \n Step 1: Create an empty storage bin for the count \n Create an empty storage bin, for example PHYINV, with both putaway and stock removal blocked. \n\n Step 2: Create the physical inventory document \n In /SCWM/PI_CREATE, select the HL procedure, enter the storage bin name and create the document. \n\n Step 3: Count the found products \n In /SCWM/PI_PROCESS, enter the document number, select the line item and choose Count. Enter the product, the count, the party entitled to dispose, the owner and the stock type. \n\n Step 4: Save and post the differences in EWM \n Save the document and post the differences in EWM. This updates the stock in EWM. \n\n Stock in EWM: \n\n Step 5: Post the differences to ERP \n In /SCWM/DIFF_ANALYZER, post the differences to ERP. This generates a warehouse task in EWM, which in turn generates a material document in ERP for movement type 712 (physical inventory difference posting). \n\n In the difference analyzer, the differences are shown with a minus sign (5- and 3-). A minus sign indicates a surplus: the counted quantity is higher than the book stock, so posting the difference adds the stock and creates an inventory gain in ERP. \n Material document list in ERP, showing movement type 712: \n\n Material document posted in ERP: \n\n Step 6: Remove the blocks and move the found stock \n After the final posting is done, remove the putaway and stock removal blocks from the PHYINV bin and move the found stock in the system to the bins where the products were found during the audit. The products are already physically in those bins, so this is a system movement only. \n\n Batch and serial number products \n The same method works for products managed with batches and serial numbers. In the count item, the batch is entered in the Batch field, and the serial numbers are entered in the Serial Number table below it. \n\n Controlling who can post the differences \n Posting of differences is controlled by tolerances at both levels. For the first-level posting in /SCWM/PI_PROCESS, the tolerances are maintained in /SCWM/PI_USER. For the second-level posting in /SCWM/DIFF_ANALYZER, they are maintained in /SCWM/PI_USER_DIFF. Only the users maintained in these tables can post the differences, so found stock cannot be posted by everyone. \n Why this works \n Because the stock is counted in a physical inventory document and posted through the normal difference flow, the found stock appears as a physical inventory difference in EWM and ERP. In ERP, the material document is posted with movement type 712, so it is part of the standard physical inventory process and no separate goods receipt is needed. The storage type setup keeps the stock out of putaway and stock removal while it waits to be moved. \n Limitations and risks \n This is a workaround, not a standard feature. \n It needs a dedicated storage type and bin. \n The stock must be moved out of PHYINV after the final posting. If it is forgotten, the stock stays in PHYINV and the issue typically surfaces when a delivery is created and the system reports that the source storage bin cannot be found. The stock can then be identified in PHYINV and moved back to its original bin. \n It may not suit every process. It fits businesses that count by product but still need to record products that are physically present and have zero system stock. \n Conclusion \n If your business counts by product and occasionally finds stock that the system does not know about, counting it in a dedicated bin posts it as a proper physical inventory difference without disturbing the rest of the count. I would be interested to hear how others handle this in their projects."
+ },
+ {
+  "key": "5e96d7d2a285cc78",
+  "title": "Optimizing Offer Letters with Conditional Tokens in SAP SuccessFactors Recruiting",
+  "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-members/optimizing-offer-letters-with-conditional-tokens-in-sap-successfactors/ba-p/14543749",
+  "published": "2026-12-29T06:43:35+00:00",
+  "author": "udaymahobia",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Discover how to configure Conditional Offer Letter Tokens in SAP SuccessFactors Recruiting to dynamically insert salary allowance paragraphs into offer letters. This practical guide covers ConditionalOfferLetterToken, custom MDF lookup tables, business rules, and testing scenarios using Travel Allowance, Overtime Allowance, Dearness Allowance, House Rent Allowance, and Special Allowance."
+ },
+ {
+  "key": "783dbd30871fc43d",
+  "title": "A Successful Costing Run Is Not the End: Standard Cost Release Checks in SAP S/4HANA",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/a-successful-costing-run-is-not-the-end-standard-cost-release-checks-in-sap/ba-p/14547002",
+  "published": "2026-12-29T06:21:03+00:00",
+  "author": "JAYREDDY",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "A clean costing run is not the end. These are the checks I do around standard cost release in S/4HANA."
+ },
+ {
+  "key": "9a2dc1b8c27f27cf",
+  "title": "Trigger Sales Document Item Processing based on Header Changes",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/trigger-sales-document-item-processing-based-on-header-changes/ba-p/14548288",
+  "published": "2026-12-29T06:18:25+00:00",
+  "author": "zhaoyo",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Learn how to use Developer Extensibility BAdIs in SAP S/4HANA Cloud Public Edition to process sales document items and update item custom fields when header data changes."
+ },
+ {
+  "key": "342c18f178f09d72",
+  "title": "SAP у 2026: підсумки року та тренди, які визначать наступні 12 місяців",
+  "link": "https://community.sap.com/t5/kyiv-blog-posts/sap-%D1%83-2026-%D0%BF%D1%96%D0%B4%D1%81%D1%83%D0%BC%D0%BA%D0%B8-%D1%80%D0%BE%D0%BA%D1%83-%D1%82%D0%B0-%D1%82%D1%80%D0%B5%D0%BD%D0%B4%D0%B8-%D1%8F%D0%BA%D1%96-%D0%B2%D0%B8%D0%B7%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C-%D0%BD%D0%B0%D1%81%D1%82%D1%83%D0%BF%D0%BD%D1%96-12-%D0%BC%D1%96%D1%81%D1%8F%D1%86%D1%96%D0%B2/ba-p/14546422",
+  "published": "2026-12-29T06:00:00+00:00",
+  "author": "Volodymyr",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Останній пост цього року. І найважливіший. \n У 2026 SAP зробила ставку на «Autonomous Enterprise»: від асистента, що відповідає на запитання, до агентів, які самі виконують процеси. \n 5 головних трендів, що залишаються з нами: \n 🤖 Від Joule-чату до Joule-агентів \n 50+ асистентів і понад 200 агентів для фінансів, закупівель, supply chain, HR. Частина з них поки що в preview, тож 2027 стане роком реальних пілотів, а не демо. \n 🧩 Одна платформа: BTP + Business Data Cloud + Business AI \n Joule Studio, Knowledge Graph і AI Agent Hub для керування агентами. BTP тепер основа AI-сценаріїв, а не додаток до проєкту. \n ⚡ Міграції на S/4HANA прискорюються \n Стандартна підтримка ECC закінчується наприкінці 2027. Ринок консультантів напружений, чекати дедалі дорожче. \n 🔍 Дані й процеси перед AI \n Агентам потрібні чисті master data і зрозумілі процеси. Process Mining та Signavio лишаються корисними для Discovery. \n 💰 Ціна AI у 2027 \n Joule Studio 2.0 безкоштовний лише до 31.12.2026. Умови на 2027 поки невідомі, тож закладайте це в бюджет. \n Що освоїти у 2027: \n → Joule та Joule Studio \n → SAP BTP / Business AI Platform \n → Business Data Cloud і якість даних \n → Governance і безпека агентів \n Головний висновок 2026: SAP уже не «просто ERP», а платформа з агентами, даними й AI. Але між презентацією і продуктивним використанням ще є відстань. Пілотуйте на конкретних процесах, не вірте демо. \n Дякую кожному підписнику за цей рік! З Новим роком 🎉"
+ },
+ {
+  "key": "2c4b2a24a29339e6",
+  "title": "SAP CI/CD + CTMS, Part 7: Ten risks I actually ran into",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/sap-ci-cd-ctms-part-7-ten-risks-i-actually-ran-into/ba-p/14548137",
+  "published": "2026-12-29T04:30:00+00:00",
+  "author": "AbhishekKumar_SAP",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "The closing part of the series: ten risks from my CI/CD and CTMS landscape, what I saw, and the first fix for each. No theory, with four interview questions."
+ },
+ {
+  "key": "54f8b17139a6afff",
+  "title": "Courses Recomendation",
+  "link": "https://community.sap.com/t5/financial-management-q-a/courses-recomendation/qaq-p/14548591",
+  "published": "2026-12-28T23:48:42+00:00",
+  "author": "Helen08",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hello SAP Community! Can you recommend some courses for me to do? I handle the inventory of a warehouse. I've been working with S4P S/4 Production around 4 years now but I'm always open to learn new tricks and info that might improve my skills at work."
+ },
+ {
+  "key": "668415fcabae1762",
+  "title": "S/4HANA Cloud Public Edition: Custom DRC eDocument not created for Dominican Republic",
+  "link": "https://community.sap.com/t5/financial-management-q-a/s-4hana-cloud-public-edition-custom-drc-edocument-not-created-for-dominican/qaq-p/14548566",
+  "published": "2026-12-28T22:18:07+00:00",
+  "author": "Diegolml",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hello SAP Community, \n We are implementing a custom electronic invoicing process for the Dominican Republic in SAP S/4HANA Cloud Public Edition, using SAP Document and Reporting Compliance and Developer Extensibility. \n The custom eDocument is not being created as expected. We have confirmed through debugging that our BAdI implementations are called. However, we also observe the standard process determination assigning DOINV , while our required custom process is ZDOINV . \n We need help understanding the determination sequence and the configuration required for the custom creation flow. \n Documentation followed \n We followed these SAP references: \n SAP Learning — Creating Electronic Document and Legal Report \n SAP Help documentation used for the implementation \n EDOC_ADAPTOR_CLOUD BAdI Implementation for CHANGE_EDOCUMENT_TYPE \n Expected scenario \n When creating an SD billing document, we expect: \n Parameter Expected value \n Country DO \n Company code DO20 \n Source type SD_INVOICE \n Billing type F2 \n Custom eDocument type ZDO_INV \n Custom process ZDOINV \n Process version 0001 \n The eDocument type ZDO_INV has been created with customer table ZEDO_DO . \n Custom process and class determination \n Our class ZCL_DO_EDOCUMENT_BASE_EXT implements IF_EDOCUMENT_BASE_EXT . \n The process determination contains: METHOD if_edocument_base_ext~determine_process.\n\n IF is_edocument-source_type = 'SD_INVOICE'.\n cv_proc_name = 'ZDOINV'.\n cv_proc_version = '0001'.\n ENDIF.\n\nENDMETHOD. \n The debugger confirms that this method is called and execution reaches both assignments. \n For completeness, the currently active class determination during this test is: METHOD if_edocument_base_ext~determine_edocument_class.\n\n* cv_edoc_class_name = 'ZCL_EDOC_EXT_DO'.\n cv_edoc_class_name = 'ZCL_DRC_EDOCUMENT'.\n\nENDMETHOD.METHOD if_edocument_base_ext~determine_edocument_class.\n\n* cv_edoc_class_name = 'ZCL_EDOC_EXT_DO'.\n cv_edoc_class_name = 'ZCL_DRC_EDOCUMENT'.\n\nENDMETHOD. \n We include the current class selection because we would also like to verify its consistency with the custom process. \n Specific point where the standard determination is executed \n In CL_EDOCUMENT->PREPARE , around line 2984, the framework evaluates: IF ms_edocument-edoc_category =\n gc_edoc_category-created_in_extension. \n\n The debugger shows: \n Variable Observed value \n MS_EDOCUMENT-EDOC_CATEGORY Initial \n GC_EDOC_CATEGORY-CREATED_IN_EXTENSION X \n Runtime class of the instance shown CL_EDOCUMENT_LE_DO \n Consequently, the condition is false. Execution skips the extension branch and enters the ELSE branch, which contains: determine_edoc_type( ).\n\nTRY.\n determine_prereq_for_process( ).\n determine_process( ).\n\n IF ms_edocument-edoc_type IS INITIAL.\n determine_edoc_type( ).\n ENDIF.\n\n CATCH cx_edocument.\nENDTRY.\n\ndetermine_interface_type( ). \n The call to DETERMINE_PROCESS , around line 3024, executes the implementation in CL_EDOCUMENT_LE_DO . That method assigns: ms_edocument-process = 'DOINV'.\nms_edocument-process_version = gc_edoc_proc_vers-v1. \n\n After this method executes, we observe: MS_EDOCUMENT-EDOC_TYPE = ZDO_INV\nMS_EDOCUMENT-PROCESS = DOINV\nMS_EDOCUMENT-PROCESS_VERSION = 0001 \n This is the central issue we need to understand: the standard determination produces DOINV/0001 , instead of the required custom process ZDOINV/0001 . \n Two different instances observed during the same billing operation \n We also identified a distinction in the call sequence: \n The CL_EDOCUMENT_LE_DO instance described above executes the standard determination and assigns DOINV/0001 . \n A subsequent CL_EDOCUMENT_EXT instance is reached through CL_EDOC_FACTORY->GET_EDOC_INSTANCES . This instance calls our IF_EDOCUMENT_BASE_EXT~DETERMINE_PROCESS implementation, which assigns ZDOINV/0001 . \n For the CL_EDOCUMENT_EXT instance, before executing process determination, we observed: MS_EDOCUMENT-EDOC_TYPE = ZDO_INV\nMS_EDOCUMENT-EDOC_CATEGORY = initial\nMS_GENERIC_BADI_FILTER-ADAPTOR = EXT \n Therefore, our custom implementation is being reached, but the overall operation still does not complete the expected custom eDocument creation. \n We need to understand whether the standard and extension instances are expected to coexist, and which determination controls the final creation result. \n Additional test with EDOC_ADAPTOR_CLOUD \n Following the SAP Community article, we also created an implementation of EDOC_ADAPTOR_CLOUD in enhancement spot ES_EDOCUMENT_CLOUD . \n Implementation details: \n Enhancement implementation: ZEI_EDOC_ADAPTOR_DO \n BAdI implementation: ZBADI_EDOC_ADAPTOR_DO \n Implementing class: ZCL_EDOC_ADAPTOR_DO \n Filters: COUNTRY = DO , GENERIC_FILTER initial \n The method contains: METHOD if_edoc_adaptor_cloud~change_edocument_type.\n\n CHECK iv_source_type = 'SD_INVOICE'.\n CHECK is_source_data-billing_header-bukrs = 'DO20'.\n CHECK is_source_data-billing_header-fkart = 'F2'.\n\n cv_edoc_type = 'ZDO_INV'.\n\nENDMETHOD. \n This implementation is active and is called. We verified the input values SD_INVOICE , DO20 and F2 . \n However, CV_EDOC_TYPE already contains ZDO_INV before our assignment in the observed call. This additional implementation did not resolve the issue with process determination and creation. \n Questions \n Is an initial EDOC_CATEGORY expected when implementing the custom process through EDOCUMENT_BASE_EXT , or should it contain X ? Which supported mechanism determines this field? \n Why does the billing operation execute the standard CL_EDOCUMENT_LE_DO determination as well as the extension instance? Is this coexistence expected? \n How should we configure the framework so that the custom eDocument is created using ZDOINV/0001 , while the standard instance determines DOINV/0001 ? \n What configuration should we check for consistency between the custom eDocument type, process, process version and class returned by DETERMINE_EDOCUMENT_CLASS ? \n Which subsequent method or validation should we inspect to identify the exact point preventing custom eDocument creation? \n Thank you for your help."
+ },
+ {
+  "key": "93ebe102bec2f832",
+  "title": "I WANT TO BE A SAP PROFESIONAL",
+  "link": "https://community.sap.com/t5/technology-q-a/i-want-to-be-a-sap-profesional/qaq-p/14548554",
+  "published": "2026-12-28T20:55:56+00:00",
+  "author": "uweh_godwin",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hello SAP Community, \n I am eager to build my career as an SAP professional, with a specific focus on Joule Studio and AI-driven development on the SAP platform. I am reaching out to ask for guidance from experienced professionals on the best path to go from learning the fundamentals to implementing real-world solutions. \n Specifically, I would appreciate your advice on: \n\n Learning Path & Resources: Which official SAP Learning Journeys, courses, or documentation should I start with to build a strong foundation in SAP BTP and Joule Studio? \n\n Hands-On Practice: Are there recommended trial environments, sandboxes, or beginner-friendly tutorials where I can practice building skills, agents, or extensions? \n\n Certifications: Which SAP certifications would give me the strongest credibility when starting out in this area? \n\n Implementation Tips: What common mistakes should beginners avoid when moving from learning to actually implementing solutions in a business environment? \n Thank you in advance for your time, insights, and recommendations. I look forward to learning from this community and contributing as I grow! \n Best regards, [Your Name]"
+ },
+ {
+  "key": "254c11cb7c991ed1",
+  "title": "Bundled Product with Single Invoice Line and Revenue Posting to Two G/L Accounts",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/bundled-product-with-single-invoice-line-and-revenue-posting-to-two-g-l/qaq-p/14548469",
+  "published": "2026-12-28T17:56:36+00:00",
+  "author": "Kasirajan",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hi Team, \n We would like to seek your guidance regarding a business requirement in SAP S/4HANA Cloud Public Edition. \n Business Requirement: Our business intends to sell a bundled product consisting of a printer and an extended warranty. \n The requirement is as follows: \n 1. The printer and extended warranty should be sold together as a single bundled product. \n 2. The customer sales invoice should display only one product line representing the complete bundle. \n 3. The total sales revenue should be allocated and posted to two different G/L accounts: \n o Equipment Sales Revenue: Printer component. \n o Service Sales Revenue: Extended warranty component. \n 4. The Cost of Goods Sold (COGS) should be posted only for the printer, based on its standard cost. \n 5. No COGS should be posted for the extended warranty at the time of printer delivery. \n 6. The extended warranty-related costs should be recognized when third-party maintenance or repair services are incurred. \n Our preference is to achieve this requirement through standard SAP functionality with minimal customization. \n Could you please confirm whether this is achievable through standard SAP functionality (Sales BOM, pricing conditions, or other options) and share the recommended configuration approach. \n Thank you for your support. \n Regards, \n Kasirajan"
+ },
+ {
+  "key": "c1747f6c7e047497",
+  "title": "Joule Studio free exam voucher: retake cost & is passing compulsory?",
+  "link": "https://community.sap.com/t5/sap-learning-q-a/joule-studio-free-exam-voucher-retake-cost-amp-is-passing-compulsory/qaq-p/14548455",
+  "published": "2026-12-28T16:52:19+00:00",
+  "author": "mohit_235",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hi all, I'm preparing for the Joule Studio Developer certification using the free exam voucher offer. Two quick questions: \n\n If I don't pass on my first attempt under the free voucher, do I have to pay for a separate retake (and does it still need to be completed before the voucher deadline)? \n\n Is passing this exam compulsory once the voucher is activated, or is there any penalty/charge if I don't pass?"
+ },
+ {
+  "key": "a84ff71e1b04331f",
+  "title": "Anyone using a multi-year form for performance?",
+  "link": "https://community.sap.com/t5/human-capital-management-q-a/anyone-using-a-multi-year-form-for-performance/qaq-p/14548427",
+  "published": "2026-12-28T16:15:55+00:00",
+  "author": "Chrisww",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Wondering if anyone is using a multi-year form for performance? We have an ask to create a step approach discipline form and am looking to see if anyone has created this type of form."
+ },
+ {
+  "key": "17b5045d91bdbf3e",
+  "title": "SAPB1 10.0 - Supported way to render Crystal Reports layouts server-side for automated printing",
+  "link": "https://community.sap.com/t5/technology-q-a/sapb1-10-0-supported-way-to-render-crystal-reports-layouts-server-side-for/qaq-p/14548425",
+  "published": "2026-12-28T16:12:59+00:00",
+  "author": "EmanueleCroci",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Dear all, \n We are an SAP Business One partner. We are replacing a third-party printing add-on for our customers and want to use only supported SAP components. We need your guidance on two points before we design the solution. \n Environment \n SAP Business One 10.0 SP 2611, Microsoft SQL Server \n Users work in the SAP Business One Web Client \n Document layouts are Crystal Reports layouts managed in the Report and Layout Manager (for example, sales quotation layout QUT20010, type QUT2) \n Use case A user presses a button in a Web Client extension (UI API) on a marketing document. The request is written to a user-defined table through the Service Layer. A Windows service on the customer's server then processes it: \n runs the document's Crystal Reports layout for that document (by DocEntry); \n prints copies on specific printers and paper trays, as configured per user and document type; \n saves the PDF to a network folder; \n sends the PDF by email (Microsoft 365 via Microsoft Graph). \n The Web Client's own print and email functions cover preview and single printing through the browser. They cannot select a printer or paper tray, so we need a server-side component. \n Question 1 – Web Client PDF endpoint \n When a user previews a document, the Web Client calls an internal endpoint: \n GET https://<web-client-host>/crpt/pa/crystal/PDF?objectType=23&reportType=QUT2&docEntrys=<DocEntry>&docNumbers=<DocNum>&objectName=<object name>&previewMode=<true|false>&defaultReportCode=<DocCode> \n The call is authenticated with the Web Client session cookie and an X-CSRF-Token header. With previewMode=true the PDF has a \"Preview\" watermark; with previewMode=false (used by the Web Client \"Print\" action) it does not. \n a) Is this endpoint, or an equivalent documented API, supported for use by an external application such as a Windows service running under a technical user? \n b) If not, what is the supported way on SQL Server to export a document's Crystal Reports layout to PDF on the server? As far as we understand, the API Gateway ExportPDFData is available only on SAP HANA. Please confirm. \n c) Does a technical user logging in to the Web Client or Service Layer for this purpose need its own SAP Business One user license? If so, which license type? \n Question 2 – Crystal Reports runtime licensing \n As an alternative, our Windows service would read the layout file (RDOC.Template) and run it with SAP Crystal Reports for Visual Studio, 64-bit runtime, on the customer's SAP Business One server. It would print directly to a chosen printer and paper tray and export to PDF. The service generates documents on behalf of several SAP Business One users. \n a) Is this use of the Crystal Reports runtime covered by the customer's SAP Business One license? Or does it need a separate license, for example a server or redistribution license for Crystal Reports for Visual Studio? \n b) Is reading the layout from RDOC.Template (for example through CompanyService.GetBlob in the DI API) and running it outside the SAP Business One client a supported scenario? \n c) Which Crystal Reports for Visual Studio runtime version and service pack is compatible with layouts created for SAP Business One 10.0 SP 2611? Is .NET Framework 4.8 required, or is .NET 8 supported? \n A written answer, with references to SAP Notes or documentation where available, would help us choose between the two approaches. \n Thank you and best regards, \n Mr. Emanuele Croci - People Plus SA – SAP Business One Partner"
+ },
+ {
+  "key": "9297411fee3249b2",
+  "title": "SAP Gateway Deep Insert: How Do You Handle Complex Business Transactions?",
+  "link": "https://community.sap.com/t5/technology-q-a/sap-gateway-deep-insert-how-do-you-handle-complex-business-transactions/qaq-p/14548423",
+  "published": "2026-12-28T16:09:27+00:00",
+  "author": "VasanthAnanth",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "When building enterprise applications, we frequently encounter scenarios where one business transaction contains multiple related entities. \n For example, consider an application that creates a business assessment containing: \n\n Header information. \n\n Multiple metric records. \n\n Facility information. \n\n Supporting attachments. \n Sending separate POST requests for every child entity can introduce additional complexity. \n This is where the deep insert capability in SAP Gateway OData services becomes useful. \n In classic SAP Gateway implementations, the CREATE_DEEP_ENTITY method can be used to process nested payloads. \n A simplified payload might look like this: \n {\n \"AssessmentId\": \"10001\",\n \"Description\": \"Risk Assessment\",\n \"MetricSet\": [\n {\n \"MetricId\": \"M001\",\n \"Score\": 80\n },\n {\n \"MetricId\": \"M002\",\n \"Score\": 90\n }\n ]\n} \n The backend can process the header and associated child entities as one logical operation. \n However, important considerations include: \n\n Deep structure mapping. \n\n Validation of child entities. \n\n Transaction consistency. \n\n Error handling. \n\n Duplicate prevention. \n\n Commit and rollback management. \n Questions for ABAP developers: \n\n Do you prefer deep insert or multiple independent POST requests? \n\n How do you manage transactional consistency across header and child tables? \n\n What are the most common challenges you have faced with CREATE_DEEP_ENTITY ? \n\n Have you migrated similar implementations to RAP? \n Let's discuss implementation patterns and best practices. \n #ABAP #SAPGateway #OData #SAPDevelopment #SAPRAP"
+ },
+ {
+  "key": "6d6ef6d5312aaef0",
+  "title": "C_JSD Joule Studio Developer certification exercises in the practice system.",
+  "link": "https://community.sap.com/t5/sap-learning-q-a/c-jsd-joule-studio-developer-certification-exercises-in-the-practice-system/qaq-p/14548418",
+  "published": "2026-12-28T16:03:26+00:00",
+  "author": "PrernaGarg",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "I was enrolling myself for the C_JSD Joule Studio Developer certification exercises in the practice system. It was continuously showing outage. However, I got lucky while trying again and again and got one chance to enroll. The moment I enrolled, it didn't navigate me to the next window pop up of practice system. Rather it went to the same page again wherein it was showing the outage message. In this way, I couldn't login to the practice system. \n Out of hit and trial, I accidently clicked on final exam button in AI role play mode and in that I was asked to show the two AI agents in practice system which I never got the access. Without it, AI role model paused my exam and eventually, time was over and I lost that attempt. \n Now, practice system doesn't let me enroll again since it was one attempt for per user for 24 hours. In this way, because of technical glitch, I lost my attempt of Joule certification."
+ },
+ {
+  "key": "cc7ab516178df4e6",
+  "title": "Unable to Access Joule Studio Practice System",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/unable-to-access-joule-studio-practice-system/qaq-p/14548377",
+  "published": "2026-12-28T13:21:02+00:00",
+  "author": "samettmalkoc",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hello SAP Community, \n I have an active Joule Studio certification voucher in my SAP Learning account, valid until January 31, 2027. My subscription status is Active, and I have one exam attempt available. \n However, I am unable to access the Hands-on Practice for Joule Studio Developer environment \n\n When I click the Enroll/Confirm button, a confirmation window appears stating that the practice system will be available for one day. I click Confirm, but the page does not proceed or redirect me to the practice environment. \n Instead, I am redirected back to the practice system page, where I see the following message: \n \"Looks like we're at capacity right now. All available seats for this system are currently in use.\" \n The next available seat time keeps changing. Even when I try again at the announced availability time, the same issue occurs, and the next available time is pushed forward. \n I have tried multiple times, but I still cannot access the environment. \n My questions: \n\n Is this a temporary capacity issue on SAP's side? \n\n Does clicking Confirm start my 24-hour access period even if I cannot enter the system? \n\n Could this issue affect my certification voucher or exam eligibility? \n\n Is there an alternative way to access the Joule Studio practice environment? \n I would appreciate any help or guidance, as I want to prepare for my certification exam before my voucher expires."
  }
 ]
