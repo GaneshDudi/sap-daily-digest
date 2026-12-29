@@ -1,0 +1,1533 @@
+{
+ "items": [
+  {
+   "key": "88995dbda0bc93d9",
+   "title": "Adding an Attachment to an SRM Purchase Order During Approval Without Changing Its Status",
+   "link": "https://community.sap.com/t5/abap-blog-posts/adding-an-attachment-to-an-srm-purchase-order-during-approval-without/ba-p/14548322",
+   "published": "2026-12-28T11:02:19+00:00",
+   "author": "mithiljain",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Why This Blog \n I worked on a requirement where an approver had to be able to upload an attachment to a Purchase Order directly from the Work Overview (POWL) while the PO was in approval. The upload came from a custom app through an OData media entity ( CREATE_STREAM ), and the PO had to stay exactly where it was in the workflow: same status, same open work item. \n My first attempt was the obvious one: update the PO with BBP_PD_PO_UPDATE . It did add the attachment, but in my testing it also changed the status of the document , which is exactly what I couldn't allow while the approval was still running. I ended up using the PDO layer (the object-oriented API behind the SRM UI) in approval mode , and submit_update instead. This post explains that approach and what I'd watch out for. \n When I searched SAP Community first, I found a few Q&As about attaching documents to a PO with the PDO classes and about adding notes during approval, but nothing describing an upload during approval that keeps the workflow intact. That is why I'm sharing it."
+  },
+  {
+   "key": "8b0d5d7316cbb57b",
+   "title": "How to Enable and Use User Level Analytics in SAP Joule for Consultants (in new UI)",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/how-to-enable-and-use-user-level-analytics-in-sap-joule-for-consultants-in/ba-p/14548275",
+   "published": "2026-12-28T10:40:36+00:00",
+   "author": "YihsuanLin",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "If you manage SAP Joule for Consultants tenant in your organization, you may want to understand how your users actually uses it — which users are active, how many messages they send, and whether adoption is growing over time. Especially if your user based are across teams. SAP Joule for Consultants includes a built-in User Level Analytics feature that makes this possible. \n In this post, I'll walk you through what this feature does, how to enable it step by step in new UI, how to export and interpret the data, and what your users experience along the way. \n You can access new UI by clicking \"Try New Experience\" at the welcome page."
+  },
+  {
+   "key": "d0f852bde01af0a8",
+   "title": "How to Read XSUAA Custom Attributes in SAP CAP Using Role Collection",
+   "link": "https://community.sap.com/t5/sap-cap-blog-posts/how-to-read-xsuaa-custom-attributes-in-sap-cap-using-role-collection/ba-p/14530989",
+   "published": "2026-12-28T10:35:45+00:00",
+   "author": "Gayathri_Vedagiri",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Learn how to configure XSUAA custom attributes in SAP BTP, assign them through Role Collections, and access them in an SAP CAP Node.js application using req.user.attr . This blog walks through the security configuration, role template setup, attribute assignment in BTP Cockpit, and practical implementation of user-specific business authorization."
+  },
+  {
+   "key": "3dcefa1d7c55e426",
+   "title": "Stock Transfers in SAP S/4HANA: One-Step, Two-Step or Stock Transport Order?",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/stock-transfers-in-sap-s-4hana-one-step-two-step-or-stock-transport-order/ba-p/14547987",
+   "published": "2026-12-28T09:56:19+00:00",
+   "author": "Mohamed_Ashraf_Official",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Moving stock between storage locations or plants looks simple, but the procedure you choose decides how many postings you make, when the value moves and where the stock shows while it is on the way. Here is how the options compare."
+  },
+  {
+   "key": "751b128ca68323d6",
+   "title": "DRC Cloud Edition: Minimum Authorizations for SAF-T Poland Online Submission (Sign & Submit)",
+   "link": "https://community.sap.com/t5/financial-management-blog-posts-by-sap/drc-cloud-edition-minimum-authorizations-for-saf-t-poland-online-submission/ba-p/14545780",
+   "published": "2026-12-28T09:25:01+00:00",
+   "author": "kmitrofanov",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "During a recent engagement with a customer implementing SAF-T reporting in Poland using SAP S/4HANA and DRC Cloud Edition, I received a very specific and well-researched question: which DRC Cloud role template does a Polish business user actually need to sign and submit the metadata file and is DRCcDigitalSignatureAdmin sufficient on its own? \n The question was legitimate. The SAP Help Portal documents the available role templates, but does not map them to specific country submission workflows. The result is that customers are left to experiment or raise a support ticket to find the answer. \n If you encounter the same issue, I hope these findings will help you resolve it without spending time experimenting or raising a support ticket."
+  },
+  {
+   "key": "906d1533c9778fab",
+   "title": "Reconciling PRCD_ELEMENTS Pricing Variances Without Falling Into Excel Traps",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/reconciling-prcd-elements-pricing-variances-without-falling-into-excel/ba-p/14547814",
+   "published": "2026-12-28T09:17:24+00:00",
+   "author": "palharevallabh1111",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Why a +50.00 EUR net delta in SE16N PRCD_ELEMENTS exports can hide a 550.00 EUR swing across inactive (KINAK), missing, and cascading MWST lines—plus a 4-step reconciliation method."
+  },
+  {
+   "key": "b8143f4f03eff239",
+   "title": "From System Slowness to HANA Speed: Lessons Learned Migrating from Classic MRP (MD50) to MRP Live",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/from-system-slowness-to-hana-speed-lessons-learned-migrating-from-classic/ba-p/14547884",
+   "published": "2026-12-28T09:10:21+00:00",
+   "author": "Hassan_SAPSCM",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "In short: Our planners were running classic MRP (MD50) across 5,000+ variant line items every day, and the system was paying for it. This post covers how we moved to MRP Live (MD01N) with regenerative planning in a Make-to-Order garment environment, and the four problems we hit along the way: a massive EBAN/EBKN Purchase Requisition explosion caused by a 999-day rescheduling horizon trap, a transport that silently left settings behind, an ABAP dump on number ranges, and BOMs that refused to explode."
+  },
+  {
+   "key": "1e68c21783163883",
+   "title": "What is a YubiKey and Why It's Needed Now Amid Rising Cyber Attacks - Part 1",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/what-is-a-yubikey-and-why-it-s-needed-now-amid-rising-cyber-attacks-part-1/ba-p/14548264",
+   "published": "2026-12-28T09:27:33+00:00",
+   "author": "Yogananda",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Also covers: SAP Cloud Identity Services (IAS) now supports YubiKey as phishing-resistant 2FA/MFA - Part 2 \n\n In an era of relentless cyber threats—phishing campaigns, credential stuffing, adversary-in-the-middle (AiTM) attacks, and data breaches affecting millions—traditional passwords and even many forms of multi-factor authentication (MFA) are no longer enough. Enter the YubiKey: a small, durable hardware security key from Yubico that delivers phishing-resistant authentication and has become one of the strongest practical defenses available for individuals and organizations . \n What Exactly Is a YubiKey? \n A YubiKey is a physical hardware authenticator that looks like a compact USB drive (available in USB-A, USB-C, NFC, and Lightning variants). Manufactured by Yubico, it acts as a \"something you have\" factor in multi-factor or passwordless authentication. \n Unlike SMS codes, authenticator apps, or push notifications, the YubiKey stores cryptographic private keys in a secure element on the device itself. These keys never leave the hardware. When you log in: \n You enter your username (and sometimes password, depending on the setup). \n The service challenges the key. \n You plug it in (or tap via NFC) and touch the gold contact. \n The key cryptographically signs the challenge, proving possession of the private key bound specifically to that legitimate website or service. \n It supports multiple protocols in one device, including: \n FIDO2 / WebAuthn (modern standard for passkeys and phishing-resistant MFA or passwordless login) \n FIDO U2F (earlier second-factor standard) \n One-time passwords (Yubico OTP, OATH-HOTP/TOTP) \n Smart card (PIV) \n OpenPGP \n The flagship YubiKey 5 Series is multi-protocol, water-resistant (IP68), crush-resistant, battery-free, and works across computers, phones, and tablets. There are also simpler Security Key models focused on FIDO, biometric YubiKey Bio options, and FIPS-certified versions for regulated environments. \n No software installation is required for basic use—just register the key with supported services (SAP, Google, Microsoft, GitHub, Dropbox, many banks, enterprise SSO like Okta, and hundreds more). \n\n How YubiKeys Stop Modern Attacks That Defeat Other MFA \n Not all MFA is equal. SMS can be SIM-swapped. Authenticator app codes or push approvals can be phished in real time (AiTM attacks) or defeated by MFA fatigue (bombarding users until they approve). Shared secrets can be stolen from servers or intercepted. \n YubiKeys are different by design: \n Defence How it works \n Origin binding The credential is cryptographically tied to the legitimate domain. A fake phishing site cannot use a response meant for the real one. \n Hardware-bound private keys Malware cannot extract or copy them. \n Physical presence required Touch confirmation prevents remote or automated abuse. \n No shared secrets transmitted Unlike OTPs that can be relayed. \n Google famously reported zero successful phishing attacks on employee accounts after rolling out hardware security keys to its workforce. Independent analyses and Yubico data highlight near-total resistance to account takeover via phishing and credential stuffing when properly deployed. \n In short: even if attackers steal your password or intercept a code, they still need the physical key in their possession (and usually your PIN). \n Why YubiKeys Are Especially Needed Right Now \n Cyber attacks in 2025–2026 continue at high volume and sophistication. Recent incidents include data breaches at banks, health organizations, airports, government systems, and major platforms, often involving credential compromise, phishing, or stolen tokens. Phishing remains a top initial access vector; adversary-in-the-middle kits and AI-assisted social engineering make traditional MFA increasingly fragile. Infostealers dump billions of credentials, and session cookie theft allows attackers to bypass some protections. \n Key trends driving the need: \n Credential-based attacks dominate — Password spraying, stuffing, and phishing remain highly effective. \n Phishable MFA is routinely bypassed — Real-time relay attacks and fatigue campaigns succeed against SMS, TOTP, and push. \n Rising regulatory and Zero Trust pressure — Higher assurance (phishing-resistant) authentication is increasingly required or strongly recommended for privileged access, critical infrastructure, and sensitive data. \n Passwordless and passkey momentum — Device-bound hardware passkeys (as on a YubiKey) offer stronger security than synced cloud passkeys for high-value accounts. \n Enterprise scale and legacy support — One key works for modern FIDO2, older systems, SSH, code signing, privileged access, and more. \n For individuals : protect email, banking, social media, crypto, and cloud accounts that hold the keys to your digital life. \n For organizations : reduce account takeovers, lower helpdesk costs from password resets, meet compliance needs, and build a phishing-resistant workforce—especially for admins and privileged users. \n Getting Started and Practical Considerations \n Register the key with major services via their security settings (look for \"security key,\" \"FIDO2,\" or \"passkey\"). \n Buy at least two keys (primary + backup) and store the backup securely. \n Set a strong PIN on the key. \n Prefer FIDO2/WebAuthn where available; fall back to OTP for older systems. \n For enterprises, look at bulk deployment options and FIPS models if required. \n YubiKeys are not magic—they don't replace good hygiene, endpoint security, or least privilege—but they close one of the biggest and most exploited gaps in modern authentication. \n The Bottom Line \n Passwords alone failed years ago. Weak MFA is failing now. As attackers scale phishing, AiTM kits, and credential theft with AI assistance, hardware-backed, phishing-resistant authentication like the YubiKey has moved from \"nice-to-have for the paranoid\" to a practical necessity for anyone serious about security. \n A small key on your keychain can stop attacks that defeat far more complex (and expensive) software defenses. In today's threat landscape, that physical second factor is one of the highest-leverage security upgrades available. \n Stay safe—touch that key. \n Watch out for next blog on how SAP Cloud Identity Services - SAP IAS can support Yubikey for 2FA"
+  },
+  {
+   "key": "ad6aa9381f666453",
+   "title": "Connecting Claude to SAP Gateway with an MCP server",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/connecting-claude-to-sap-gateway-with-an-mcp-server/ba-p/14545180",
+   "published": "2026-12-28T08:31:16+00:00",
+   "author": "Schaeberle",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "I wanted to find out how Claude and SAP can communicate with each other. That's when I noticed there is something called MCP, the Model Context Protocol."
+  },
+  {
+   "key": "b4c40240a59e45bd",
+   "title": "FSV samples “YPL0” and “YPL1” (compliant with IFRS 18)",
+   "link": "https://community.sap.com/t5/questions-about-sap-websites/fsv-samples-ypl0-and-ypl1-compliant-with-ifrs-18/qaq-p/14548300",
+   "published": "2026-12-28T10:18:57+00:00",
+   "author": "tlopes28",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello, \n Without access to the “Manage Global Hierarchy” FIORI app, how can I see the “YPL0” and “YPL1” Financial Statement Version (FSV) samples provided by SAP to be compliant with IFRS 18? \n I need to check these “YPL0” and “YPL1” FSV samples in order to create in SAP tcode OB58 a new FSV compliant with the IRFS 18 standard. \n Thanks in advance."
+  },
+  {
+   "key": "28de067d0c8fa0db",
+   "title": "CBS e IBS ficam não estatísticos em devoluções sem ITMREF",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/cbs-e-ibs-ficam-n%C3%A3o-estat%C3%ADsticos-em-devolu%C3%A7%C3%B5es-sem-itmref/qaq-p/14548297",
+   "published": "2026-12-28T10:17:32+00:00",
+   "author": "renanwagnerreal",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Bom dia, pessoal! \n Durante os testes da reforma tributária, encontrei um problema que parece relacionado à SAP Note 3836725, que trata as NF-es de devolução emitidas em 2027 referentes a vendas de 2026, com CBS e IBS estatísticos. \n No método IS_STATISTIC_FLAG_TAX (classe LOGBR_NF_STATISTIC_BY_REF), o sistema usa a referência à NF original para decidir se o imposto é estatístico. No meu cenário o ITMREF chega zerado (000000) por causa da divisão de lote na venda: \n a fatura tem o item principal e o subitem de lote; \n a NF original tem só o item principal; \n a devolução referencia o subitem de lote, que não é encontrado na NF. \n Com isso, CBS e IBS saem como não estatísticos na NF de devolução, mesmo estando estatísticos na fatura. \n Alguém mais enfrentou esse efeito com a SAP Note 3836725? Resolveram com alguma nota complementar ou com enhancement?"
+  },
+  {
+   "key": "ca6ab0e59e23aaca",
+   "title": "Joule Studio Developer (C_JSD)",
+   "link": "https://community.sap.com/t5/technology-q-a/joule-studio-developer-c-jsd/qaq-p/14548294",
+   "published": "2026-12-28T10:16:06+00:00",
+   "author": "Aero_Partha1",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Dear Aspirants, \n Happy to share that I have cleared the Certification with 80% score. It was a great experience. You must claim your free voucher for his attempt before you hit for the free practice attempt otherwise you lose precious time. Speak to the AI Examiner candidly and interact with him ethically while explaining him any technical issues that you face during the interview. While answering the last 8 fundamental questions,halt and answer in detail,elaborating the points and not in Yes/no prompts.If you face issues like logs/traces not showing up,do not panic,speak to him and the AI examiner moves on to connected/next questions. Wish you all the very best and yes the last date of attempt has been pushed till 31st of Jan.2027 for some. Regards, Partha Sinha"
+  },
+  {
+   "key": "eefc23a222c91ff1",
+   "title": "Customer Returns with Batch-Specific Valuation in SAP S/4HANA",
+   "link": "https://community.sap.com/t5/supply-chain-management-q-a/customer-returns-with-batch-specific-valuation-in-sap-s-4hana/qaq-p/14548290",
+   "published": "2026-12-28T10:08:59+00:00",
+   "author": "AAkash1",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi Experts, \n We have a customer-return scenario in SAP S/4HANA with batch-specific valuation. \n A customer returns partially used material, requiring new batches to be created. The returned material is received into blocked stock, but quality inspection may take place several weeks after goods receipt. \n I would like to understand the standard SAP approach: \n Should the newly created batches use the original batch's valuation type, or should they have separate valuation types? \n If the actual value is unknown at goods receipt, how should the returned batches be initially valued and subsequently revalued after quality inspection? \n Thank you."
+  },
+  {
+   "key": "e3b15657aaad7674",
+   "title": "change position number on already active JR in RSC",
+   "link": "https://community.sap.com/t5/human-capital-management-q-a/change-position-number-on-already-active-jr-in-rsc/qaq-p/14548282",
+   "published": "2026-12-28T09:27:06+00:00",
+   "author": "BCannaadamowicz",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello, \n is it possible to change position number on already active JR in RSC? Or is the best practice is to create new JR on new position? \n\n thanks, \n A,"
+  },
+  {
+   "key": "28c7266156d5d489",
+   "title": "New subscription: permission issue",
+   "link": "https://community.sap.com/t5/sap-learning-q-a/new-subscription-permission-issue/qaq-p/14548257",
+   "published": "2026-12-28T08:33:23+00:00",
+   "author": "tafkap95",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello, \n On December 20th, I subscribed to the SAP Learning Hub to train myself on SAP BTP, as the trial solution is currently out of service. \n SAP has assigned me a new User ID that is associated with my Universal ID. \n When I log in to https://learning.sap.com/practice-systems with my Universal ID, I don’t have access to any test environment; it seems that my subscription has not been taken into account. \n Who should I turn to? \n Thank you for your help. \n Best regards, \n Eric C."
+  },
+  {
+   "key": "b37a03f057ec74ee",
+   "title": "1000 The group transfer accounts have not been defined.",
+   "link": "https://community.sap.com/t5/questions-about-sap-websites/1000-the-group-transfer-accounts-have-not-been-defined/qaq-p/14548241",
+   "published": "2026-12-28T07:58:49+00:00",
+   "author": "Mohamed227",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Can I have your support here please. \n\n 1000 The group transfer accounts have not been defined. \n\n I'm getting the above message on SAP Ariba Supplier portal while submitting invoice on an PO. \n\n What is the solution you think ?"
+  },
+  {
+   "key": "4bcd4daccdd2a83a",
+   "title": "SAP B1 Hana 2611 and problems with analytics after upgrade",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/sap-b1-hana-2611-and-problems-with-analytics-after-upgrade/qaq-p/14548095",
+   "published": "2026-12-27T09:04:47+00:00",
+   "author": "Tasagore",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi \n I've upgraded my installation from Hana 2 Rev50 to Hana 2 Rev 89.05 and Sap B1 from 2405 to 2611, all runs fine but now I must upgrade the analytics in some companies. \n I open https://myhost:40020/Enablement and it shows that I must upgrade 5 companies, choose one and launch the upgrade The process starts but after a few seconds I can't access anymore to the Enablement page due a timeout failure (the ControlCenter runs fine), I wait for more than 10 hours but nothing seems to change so I restarted the service. The comany shows that is in the upgrading process but I guess that it's stuck at some point, it's a small database (700Mb) so it should be a fast process (I've restarted a snapshot and tried with other companies, same behaviour). \n I can't see any recent log at /var/log/SAPBusinessOne/AnalyticsPlatform, any idea about what's happening? \n Regards"
+  },
+  {
+   "key": "972b818c02884b43",
+   "title": "Encrypt SOAP message, SAP S/4HANA to SAP Cloud Integration, how to do authentication with X.509",
+   "link": "https://community.sap.com/t5/integration-forum/encrypt-soap-message-sap-s-4hana-to-sap-cloud-integration-how-to-do/m-p/14548314#M404",
+   "published": "2026-12-28T10:34:21+00:00",
+   "author": "wilbertkarremans",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "Scenario: S/4HANA Private edition 2025 FPS01 and SOAP message to Integration suite - cloud integration with SOAP Sender adapter. I defined an asynchronous consumer service on S/4HANA. I downloaded WSDL and enriched it with AsymmetricBinding (see attachment for WS-Security details). Within SOAMANAGER I perform WSDL based configuration. By doing this I get the options to define the related PSE's for encryption (WSSCRT) and signing (WSSKEY). The issue I experience is, that I cannot specify authentication like sapsp:HTTPX509. We use authentication using HTTPS TLS using X.509 certificate for all other SOAP message without encryption (so not on the SOAP header). The result of SOAMANAGER is: Authentication method sapsp:None . If I update WSDL with sapsp:HTTPBasic or sapsp:HTTPX509 info, the fields to define the PSE's are dropped. \n\n Q: Does anyone have a working scenario like above where SOAP (SRT runtime) messages are encrypted from SAP ERP to SAP CI? \n\n Wilbert Karremans \n SAP Integration Architect at vidaXL"
+  },
+  {
+   "key": "0ad231c70d994201",
+   "title": "Understanding and Implementing Role-Based Authorization Using @requires & @restrict in SAP CAP",
+   "link": "https://community.sap.com/t5/sap-cap-blog-posts/understanding-and-implementing-role-based-authorization-using-requires-amp/ba-p/14547993",
+   "published": "2026-12-28T22:01:21+00:00",
+   "author": "Gayathri_Vedagiri",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Understanding @requires and @restrict Annotations in SAP CAP \n Introduction \n When developing applications using SAP CAP, authorization is one of the important part. \n In a real project, not every logged-in user should have access to all the services and operations. For example, a Buyer and a Supplier might use the same application, but their access requirements can be different. \n We can handle these requirements in the CAP service definition itself using two annotations: ` @requires ` and ` @restrict` . \n Both annotations are used for authorization, but they serve slightly different purposes. \n In this Blog, I will explain how they work with simple examples. \n 1. Understanding @requires \n The `@requires` annotation is used when we want to restrict access to a service or an entity based on a user's role. \n For example, imagine we have a service that should only be accessible to users with the Buyer role. \n @requires: 'Buyer' \n service BuyerService { \n entity Contracts as projection on db.Contracts; \n } \n Here, CAP checks whether the logged-in user has the required `Buyer` role before allowing access to the service. \n If the user does not have the required role, CAP rejects the request with an authorization error. \n We can also use `@requires` at the entity level: \n service ContractService { \n\n @requires: 'Buyer' \n entity Contracts as projection on db.Contracts; \n\n } \n In this example, access to the `Contracts` entity is restricted to users with the Buyer role. \n When should we use @requires? \n I would use `@requires` when the requirement is straightforward: a particular role should be allowed to access a service or entity. \n It is useful for implementing basic role-based access control without writing additional authorization logic. \n 2. Understanding @restrict \n Suppose Buyers and Suppliers can both access contract-related data, but they should not have the same permissions. \n - Buyers can read and update contract information. \n - Suppliers can only read contract information. \n We can handle this using the `@restrict` annotation. \n service ContractService { \n\n @restrict: [ \n { \n grant: ['READ', 'UPDATE'], \n to: 'Buyer' \n }, \n { \n grant: 'READ', \n to: 'Supplier' \n } \n ] \n\n entity Contracts as projection on db.Contracts; \n\n } \n\n The first restriction allows users with the Buyer role to perform READ and UPDATE operations. \n The second restriction allows users with the Supplier role to perform only READ operations. \n This means both roles can access the same entity, but the operations permitted to each role are different. \n We can also define restrictions for specific actions. \n\n service ContractService { \n\n entity Contracts as projection on db.Contracts; \n\n @restrict: [ \n { \n grant: 'approve', \n to: 'Buyer' \n } \n ] \n action approveContract(ID: UUID); \n } \n Here, only users with the Buyer role are allowed to execute the `approveContract` action. \n This is useful when certain business operations should be available only to specific user roles. \n 3. Using @restrict for Record-Level Authorization \n Sometimes restricting access based on roles is not enough. We may also need to control which records a user can access. \n For example, imagine two Suppliers are using the same application. Both have permission to read contract records, but each Supplier should see only their own contracts. \n We can use a `where` condition: \n service ContractService { \n\n @restrict: [ \n { \n grant: 'READ', \n to: 'Supplier', \n where: (supplierID = $user.id) \n } \n ] \n\n entity Contracts as projection on db.Contracts; \n\n } \n In this example, CAP applies the condition when processing the READ request. The user can access only records whose `supplierID` matches the logged-in user's ID. \n The field used in the condition and the value available through `$user` must match the actual data model and authenticated user information in your application. \n This is particularly useful in applications where multiple users access the same entity but should see only the records assigned to them. \n 4. Difference Between @requires and @restrict \n Both annotations help implement authorization in CAP, but their usage is different. \n\n @requires @restrict \n\n Used for straightforward role-based access control. Used for more detailed authorization rules \n\n Checks whether the user has the required role. \n Controls access based on roles, operations, and conditions. \n\n Suitable for restricting service or entity access. \n Suitable for controlling READ, CREATE, UPDATE, DELETE and actions. \n One way I remember the difference is: \n - `@requires` answers: **Who is allowed to access this service?** \n - `@restrict` answers: **Who can perform which operation, and under what conditions?** \n Conclusion \n `@requires` and `@restrict` are both useful annotations for implementing authorization in SAP CAP. \n I would start with `@requires` for simple role-based access and use `@restrict` when the business requirement needs more control over operations or individual records. \n Understanding the difference between these two annotations makes it easier to define authorization rules directly in CDS and keep the backend security logic clear and maintainable."
+  },
+  {
+   "key": "7bd27d9f85f66fa0",
+   "title": "Using DeepSeek Models in Eclipse ADT with GitHub Copilot",
+   "link": "https://community.sap.com/t5/abap-blog-posts/using-deepseek-models-in-eclipse-adt-with-github-copilot/ba-p/14547003",
+   "published": "2026-12-28T21:20:58+00:00",
+   "author": "indrajaya",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Want to use your own DeepSeek API key inside Eclipse ADT? Learn how to connect DeepSeek models to GitHub Copilot’s BYOK feature using a lightweight local Python proxy that emulates Ollama."
+  },
+  {
+   "key": "b222425bde1a15ca",
+   "title": "SAPの現場業務をスマホで変える ― SAPのモバイル活用を倉庫の棚卸で考える",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/sap%E3%81%AE%E7%8F%BE%E5%A0%B4%E6%A5%AD%E5%8B%99%E3%82%92%E3%82%B9%E3%83%9E%E3%83%9B%E3%81%A7%E5%A4%89%E3%81%88%E3%82%8B-sap%E3%81%AE%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E6%B4%BB%E7%94%A8%E3%82%92%E5%80%89%E5%BA%AB%E3%81%AE%E6%A3%9A%E5%8D%B8%E3%81%A7%E8%80%83%E3%81%88%E3%82%8B/ba-p/14548140",
+   "published": "2026-12-28T19:29:17+00:00",
+   "author": "tomo178",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "架空の倉庫の棚卸を題材にSAP Mobile Development Kit（MDK）とSAP Mobile Servicesを使って、オフラインでも動くiPhoneアプリを試作しました。業務がどう変わるか、導入するときに気になる点（オフライン、セキュリティ、MDMでの配布など）、アーキテクチャを紹介します。"
+  },
+  {
+   "key": "3ea8a529b6c86c8c",
+   "title": "Upcoming Expert-guided Implementation (EGI) sessions for January 2027",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/upcoming-expert-guided-implementation-egi-sessions-for-january-2027/ba-p/14548541",
+   "published": "2026-12-28T19:25:13+00:00",
+   "author": "dperritt",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Check out our upcoming Expert Guided Implementation (EGI) Sessions for January 2027"
+  },
+  {
+   "key": "62c5030d46499e70",
+   "title": "How I connected SAP and WhatsApp with ABAP",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/how-i-connected-sap-and-whatsapp-with-abap/ba-p/14544641",
+   "published": "2026-12-28T17:36:16+00:00",
+   "author": "aliemrealtuntas",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "I used ABAP to send notifications and PDFs from SAP to WhatsApp, receive replies and record purchasing decisions in SAP. I also tested what happens when someone tries to approve a request they already rejected."
+  },
+  {
+   "key": "363707997b6e39d1",
+   "title": "Centralized vs Decentralized Planning Plant in SAP EAM",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/centralized-vs-decentralized-planning-plant-in-sap-eam/ba-p/14548328",
+   "published": "2026-12-28T17:15:41+00:00",
+   "author": "A_Siva-07",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "One decision that quietly shapes everything else \n In almost every Fit-to-Standard workshop, the planning plant question comes up in the first week, usually disguised as a throwaway line on a slide titled “Organizational Structure.” It isn’t throwaway. Whether a company plans maintenance centrally or each plant plan its own team into work center design, planner group ownership, cost center mapping, and every scheduling report built on top of them for the life of the system. \n Get it wrong, and the fix isn’t a quick config change — it’s a re-cut of master data across every functional location and equipment record which is already loaded. Decentralized: every site plans its own work \n In a decentralized setup, maintenance plant and planning plant are the same code for every site. Plant 1100 plans its own work through planner group MECH-1100, using work centers tied to 1100’s own cost center. Plant 1200 does the same, independently, with its own planner group and its own work centers. \n I worked this model recently with a mid-sized steel producer running three separate rolling mills, each with its own shift pattern, its own crew of fitters and electricians, and — this is the part that actually matters — its own idea of what “urgent” means. None of the three mill managers wanted a planner two hundred kilometers away deciding when their furnace reline happens. Decentralized planning let each site keep that control, at the cost of three separate planner groups producing three slightly different flavors of the same weekly schedule, with no easy way to compare performance across sites without exporting everything to Excel first. Centralized: one planner, several sites \n In a centralized setup, several maintenance plants point their planning plant field at one shared planning plant. The equipment and functional locations still physically belong to their own site — Plant 2100’s pump is still Plant 2100’s pump — but the planner group that schedules work against it sits at the shared planning plant, often at a head office or a regional hub. \n\n I’ve seen this work well for a multi-site FMCG manufacturer with five small plants inside a two-hour drive of each other, sharing one genuinely scarce skill: a single certified refrigeration technician covering all five sites’ cold-chain equipment. Centralizing the planning plant meant that technician’s calendar lived in one place, visible to one scheduler, instead of being juggled across five separate planner groups that each only saw their own slice of his week. The part that’s easy to underestimate \n None of this shows up as a line item in a project plan. It’s a field on one IMG screen, filled in during week two of Realize, usually by whoever got to that slide first. But it sets the shape of planner groups, work centers, and every scheduling report the client will use for years — and unlike most configuration decisions, it’s genuinely expensive to reverse once equipment masters are loaded. \n Ask the centralized-versus-decentralized question explicitly, in the workshop, with the client’s actual org chart in front of you — not as a configuration default, but as the operating-model decision it actually is."
+  },
+  {
+   "key": "b22bdbaf1646abed",
+   "title": "Why Your GR/IR Clearing Account Doesn't Balance: Automatic Clearing, MR11 and Reconciliation Apps",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/why-your-gr-ir-clearing-account-doesn-t-balance-automatic-clearing-mr11-and/ba-p/14548110",
+   "published": "2026-12-28T17:14:36+00:00",
+   "author": "Mohamed_Ashraf_Official",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Open items on the GR/IR clearing account are one of the most common questions at period-end. Automatic clearing, GR/IR account maintenance and the SAP S/4HANA reconciliation apps each solve a different part of the problem. Here is how they fit together."
+  },
+  {
+   "key": "d5d8f3501601d7be",
+   "title": "Landscape Visibility with the Operations Dashboard",
+   "link": "https://community.sap.com/t5/integration-blog-posts/landscape-visibility-with-the-operations-dashboard/ba-p/14548446",
+   "published": "2026-12-28T18:15:13+00:00",
+   "author": "oliweng",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "The previous post in this series covered Access Policies as code — bringing governance and auditability to the authorization layer of your Integration Suite landscape. This post zooms in on a different kind of visibility: the operations dashboard, introduced briefly in the first post in this series . We will cover how every indicator on the page is calculated, what each color state means and what to investigate, the interactive features that make it navigable at scale, how to install it via the sync workflow, and what the Roles sub-page adds. \n The View from the Top \n Reading the Detail \n Three Data Points Per Cell \n Version Numbers and Version Drift \n Deployment Configuration Status \n The Four Color States \n Navigating the Dashboard \n Search and Filter \n The ID Context Menu \n Setting Up the Dashboard \n The Roles Page \n Key Takeaways \n The View from the Top \n The dashboard opens with a header row that tells you immediately what you are looking at: the Git repository it was generated from, the timestamp of the last run, direct links to each tenant environment, and a total package count. Everything is current as of the last scheduled run — or the last manual trigger. \n\n Below the header are three summary tiles. Each tile counts a category of packages that may need attention: the total on BTP, those not present on all configured environments, and those with no deployment configuration in Git. Each tile is a live filter — clicking it narrows the package list to that category, which is useful on large landscapes where you want to triage one class of issues at a time. \n The package list follows: one collapsible row per integration package, color-coded by health. All rows start collapsed; expand the ones you want to investigate, or use Expand All to open everything at once. At scale — dozens or hundreds of packages — the color coding alone gives you the triage picture before you open a single row. \n Reading the Detail \n Three Data Points Per Cell \n Expanding a package reveals a table with one column per environment (DEV, TST, PRD, or however the landscape is configured). Each cell shows three stacked items for that iFlow on that environment: \n Deploy — Whether the iFlow appears in the deployment configuration as a target on this environment. true means the CI/CD configuration intends it to be deployed here; a dash means either the configuration does not include this environment, or no configuration exists at all. \n Log Level — The log level set for this iFlow on this environment, read from the Deployment JSON configuration. INFO logs every message run, which is useful during development and troubleshooting but can flood the monitor on a busy landscape. ERROR suppresses successful runs and logs only failures — a deliberate operational choice for iFlows where the successful executions add no value to monitoring and would only obscure real problems. A dash means no deployment configuration exists for this environment. \n Runtime — Whether the iFlow is running and which version is active. STARTED v2.3.1 means the artifact is deployed and running. A dash means the iFlow was not found in the runtime on this environment at all. \n These three items together give a complete picture of an iFlow on a given environment: what the CI/CD configuration intends (Deploy and Log Level), and what BTP reality shows (Runtime). The Deploy and Runtime items work as a pair — when Deploy shows true and Runtime shows a dash, there is a deployment gap: the configuration says the iFlow should be there, but it is not. \n Version Numbers and Version Drift \n Version numbers are what make cross-environment comparison meaningful. When a team is in the middle of a release cycle, it is normal for DEV and TST to show a newer version than PRD: the latest change has been deployed to testing but not yet promoted to production. The dashboard makes this state explicit: a row where DEV reads v1.4.2 and PRD still shows v1.4.1 tells the team that a pending promotion exists. After the release pipeline runs, all environments should converge on the same version — and the row will turn green. \n An unexpected version drift in the other direction is also worth catching: if PRD shows a newer version than DEV, something was deployed directly to production outside the pipeline. Spotting that manually — opening each environment in the BTP cockpit, navigating to the iFlow, and comparing version numbers one by one — is time-consuming and expensive work that most teams simply cannot afford to do regularly. The dashboard makes it a one-second glance. \n Deployment Configuration Status \n Each package header includes a small indicator for its deployment configuration: “Deployment JSON: 🟢 new” , “🟡 old” , or “ ⚪ none” . This refers to the Deployment_INTEGRATION_FLOW.json file stored alongside each package in Git, which controls what gets deployed and to which environments: \n 🟢 new — The package uses the current JSON schema with per-environment overrides. Full feature set available. \n 🟡 old — The package uses the legacy flat-flag format. Still supported, but migration to the new schema is recommended to unlock per-environment control. \n ⚪ none — No deployment configuration exists. The pipeline will not deploy this package. Expected for packages under construction or intentionally managed outside the pipeline; a risk signal for any package that should be in production. \n The Four Color States \n Every package falls into one of four states. Each has a specific meaning and suggests a specific line of investigation. \n ✅ Green — All good. Every iFlow covered by the deployment configuration is deployed, running, and consistent across all configured environments. Version numbers match. No action needed; this is the target state after a completed release. Log level (INFO or ERROR) does not affect the package rating — that is an operational choice visible in the detail view, not a health signal. \n ⚠️ Yellow — Something to look at. Yellow covers two situations: \n Version drift — At least one iFlow is running different versions across environments. Normal during an active release cycle. If no release is in progress, an unexpected drift warrants a check: did a deployment fail on one environment, or was an emergency change applied directly on BTP? \n Missing environments — The package exists on some environments but not others. The package header will tell you exactly which are missing. If a package should be on PRD and is not, the deployment was either never triggered or failed silently. \n 🔴 Red — Needs investigation. The package has at least one iFlow where the deployment configuration says it should be present on an environment, but the runtime does not show it. The configuration and reality disagree. Check the last pipeline run for that package — either the deployment failed, or the iFlow has never been deployed to that environment yet. \n ❓ Grey — Not managed by the pipeline. The package exists on BTP but has never been downloaded into Git. The CI/CD pipeline has no knowledge of it. This can be intentional — some packages are managed outside the pipeline by design — but it is also the state that results when a package is created directly on a BTP tenant and never brought under source control. For any grey package on a production environment, the question to ask is: should this be under CI/CD control? If yes, the package needs to be downloaded into Git and a deployment configuration created. \n Navigating the Dashboard \n Search and Filter \n On a large landscape, the filter bar is the fastest route to what you need. The text search field matches against package names, iFlow names, and technical artifact IDs — useful when you know the technical ID of an artifact and want to see its deployment state across environments without scrolling through the full list. \n\n Three status checkboxes — ❓ Not in GIT , 🔴 Errors , ⚠️ Warnings — each narrow the list to packages in that state. The log level filters show only packages where at least one iFlow is configured at ERROR level — useful for getting a landscape-wide view of which iFlows are running in suppressed logging mode. The summary tiles at the top perform equivalent filtering for their categories: clicking Git Config Issues shows packages that are either missing from Git entirely or contain iFlows not under source control. \n The ID Context Menu \n Every technical ID on the dashboard — both package IDs and iFlow artifact IDs — is clickable. The options in the context menu depend on the ID type. For an iFlow ID : copy the technical ID to the clipboard; open the artifact in the Integration Suite design time on a chosen environment; jump to the Manage Integration Content page for that artifact on a chosen environment, where you can navigate to message processing logs, view the deployed artifact, or open the artifact editor. For a package ID : copy the ID; open the package in design time; and open the Git deployment configuration for the package directly in the repository. For daily operations, this means less switching between browser tabs and BTP environments when investigating an issue. \n\n Setting Up the Dashboard \n The dashboard generator is a managed workflow template — btp-dashboard-generator.yml — shipped as part of the CI/CD Actions for SAP Integration Suite package. Like all managed workflows in this framework, it is installed via the sync workflow. When you run the sync workflow and select the BTP Dashboard Generator scenario, it adds btp-dashboard-generator.yml to your repository. From that point on, subsequent sync runs keep the template up to date automatically. \n Once installed, the workflow runs on a daily schedule. It collects runtime data from BTP, reads the deployment configuration from Git, generates index.html and roles.html into the repository's docs/ folder, commits them to main , and then publishes to GitHub Pages via the standard actions/deploy-pages action. This requires GitHub Pages to be enabled on the repository with GitHub Actions as the source — covered in the setup documentation . The workflow can also be triggered manually from the Actions tab at any time, which is useful immediately before a release review or after a large batch of deployments. \n The Roles Page \n The dashboard header includes a navigation tab: IFlow Roles . It leads to a companion page generated alongside the main dashboard and published to the same GitHub Pages site. \n\n The Roles page lists every integration artifact together with its configured User Role. For teams running Integration Suite with User Role authorizations, this page closes a gap that is otherwise painful to audit: when an iFlow is unreachable by a caller, one of the first questions is what role that iFlow expects. Finding the answer normally means opening each iFlow in the Cloud Integration design time, navigating to its Runtime Configuration, and looking up the User Role. Across dozens of iFlows, that becomes a manual audit task. The Roles page collapses it to a single reference. Not every iFlow uses role-based authentication — only iFlows with a configured role appear on the page. Where the role value is an externalized parameter that cannot be resolved, the row is flagged in red: a quick indicator that a configuration gap exists before the iFlow handles its first request. \n Key Takeaways \n The dashboard turns a multi-tenant Integration Suite landscape into a single URL. Runtime status, deployed versions, version drift, log levels, and Git coverage are all visible without opening the BTP cockpit. \n Color coding is fast triage, not a final verdict. Green means nothing to do. Yellow means something is in progress or worth a look. Red always needs follow-up. Grey means a package is outside the pipeline — which may be intentional, or may be a risk. \n The Deploy and Runtime columns work as a pair: Deploy reflects the CI/CD configuration intent; Runtime reflects BTP reality. When they disagree on an environment, that is a deployment gap to close. \n The das"
+  },
+  {
+   "key": "b048dd9d7d797038",
+   "title": "SAP Cloud Identity Services: IAS Now Supports YubiKey as Phishing-Resistant 2FA",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-cloud-identity-services-ias-now-supports-yubikey-as-phishing-resistant/ba-p/14548278",
+   "published": "2026-12-28T14:10:18+00:00",
+   "author": "Yogananda",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Previous Blog : What is a YubiKey and Why It's Needed Now Amid Rising Cyber Attacks - Part 1 \n For SAP customers and administrators, there is excellent news in the rapidly evolving landscape of enterprise identity security: SAP Cloud Identity Services – Identity Authentication (IAS) fully supports YubiKey hardware security keys as a second factor (2FA/MFA), using the FIDO2/WebAuthn standard . This positions SAP's identity platform among the growing list of enterprise solutions that offer phishing-resistant authentication at scale. \n Why This Matters for SAP Environments \n SAP landscapes — spanning SAP S/4HANA Cloud, SAP BTP, SAP SuccessFactors, SAP Ariba, SAP Concur, and many others — are high-value targets. Admin console access, privileged accounts, and financial approvals represent exactly the accounts attackers pursue most aggressively. Enabling YubiKey-based FIDO2 authentication through IAS means that even a fully compromised password cannot grant access to a protected SAP application, because the attacker also needs the physical hardware key. \n How SAP IAS Supports YubiKey (The Technical Picture) \n SAP IAS supports multiple MFA methods. As of November 2025, the official SAP Cloud Identity Services Solution Overview explicitly lists WebAuthn and security hardware key as supported MFA and authentication mechanisms alongside TOTP, Email OTP, SMS, and RSA. Source: SAP Cloud Identity Services Solution Overview, November 2025 \n The YubiKey integration is built on the FIDO2/WebAuthn standard — the same phishing-resistant protocol described earlier in this post. When a user registers their YubiKey with IAS and an application requires web two-factor authentication: \n The user provides primary credentials (username/password, or SSO via corporate IdP). \n IAS prompts for the FIDO2 second factor. \n The user inserts the YubiKey (USB) or taps it via NFC. \n The user enters their YubiKey PIN. \n The YubiKey cryptographically signs the authentication challenge bound to the SAP IAS domain — not transferable to any phishing site. \n Access is granted. \n SAP's Help Portal confirms: \"To sign in when the application requires web authentication (FIDO2 standard), first you provide your primary credentials, choose the method, then you provide the PIN code on your security key hardware USB authenticator.\" Source: SAP Help Portal – Multi-Factor Authentication \n Administrator Configuration: Step-by-Step \n Enabling YubiKey-based 2FA in SAP IAS requires configuration in the IAS Admin Console. Here is the end-to-end flow: \n Step 1 – Sign in to the IAS Admin Console \n Access the console at: code Copy \n https://<your-tenant-id>.accounts.ondemand.com/admin \n Step 2 – Enable Web Two-Factor Authentication on an Application \n Navigate to Applications and Resources → Applications . \n Select the target application (e.g. SAP BTP, SAP SuccessFactors, or your custom app). \n Choose the Authentication and Access tab. \n Under AUTHENTICATION , select Risk-Based Authentication . \n Create or edit an authentication rule: \n Set the Action to Two-Factor Authentication . \n Optionally scope it by IP range, user group, user type , or authentication method to enforce it selectively (e.g. only for admins or privileged users). \n Save the configuration. \n Tenant-wide enforcement: To enforce across all applications, go to Applications and Resources → Tenant Settings → Authentication → Risk-Based Authentication and configure a default rule at the tenant level. Source: SAP Help Portal – Configure Default Risk-Based Authentication \n Step 3 – (Optional) Restrict to YubiKey / Specific Security Keys Only \n If you want to enforce that only approved hardware keys may be used (and disallow, e.g., platform authenticators or software tokens for a specific access tier): \n Go to Applications and Resources → Tenant Settings → Authentication → Multi-Factor Authentication WebAuthn Security Keys . \n Add the specific security keys (by AAGUID or device type) to the allow list . \n Save the configuration. \n This feature ensures that only corporate-issued or approved YubiKey models can be registered and used for access. Source: SAP Help Portal – Restrict User Security Keys \n Step 4 – User Registers Their YubiKey \n Once the administrator has enabled web 2FA, end users register their YubiKey from their IAS profile page : \n Sign in to your SAP account profile page. \n Locate the Web Two-Factor Authentication section. \n Click the + (plus) button. \n Verify identity using a chosen verification method (follow on-screen instructions). \n When prompted, activate the authenticator — allow the browser to detect the YubiKey. \n Enter your YubiKey PIN when requested (a PIN is mandatory for FIDO2 security key registration). \n Name the device (e.g. \"YubiKey 5C – Primary\") and save. \n Multiple security keys can be registered per user (e.g. a primary and a backup key). Source: SAP Help Portal – Add a Device for Web Two-Factor Authentication \n Browser and Platform Requirements \n Requirement Details \n Browser A modern browser that supports the WebAuthn standard (Chrome, Edge, Firefox, Safari — recent versions). \n OS Windows 10/11, macOS, Linux, Android (via NFC/USB-C), iOS (via NFC/Lightning) \n YubiKey connection USB-A, USB-C, NFC (for mobile/laptop with NFC reader) \n YubiKey PIN Must be set before or during registration — no PIN = no FIDO2 registration \n Troubleshooting: YubiKey Not Appearing in Device Dropdown \n A known scenario (covered in SAP KBA 3570331) is that newer YubiKey models or specific YubiKey variants may not appear in the IAS device selection dropdown out of the box. This is because IAS maintains an internal list of known device AAGUIDs (Authenticator Attestation GUIDs). If a newer Yubico product is not on this list, it must be manually configured. \n Resolution: Contact SAP Support or raise a request to have the YubiKey's AAGUID added to the IAS WebAuthn Security Keys configuration. SAP KBA 3570331 provides the official guidance for this scenario. \n SAP's Own Guidance and Community Resources \n SAP has published dedicated community guidance on this topic. The SAP Community blog post \"Identity Authentication – How-to Multi-factor Authentication with YubiKeys\" (authored jointly with Rolf Steinbrück from Yubico) provides a detailed walkthrough of the full configuration, including risk-based authentication rules and device registration. Source: SAP Community Blog – MFA with YubiKeys \n It also provides a companion YouTube video: \"SAP Cloud Identity Services – Multi-factor Authentication with YubiKey\" for visual walkthrough of the setup. \n\n Where YubiKey + SAP IAS Fits in a Zero Trust Strategy \n Enabling YubiKey-based FIDO2 authentication in IAS is a high-impact step in a broader SAP Zero Trust architecture: \n Layer What YubiKey + IAS achieves \n Identity assurance Verifies possession of a physical token + knowledge of PIN — two independent factors \n Phishing resistance FIDO2 origin binding means credentials cannot be replayed on a spoofed SAP login page \n Privileged access protection Admins, finance approvers, and basis teams are the highest-value targets — YubiKey blocks credential-based takeovers \n Regulatory compliance Meets NIST AAL3, NIS2 \"phishing-resistant MFA\", and SAP BTP security recommendations for protecting admin console access \n Auditability IAS logs all authentication events, including 2FA method used, for compliance reporting \n SAP's own BTP Security Recommendations document strongly advises protecting the IAS administration console with MFA — and YubiKey-based FIDO2 is the strongest available option. Source: SAP BTP Security Recommendations \n Quick Reference: SAP IAS MFA Method Comparison \n MFA Method Phishing-Resistant Hardware Required Offline Capable SAP IAS Support \n FIDO2 / YubiKey ✅ Yes ✅ Yes ✅ Yes ✅ Supported \n TOTP (Authenticator App) ❌ No ❌ No ✅ Yes ✅ Supported \n Email OTP ❌ No ❌ No ❌ No ✅ Supported \n SMS OTP ❌ No ❌ No ❌ No ✅ Supported \n RSA SecurID Partial ✅ Yes ✅ Yes ✅ Supported \n FIDO2 Biometric (Windows Hello, Touch ID) ✅ Yes ✅ (Platform) ✅ Yes ✅ Supported \n For the highest assurance tier — protecting SAP admin accounts, privileged access, and critical business process approvals — YubiKey via FIDO2 is the gold standard available within SAP IAS today . \n Summary \n SAP Cloud Identity Services – Identity Authentication has matured into a capable, standards-based identity platform. With full FIDO2/WebAuthn support, SAP customers can now extend the same phishing-resistant hardware authentication that protects Google, Microsoft, and GitHub — to their SAP landscapes. Given the volume and sophistication of attacks targeting enterprise credentials in 2025–2026, enabling YubiKey 2FA for privileged SAP users is no longer a future roadmap item. It is available today, it is well-documented, and it is one of the most impactful security improvements an SAP administrator can make. \n References: \n SAP Help Portal – Multi-Factor Authentication (IAS) \n SAP Help Portal – Add a Device for Web Two-Factor Authentication \n SAP Help Portal – Restrict User Security Keys for Web 2FA \n SAP Help Portal – Configure Risk-Based Authentication for an Application \n SAP Help Portal – Passwordless Authentication (FIDO2 Biometric) \n SAP Community Blog – MFA with YubiKeys \n SAP Community Blog – Secure SAP Cloud Solutions with Hardware-based 2FA \n SAP KBA 3570331 – Configure WebAuthn Security Keys in IAS if not in dropdown \n SAP Cloud Identity Services Solution Overview – November 2025 \n SAP BTP Security Recommendations"
+  },
+  {
+   "key": "43153054c320b547",
+   "title": "Heads-Up for 2702: SAP’s Revamped Early Release Series (and Key Dates)",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/heads-up-for-2702-sap-s-revamped-early-release-series-and-key-dates/ba-p/14548350",
+   "published": "2026-12-28T12:28:47+00:00",
+   "author": "AswinKumar_K",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "SAP reshaped the S/4HANA Cloud Public Edition 2702 Early Release Series into a 3-day program (February 2–4, 2027). Here are the Day 1 Quote to Cash details, access requirements, and key 2702 dates to keep handy."
+  },
+  {
+   "key": "1a88566e38f0ea8a",
+   "title": "Virei sênior em SAP, e agora? Os seis caminhos que eu vejo depois da senioridade",
+   "link": "https://community.sap.com/t5/s%C3%A3o-paulo-blog-posts/virei-s%C3%AAnior-em-sap-e-agora-os-seis-caminhos-que-eu-vejo-depois-da/ba-p/14535480",
+   "published": "2026-12-28T12:00:00+00:00",
+   "author": "Secco",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Depois de cinco anos mirando o sênior, cheguei lá e veio a pergunta: qual é o próximo passo? Os seis caminhos que vejo depois da senioridade, para quem está em consultoria e para quem está no cliente."
+  },
+  {
+   "key": "fe215687be6b9c17",
+   "title": "How to Enable and Use User Level Analytics in SAP Joule for Consultants (new UI)",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/how-to-enable-and-use-user-level-analytics-in-sap-joule-for-consultants-new/ba-p/14548275",
+   "published": "2026-12-28T15:40:32+00:00",
+   "author": "YihsuanLin",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "If you manage SAP Joule for Consultants tenant in your organization, you may want to understand how your users actually uses it — which users are active, how many messages they send, and whether adoption is growing over time. Especially if your user based are across teams. SAP Joule for Consultants includes a built-in User Level Analytics feature that makes this possible. \n In this post, I'll walk you through what this feature does, how to enable it step by step in new UI, how to export and interpret the data, and what your users experience along the way. \n You can access new UI by clicking \"Try New Experience\" at the welcome page."
+  },
+  {
+   "key": "e81852771d99a047",
+   "title": "👋 Hello SAP Community! - Sanskruti here ! Excited to begin the journey here",
+   "link": "https://community.sap.com/t5/welcome-corner-discussions/hello-sap-community-sanskruti-here-excited-to-begin-the-journey-here/m-p/14548464#M10909",
+   "published": "2026-12-28T17:15:51+00:00",
+   "author": "sanskruti_cpi",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "I'm excited to be a part of this wonderful community and connect with fellow SAP enthusiasts! \n I have 4+ years of experience in the SAP ecosystem, with a strong interest and passion for the Integration domain . Currently, I'm working with SAP Cloud Integration (SAP CPI) , contributing to complex integration projects and working with different integration patterns to build effective and scalable integration solutions. \n What I enjoy most about this domain is that there's always something new to explore, challenges to solve, and opportunities to learn. It's been a great experience collaborating with talented team members, exchanging ideas, and continuously growing along the way. \n I'm looking forward to sharing my experiences, learning from the amazing people here, exploring new integration concepts, and being an active part of this community. \n Looking forward to learning, sharing, and growing together. Happy integrating! 🚀 \n #SAPCommunity #SAPCPI #SAPIntegration #CloudIntegration"
+  },
+  {
+   "key": "c60ba4551f4ad9de",
+   "title": "Hello From Egypt",
+   "link": "https://community.sap.com/t5/welcome-corner-discussions/hello-from-egypt/m-p/14548417#M10907",
+   "published": "2026-12-28T15:57:15+00:00",
+   "author": "Roqaya_Elzayat",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "Hello SAP Community! 👋 \n My name is Roqaya I'm a SAP SD/TM Consultant with 2 years of experience. \n My professional interests include SAP Sales and Distribution, Transportation Management, and exploring how SAP solutions support and improve business processes. \n I'm here to expand my knowledge, exchange experiences, learn from other professionals, and contribute to discussions within the SAP Community. \n Looking forward to connecting, sharing knowledge, and growing together! \n Best regards, \n Roqaya"
+  },
+  {
+   "key": "c4b60199ac957763",
+   "title": "Frozen window",
+   "link": "https://community.sap.com/t5/beginner-corner-discussions/frozen-window/m-p/14548411#M2146",
+   "published": "2026-12-28T15:18:22+00:00",
+   "author": "ODUGU",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "Hello, \n I'M totally new to SAP and currently studying the Learning journey Implementing Asset Management in SAP S/4HANA Cloud Private Edition. I have gotten into a new problem(while practicing on the hands on practice after the second course on the journey), as I was trying to create a notification I typed a functional location from my head instead of working with what was saved on the system already. Ever since then my window has been frozen I tried every thing possible yet not way. I ended up logging out and logged in again, but the old window still refused to close and for that reason there are some actions that can't be completed on the new window because of the old frozen window."
+  },
+  {
+   "key": "b3c36376ef243116",
+   "title": "Excel vs. SAP Cloud ALM — Where Do Your Test Scripts Actually Live?",
+   "link": "https://community.sap.com/t5/business-transformation-discussions/excel-vs-sap-cloud-alm-where-do-your-test-scripts-actually-live/m-p/14548370#M121",
+   "published": "2026-12-28T13:07:33+00:00",
+   "author": "AswinKumar_K",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "More project teams are planning the move from SAP Solution Manager to SAP Cloud ALM ahead of the end-of-2027 mainstream maintenance cutoff. Still, on a lot of projects, UAT and integration testing somehow keep drifting back to shared Excel workbooks. \n What has been your real experience so far—has testing inside SAP Cloud ALM actually stuck with business users, or does your team still build and run scripts in Excel and update the tool afterward?"
+  },
+  {
+   "key": "0e6603b7b2d3974a",
+   "title": "Clean Core Levels A–D — Who Makes the Call on Custom SD Stuff?",
+   "link": "https://community.sap.com/t5/business-transformation-discussions/clean-core-levels-a-d-who-makes-the-call-on-custom-sd-stuff/m-p/14548369#M120",
+   "published": "2026-12-28T13:04:34+00:00",
+   "author": "AswinKumar_K",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "Clean Core conversations often end up sounding like an ABAP-only topic, especially with the A–D extensibility levels getting more attention. In practice, deciding whether a custom SD report or enhancement gets retired, rewritten, or kept as-is usually lands on the functional side too. \n For teams already working with Clean Core guidelines, where do you draw the line in day-to-day enhancements—pushing for Level A on everything new, or documenting deliberate Level B/C exceptions when timelines are tight and no standard option fits cleanly?"
+  },
+  {
+   "key": "0bc4fb182586d815",
+   "title": "Off-System Steps & Role Handoffs in SAP Test Scripts — Include Them or Keep Scripts Pure?",
+   "link": "https://community.sap.com/t5/business-transformation-discussions/off-system-steps-amp-role-handoffs-in-sap-test-scripts-include-them-or-keep/m-p/14548353#M119",
+   "published": "2026-12-28T12:47:44+00:00",
+   "author": "AswinKumar_K",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "In most OTC projects, half the flow doesn’t live neatly inside one S/4HANA role. Sometimes an order starts in an external storefront, a step happens manually in a carrier portal, or a credit-block release has to be handed over to a different team because of SoD. \n How does your team usually handle those in test scripts—keep every manual/external step and handoff inline in one end-to-end script for audit clarity, or keep SAP scripts strictly system-focused and track external steps separately? What’s actually worked better during UAT?"
+  },
+  {
+   "key": "a547f10da25c3885",
+   "title": "ECC 6.0’s Final 12 Months — What’s Actually Holding Up OTC Moves?",
+   "link": "https://community.sap.com/t5/business-transformation-discussions/ecc-6-0-s-final-12-months-what-s-actually-holding-up-otc-moves/m-p/14548352#M118",
+   "published": "2026-12-28T12:43:20+00:00",
+   "author": "AswinKumar_K",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "Starting next week, SAP ERP 6.0 (EhP 6–8) enters its final year of mainstream maintenance. On slides, the direction is clear—clean core, standard processes, S/4HANA. In actual SD/OTC projects, it rarely feels that tidy. \n For those still on ECC or mid-transition, what has been the toughest call so far: retiring years of custom Z-code, getting business sign-off to let go of old workarounds, dealing with reporting/historical data, or just lining up testing bandwidth?"
+  },
+  {
+   "key": "49ddc4c12ccc179e",
+   "title": "Counting Additional Stock in Product-Based Physical Inventory in Embedded EWM",
+   "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-members/counting-additional-stock-in-product-based-physical-inventory-in-embedded/ba-p/14548683",
+   "published": "2026-12-29T06:54:05+00:00",
+   "author": "Asmithaa",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Introduction \n Physical inventory is one of the key activities in EWM, as it keeps system stock in line with what is physically in the warehouse. It also varies drastically from business to business, and different processes bring different challenges. In this post, I address one that we came across in our business: how to record stock that is physically found during a product-based count but has zero stock in the system. \n In this case, the products were divided into categories A, B and C by value, with A being the highest. A physical inventory document was created for the category being counted, and all the bins holding Category A products were counted as well. This combined product-specific and bin-specific counting. Since the product was the focus, we used product-based counting. The category division was a separate customization and is not the subject of this post. \n The challenge \n During counting, we found products in the bins that were not in the system. Their stock in EWM was zero, so there was no physical inventory item to count them against. \n Product-based counting: This procedure verifies or records whether the expected product is present in the storage bin, so a different product with zero stock cannot be added to the current document. \n Bin-based counting for the affected bins: With this procedure, we cannot add only the additionally found product. All the products in the storage bin must be counted again. If only the missing product is counted and the counts of the other products are not recorded, the stock of the remaining products is lost. The example below shows this. \n Stock in the storage bin before counting: \n\n Count results entered in the physical inventory document only for the additionally found product: \n\n Stock in the storage bin after posting the document: \n\n This is how bin-specific counting works in EWM: all the stock in the bin has to be counted as a whole. If only the missing product is counted, the system treats it as the only stock present in the bin, so the stock of the existing product is lost, as the screenshots above show. \n Neither option lets us record the found stock as a normal physical inventory difference. The table below summarizes the options. \n\n Option \n Can add found stock? \n Effect on existing stock \n Result \n\n Product-based count \n No \n No effect \n Cannot add the missing product \n\n Bin-based count of the original bin \n Yes \n All products in the bin must be counted again \n Stock of uncounted products is lost \n\n Count in a dedicated PHYINV bin (this post) \n Yes \n None \n Found stock posts as a PI difference \n The workaround \n We first ran the product-based count as usual. For the products found without system stock, we ran a separate bin-based count in a dedicated bin that is kept empty. This way, the found stock posts as a regular physical inventory difference in both EWM and ERP. \n Note that PHYINV is a virtual bin used only in the system. The found products stay in the bins where they were found during the audit and are not physically moved. Because such products cannot be added to the count directly, the virtual bin lets us create a physical inventory document for them. \n Prerequisites \n A dedicated storage type (EXES) is created for the counting bin. It is not included in the storage type search strategies for putaway or stock removal, which keeps the stock from being used while it waits to be moved. In addition, the storage bin is blocked for both putaway and stock removal. \n Assign the storage type to a physical inventory area so that physical inventory can be performed for the bin. \n Step 1: Create an empty storage bin for the count \n Create an empty storage bin, for example PHYINV, with both putaway and stock removal blocked. \n\n Step 2: Create the physical inventory document \n In /SCWM/PI_CREATE, select the HL procedure, enter the storage bin name and create the document. \n\n Step 3: Count the found products \n In /SCWM/PI_PROCESS, enter the document number, select the line item and choose Count. Enter the product, the count, the party entitled to dispose, the owner and the stock type. \n\n Step 4: Save and post the differences in EWM \n Save the document and post the differences in EWM. This updates the stock in EWM. \n\n Stock in EWM: \n\n Step 5: Post the differences to ERP \n In /SCWM/DIFF_ANALYZER, post the differences to ERP. This generates a warehouse task in EWM, which in turn generates a material document in ERP for movement type 712 (physical inventory difference posting). \n\n In the difference analyzer, the differences are shown with a minus sign (5- and 3-). A minus sign indicates a surplus: the counted quantity is higher than the book stock, so posting the difference adds the stock and creates an inventory gain in ERP. \n Material document list in ERP, showing movement type 712: \n\n Material document posted in ERP: \n\n Step 6: Remove the blocks and move the found stock \n After the final posting is done, remove the putaway and stock removal blocks from the PHYINV bin and move the found stock in the system to the bins where the products were found during the audit. The products are already physically in those bins, so this is a system movement only. \n\n Batch and serial number products \n The same method works for products managed with batches and serial numbers. In the count item, the batch is entered in the Batch field, and the serial numbers are entered in the Serial Number table below it. \n\n Controlling who can post the differences \n Posting of differences is controlled by tolerances at both levels. For the first-level posting in /SCWM/PI_PROCESS, the tolerances are maintained in /SCWM/PI_USER. For the second-level posting in /SCWM/DIFF_ANALYZER, they are maintained in /SCWM/PI_USER_DIFF. Only the users maintained in these tables can post the differences, so found stock cannot be posted by everyone. \n Why this works \n Because the stock is counted in a physical inventory document and posted through the normal difference flow, the found stock appears as a physical inventory difference in EWM and ERP. In ERP, the material document is posted with movement type 712, so it is part of the standard physical inventory process and no separate goods receipt is needed. The storage type setup keeps the stock out of putaway and stock removal while it waits to be moved. \n Limitations and risks \n This is a workaround, not a standard feature. \n It needs a dedicated storage type and bin. \n The stock must be moved out of PHYINV after the final posting. If it is forgotten, the stock stays in PHYINV and the issue typically surfaces when a delivery is created and the system reports that the source storage bin cannot be found. The stock can then be identified in PHYINV and moved back to its original bin. \n It may not suit every process. It fits businesses that count by product but still need to record products that are physically present and have zero system stock. \n Conclusion \n If your business counts by product and occasionally finds stock that the system does not know about, counting it in a dedicated bin posts it as a proper physical inventory difference without disturbing the rest of the count. I would be interested to hear how others handle this in their projects."
+  },
+  {
+   "key": "5e96d7d2a285cc78",
+   "title": "Optimizing Offer Letters with Conditional Tokens in SAP SuccessFactors Recruiting",
+   "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-members/optimizing-offer-letters-with-conditional-tokens-in-sap-successfactors/ba-p/14543749",
+   "published": "2026-12-29T06:43:35+00:00",
+   "author": "udaymahobia",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Discover how to configure Conditional Offer Letter Tokens in SAP SuccessFactors Recruiting to dynamically insert salary allowance paragraphs into offer letters. This practical guide covers ConditionalOfferLetterToken, custom MDF lookup tables, business rules, and testing scenarios using Travel Allowance, Overtime Allowance, Dearness Allowance, House Rent Allowance, and Special Allowance."
+  },
+  {
+   "key": "783dbd30871fc43d",
+   "title": "A Successful Costing Run Is Not the End: Standard Cost Release Checks in SAP S/4HANA",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/a-successful-costing-run-is-not-the-end-standard-cost-release-checks-in-sap/ba-p/14547002",
+   "published": "2026-12-29T06:21:03+00:00",
+   "author": "JAYREDDY",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "A clean costing run is not the end. These are the checks I do around standard cost release in S/4HANA."
+  },
+  {
+   "key": "9a2dc1b8c27f27cf",
+   "title": "Trigger Sales Document Item Processing based on Header Changes",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/trigger-sales-document-item-processing-based-on-header-changes/ba-p/14548288",
+   "published": "2026-12-29T06:18:25+00:00",
+   "author": "zhaoyo",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Learn how to use Developer Extensibility BAdIs in SAP S/4HANA Cloud Public Edition to process sales document items and update item custom fields when header data changes."
+  },
+  {
+   "key": "342c18f178f09d72",
+   "title": "SAP у 2026: підсумки року та тренди, які визначать наступні 12 місяців",
+   "link": "https://community.sap.com/t5/kyiv-blog-posts/sap-%D1%83-2026-%D0%BF%D1%96%D0%B4%D1%81%D1%83%D0%BC%D0%BA%D0%B8-%D1%80%D0%BE%D0%BA%D1%83-%D1%82%D0%B0-%D1%82%D1%80%D0%B5%D0%BD%D0%B4%D0%B8-%D1%8F%D0%BA%D1%96-%D0%B2%D0%B8%D0%B7%D0%BD%D0%B0%D1%87%D0%B0%D1%82%D1%8C-%D0%BD%D0%B0%D1%81%D1%82%D1%83%D0%BF%D0%BD%D1%96-12-%D0%BC%D1%96%D1%81%D1%8F%D1%86%D1%96%D0%B2/ba-p/14546422",
+   "published": "2026-12-29T06:00:00+00:00",
+   "author": "Volodymyr",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Останній пост цього року. І найважливіший. \n У 2026 SAP зробила ставку на «Autonomous Enterprise»: від асистента, що відповідає на запитання, до агентів, які самі виконують процеси. \n 5 головних трендів, що залишаються з нами: \n 🤖 Від Joule-чату до Joule-агентів \n 50+ асистентів і понад 200 агентів для фінансів, закупівель, supply chain, HR. Частина з них поки що в preview, тож 2027 стане роком реальних пілотів, а не демо. \n 🧩 Одна платформа: BTP + Business Data Cloud + Business AI \n Joule Studio, Knowledge Graph і AI Agent Hub для керування агентами. BTP тепер основа AI-сценаріїв, а не додаток до проєкту. \n ⚡ Міграції на S/4HANA прискорюються \n Стандартна підтримка ECC закінчується наприкінці 2027. Ринок консультантів напружений, чекати дедалі дорожче. \n 🔍 Дані й процеси перед AI \n Агентам потрібні чисті master data і зрозумілі процеси. Process Mining та Signavio лишаються корисними для Discovery. \n 💰 Ціна AI у 2027 \n Joule Studio 2.0 безкоштовний лише до 31.12.2026. Умови на 2027 поки невідомі, тож закладайте це в бюджет. \n Що освоїти у 2027: \n → Joule та Joule Studio \n → SAP BTP / Business AI Platform \n → Business Data Cloud і якість даних \n → Governance і безпека агентів \n Головний висновок 2026: SAP уже не «просто ERP», а платформа з агентами, даними й AI. Але між презентацією і продуктивним використанням ще є відстань. Пілотуйте на конкретних процесах, не вірте демо. \n Дякую кожному підписнику за цей рік! З Новим роком 🎉"
+  },
+  {
+   "key": "2c4b2a24a29339e6",
+   "title": "SAP CI/CD + CTMS, Part 7: Ten risks I actually ran into",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/sap-ci-cd-ctms-part-7-ten-risks-i-actually-ran-into/ba-p/14548137",
+   "published": "2026-12-29T04:30:00+00:00",
+   "author": "AbhishekKumar_SAP",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "The closing part of the series: ten risks from my CI/CD and CTMS landscape, what I saw, and the first fix for each. No theory, with four interview questions."
+  },
+  {
+   "key": "54f8b17139a6afff",
+   "title": "Courses Recomendation",
+   "link": "https://community.sap.com/t5/financial-management-q-a/courses-recomendation/qaq-p/14548591",
+   "published": "2026-12-28T23:48:42+00:00",
+   "author": "Helen08",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello SAP Community! Can you recommend some courses for me to do? I handle the inventory of a warehouse. I've been working with S4P S/4 Production around 4 years now but I'm always open to learn new tricks and info that might improve my skills at work."
+  },
+  {
+   "key": "668415fcabae1762",
+   "title": "S/4HANA Cloud Public Edition: Custom DRC eDocument not created for Dominican Republic",
+   "link": "https://community.sap.com/t5/financial-management-q-a/s-4hana-cloud-public-edition-custom-drc-edocument-not-created-for-dominican/qaq-p/14548566",
+   "published": "2026-12-28T22:18:07+00:00",
+   "author": "Diegolml",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello SAP Community, \n We are implementing a custom electronic invoicing process for the Dominican Republic in SAP S/4HANA Cloud Public Edition, using SAP Document and Reporting Compliance and Developer Extensibility. \n The custom eDocument is not being created as expected. We have confirmed through debugging that our BAdI implementations are called. However, we also observe the standard process determination assigning DOINV , while our required custom process is ZDOINV . \n We need help understanding the determination sequence and the configuration required for the custom creation flow. \n Documentation followed \n We followed these SAP references: \n SAP Learning — Creating Electronic Document and Legal Report \n SAP Help documentation used for the implementation \n EDOC_ADAPTOR_CLOUD BAdI Implementation for CHANGE_EDOCUMENT_TYPE \n Expected scenario \n When creating an SD billing document, we expect: \n Parameter Expected value \n Country DO \n Company code DO20 \n Source type SD_INVOICE \n Billing type F2 \n Custom eDocument type ZDO_INV \n Custom process ZDOINV \n Process version 0001 \n The eDocument type ZDO_INV has been created with customer table ZEDO_DO . \n Custom process and class determination \n Our class ZCL_DO_EDOCUMENT_BASE_EXT implements IF_EDOCUMENT_BASE_EXT . \n The process determination contains: METHOD if_edocument_base_ext~determine_process.\n\n IF is_edocument-source_type = 'SD_INVOICE'.\n cv_proc_name = 'ZDOINV'.\n cv_proc_version = '0001'.\n ENDIF.\n\nENDMETHOD. \n The debugger confirms that this method is called and execution reaches both assignments. \n For completeness, the currently active class determination during this test is: METHOD if_edocument_base_ext~determine_edocument_class.\n\n* cv_edoc_class_name = 'ZCL_EDOC_EXT_DO'.\n cv_edoc_class_name = 'ZCL_DRC_EDOCUMENT'.\n\nENDMETHOD.METHOD if_edocument_base_ext~determine_edocument_class.\n\n* cv_edoc_class_name = 'ZCL_EDOC_EXT_DO'.\n cv_edoc_class_name = 'ZCL_DRC_EDOCUMENT'.\n\nENDMETHOD. \n We include the current class selection because we would also like to verify its consistency with the custom process. \n Specific point where the standard determination is executed \n In CL_EDOCUMENT->PREPARE , around line 2984, the framework evaluates: IF ms_edocument-edoc_category =\n gc_edoc_category-created_in_extension. \n\n The debugger shows: \n Variable Observed value \n MS_EDOCUMENT-EDOC_CATEGORY Initial \n GC_EDOC_CATEGORY-CREATED_IN_EXTENSION X \n Runtime class of the instance shown CL_EDOCUMENT_LE_DO \n Consequently, the condition is false. Execution skips the extension branch and enters the ELSE branch, which contains: determine_edoc_type( ).\n\nTRY.\n determine_prereq_for_process( ).\n determine_process( ).\n\n IF ms_edocument-edoc_type IS INITIAL.\n determine_edoc_type( ).\n ENDIF.\n\n CATCH cx_edocument.\nENDTRY.\n\ndetermine_interface_type( ). \n The call to DETERMINE_PROCESS , around line 3024, executes the implementation in CL_EDOCUMENT_LE_DO . That method assigns: ms_edocument-process = 'DOINV'.\nms_edocument-process_version = gc_edoc_proc_vers-v1. \n\n After this method executes, we observe: MS_EDOCUMENT-EDOC_TYPE = ZDO_INV\nMS_EDOCUMENT-PROCESS = DOINV\nMS_EDOCUMENT-PROCESS_VERSION = 0001 \n This is the central issue we need to understand: the standard determination produces DOINV/0001 , instead of the required custom process ZDOINV/0001 . \n Two different instances observed during the same billing operation \n We also identified a distinction in the call sequence: \n The CL_EDOCUMENT_LE_DO instance described above executes the standard determination and assigns DOINV/0001 . \n A subsequent CL_EDOCUMENT_EXT instance is reached through CL_EDOC_FACTORY->GET_EDOC_INSTANCES . This instance calls our IF_EDOCUMENT_BASE_EXT~DETERMINE_PROCESS implementation, which assigns ZDOINV/0001 . \n For the CL_EDOCUMENT_EXT instance, before executing process determination, we observed: MS_EDOCUMENT-EDOC_TYPE = ZDO_INV\nMS_EDOCUMENT-EDOC_CATEGORY = initial\nMS_GENERIC_BADI_FILTER-ADAPTOR = EXT \n Therefore, our custom implementation is being reached, but the overall operation still does not complete the expected custom eDocument creation. \n We need to understand whether the standard and extension instances are expected to coexist, and which determination controls the final creation result. \n Additional test with EDOC_ADAPTOR_CLOUD \n Following the SAP Community article, we also created an implementation of EDOC_ADAPTOR_CLOUD in enhancement spot ES_EDOCUMENT_CLOUD . \n Implementation details: \n Enhancement implementation: ZEI_EDOC_ADAPTOR_DO \n BAdI implementation: ZBADI_EDOC_ADAPTOR_DO \n Implementing class: ZCL_EDOC_ADAPTOR_DO \n Filters: COUNTRY = DO , GENERIC_FILTER initial \n The method contains: METHOD if_edoc_adaptor_cloud~change_edocument_type.\n\n CHECK iv_source_type = 'SD_INVOICE'.\n CHECK is_source_data-billing_header-bukrs = 'DO20'.\n CHECK is_source_data-billing_header-fkart = 'F2'.\n\n cv_edoc_type = 'ZDO_INV'.\n\nENDMETHOD. \n This implementation is active and is called. We verified the input values SD_INVOICE , DO20 and F2 . \n However, CV_EDOC_TYPE already contains ZDO_INV before our assignment in the observed call. This additional implementation did not resolve the issue with process determination and creation. \n Questions \n Is an initial EDOC_CATEGORY expected when implementing the custom process through EDOCUMENT_BASE_EXT , or should it contain X ? Which supported mechanism determines this field? \n Why does the billing operation execute the standard CL_EDOCUMENT_LE_DO determination as well as the extension instance? Is this coexistence expected? \n How should we configure the framework so that the custom eDocument is created using ZDOINV/0001 , while the standard instance determines DOINV/0001 ? \n What configuration should we check for consistency between the custom eDocument type, process, process version and class returned by DETERMINE_EDOCUMENT_CLASS ? \n Which subsequent method or validation should we inspect to identify the exact point preventing custom eDocument creation? \n Thank you for your help."
+  },
+  {
+   "key": "93ebe102bec2f832",
+   "title": "I WANT TO BE A SAP PROFESIONAL",
+   "link": "https://community.sap.com/t5/technology-q-a/i-want-to-be-a-sap-profesional/qaq-p/14548554",
+   "published": "2026-12-28T20:55:56+00:00",
+   "author": "uweh_godwin",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello SAP Community, \n I am eager to build my career as an SAP professional, with a specific focus on Joule Studio and AI-driven development on the SAP platform. I am reaching out to ask for guidance from experienced professionals on the best path to go from learning the fundamentals to implementing real-world solutions. \n Specifically, I would appreciate your advice on: \n\n Learning Path & Resources: Which official SAP Learning Journeys, courses, or documentation should I start with to build a strong foundation in SAP BTP and Joule Studio? \n\n Hands-On Practice: Are there recommended trial environments, sandboxes, or beginner-friendly tutorials where I can practice building skills, agents, or extensions? \n\n Certifications: Which SAP certifications would give me the strongest credibility when starting out in this area? \n\n Implementation Tips: What common mistakes should beginners avoid when moving from learning to actually implementing solutions in a business environment? \n Thank you in advance for your time, insights, and recommendations. I look forward to learning from this community and contributing as I grow! \n Best regards, [Your Name]"
+  },
+  {
+   "key": "254c11cb7c991ed1",
+   "title": "Bundled Product with Single Invoice Line and Revenue Posting to Two G/L Accounts",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/bundled-product-with-single-invoice-line-and-revenue-posting-to-two-g-l/qaq-p/14548469",
+   "published": "2026-12-28T17:56:36+00:00",
+   "author": "Kasirajan",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi Team, \n We would like to seek your guidance regarding a business requirement in SAP S/4HANA Cloud Public Edition. \n Business Requirement: Our business intends to sell a bundled product consisting of a printer and an extended warranty. \n The requirement is as follows: \n 1. The printer and extended warranty should be sold together as a single bundled product. \n 2. The customer sales invoice should display only one product line representing the complete bundle. \n 3. The total sales revenue should be allocated and posted to two different G/L accounts: \n o Equipment Sales Revenue: Printer component. \n o Service Sales Revenue: Extended warranty component. \n 4. The Cost of Goods Sold (COGS) should be posted only for the printer, based on its standard cost. \n 5. No COGS should be posted for the extended warranty at the time of printer delivery. \n 6. The extended warranty-related costs should be recognized when third-party maintenance or repair services are incurred. \n Our preference is to achieve this requirement through standard SAP functionality with minimal customization. \n Could you please confirm whether this is achievable through standard SAP functionality (Sales BOM, pricing conditions, or other options) and share the recommended configuration approach. \n Thank you for your support. \n Regards, \n Kasirajan"
+  },
+  {
+   "key": "c1747f6c7e047497",
+   "title": "Joule Studio free exam voucher: retake cost & is passing compulsory?",
+   "link": "https://community.sap.com/t5/sap-learning-q-a/joule-studio-free-exam-voucher-retake-cost-amp-is-passing-compulsory/qaq-p/14548455",
+   "published": "2026-12-28T16:52:19+00:00",
+   "author": "mohit_235",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi all, I'm preparing for the Joule Studio Developer certification using the free exam voucher offer. Two quick questions: \n\n If I don't pass on my first attempt under the free voucher, do I have to pay for a separate retake (and does it still need to be completed before the voucher deadline)? \n\n Is passing this exam compulsory once the voucher is activated, or is there any penalty/charge if I don't pass?"
+  },
+  {
+   "key": "a84ff71e1b04331f",
+   "title": "Anyone using a multi-year form for performance?",
+   "link": "https://community.sap.com/t5/human-capital-management-q-a/anyone-using-a-multi-year-form-for-performance/qaq-p/14548427",
+   "published": "2026-12-28T16:15:55+00:00",
+   "author": "Chrisww",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Wondering if anyone is using a multi-year form for performance? We have an ask to create a step approach discipline form and am looking to see if anyone has created this type of form."
+  },
+  {
+   "key": "17b5045d91bdbf3e",
+   "title": "SAPB1 10.0 - Supported way to render Crystal Reports layouts server-side for automated printing",
+   "link": "https://community.sap.com/t5/technology-q-a/sapb1-10-0-supported-way-to-render-crystal-reports-layouts-server-side-for/qaq-p/14548425",
+   "published": "2026-12-28T16:12:59+00:00",
+   "author": "EmanueleCroci",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Dear all, \n We are an SAP Business One partner. We are replacing a third-party printing add-on for our customers and want to use only supported SAP components. We need your guidance on two points before we design the solution. \n Environment \n SAP Business One 10.0 SP 2611, Microsoft SQL Server \n Users work in the SAP Business One Web Client \n Document layouts are Crystal Reports layouts managed in the Report and Layout Manager (for example, sales quotation layout QUT20010, type QUT2) \n Use case A user presses a button in a Web Client extension (UI API) on a marketing document. The request is written to a user-defined table through the Service Layer. A Windows service on the customer's server then processes it: \n runs the document's Crystal Reports layout for that document (by DocEntry); \n prints copies on specific printers and paper trays, as configured per user and document type; \n saves the PDF to a network folder; \n sends the PDF by email (Microsoft 365 via Microsoft Graph). \n The Web Client's own print and email functions cover preview and single printing through the browser. They cannot select a printer or paper tray, so we need a server-side component. \n Question 1 – Web Client PDF endpoint \n When a user previews a document, the Web Client calls an internal endpoint: \n GET https://<web-client-host>/crpt/pa/crystal/PDF?objectType=23&reportType=QUT2&docEntrys=<DocEntry>&docNumbers=<DocNum>&objectName=<object name>&previewMode=<true|false>&defaultReportCode=<DocCode> \n The call is authenticated with the Web Client session cookie and an X-CSRF-Token header. With previewMode=true the PDF has a \"Preview\" watermark; with previewMode=false (used by the Web Client \"Print\" action) it does not. \n a) Is this endpoint, or an equivalent documented API, supported for use by an external application such as a Windows service running under a technical user? \n b) If not, what is the supported way on SQL Server to export a document's Crystal Reports layout to PDF on the server? As far as we understand, the API Gateway ExportPDFData is available only on SAP HANA. Please confirm. \n c) Does a technical user logging in to the Web Client or Service Layer for this purpose need its own SAP Business One user license? If so, which license type? \n Question 2 – Crystal Reports runtime licensing \n As an alternative, our Windows service would read the layout file (RDOC.Template) and run it with SAP Crystal Reports for Visual Studio, 64-bit runtime, on the customer's SAP Business One server. It would print directly to a chosen printer and paper tray and export to PDF. The service generates documents on behalf of several SAP Business One users. \n a) Is this use of the Crystal Reports runtime covered by the customer's SAP Business One license? Or does it need a separate license, for example a server or redistribution license for Crystal Reports for Visual Studio? \n b) Is reading the layout from RDOC.Template (for example through CompanyService.GetBlob in the DI API) and running it outside the SAP Business One client a supported scenario? \n c) Which Crystal Reports for Visual Studio runtime version and service pack is compatible with layouts created for SAP Business One 10.0 SP 2611? Is .NET Framework 4.8 required, or is .NET 8 supported? \n A written answer, with references to SAP Notes or documentation where available, would help us choose between the two approaches. \n Thank you and best regards, \n Mr. Emanuele Croci - People Plus SA – SAP Business One Partner"
+  },
+  {
+   "key": "9297411fee3249b2",
+   "title": "SAP Gateway Deep Insert: How Do You Handle Complex Business Transactions?",
+   "link": "https://community.sap.com/t5/technology-q-a/sap-gateway-deep-insert-how-do-you-handle-complex-business-transactions/qaq-p/14548423",
+   "published": "2026-12-28T16:09:27+00:00",
+   "author": "VasanthAnanth",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "When building enterprise applications, we frequently encounter scenarios where one business transaction contains multiple related entities. \n For example, consider an application that creates a business assessment containing: \n\n Header information. \n\n Multiple metric records. \n\n Facility information. \n\n Supporting attachments. \n Sending separate POST requests for every child entity can introduce additional complexity. \n This is where the deep insert capability in SAP Gateway OData services becomes useful. \n In classic SAP Gateway implementations, the CREATE_DEEP_ENTITY method can be used to process nested payloads. \n A simplified payload might look like this: \n {\n \"AssessmentId\": \"10001\",\n \"Description\": \"Risk Assessment\",\n \"MetricSet\": [\n {\n \"MetricId\": \"M001\",\n \"Score\": 80\n },\n {\n \"MetricId\": \"M002\",\n \"Score\": 90\n }\n ]\n} \n The backend can process the header and associated child entities as one logical operation. \n However, important considerations include: \n\n Deep structure mapping. \n\n Validation of child entities. \n\n Transaction consistency. \n\n Error handling. \n\n Duplicate prevention. \n\n Commit and rollback management. \n Questions for ABAP developers: \n\n Do you prefer deep insert or multiple independent POST requests? \n\n How do you manage transactional consistency across header and child tables? \n\n What are the most common challenges you have faced with CREATE_DEEP_ENTITY ? \n\n Have you migrated similar implementations to RAP? \n Let's discuss implementation patterns and best practices. \n #ABAP #SAPGateway #OData #SAPDevelopment #SAPRAP"
+  },
+  {
+   "key": "6d6ef6d5312aaef0",
+   "title": "C_JSD Joule Studio Developer certification exercises in the practice system.",
+   "link": "https://community.sap.com/t5/sap-learning-q-a/c-jsd-joule-studio-developer-certification-exercises-in-the-practice-system/qaq-p/14548418",
+   "published": "2026-12-28T16:03:26+00:00",
+   "author": "PrernaGarg",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "I was enrolling myself for the C_JSD Joule Studio Developer certification exercises in the practice system. It was continuously showing outage. However, I got lucky while trying again and again and got one chance to enroll. The moment I enrolled, it didn't navigate me to the next window pop up of practice system. Rather it went to the same page again wherein it was showing the outage message. In this way, I couldn't login to the practice system. \n Out of hit and trial, I accidently clicked on final exam button in AI role play mode and in that I was asked to show the two AI agents in practice system which I never got the access. Without it, AI role model paused my exam and eventually, time was over and I lost that attempt. \n Now, practice system doesn't let me enroll again since it was one attempt for per user for 24 hours. In this way, because of technical glitch, I lost my attempt of Joule certification."
+  },
+  {
+   "key": "cc7ab516178df4e6",
+   "title": "Unable to Access Joule Studio Practice System",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/unable-to-access-joule-studio-practice-system/qaq-p/14548377",
+   "published": "2026-12-28T13:21:02+00:00",
+   "author": "samettmalkoc",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello SAP Community, \n I have an active Joule Studio certification voucher in my SAP Learning account, valid until January 31, 2027. My subscription status is Active, and I have one exam attempt available. \n However, I am unable to access the Hands-on Practice for Joule Studio Developer environment \n\n When I click the Enroll/Confirm button, a confirmation window appears stating that the practice system will be available for one day. I click Confirm, but the page does not proceed or redirect me to the practice environment. \n Instead, I am redirected back to the practice system page, where I see the following message: \n \"Looks like we're at capacity right now. All available seats for this system are currently in use.\" \n The next available seat time keeps changing. Even when I try again at the announced availability time, the same issue occurs, and the next available time is pushed forward. \n I have tried multiple times, but I still cannot access the environment. \n My questions: \n\n Is this a temporary capacity issue on SAP's side? \n\n Does clicking Confirm start my 24-hour access period even if I cannot enter the system? \n\n Could this issue affect my certification voucher or exam eligibility? \n\n Is there an alternative way to access the Joule Studio practice environment? \n I would appreciate any help or guidance, as I want to prepare for my certification exam before my voucher expires."
+  },
+  {
+   "key": "1361b99205ebf8a2",
+   "title": "DFM-Synchronization from Decision Point of Item to Phase of PPM-Project",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/dfm-synchronization-from-decision-point-of-item-to-phase-of-ppm-project/ba-p/14548803",
+   "published": "2026-12-29T08:33:58+00:00",
+   "author": "judith_gabriel",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "In Portfolio Management, decision points can be linked to phases of a PPM project — for example, to keep attributes such as dates synchronized between these two objects. Depending on the configuration, this assignment is established either automatically or manually. \n This blog post walks you through the required Customizing settings to enable this functionality and leverage the integration between Portfolio Management and the PPM project. The synchronization of attributes between the decision point and the project phase is achieved using the Decision Flow Management (DFM) capability. \n\n For both the manual and automatic assignment of a decision point to a phase of PPM-project, as well as for attribute synchronization from the decision point of an item to the phase, the following Customizing settings are required. \n\n Customizing Settings \n 1) Definition of Decision Points \n Decision points are defined in the item type in Customizing under: SPRO > SAP Portfolio and Project Management > Portfolio Management > Portfolio-Independent Settings > Define Portfolio Item Types . \n Select the item type and specify the decision points under the node “ Linking Item Type and Decision Points“. \n\n 2) Prerequisitions for the DFM Object Link Type : \n The \"Logical System\" you define is the system that appears in the user interface of the front-end application. This logical system points to the RFC destinations configured in transaction SM59 – see “Destination”. The logicial system is the same as used in DFM object link type 0INMCPROJECT, which is used to create the corresponding PPM-project. This parameter is defined in: SPRO > SAP Portfolio and Project Management > Portfolio Management > Base System Interfaces > Application Object Settings > Define Logical Systems . \n The “Web Server” is defined in: SPRO > SAP Portfolio and Project Management > Portfolio Management > Base System Interfaces > Application Object Settings > Define Web Server Alias . \n The name of the web server alias entered here must match the web server name entered in the object link type. The web server is defined as: \n <Protocol>://<Host>.<Domain>.<Extension>: <Port>/SAP/BC/GUI/SAP/ITS/WEBGUI?SAP-CLIENT=XXX \n Protocol: http or https \n Host: Name of the application server on which the application is to be executed. \n Domain with the extension: Different PCs under a joint name. The domain can consist of a single host or a network. \n\n With the following “Parameters”: \n\n ~CLIENT \n\n ~LOGINGROUP \n\n ~MESSAGESERVER \n\n ~SYSTEMNAME \n Replace “XXX” with the relevant information. \n The \"Destination\" parameter refers to the SAP S/4HANA system defined as an RFC-connection in: \n SPRO > SAP Portfolio and Project Management > Portfolio Management > Base System Interfaces > Application Object Settings > Create RFC Connections (transaction SM59 ). \n Since the portfolio item and the PPM project reside in the same system, the destination is set to \"NONE\". \n Definition of the RFC-connection “NONE” \n Define the connection “NONE” in SM59 with destination of type ‘I’ (Internal Connections). \n\n 3) Definition of the DFM Object Type \n Call the DFM object link type settings under: SPRO > SAP Portfolio and Project Management > Common Functions > Decision Flow Management Settings > Define DFM Object Link Types. \n Select object link type 0INMCPROPHASE in detail and configure it as follows: \n\n Enter the \"Logical System\", \"Destination\" , and \"Web Server\" parameters as defined in the section \"Prerequisites\" . \n Navigate to the sub-node \"Settings for Integration Processes\" and also enter the \"Logical System\", \"Destination\", and \"Web Server\" parameters. \n\n 4) Define Objects for Synchronization \n Activate the synchronization between both objects by navigating to: SPRO > SAP Portfolio and Project Management > Common Functions > Decision Flow Management Settings > Maintain Objects for Synchronization \n\n Category \n Common Functions \n\n Source Grouping \n Portfolio Item Decision Point \n\n Target Grouping \n Phase (Project Management) \n\n Inactive \n FALSE \n\n 5) Define the execution mode for DFM Synchronization \n Navigate to: SPRO > SAP Portfolio and Project Management > Common Functions > Decision Flow Management Settings > Define Execution Mode for Synchronization of Objects . \n Maintain the settings as follows. \n Grouping: Portfolio Item Decision Point (PPODP) \n\n Operation and Sync. Behaviour \n Execution Mode \n\n Create Target Object and Synchronize \n Synchronous \n\n Update \n Synchronous \n\n 6) Define the Synchronization Mode \n Maintain the settings under: SPRO > SAP Portfolio and Project Management > Common Functions > Decision Flow Management Settings > Attribute Synchronization > Maintain Attributes for Synchronization Scenarios \n Source Grouping: Portfolio Item Decision Point \n Target Grouping: Phase (Project Management) \n\n Operation/Sync. \n Scenario ID \n\n Update \n Horizontal Synchronization (000000000000002) \n\n Create Target Object and Synchronize \n Initial Create (000000000000001) \n\n 7) Define the Structures for Synchronization \n To use the DFM functionality, the input and output structures are defined in : SPRO > SAP Portfolio and Project Management > Common Functions > Decision Flow Management Settings > Attribute Synchronization > Maintain Object Synchronization Structures for Object Grouping \n\n Grouping \n Object Structure Out \n Object Structure In \n Type Name \n\n PPODP Portfolio Item Decision Point \n INM_TS_ITEM_DECISION_PT_SYN_O \n INM_TS_ITEM_DECISION_PT_SYN_I \n INM_OF_TS_ITEMDP_EXT \n\n 😎 Define the Fields for Synchronization \n The fields to be synchronized from the decision point to the phase are defined in: \n SPRO > SAP Portfolio and Project Management > Common Functions > Decision Flow Management Settings > Attribute Synchronization > Maintain Field Mappings \n When data is synchronized from Decision Point to phase during the update of the Scenario ID, Horizontal Synchronization (000000000000002) is used. \n The following is an example for the field \"Forecast Start\" , which is synchronized from the decision point to the related phase: \n Source Main Grouping: PPO Portfolio Item (Portfolio Management) \n Source Subgrouping: PPODP Portfolio Item Decision Point \n\n Scenario ID \n Horizontal Synchronization (000000000000002) \n\n Source Field \n FORECAST_START \n\n Target Main Grouping \n PPCP Phase (Project Management) \n\n Target Subgrouping \n PPCP Phase (Project Management) \n\n Target Field \n FORECASTED_START \n\n 9) Define Object Link Type Grouping \n DFM object link types are assigned to a group which is defined in: \n SPRO > SAP Portfolio and Project Management > Portfolio Management > Base System Interfaces > Application Object Settings > Define Object Link Type Groupings (Table DPR_OBL_OBGRP). \n The settings are as follows: \n\n Group \n Belongs to Object Type Grp \n Defines Project Management Project Header \n Used In \n Active \n Name \n\n PPO \n PPO (Portfolio Item, Portfolio Management) \n X \n 0XRPMDFM - Portfolio Mgmt, CF \n\n X \n Portfolio Item (Portfolio Management) \n\n PPODP \n PPO (Portfolio Item, Portfolio Management) \n 0XRPMDFM - Portfolio Mgmt, CF \n\n X \n Portfolio Item Decision Point \n\n PDCP \n PDCP (Project Definition (Project Management)) \n X \n 0CPXRPMDFM - Project Mgmt, Portfolio Mgmt, CF \n X \n Project Definition (Project Management) \n\n PPCP \n PDCP (Project Definition (Project Management)) \n 0CPXRPMDFM - Project Mgmt, Portfolio Mgmt, CF \n X \n Phase (Project Management) \n\n 10) Assignment of Decision Point to Phase \n The Decision point must be assigned to a phase in the PPM-project. This can be done either manually in the item or automatically when the PPM-project is created from the portfolio item upon saving, based on Customizing settings. \n a) Manual Assignment from Decision Point to Phase \n To manually assign the phase to the decision point, a PPM-project must first be assigned as a “Related Object” to the item on “Related Objects” tab. Open the item in detail and navigate to \"Relationships > Related Objects\". \n\n Select the available PPM-Project and click \"Assign Subobjects\" . Use \"Add Assignments\" to assign a phase of the PPM-project to the corresponding decision point. \n\n Search for the phase you want to assign to the specific decision point and confirm the selection. \n\n Verify the relationship between the decision point and the phase. \n\n After saving, the assignment of the decision point to the phase is also visible in the item header. \n\n b) Automatic Assignment from Decision Point to Phase \n The assignment is created automatically when the following Customizing settings are maintained under: \n SPRO > SAP Portfolio and Project Management > Portfolio Management > Portfolio-Independent Settings > \n Map Item Template to Project Template or PS Project, or \n Map Item Type to Project or PS or Commercial Project \n In these Customizing nodes, you define the assignment between the decision point and the phase of the PPM- project that serves as a template. Select the corresponding \"Item Type\" and configure this under \"Decision Points to Project Phases\" or \"Item Template Decision Point to Project Phase\". \n\n When a portfolio item is created based on this item type in Portfolio Management — with the \"Create Project on Saving\" flag enabled and the desired PPM project template selected — the phases of the newly PPM project are automatically linked to the corresponding decision points upon saving. \n\n After saving the item – the decision points are automatically assigned to phases."
+  },
+  {
+   "key": "8f8823eb540e65bc",
+   "title": "How We Built ConfigSmart: An Intelligent Configuration Automation Solution for SAP SuccessFactors HC",
+   "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-members/how-we-built-configsmart-an-intelligent-configuration-automation-solution/ba-p/14548782",
+   "published": "2026-12-29T08:24:09+00:00",
+   "author": "KavyaManohara",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Introduction \n Managing configurations in SAP SuccessFactors HCM can become challenging as organizations work with multiple configuration objects, complex metadata structures, and frequent configuration requirements. Administrators often need to navigate different configuration screens, identify relevant fields, retrieve existing configuration details, and perform repetitive configuration updates. \n These activities can consume considerable time, particularly when managing multiple configuration changes or maintaining consistency across configuration objects. \n We wanted to simplify this experience by bringing configuration discovery, metadata exploration, and configuration management into one centralized application. \n This led us to develop ConfigSmart – Configuration Automation Solution for SAP SuccessFactors HCM , powered by SAP Business AI capabilities and integrated with SAP Joule. \n Our objective was to go beyond traditional configuration management by combining conversational AI with automated configuration execution using SAP Build Process Automation (BPA). \n\n Why We Built ConfigSmart \n During configuration management activities, administrators and technical consultants frequently encounter several challenges: \n\n Finding the right configuration objects and retrieving their existing details. \n\n Understanding object structures, available fields, and metadata. \n\n Identifying relationships and dependencies between configuration objects. \n\n Performing repetitive configuration creation and update activities. \n\n Managing multiple configuration changes efficiently. \n\n Reducing manual navigation across different configuration screens. \n We identified an opportunity to simplify these activities through a centralized, AI-assisted configuration experience. \n Rather than requiring users to perform every activity manually, ConfigSmart brings together configuration search, information retrieval, metadata exploration, and automated execution. \n Our Approach: Combining AI and Configuration Automation \n We built ConfigSmart on SAP Business Technology Platform (BTP) and integrated it with SAP SuccessFactors HCM. \n The solution combines three important capabilities: \n 1. Centralized Configuration Management \n Provides a unified application to search configuration objects, retrieve existing information, explore metadata, and manage supported configuration changes. \n 2. SAP Joule-Powered Assistance \n Enables users to interact with configuration capabilities using natural-language prompts, making configuration discovery and information retrieval more conversational. \n 3. SAP Build Process Automation \n Supports automated execution of individual and multiple configuration changes, reducing repetitive manual activities. \n By bringing these capabilities together, we created a more streamlined approach to SAP SuccessFactors HCM configuration management. \n Key Features and Capabilities \n 1. Configuration Object Search and Data Retrieval \n Finding and understanding existing configuration information is an essential part of configuration management. \n ConfigSmart enables users to search for relevant configuration objects based on specified criteria and retrieve their existing configuration details. \n Users can access configuration records and associated values through a centralized interface, making it easier to review and analyze existing configurations. \n Business Value: Simplifies configuration discovery and improves visibility into existing configuration information. \n\n 2. Configuration Metadata Exploration \n Understanding the metadata structure of configuration objects is important before performing configuration activities. \n ConfigSmart retrieves metadata associated with configuration objects and provides visibility into available fields, attributes, and object structures. \n Users can explore relevant configuration properties and refresh metadata to retrieve updated information about available objects and fields. \n Business Value: Simplifies metadata exploration and helps administrators understand configuration structures before making changes. \n\n 3. Configuration Creation and Updates \n Creating new configuration fields and maintaining existing configuration properties can involve repetitive activities. \n ConfigSmart provides guided capabilities to: \n\n Add new configuration fields using the required inputs. \n\n Update supported configuration properties, including field labels. \n\n Retrieve existing configuration details before initiating changes. \n\n Simplify configuration maintenance through automated processing. \n The solution also supports configuration-related assistance, including label translation suggestions. \n Business Value: Reduces repetitive configuration activities and simplifies configuration creation and maintenance. \n\n 4. Configuration Object Relationships \n Configuration objects may have relationships and dependencies that are important when planning configuration changes. \n ConfigSmart enables users to explore relationships between configuration objects, identify dependencies, and access associated configuration information. \n Business Value: Improves visibility into configuration dependencies and supports better configuration change planning. \n\n 5. Configuration Validation \n Configuration accuracy is important when creating or updating configuration records. \n ConfigSmart supports validation by checking for missing or invalid configuration inputs and enabling users to review configuration information before submission. \n This helps identify potential issues during configuration activities. \n Business Value: Improves configuration accuracy and helps reduce errors during configuration operations. \n\n 6.Bringing Configuration Management into SAP Joule \n One of the key aspects of ConfigSmart is its integration with SAP Joule. \n Traditionally, users need to navigate application screens and locate the required configuration information manually. \n With SAP Joule-powered configuration assistance, users can interact with supported configuration capabilities through natural-language prompts. \n The solution supports: \n\n Conversational configuration object search. \n\n Retrieval of existing configuration information. \n\n Exploration of configuration details through configured Joule Skills. \n\n Initiation of supported configuration activities. \n\n Configuration-related assistance, including label translation suggestions. \n By connecting conversational interactions with supported configuration operations, ConfigSmart makes configuration management more accessible and intuitive. \n Users can express their configuration requirements naturally and access the relevant capabilities through SAP Joule. \n\n 7. Automating Configuration Changes Using SAP Build Process Automation \n Another important capability of ConfigSmart is its integration with SAP Build Process Automation (BPA) . \n Configuration changes can involve repetitive execution steps, especially when multiple configuration updates need to be performed. \n To simplify this process, we leveraged BPA to automate configuration execution. \n The solution supports: \n\n Automated execution of individual configuration changes. \n\n Processing of multiple configuration changes within a single automation process. \n\n Execution of configuration activities based on provided inputs. \n\n Reduced manual navigation during configuration execution. \n This combination of centralized configuration management and BPA-based execution helps reduce manual intervention and makes configuration activities more efficient. \n Business Value \n By combining centralized configuration management, conversational AI, and process automation, ConfigSmart helps organizations: \n\n Simplify SAP SuccessFactors HCM configuration management. \n\n Reduce manual navigation and repetitive configuration activities. \n\n Improve access to configuration information and metadata. \n\n Automate individual and multiple configuration changes. \n\n Improve configuration accuracy through input validation. \n\n Explore configuration relationships and dependencies. \n\n Enable conversational access through SAP Joule. \n\n Simplify configuration maintenance for administrators and technical consultants. \n Conclusion \n Configuration management is an important part of maintaining an SAP SuccessFactors HCM landscape. However, searching for configuration objects, understanding metadata, and performing repetitive updates do not always need to be manual activities. \n With ConfigSmart , we bring these capabilities together into a centralized configuration management experience. \n By combining SAP Joule-powered conversational assistance with SAP Build Process Automation, the solution enables users to explore configuration information, access supported configuration operations, and automate individual and multiple configuration changes. \n Built on SAP Business Technology Platform and integrated with SAP SuccessFactors HCM, ConfigSmart represents our approach to making configuration management more intelligent, simplified, and efficient. \n ConfigSmart is another step towards making SAP SuccessFactors HCM configuration management smarter through AI and automation."
+  }
+ ],
+ "triage": {
+  "0": {
+   "i": 0,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Custom approver app uploads PO attachments via OData media entity CREATE_STREAM while keeping the SRM PO status unchanged in workflow."
+  },
+  "1": {
+   "i": 1,
+   "category": "AI & Joule",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Admin guide to enabling and reading User Level Analytics for SAP Joule for Consultants tenants in the new UI."
+  },
+  "2": {
+   "i": 2,
+   "category": "BTP & ABAP Cloud",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Configures XSUAA custom attributes via role collections and reads them in a CAP Node.js app through req.user.attr."
+  },
+  "3": {
+   "i": 3,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Compares one-step, two-step and stock transport order options for stock transfers in S/4HANA, focusing on postings and stock visibility."
+  },
+  "4": {
+   "i": 4,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Which DRC Cloud role template Polish users need to sign and submit SAF-T metadata, and whether one admin role suffices."
+  },
+  "5": {
+   "i": 5,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Reconciles PRCD_ELEMENTS pricing variances across inactive KINAK, missing and cascading MWST lines without Excel mistakes."
+  },
+  "6": {
+   "i": 6,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 3,
+   "one_liner": "Experience report on moving planners from classic MRP MD50 to MRP Live MD01N with regenerative planning in make-to-order."
+  },
+  "7": {
+   "i": 7,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Explains what a YubiKey is and why phishing-resistant hardware MFA matters against modern cyber attacks."
+  },
+  "8": {
+   "i": 8,
+   "category": "AI & Joule",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Shows connecting Claude to SAP Gateway through an MCP server, letting an AI client call SAP OData services."
+  },
+  "9": {
+   "i": 9,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Asks how to view SAP's YPL0 and YPL1 FSV samples for IFRS 18 without the Manage Global Hierarchy app."
+  },
+  "10": {
+   "i": 10,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 3,
+   "one_liner": "Brazil tax reform: CBS and IBS on 2027 returns of 2026 sales flagged non-statistical because the original NF-e reference is missing."
+  },
+  "11": {
+   "i": 11,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Personal post announcing a passed Joule Studio Developer C_JSD exam with tips on the free voucher attempt."
+  },
+  "12": {
+   "i": 12,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Customer returns with new batches and blocked stock under batch-specific valuation, asking which standard process to use."
+  },
+  "13": {
+   "i": 13,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks whether a position number can be changed on an already active job requisition in RSC or a new one is needed."
+  },
+  "14": {
+   "i": 14,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Learning Hub subscriber cannot access practice systems with the Universal ID after receiving a new user ID."
+  },
+  "15": {
+   "i": 15,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Ariba supplier portal error 1000 'group transfer accounts not defined' when submitting an invoice against a PO."
+  },
+  "16": {
+   "i": 16,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "invalid": null,
+   "importance": 2,
+   "one_liner": "After upgrading HANA and SAP B1, analytics upgrade for companies fails and the Enablement page becomes inaccessible."
+  },
+  "17": {
+   "i": 17,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Configuring X.509 AsymmetricBinding WS-Security for SOAP messages from S/4HANA via SOAMANAGER to Cloud Integration."
+  },
+  "18": {
+   "i": 18,
+   "category": "BTP & ABAP Cloud",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Guide to @requires and @restrict annotations for role-based authorization of CAP services and operations."
+  },
+  "19": {
+   "i": 19,
+   "category": "Developer Tools & DevOps",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Connects DeepSeek models to GitHub Copilot BYOK in Eclipse ADT using a local Python proxy that emulates Ollama."
+  },
+  "20": {
+   "i": 20,
+   "category": "BTP & ABAP Cloud",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Prototypes an offline iPhone warehouse stock-count app with SAP MDK and Mobile Services, covering architecture and MDM distribution."
+  },
+  "21": {
+   "i": 21,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Announces upcoming Expert Guided Implementation sessions for January 2027."
+  },
+  "22": {
+   "i": 22,
+   "category": "ABAP & Clean Code",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "ABAP code sends SAP notifications and PDFs to WhatsApp, processes replies and records decisions, including rejecting re-approvals."
+  },
+  "23": {
+   "i": 23,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Compares centralized and decentralized planning plant organization for maintenance planning in SAP EAM."
+  },
+  "24": {
+   "i": 24,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Explains GR/IR clearing open items using automatic clearing, MR11 and S/4HANA reconciliation apps at period end."
+  },
+  "25": {
+   "i": 25,
+   "category": "OData, APIs & Integration",
+   "in_scope": false,
+   "importance": 3,
+   "one_liner": "Series post on the Integration Suite operations dashboard and what each landscape monitoring indicator represents."
+  },
+  "26": {
+   "i": 26,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 3,
+   "one_liner": "SAP Cloud Identity Services IAS now supports YubiKey as a phishing-resistant second factor for administrators and users."
+  },
+  "27": {
+   "i": 27,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Overview of the revamped 2702 Early Release series, a three-day program with Day 1 Quote to Cash details and key dates."
+  },
+  "28": {
+   "i": 28,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Career article on six possible paths after reaching senior level in SAP consulting, written in Portuguese."
+  },
+  "29": {
+   "i": 29,
+   "category": "AI & Joule",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Duplicate of the post on enabling User Level Analytics in SAP Joule for Consultants new UI."
+  },
+  "30": {
+   "i": 30,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Introduction post from an SAP CPI integration professional joining the community."
+  },
+  "31": {
+   "i": 31,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Introduction post from an SAP SD and TM consultant joining the community."
+  },
+  "32": {
+   "i": 32,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Learner gets stuck creating a notification with a wrong functional location in the S/4HANA Cloud Private Edition hands-on exercise."
+  },
+  "33": {
+   "i": 33,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Discussion on whether UAT and integration test scripts live in SAP Cloud ALM or in shared Excel workbooks."
+  },
+  "34": {
+   "i": 34,
+   "category": "S/4HANA Development & Extensibility",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Debates who decides whether custom SD reports or enhancements under Clean Core A-D levels get retired, rewritten or kept."
+  },
+  "35": {
+   "i": 35,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Asks whether off-system and role-handoff steps belong in OTC test scripts or should be kept out for purity."
+  },
+  "36": {
+   "i": 36,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Discussion of the hardest calls in ECC 6.0's final year, such as retiring custom Z-code and OTC migration."
+  },
+  "37": {
+   "i": 37,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Handles additional stock found during product-based physical inventory counting in embedded EWM."
+  },
+  "38": {
+   "i": 38,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Configures conditional offer letter tokens in SuccessFactors Recruiting to insert allowance paragraphs via MDF lookup tables."
+  },
+  "39": {
+   "i": 39,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Checklist of verifications after a successful costing run before releasing standard costs in S/4HANA."
+  },
+  "40": {
+   "i": 40,
+   "category": "S/4HANA Development & Extensibility",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Uses developer extensibility BAdIs in S/4HANA Cloud Public Edition to update sales item custom fields when header data changes."
+  },
+  "41": {
+   "i": 41,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Ukrainian year-end review of SAP 2026 trends, including Joule agents and the Autonomous Enterprise strategy."
+  },
+  "42": {
+   "i": 42,
+   "category": "Developer Tools & DevOps",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Final part of a CI/CD and CTMS series listing ten landscape risks with first fixes and interview questions."
+  },
+  "43": {
+   "i": 43,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Warehouse inventory specialist asks for course recommendations to improve S/4HANA Production skills."
+  },
+  "44": {
+   "i": 44,
+   "category": "S/4HANA Development & Extensibility",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Custom DRC eDocument for Dominican Republic not created in S/4HANA Public Cloud although BAdI implementations are called."
+  },
+  "45": {
+   "i": 45,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks for career guidance on becoming an SAP professional focused on Joule Studio and AI-driven development."
+  },
+  "46": {
+   "i": 46,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Bundled printer and warranty sold on one invoice line needs revenue posted to two G/L accounts in S/4HANA Public Cloud."
+  },
+  "47": {
+   "i": 47,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks whether a retake costs extra under the Joule Studio free exam voucher and if passing is mandatory."
+  },
+  "48": {
+   "i": 48,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Vague question asking whether anyone has built a multi-year form for a step-approach discipline process."
+  },
+  "49": {
+   "i": 49,
+   "category": "Analytics & Data",
+   "in_scope": true,
+   "importance": 2,
+   "one_liner": "Seeks supported SAP B1 10.0 way to render Crystal Reports layouts server-side for automated printing from the Web Client."
+  },
+  "50": {
+   "i": 50,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Asks how to handle OData Gateway deep insert for a business assessment with header, metrics, facility and attachments in one transaction."
+  },
+  "51": {
+   "i": 51,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Reports C_JSD practice system enrollment outage and redirect problems on the Learning Hub exercise page."
+  },
+  "52": {
+   "i": 52,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Cannot access the Joule Studio Developer hands-on practice system despite an active voucher valid until January 2027."
+  },
+  "53": {
+   "i": 53,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Customizing steps to synchronize dates and attributes between a Decision Point of Item and a PPM project phase."
+  },
+  "54": {
+   "i": 54,
+   "category": "Other",
+   "in_scope": true,
+   "importance": 2,
+   "one_liner": "Describes building ConfigSmart, a tool that automates SuccessFactors HCM configuration by reading and updating config objects."
+  }
+ },
+ "deep": {
+  "0": {
+   "summary": "The author needed an approver to attach a file to an SRM Purchase Order from a POWL work overview while the PO was in approval, without changing the PO status or the open work item. The upload came from a custom app using an OData media entity with CREATE_STREAM. Using BBP_PD_PO_UPDATE added the attachment but, in the author's testing, also changed the document status. The author switched to the PDO layer in approval mode and used submit_update. The post gives the approach in prose only and shows no code.",
+   "key_points": [
+    "Requirement: upload an attachment to an SRM PO during approval, from POWL, keeping status and open work item unchanged.",
+    "Upload path: custom app, OData media entity, CREATE_STREAM.",
+    "BBP_PD_PO_UPDATE attached the file but also changed the PO status in the author's tests, so it was rejected for this case.",
+    "Working approach: PDO (object-oriented SRM API) in approval mode, calling submit_update.",
+    "The author says existing Q&As covered PDO attachments and notes during approval, but not uploads during approval that keep the workflow intact.",
+    "No code, method signatures or test evidence are shown, so the approach cannot be reproduced from the post alone."
+   ],
+   "technical_details": [
+    "BBP_PD_PO_UPDATE (function module used for the initial attempt)",
+    "PDO layer (object-oriented SRM API behind the UI), approval mode",
+    "submit_update method on the PDO object",
+    "OData media entity with CREATE_STREAM",
+    "POWL work overview as the entry point"
+   ],
+   "why_it_matters": "Changing SRM documents during an active workflow can silently alter status or workflow state. The post identifies a concrete trap with a standard update API and an alternative that keeps the document in place. This is a niche, real-world SRM integration pattern.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use it as a case study on choosing an update API that respects workflow state. Ask trainees to compare a document-level update FM with an object-oriented API mode, and to list what must be verified after each (status, work item, attachment). The post itself lacks code, so trainees should be asked to reconstruct the call sequence.",
+   "quality": 3
+  },
+  "2": {
+   "summary": "The post is a short abstract for a tutorial on configuring XSUAA custom attributes in SAP BTP, assigning them through Role Collections, and reading them in a CAP Node.js application via req.user.attr. It promises coverage of the security configuration, role template setup, attribute assignment in BTP Cockpit, and user-specific business authorization. The text contains no code, XSUAA descriptor excerpts, or screenshots, so the implementation claims cannot be checked from what was provided.",
+   "key_points": [
+    "XSUAA custom attributes are assigned through Role Collections in BTP Cockpit.",
+    "The CAP Node.js app reads them via req.user.attr.",
+    "The tutorial covers role template setup and the security configuration.",
+    "Aim: user-specific business authorization driven by attribute values.",
+    "No code or xs-security.json excerpts are present in the provided text."
+   ],
+   "technical_details": [
+    "XSUAA custom attributes",
+    "Role Collections and role templates in BTP Cockpit",
+    "req.user.attr in CAP Node.js"
+   ],
+   "why_it_matters": "Attribute-based restrictions tied to XSUAA are a common need in multi-tenant BTP apps, and reading attributes in CAP is a practical link between BTP security and application logic.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Useful as a topic outline. In class, build the flow end to end: xs-security.json attribute and role template, role collection assignment, then a CAP handler reading req.user.attr. Compare it with @restrict where-clauses based on token data.",
+   "quality": 2
+  },
+  "8": {
+   "summary": "The post is a single sentence saying the author wanted to know how Claude and SAP can communicate, and that they found MCP (Model Context Protocol). It does not describe the MCP server, the SAP Gateway services, the connection setup, or any results. Nothing technical can be extracted.",
+   "key_points": [
+    "Author explores how Claude can talk to SAP and found MCP (Model Context Protocol).",
+    "The text does not describe any implementation, architecture, or SAP Gateway service.",
+    "No code, configuration, versions or outcomes are provided."
+   ],
+   "technical_details": [
+    "Model Context Protocol (MCP), named only"
+   ],
+   "why_it_matters": "Connecting LLM agents to SAP Gateway through MCP is a relevant emerging pattern. This post, as given, does not add to that topic.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Not usable for teaching in its current form. If the full article exists, check it for how the MCP server exposes Gateway OData services as tools, and for authentication and authorization handling.",
+   "quality": 1
+  },
+  "17": {
+   "summary": "Wilbert Karremans asks about encrypting SOAP messages from S/4HANA Private Edition 2025 FPS01 to SAP Cloud Integration through a SOAP sender adapter. He created an asynchronous consumer service, enriched the WSDL with an AsymmetricBinding for WS-Security, and used SOAMANAGER WSDL-based configuration to get the PSE fields for encryption (WSSCRT) and signing (WSSKEY). The problem is that SOAMANAGER shows the authentication method as sapsp:None, and adding sapsp:HTTPBasic or sapsp:HTTPX509 to the WSDL removes the PSE fields. He asks for a working scenario that combines SOAP-level encryption with transport-level X.509 authentication. No answer is included in the text.",
+   "key_points": [
+    "Scenario: S/4HANA Private Edition 2025 FPS01 asynchronous consumer service to SAP Cloud Integration via SOAP sender adapter.",
+    "WSDL enriched with AsymmetricBinding (WS-Security) and configured in SOAMANAGER.",
+    "SOAMANAGER offers PSEs WSSCRT (encryption) and WSSKEY (signing) only in WSDL-based config.",
+    "Authentication shows sapsp:None; setting sapsp:HTTPX509 or sapsp:HTTPBasic in the WSDL removes the PSE fields.",
+    "Transport authentication is HTTPS with X.509 for other SOAP messages; the problem is combining it with message-level encryption.",
+    "No replies are included in the provided text."
+   ],
+   "technical_details": [
+    "AsymmetricBinding (WS-SecurityPolicy) added to the WSDL",
+    "SOAMANAGER WSDL-based consumer configuration",
+    "PSE for encryption: WSSCRT",
+    "PSE for signing: WSSKEY",
+    "Authentication policy values: sapsp:None, sapsp:HTTPBasic, sapsp:HTTPX509",
+    "SOAP sender adapter in SAP Cloud Integration; S/4HANA Private Edition 2025 FPS01"
+   ],
+   "why_it_matters": "Message-level WS-Security and transport-level authentication are configured in different places, and SOAMANAGER's WSDL-based flow can hide one when the other is set. This affects real S/4HANA-to-CI integrations that need both.",
+   "is_release_or_announcement": false,
+   "developer_problem": "How to keep SOAMANAGER's PSE fields for WS-Security encryption and signing while also setting X.509 HTTPS authentication (sapsp:HTTPX509) on an S/4HANA SOAP consumer service calling SAP Cloud Integration.",
+   "teaching_angle": "Good interview or lab case on the split between transport security and WS-Security message security. Ask trainees to explain where each policy assertion belongs in the WSDL and why SOAMANAGER regenerates or drops fields. Also ask what a CI-side SOAP sender with X.509 would need to validate.",
+   "quality": 3
+  },
+  "18": {
+   "summary": "The post explains CAP's @requires and @restrict annotations with simple CDS examples. @requires gates a service or entity by role, and @restrict grants operations (READ, UPDATE, custom actions) to roles, with an optional where condition for record-level filtering using $user.id. It closes with a comparison table and a rule of thumb: @requires answers who may access the service, and @restrict answers who may do which operation under which conditions. The content is accurate for a conceptual overview, but it is generic and has no runnable project, test output or XSUAA setup.",
+   "key_points": [
+    "@requires: 'Buyer' on a service or entity restricts access to users with that role.",
+    "@restrict lists grants per role, such as grant: ['READ','UPDATE'] to 'Buyer' and grant: 'READ' to 'Supplier'.",
+    "Action-level restriction example: @restrict on approveContract with grant: 'approve' to 'Buyer'.",
+    "Record-level filtering via where: (supplierID = $user.id) on READ.",
+    "The author recommends @requires for simple role gating and @restrict for operation- and record-level rules.",
+    "Post does not show the role definitions or XSUAA configuration needed to make the examples work."
+   ],
+   "technical_details": [
+    "@requires annotation on service and entity",
+    "@restrict with grant and to properties",
+    "grant on CRUD events (READ, UPDATE) and custom action names",
+    "where clause using $user.id",
+    "Example entities: db.Contracts, action approveContract(ID: UUID)"
+   ],
+   "why_it_matters": "CAP authorization is declared in CDS, so getting the annotation model right is a core skill for RAP-adjacent and CAP projects. The post gives a clear mental model, though it omits the XSUAA role setup and edge cases such as how restrictions apply to actions and bound actions.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Useful as a starter exercise. Give trainees the Buyer/Supplier contract scenario and ask them to write the CDS, then test with mocked users. Add the gap the post leaves out: role names must match XSUAA role templates, and the action-grant placement and bound/unbound behaviour should be verified in the CAP docs.",
+   "quality": 3
+  },
+  "22": {
+   "summary": "The post says the author used ABAP to send notifications and PDFs from SAP to WhatsApp, receive replies, and record purchasing decisions in SAP. The author also tested what happens when someone tries to approve a request that was already rejected. The text is only a two-sentence summary. It names no WhatsApp API or provider, no ABAP classes or function modules, no webhook or polling design, and no test results.",
+   "key_points": [
+    "ABAP sends notifications and PDFs from SAP to WhatsApp.",
+    "Replies from WhatsApp are received and turned into purchasing decisions recorded in SAP.",
+    "The author tested approving a request after it was already rejected.",
+    "No API, provider, authentication or code details are provided."
+   ],
+   "technical_details": [
+    "Outbound notifications and PDF attachments from ABAP",
+    "Inbound replies used to record purchasing decisions",
+    "Test case: approve after reject"
+   ],
+   "why_it_matters": "Bridging chat channels to SAP approvals is a practical pattern, and the already-rejected case is a real concurrency and idempotency issue. The post does not show how it was handled.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use the stated test case as a teaching point: any chat-based approval must check the current decision state before applying a new one, and must handle duplicate or late replies. Ask trainees to design this with a status check and an idempotent update.",
+   "quality": 2
+  },
+  "40": {
+   "summary": "A short blog teaser on using Developer Extensibility BAdIs in SAP S/4HANA Cloud Public Edition to process sales document items and update item-level custom fields when header data changes. The excerpt gives the goal but no BAdI names, no implementation steps, no code, and no release or version details. The full article would need to be read to judge the approach.",
+   "key_points": [
+    "Goal: react to sales document header changes by updating custom fields on the items",
+    "Uses Developer Extensibility BAdIs, which are available in S/4HANA Cloud Public Edition",
+    "The excerpt names no specific BAdI, method, or event",
+    "No code or configuration is shown in the teaser"
+   ],
+   "technical_details": [
+    "Platform: SAP S/4HANA Cloud Public Edition (Developer Extensibility)",
+    "Object type: sales document (header and item custom fields)"
+   ],
+   "why_it_matters": "Header-to-item propagation is a common requirement in SD extensions, and Public Edition restricts which extension points can be used, so a supported BAdI-based pattern is worth knowing. The excerpt alone does not show how it is done.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use it as a prompt: ask trainees which Developer Extensibility BAdIs they would look for to react to a header change in Public Edition, and why a custom-field update on items must stay within released extension points.",
+   "quality": 2
+  },
+  "44": {
+   "summary": "A detailed, unresolved question from a developer building a custom Dominican Republic (DO) eDocument in S/4HANA Cloud Public Edition with Document and Reporting Compliance and Developer Extensibility. The standard CL_EDOCUMENT_LE_DO determination assigns DOINV/0001 while the custom IF_EDOCUMENT_BASE_EXT implementation assigns ZDOINV/0001, and the poster reports two instances in the same billing flow. The post is cut off before any answer, and no resolution is given in the text.",
+   "key_points": [
+    "Expected: SD billing F2 in company code DO20 creates custom eDocument type ZDO_INV with process ZDOINV, version 0001",
+    "Standard CL_EDOCUMENT_LE_DO sets process DOINV/0001 in DETERMINE_PROCESS, while the custom class's determine_process sets ZDOINV/0001 through a separate CL_EDOCUMENT_EXT instance",
+    "In CL_EDOCUMENT->PREPARE, MS_EDOCUMENT-EDOC_CATEGORY is initial, so the CREATED_IN_EXTENSION branch is skipped and the ELSE branch runs",
+    "An EDOC_ADAPTOR_CLOUD implementation (change_edocument_type) sets ZDO_INV but the post says it did not fix process determination",
+    "Open questions: expected EDOC_CATEGORY value, coexistence of standard and extension instances, which determination controls the result, and consistency of type/process/version/class"
+   ],
+   "technical_details": [
+    "BAdI interface: IF_EDOCUMENT_BASE_EXT (methods determine_process, determine_edocument_class)",
+    "Class: ZCL_DO_EDOCUMENT_BASE_EXT (process), ZCL_DRC_EDOCUMENT returned as edoc class",
+    "Framework: CL_EDOCUMENT->PREPARE (around line 2984 for the EDOC_CATEGORY check, around line 3024 for DETERMINE_PROCESS), CL_EDOC_FACTORY->GET_EDOC_INSTANCES",
+    "Standard runtime class observed: CL_EDOCUMENT_LE_DO; extension instance: CL_EDOCUMENT_EXT",
+    "Enhancement spot ES_EDOCUMENT_CLOUD, enhancement implementation ZEI_EDOC_ADAPTOR_DO, BAdI implementation ZBADI_EDOC_ADAPTOR_DO, filters COUNTRY=DO",
+    "Constant gc_edoc_category-created_in_extension, gc_edoc_proc_vers-v1"
+   ],
+   "why_it_matters": "Country-specific eDocument flows in Cloud Public Edition depend on how the framework chooses between standard and extension determination. This post documents the debugging path in enough detail to see where the mismatch happens, which is useful when diagnosing similar cases.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Why does a custom eDocument for DO billing use the standard DOINV/0001 process from CL_EDOCUMENT_LE_DO instead of the custom ZDOINV/0001 from IF_EDOCUMENT_BASE_EXT, and what configuration or method controls the final creation?",
+   "teaching_angle": "Good case study for a lab on eDocument framework debugging: have trainees trace which instance and method sets MS_EDOCUMENT-PROCESS, and compare the EDOC_CATEGORY branch in PREPARE. Caution trainees that the post itself does not contain a verified answer, and that the code snippets contain duplicated commented lines and a wrong-looking duplicate method excerpt.",
+   "quality": 4
+  },
+  "50": {
+   "summary": "A discussion-style post on using OData deep insert via CREATE_DEEP_ENTITY in SAP Gateway to create a header with child metrics, facility data, and attachments in one request. It lists concerns (validation, transactions, error handling, duplicate prevention, commit/rollback) and asks readers for their practices, including RAP migration. It provides a sample JSON payload but no implementation, code, or solution to the listed concerns.",
+   "key_points": [
+    "Deep insert sends header and child entities (e.g., MetricSet) in one nested JSON payload",
+    "Listed concerns: deep structure mapping, child validation, transactional consistency, error handling, duplicate prevention, commit/rollback",
+    "Asks whether readers prefer deep insert or several independent POST requests",
+    "Asks whether readers have migrated Gateway deep-insert logic to RAP"
+   ],
+   "technical_details": [
+    "Method: CREATE_DEEP_ENTITY (classic SAP Gateway / SEGW data provider layer)",
+    "Sample payload keys: AssessmentId, Description, MetricSet (with MetricId, Score)",
+    "Tags: #SAPGateway #OData #SAPRAP"
+   ],
+   "why_it_matters": "Deep insert versus separate POSTs is a real design decision for Gateway services, and the commit and rollback questions matter in practice. The post itself gives little technical depth, so it works better as a discussion starter than as a reference.",
+   "is_release_or_announcement": false,
+   "developer_problem": "How to handle a nested header-plus-children OData create through CREATE_DEEP_ENTITY with validation, transaction consistency, and duplicate prevention, and whether to move this to RAP.",
+   "teaching_angle": "Use as a discussion prompt in an OData module: ask trainees to sketch how they would validate child rows before any database write, where the LUW boundary sits, and how a RAP composition with draft or EML would handle the same nested create differently.",
+   "quality": 2
+  },
+  "19": {
+   "summary": "A blog teaser on connecting DeepSeek models to GitHub Copilot's bring-your-own-key (BYOK) feature for use in Eclipse ADT, via a lightweight local Python proxy that emulates the Ollama API. The excerpt does not show the proxy code, configuration steps, or the tested versions, so the setup cannot be assessed from the text.",
+   "key_points": [
+    "Goal: use a personal DeepSeek API key inside Eclipse ADT",
+    "Mechanism: GitHub Copilot BYOK feature, with a local Python proxy that emulates Ollama",
+    "No setup steps, code, or tested versions are given in the excerpt"
+   ],
+   "technical_details": [
+    "Tools: Eclipse ADT, GitHub Copilot (BYOK), DeepSeek models, local Python proxy emulating Ollama"
+   ],
+   "why_it_matters": "Developers often want AI assistance inside ADT, and a proxy approach shows how BYOK endpoints can be reached. Whether this fits corporate policy on API keys and code exposure is not addressed in the excerpt.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Discuss with trainees how the proxy approach works in principle and what to check before sending ABAP source code to an external model: data residency, licensing, and corporate AI policy.",
+   "quality": 2
+  },
+  "20": {
+   "summary": "A Japanese-language blog that uses a fictional warehouse stock-taking (inventory count) scenario to prototype an offline-capable iPhone app with SAP Mobile Development Kit (MDK) and SAP Mobile Services. The excerpt says it covers offline operation, security, MDM-based distribution, and architecture, but the teaser gives none of those details.",
+   "key_points": [
+    "Prototype: offline-capable iPhone app for warehouse stock-taking, built on a fictional scenario",
+    "Stack: SAP Mobile Development Kit (MDK) and SAP Mobile Services",
+    "Stated topics: offline behaviour, security, MDM distribution, architecture",
+    "The excerpt contains no code, versions, or configuration"
+   ],
+   "technical_details": [
+    "Tools: SAP Mobile Development Kit (MDK), SAP Mobile Services, iPhone client",
+    "Distribution via MDM (mobile device management), per the excerpt"
+   ],
+   "why_it_matters": "Mobile apps on SAP backends are an adjacent skill for ABAP developers working on warehouse processes, and the topics listed are the ones teams raise when moving to mobile. The teaser alone is not enough to judge depth.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use it to introduce mobile-for-SAP architecture: ask trainees how offline data sync would be designed for a stock-count app and where ABAP-side OData services would fit.",
+   "quality": 2
+  },
+  "34": {
+   "summary": "A discussion post that asks how teams should apply the Clean Core A–D extensibility levels to custom SD reports and enhancements. It asks whether to aim for Level A on all new work or to document deliberate Level B or C exceptions when timelines are tight and no standard option fits. It raises the point that these decisions involve functional owners, not just ABAP developers. It gives no definitions of the levels and no technical examples.",
+   "key_points": [
+    "Clean Core decisions on custom SD code involve the functional side as well as ABAP",
+    "Choice under discussion: Level A for all new development versus documented Level B/C exceptions",
+    "Raises the need for a documented exception process when no standard option fits"
+   ],
+   "technical_details": [
+    "Topic: Clean Core extensibility levels A–D as applied to custom SD reports and enhancements",
+    "No specific objects, BAdIs, or releases are named"
+   ],
+   "why_it_matters": "Governance of Clean Core exceptions is a real issue for project teams, and the question of who approves a Level B or C deviation is often missing from planning. The post is a useful prompt but adds no technical substance.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use as a governance exercise: ask trainees to write a short exception record for a Level C custom SD enhancement, naming the approver, the retirement date, and the standard alternative they checked. Check the current SAP definitions of levels A–D, since the post does not define them.",
+   "quality": 2
+  },
+  "42": {
+   "summary": "This is a teaser for the final part of a CI/CD and CTMS series. It says the post covers ten risks the author met in a CI/CD and CTMS landscape, what was observed for each, and a first fix, with four interview questions at the end. The text supplied contains only this introduction, so none of the ten risks, fixes, or questions are actually visible.",
+   "key_points": [
+    "Post promises ten risks from a CI/CD and CTMS landscape, each with an observation and a first fix.",
+    "Claims to be theory-free and ends with four interview questions.",
+    "The supplied text stops at the introduction; no risk is described in detail.",
+    "Cannot verify technical accuracy because the body is missing."
+   ],
+   "technical_details": [
+    "CTMS is the SAP Cloud Transport Management Service, which the title implies but the text does not name.",
+    "No transport routes, CI/CD tools, pipeline steps, or SAP Notes appear in the supplied text."
+   ],
+   "why_it_matters": "Transport and pipeline risks are a common interview and project topic, so a list of real failure modes with first fixes would be useful. From the excerpt alone there is nothing concrete to rely on.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use only as a prompt: ask trainees to list the top risks in a CI/CD transport landscape (failed imports, missing dependencies, config drift, unauthorised transports) and propose a first fix for each. Read the full post before citing its specific risks.",
+   "quality": 1
+  },
+  "54": {
+   "summary": "This is a product showcase for ConfigSmart, a BTP-based tool for SAP SuccessFactors HCM configuration. It describes features such as object search, metadata exploration, field creation and label updates, relationship discovery, validation, and Joule-driven natural-language access, with SAP Build Process Automation running bulk changes. The supplied text cuts off in the middle of the Joule section, and it gives no APIs, object names, or implementation detail.",
+   "key_points": [
+    "ConfigSmart is built on SAP BTP and integrated with SAP SuccessFactors HCM.",
+    "Natural-language access is provided through SAP Joule.",
+    "SAP Build Process Automation (BPA) runs single and multiple configuration changes.",
+    "Listed features include search, metadata refresh, field creation, label updates, relationship exploration, validation, and label translation suggestions.",
+    "The text is truncated at section 6 and gives no implementation detail."
+   ],
+   "technical_details": [
+    "Platform components named: SAP BTP, SAP SuccessFactors HCM, SAP Joule, SAP Build Process Automation.",
+    "No SuccessFactors API (OData or SFAPI), entity names, BPA workflow design, or authentication model is described.",
+    "Business AI capabilities are mentioned but not specified."
+   ],
+   "why_it_matters": "It shows where SAP is heading for admin automation: conversational access and BPA-driven change execution. The post itself offers little that a developer could reuse.",
+   "is_release_or_announcement": true,
+   "developer_problem": "",
+   "teaching_angle": "Use it as a case study in evaluating vendor-style architecture posts. Ask trainees what they would need to see (API used, auth, rollback, audit trail, transport of config between tenants) before trusting an automation design for production config changes.",
+   "quality": 2
+  },
+  "49": {
+   "summary": "A SAP Business One partner asks for supported ways to render Crystal Reports layouts on the server for automated printing on SQL Server with B1 10.0 SP 2611. They want to print to specific printers and trays, save PDFs, and email them, replacing a third-party add-on. The post has two parts: whether the Web Client's internal Crystal PDF endpoint can be used by an external Windows service, and whether the Crystal Reports for Visual Studio runtime can be used directly, including licensing and version questions. It is a question with no answer in the post.",
+   "key_points": [
+    "Use case: Web Client UI API button writes a request to a user-defined table via Service Layer; a Windows service processes it.",
+    "Q1 asks whether the internal /crpt/pa/crystal/PDF endpoint is supported for external use, and what the supported SQL Server route is for layout export.",
+    "The poster believes ExportPDFData in the API Gateway is HANA-only. This is stated as their understanding and has not been checked in the post.",
+    "Q1c asks whether a technical user needs a B1 user licence and of which type.",
+    "Q2 asks whether running the layout (RDOC.Template) with Crystal Reports for Visual Studio runtime is covered by the B1 licence, whether it is supported to read it via CompanyService.GetBlob, and which runtime version and .NET version (4.8 or .NET 8) match SP 2611 layouts.",
+    "Asks for written answers with SAP Note or documentation references."
+   ],
+   "technical_details": [
+    "Endpoint: GET /crpt/pa/crystal/PDF with objectType, reportType=QUT2, docEntrys, docNumbers, objectName, previewMode, defaultReportCode.",
+    "Auth: Web Client session cookie plus X-CSRF-Token header.",
+    "previewMode=true adds a Preview watermark; false is used for the Web Client Print action.",
+    "Layout: QUT20010 (sales quotation) in Report and Layout Manager, type QUT2; stored layout blob in RDOC.Template.",
+    "objectType=23 corresponds to Quotations in the B1 DI API BoObjectTypes enumeration, which fits the QUT2 layout.",
+    "Runtime candidates: SAP Crystal Reports for Visual Studio, 64-bit runtime; .NET Framework 4.8 vs .NET 8.",
+    "Database: Microsoft SQL Server; the poster says ExportPDFData is HANA-only (unverified)."
+   ],
+   "why_it_matters": "It is a well-formed architecture question on a real gap: B1 can preview and print through the browser but not select printers or trays, so partners need server-side rendering. Answers on endpoint support, licensing, and runtime versions would affect whether a partner can ship this commercially.",
+   "is_release_or_announcement": false,
+   "developer_problem": "How to render and print a Business One Crystal Reports layout server-side to a chosen printer and tray, and export it to PDF, using supported SAP components on SQL Server.",
+   "teaching_angle": "Use it to discuss supported versus internal APIs: why an undocumented web endpoint is risky, what DI API or Service Layer options exist, and how licensing for background or technical users is decided. Trainees should check the SAP Business One license guide and SAP Notes before relying on any answer, since the post has none.",
+   "quality": 4
+  }
+ },
+ "digest": {
+  "headline": "A quiet day of field problems: eDocument process determination, status-safe SRM attachments, SOAP security configuration and deep insert design.",
+  "overview": "Today's most useful material comes from unresolved questions and practitioner notes. A Public Edition developer traced why a custom Dominican Republic eDocument picks up the standard process. An SRM developer found that a document update API changed PO status during approval. An integration question shows SOAMANAGER losing its PSE fields when transport authentication is added to the WSDL.\n\nThe common lesson is to check what a framework or API does besides the change you asked for: status, instance selection, generated configuration and transaction boundaries. Many other posts are teasers without code, so treat them as discussion prompts, not reference material.",
+  "top_stories": [
+   {
+    "title": "Custom DRC eDocument falls back to the standard process in Public Edition",
+    "summary": "For billing type F2 in company code DO20, the standard `CL_EDOCUMENT_LE_DO` sets process `DOINV/0001`, while the custom `IF_EDOCUMENT_BASE_EXT` implementation sets `ZDOINV/0001` through a separate `CL_EDOCUMENT_EXT` instance. In `CL_EDOCUMENT->PREPARE`, `EDOC_CATEGORY` is initial, so the created-in-extension branch is skipped. No answer is given.",
+    "why_it_matters": "The trace shows where to look when an extension is called but its result does not control document creation.",
+    "priority": 1,
+    "refs": [
+     44
+    ]
+   },
+   {
+    "title": "SRM PO attachment during approval without changing status",
+    "summary": "`BBP_PD_PO_UPDATE` added the attachment but, in the author's tests, also changed the PO status. The working approach was the PDO layer in approval mode with `submit_update`. The upload came from an OData media entity using `CREATE_STREAM`. No code is shown.",
+    "why_it_matters": "A successful update call can still disturb status or workflow. Verify both, not only the attachment.",
+    "priority": 1,
+    "refs": [
+     0
+    ]
+   },
+   {
+    "title": "SOAP message encryption plus X.509 transport authentication to Cloud Integration",
+    "summary": "On S/4HANA Private Edition 2025 FPS01, a WSDL enriched with `AsymmetricBinding` gives PSE fields for encryption and signing in SOAMANAGER, but authentication shows `sapsp:None`. Adding `sapsp:HTTPX509` or `sapsp:HTTPBasic` removes the PSE fields. No reply yet.",
+    "why_it_matters": "Integrations that need both message-level and transport-level security may hit this in WSDL-based configuration.",
+    "priority": 1,
+    "refs": [
+     17
+    ]
+   },
+   {
+    "title": "Deep insert with CREATE_DEEP_ENTITY: design questions, no answers",
+    "summary": "A discussion post raises child validation, transaction consistency, error handling, duplicate prevention and commit/rollback for a header-plus-children create, and asks who has moved such logic to RAP. It includes a sample JSON payload but no implementation.",
+    "why_it_matters": "These are the decisions that determine whether a nested create is safe in production.",
+    "priority": 2,
+    "refs": [
+     50
+    ]
+   },
+   {
+    "title": "CAP authorization: @requires, @restrict and XSUAA attributes",
+    "summary": "One post explains `@requires` for role gating and `@restrict` for operation-level and record-level rules, such as `where: (supplierID = $user.id)`. A second outlines reading XSUAA custom attributes through `req.user.attr`, but shows no code or descriptor.",
+    "why_it_matters": "Useful for ABAP developers who also work on CAP. Neither post gives a complete XSUAA setup you can run.",
+    "priority": 2,
+    "refs": [
+     18,
+     2
+    ]
+   },
+   {
+    "title": "WhatsApp approvals from ABAP, including the late-approval case",
+    "summary": "The author sent notifications and PDFs from SAP to WhatsApp, recorded purchasing decisions from replies, and tested approving an already rejected request. The summary names no API, code or results.",
+    "why_it_matters": "Any chat-based approval must handle late and duplicate replies.",
+    "priority": 2,
+    "refs": [
+     22
+    ]
+   },
+   {
+    "title": "Clean Core A-D: who approves an exception?",
+    "summary": "A discussion asks whether all new custom SD work should target Level A, or whether documented Level B or C exceptions are acceptable, and notes that functional owners are part of the decision. It does not define the levels.",
+    "why_it_matters": "An exception process with a named approver is worth agreeing before timelines get tight.",
+    "priority": 3,
+    "refs": [
+     34
+    ]
+   },
+   {
+    "title": "DeepSeek models in ADT through Copilot BYOK",
+    "summary": "A teaser describes a local Python proxy that emulates the Ollama API so GitHub Copilot's bring-your-own-key feature can use DeepSeek inside Eclipse ADT. No code, steps or versions are in the excerpt.",
+    "why_it_matters": "Check your company's AI and data policy before any ABAP source goes to an external model.",
+    "priority": 3,
+    "refs": [
+     19
+    ]
+   },
+   {
+    "title": "Server-side Crystal Reports printing in SAP Business One",
+    "summary": "A partner asks for a supported way to render layouts on SQL Server for printer and tray selection, including whether an internal Web Client PDF endpoint may be used and how runtime licensing works. Unanswered.",
+    "why_it_matters": "A good example of the risk in building a product on an endpoint whose support status is unknown.",
+    "priority": 3,
+    "refs": [
+     49
+    ]
+   }
+  ],
+  "releases": [],
+  "deep_dives": [
+   {
+    "title": "Debugging eDocument process determination: which instance wins?",
+    "explanation": "The case: an F2 billing document in company code `DO20` should create eDocument type `ZDO_INV` with process `ZDOINV`, version `0001`. The custom class `ZCL_DO_EDOCUMENT_BASE_EXT` implements `IF_EDOCUMENT_BASE_EXT`, and its `determine_process` does set `ZDOINV/0001`. The standard `CL_EDOCUMENT_LE_DO` sets `DOINV/0001` in `DETERMINE_PROCESS`.\n\nThe important detail is that these happen on different instances. The custom values are set through a `CL_EDOCUMENT_EXT` instance, and the poster reports two instances in the same billing flow. Proving that your method was called is therefore not enough. You have to prove that the instance holding your values is the one that goes on to create the document.\n\nThe poster narrowed this to `CL_EDOCUMENT->PREPARE`. `MS_EDOCUMENT-EDOC_CATEGORY` is initial there, so the `gc_edoc_category-created_in_extension` branch is skipped and the `ELSE` branch runs. The instances come from `CL_EDOC_FACTORY->GET_EDOC_INSTANCES`. An `EDOC_ADAPTOR_CLOUD` implementation that sets type `ZDO_INV` did not fix process determination.\n\nThere is no verified answer. The open questions are what `EDOC_CATEGORY` should contain, how the standard and extension instances are meant to coexist, and whether type, process, version and class are consistent. A sensible next step is to trace where the category is supposed to be filled, not to force the process value in another exit.",
+    "key_concepts": [
+     "`IF_EDOCUMENT_BASE_EXT`",
+     "`CL_EDOCUMENT->PREPARE`",
+     "`EDOC_CATEGORY` branching",
+     "`CL_EDOC_FACTORY->GET_EDOC_INSTANCES`",
+     "Standard versus extension instances"
+    ],
+    "refs": [
+     44
+    ]
+   },
+   {
+    "title": "Deep create: where do validation and the LUW boundary sit?",
+    "explanation": "The source post describes a header with child metrics, facility data and attachments sent in one request to `CREATE_DEEP_ENTITY`. It lists the problems but gives no implementation. What follows is design guidance from the editor, not from the post.\n\nIn a classic Gateway service, read the whole payload into a deep ABAP structure and validate header and all children before the first database write. Collect every error and return them together. Keep one owner of the transaction: the APIs you call should register changes without committing on their own, otherwise a failure on the third child leaves the first two in the database.\n\nDuplicate prevention needs its own design. A client retry after a timeout sends the same payload again, so you need a business key or a client-supplied request ID that is checked under a lock or enforced by a unique index. A read-then-insert check without either can let two parallel requests through.\n\nIn RAP, the same shape is a composition tree. A deep create maps to EML `CREATE` plus `CREATE BY \\_Child` using `%cid` and `%cid_ref`. Validations run in the save sequence, and `FAILED` and `REPORTED` carry the errors. Draft is a separate decision: it helps when a user builds the data over several steps, not merely because the payload is nested.",
+    "key_concepts": [
+     "`CREATE_DEEP_ENTITY`",
+     "Single LUW owner",
+     "Idempotency and duplicate keys",
+     "RAP composition",
+     "EML `CREATE BY` association"
+    ],
+    "refs": [
+     50
+    ]
+   },
+   {
+    "title": "Status-safe updates: the SRM attachment case",
+    "explanation": "The requirement was narrow. An approver had to attach a file to an SRM Purchase Order from a POWL work overview while the PO was in approval. The PO status and the open work item had to stay as they were. The file came from a custom app through an OData media entity and `CREATE_STREAM`.\n\nThe first attempt used `BBP_PD_PO_UPDATE`. The attachment was saved, but in the author's testing the document status also changed. The author then moved to the PDO layer, the object-oriented API behind the UI, opened it in approval mode and called `submit_update`.\n\nThe transferable point is that the processing mode of an API can matter as much as the data you pass. A test that only checks that the attachment exists would have passed the wrong solution.\n\nThe post has no code, method signatures or test evidence, so do not copy this as a recipe. Before using it, verify status, work item, approval history and attachment visibility in your own system, including what happens on the next approval step.",
+    "key_concepts": [
+     "`BBP_PD_PO_UPDATE`",
+     "PDO layer approval mode",
+     "`submit_update`",
+     "`CREATE_STREAM` media upload",
+     "Workflow side-effect testing"
+    ],
+    "refs": [
+     0
+    ]
+   }
+  ],
+  "trending_problems": [
+   {
+    "theme": "Extension logic runs but does not control the result",
+    "description": "A custom eDocument implementation assigns its own process, yet the standard class assigns another in the same billing flow.",
+    "teaching_tip": "Have trainees trace instance creation and the branch conditions, not just set a breakpoint in their own method.",
+    "refs": [
+     44
+    ]
+   },
+   {
+    "theme": "Updates with unwanted side effects",
+    "description": "A PO update function module changed status while adding an attachment. A chat approval can arrive after the request was already rejected.",
+    "teaching_tip": "Require a list of what must not change, and test it: status, work item, decision history.",
+    "refs": [
+     0,
+     22
+    ]
+   },
+   {
+    "theme": "Layered security configuration",
+    "description": "Adding X.509 HTTPS authentication to a WSDL removed the PSE fields needed for SOAP encryption and signing in SOAMANAGER.",
+    "teaching_tip": "Draw transport security and message security as two separate layers, then map each to its WSDL policy and certificate.",
+    "refs": [
+     17
+    ]
+   },
+   {
+    "theme": "Transaction handling for nested creates",
+    "description": "Child validation, consistency, duplicate prevention and commit or rollback remain open design questions for deep insert.",
+    "teaching_tip": "Inject a failure in the third child row and ask trainees to show what is left in the database.",
+    "refs": [
+     50
+    ]
+   },
+   {
+    "theme": "Governing Clean Core exceptions",
+    "description": "Teams are unsure whether Level B or C deviations are acceptable under time pressure and who decides.",
+    "teaching_tip": "Let trainees write an exception record with approver, standard alternative checked and review date.",
+    "refs": [
+     34
+    ]
+   }
+  ],
+  "post_drafts": [
+   {
+    "title": "Status-safe attachment in SRM",
+    "text": "*Your update worked. What else did it change?*\n\nCase: add an attachment to an SRM PO *during approval*.\nStatus and open work item must stay unchanged.\n\n❌ `BBP_PD_PO_UPDATE`: file attached, but status changed (author's test)\n✅ PDO layer in *approval mode* + `submit_update`\n\n*Takeaway:* test status and workflow, not just the new data.\nNote: the post shows no code, so verify in your system.\n\nhttps://community.sap.com/t5/abap-blog-posts/adding-an-attachment-to-an-srm-purchase-order-during-approval-without/ba-p/14548322"
+   },
+   {
+    "title": "Debugging eDocument determination",
+    "text": "*\"My BAdI is called, so why is the standard value used?\"*\n\nOpen case: custom DO eDocument in S/4HANA Cloud Public Edition.\nCustom class sets `ZDOINV/0001`.\nStandard `CL_EDOCUMENT_LE_DO` sets `DOINV/0001`.\nThese are set on *different instances*.\nIn `CL_EDOCUMENT->PREPARE`, `EDOC_CATEGORY` is initial, so the extension branch is skipped.\n\n*Takeaway:* trace which instance creates the document.\nStill unanswered. Can you help?\n\nhttps://community.sap.com/t5/financial-management-q-a/s-4hana-cloud-public-edition-custom-drc-edocument-not-created-for-dominican/qaq-p/14548566"
+   },
+   {
+    "title": "Deep insert checklist",
+    "text": "*Deep insert: one request, many ways to fail*\n\nBefore you code `CREATE_DEEP_ENTITY`, answer these:\n• Are all child rows validated before any DB write?\n• Who owns the commit and rollback?\n• What happens if the client retries?\n• How are errors returned to the caller?\n\n*Takeaway:* design the transaction first, then the payload.\nHave you moved such logic to RAP? Share your experience.\n\nhttps://community.sap.com/t5/technology-q-a/sap-gateway-deep-insert-how-do-you-handle-complex-business-transactions/qaq-p/14548423"
+   }
+  ],
+  "interview_questions": [
+   {
+    "question": "A Gateway deep insert creates a header and 20 child rows. The 15th child fails validation. How do you make sure nothing inconsistent is persisted?",
+    "answer": "I validate the header and every child before any database change and return all messages together. There is a single owner of the LUW, and the called APIs must not issue their own `COMMIT WORK`. If an error appears after changes are registered, I roll back and raise an exception from the data provider so the client gets an error response. For retries I use a business key or request ID protected by a lock or unique index. In RAP I would model a composition, create header and children through EML, and let validations reject the save through `FAILED` and `REPORTED`.",
+    "level": "Senior",
+    "refs": [
+     50
+    ]
+   },
+   {
+    "question": "Your custom eDocument extension sets a process, but the created document still carries the standard one. How do you analyse it?",
+    "answer": "First I confirm that my method is called and what it returns. Then I find every place that writes the process field, because a standard class such as `CL_EDOCUMENT_LE_DO` may set it on a different instance. I check how the instances are built, for example in `CL_EDOC_FACTORY->GET_EDOC_INSTANCES`, and which one reaches `PREPARE`. I inspect branch conditions such as `EDOC_CATEGORY`, since an initial value can bypass the extension path. Finally I check that type, process, version and class are consistent, and avoid patching the value in an unrelated exit.",
+    "level": "Senior",
+    "refs": [
+     44
+    ]
+   },
+   {
+    "question": "You need to add an attachment to a document that is in an approval workflow. What do you check before choosing the update API?",
+    "answer": "I check whether the API treats the call as a document change that can recalculate status or affect the workflow. I prefer an API that supports the processing context, as in the SRM case where the PDO layer in approval mode with `submit_update` was used after `BBP_PD_PO_UPDATE` changed the status. I test status, the open work item, approval history and the attachment itself before and after. I also run the next approval step to confirm the workflow still completes. Authorization and locking of the document need to be checked too.",
+    "level": "Mid-level",
+    "refs": [
+     0
+    ]
+   }
+  ],
+  "class_idea": {
+   "title": "Transaction-safe deep create and approval in RAP",
+   "why_now": "Today's material raises the same concerns from two sides: unanswered questions on consistency and duplicates in Gateway deep insert, and a test of approving an already rejected request from a chat channel.",
+   "outline": [
+    "Recap `CREATE_DEEP_ENTITY`: payload shape and where the LUW sits",
+    "Model header and metrics as a RAP managed composition",
+    "Deep create with EML: `%cid`, `%cid_ref`, `CREATE BY`",
+    "Validations on header and child, with `FAILED` and `REPORTED`",
+    "Duplicate prevention with a client request ID and a unique index",
+    "`approve` and `reject` actions that check the current status",
+    "Locking and ETag against late or parallel decisions"
+   ],
+   "exercise": "In ADT, build a managed RAP BO for an Assessment with a Metric child. Write an ABAP Unit test that deep-creates one header with three metrics through EML, with one invalid score, and prove after `COMMIT ENTITIES` that nothing was saved. Then add an `approve` action and show that calling it on a rejected assessment returns a message and leaves the status unchanged.",
+   "refs": [
+    50,
+    22
+   ]
+  },
+  "whatsapp_highlights": "Custom DRC eDocument picks the standard process: trace the instance, not just your BAdI | SRM: a PO update added the file but changed status; PDO approval mode worked | SOAP to Cloud Integration: adding X.509 auth hides PSE fields, still open | Deep insert: design validation, commit and retries first"
+ }
+}
