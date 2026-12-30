@@ -416,5 +416,82 @@
   "feed": "SAP Community discussions",
   "kind": "discussion",
   "text": "Hello SAP Community, \n I am learning the ABAP RESTful Application Programming Model (RAP) and trying to understand the role of Behavior Definitions. \n In RAP development, we generally work with CDS Views, Behavior Definitions, Behavior Implementations and Service Definitions. \n I understand that CDS Views define the data model, but I am not completely clear about why Behavior Definitions are required. \n I have a few questions: \n\n Why can't we perform CRUD operations using CDS Views alone? \n\n What exactly is defined inside a Behavior Definition? \n\n What is the difference between Behavior Definition and Behavior Implementation? \n\n Are validations and determinations always implemented in the behavior implementation class? \n\n How does the RAP framework execute these operations during data saving? \n My current understanding is that Behavior Definitions specify the operations and business behavior supported by a RAP business object, while Behavior Implementations contain the ABAP logic for custom behavior. \n It would be great to hear how experienced developers approach this in real-world projects. \n Thanks!"
+ },
+ {
+  "key": "3091efecafa0d0fc",
+  "title": "SAP Cloud ERP (S/4HANA Cloud Public Edition)：过账基于信用风险的减值 (Post Risk-Based Impairment)",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/sap-cloud-erp-s-4hana-cloud-public-edition-%E8%BF%87%E8%B4%A6%E5%9F%BA%E4%BA%8E%E4%BF%A1%E7%94%A8%E9%A3%8E%E9%99%A9%E7%9A%84%E5%87%8F%E5%80%BC-post-risk-based/ba-p/14549397",
+  "published": "2026-12-30T05:27:11+00:00",
+  "author": "LynetteSun",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "业务背景 \n\n 在 SAP S/4HANA Cloud Public Edition 的 高级评估 (Advanced Valuation) 中，过账基于信用风险的减值 (Post Credit-Risk-Based Impairment) 主要用于期末评估应收款项的信用损失风险，并计算过账相应的减值损失。 \n 典型业务问题是：客户欠款尚未核销，但企业预计其中一部分可能无法收回，需要在财务报表中反映这一风险。该功能支持基于信用风险对应收账款及符合条件的总账余额计算和过账预期信用损失。 \n\n 系统配置 \n 定义财务报表版本的语义标签 \n Define Semantic Tags for Financial Statement Versions (ID: 101878) \n\n 分配财务报表版本到会计准则 \n Assign Financial Statement Versions to Accounting Principles (ID: 103215) \n\n 将语义标记分配到财务报表版本 \n Assign Semantic Tags to Financial Statement Versions (ID: 102659) \n\n 分配凭证类型到业务交易类型 \n Assign Document Types to Business Transaction Types (only available in CBC) (ID: 107266) \n\n 激活高级评估 \n Activate Advanced Valuation (ID: 103315) \n ***值得注意的是，所有SAP S/4HANA Cloud Public Edition新配置（provisioning）系统都默认激活高级评估，一旦系统存在高级评估流程产生的过账后，不得再取消激活高级评估。 \n\n 减值的国家/地区特定设置：净值或总值 \n Country/Region-Specific Settings for Impairment: Net or Gross (ID: 103741) \n\n 定义高级评估的账龄增量 \n Define Aging Increments for Advanced Valuation (ID: 103049) \n\n 定义减值规则 \n Define Rules for Impairment (ID: 105452) \n\n 将减值规则分配到会计准则 \n Assign Rules for Impairment to Accounting Principles (ID: 105453) \n\n 功能演示 \n 维护业务伙伴 \n Assign Risk Class in Business Partner Master Data \n\n 计划总账作业 \n Schedule General Ledger Jobs \n\n 分析关账运行结果 \n Analyze Closing Run Results \n\n 查看日记账分录 \n Manage Journal Entries \n\n 前提和限制 \n 评估范围由语义标签、规则和作业参数共同决定；不是所有应收款或总账余额都会自动纳入。非货币性科目（如固定资产科目）不得标记为评估科目，也不得作为高级评估结果的过账科目。 \n 缺少信用风险等级的项目可能被跳过；如出现异常，应检查结果清单和应用日志，并核对主数据、科目标签、规则分配和关键日期。 \n 高级评估在系统尚无高级评估流程过账时可以取消激活；一旦已存在此类过账，则不能取消激活。如需执行经典评估到高级评估的切换，在切换前应评估既有流程及相关配置。 \n\n 常见问题 \n\n 分配减值总账科目是否支持资产负债表科目？ \n 答：支持，资产负债表科目可正常过账基于信用风险的减值准备。 \n\n 应收款项已收回或者已核销，是否会影响减值过账？ \n 答：会的，应收款项已收回或者已核销，再次运行作业后系统会执行后续调整。 \n\n 总结 \n\n 过账基于信用风险的减值是高级评估中的期末处理功能，可根据适用规则对符合条件的应收账款及总账余额计算预期信用损失，并生成相应过账。 \n 实施重点在于：明确评估范围，维护信用风险等级和账龄减值规则，按会计准则与国家／地区要求完成配置，并通过测试运行、结果清单、日志及日记账分录进行核对。持续复核参数与异常项目，有助于提高关账处理的一致性和可追溯性。 \n\n 参考资料 \n SAP Help Portal — Post Credit-Risk-Based Impairment, 2702 \n SAP Help Portal — Configuration Requirements Checklist for Credit-Risk Based-Impairment, 2702 \n SAP Help Portal — Understanding the Result List of Post Credit-Risk-Based Impairment, 2702 \n SAP Best Practices — Credit-Risk-Based Impairment, 2702 \n SAP Help Portal — Advanced Valuation in Financial Accounting, 2702"
+ },
+ {
+  "key": "1ce3c0a3a154327d",
+  "title": "C_TS412 exam: configuration done, but \"PS Configuration and Master Data\" still \"Needs improvement\"",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/c-ts412-exam-configuration-done-but-quot-ps-configuration-and-master-data/qaq-p/14549364",
+  "published": "2026-12-30T04:17:28+00:00",
+  "author": "zauribrahimov",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hi everyone, \n I want to share a problem I had with the system-based C_TS412 exam (SAP S/4HANA Project System), because it may help someone else. \n The problem: \n I did not pass at first, although I had completed the configuration. Two of the three topics, Project Planning and Project Execution, were rated \"Advanced\". Only \"PS Configuration and Master Data\" came back as \"Needs improvement\". I checked my configuration again and corrected small things, but the result stayed the same. \n What I did differently when I passed: \n 1. I created a customizing request manually. \n 2. I assigned my own customizing to this request. \n 3. I completed the rest of the exam as before. \n After that I passed. \n I cannot prove that this was the reason, because I don't know how the grading works. But it was the main difference, so I think customizing outside your own request may not be counted. \n My questions: \n 1. Has anyone had the same experience with this or another system-based exam? \n 2. Can someone from SAP confirm whether customizing must be assigned to a manually created transport request? \n 3. If yes, could this be stated clearly in the exam instructions? \n If your other topics are \"Advanced\" and only the configuration topic stays low, check your transport request before the next attempt. \n Thank you,"
+ },
+ {
+  "key": "f536a826f623ef1b",
+  "title": "Intercompany Maintenance Services in SAP S/4HANA Cloud Public Edition",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/intercompany-maintenance-services-in-sap-s-4hana-cloud-public-edition/qaq-p/14549307",
+  "published": "2026-12-30T02:06:52+00:00",
+  "author": "DavidAvila",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hello SAP experts, \n I hope you are doing well !! \n We are currently implementing SAP S/4HANA Cloud Public Edition, Asset Management and Service Management . Our implementation involves multiple company codes, each representing a separate legal entity within the same corporate group. \n We have the following business scenario: \n One company owns and is responsible for maintaining its technical assets but does not have the technical personnel or operational resources required to perform maintenance activities. Therefore, another company within the same corporate group provides these maintenance services. \n The service-providing company is responsible for the entire operational execution of the maintenance work , including: \n\n Assigning its own maintenance technicians and personnel to perform the activities. \n\n Recording working hours and labor confirmations against the maintenance work. \n\n Consuming spare parts and other materials from its own inventory, when required. \n\n Procuring and consuming non-stock materials and externally purchased services, when necessary. \n\n Managing the operational activities required to complete the maintenance request. \n The intention is for the service-providing company to execute the work using its own resources and subsequently charge the company that owns the equipment for the services delivered and the associated costs. \n We are evaluating Scope Item 53Y – Intercompany Billing for Service Documents , using a service order that would be billed to the requesting company code. \n Unfortunately, we have not been able to test this scenario in the starter system because it does not contain the two company codes required to simulate the intercompany process. Due to the project's timeline, we need to assess the available alternatives before moving into the next implementation phase. \n We are currently considering three possible approaches: \n 1. Scope Item 53Y – Intercompany Billing for Service Documents \n Our main concern with this option is that, according to our understanding of the scope item's restrictions, spare part items may not be supported in the intercompany service scenario. \n\n Since the service-providing company must be able to consume materials from its own inventory as part of the maintenance execution, we are unsure whether this scope item can cover the complete business requirement, including labor and material consumption. \n 2. Scope Item 4AN – Intercompany Billing for Cross-Company Cost Accounting Postings \n We have not yet fully evaluated this option. We would like to understand whether it can be used to transfer and bill the costs generated by maintenance orders executed by one company for assets owned by another company within the group. \n In particular, we would appreciate clarification on the following points: \n\n Can maintenance order costs, including labor and material consumption, be included in the intercompany billing process? \n\n Are inventory-managed materials and non-stock materials supported? \n\n Does the process cover the operational postings generated during maintenance execution, or are there additional limitations or prerequisites? \n 3. Treating the service-providing company as an external supplier \n Under this approach, the company requesting the maintenance would create a maintenance order and include an external service operation. The corresponding purchase requisition and purchase order would be created with the other company code acting as the supplier (Business Partner). \n The service-providing company would then create its own service order to manage and execute the requested work. Its technicians would record their working hours, and the company would manage the consumption of inventory and non-stock materials required to complete the activities. \n Once the work is completed, the service-providing company would invoice the requesting company for the service through the standard sales and billing process. \n We understand that this approach does not follow the standard intercompany billing process described in Scope Item 53Y. However, it may provide greater flexibility to manage the complete service execution, including labor, inventory materials, non-stock materials, service contracts, and service plans. \n We would especially appreciate feedback, recommendations or another option that is possible using the standard capabilities of sap s/4hana cloud, from anyone who has implemented or tested a similar scenario in SAP S/4HANA Cloud Public Edition. \n Thank you in advance for your support. \n Best regards, \n David Avila"
+ },
+ {
+  "key": "6e8024d717b0a088",
+  "title": "Translate Master Data in SAP Planning",
+  "link": "https://community.sap.com/t5/technology-q-a/translate-master-data-in-sap-planning/qaq-p/14549232",
+  "published": "2026-12-29T22:32:52+00:00",
+  "author": "Daianesvpl",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Hi everyone, \n I'm loading G/L account master data from SAP S/4HANA into a public dimension in SAC Planning, and I need the texts in both Portuguese and English. \n The source returns two rows per account, one for each language, so the import reports duplicate member IDs. For example: \n G/L Account Language Account Text Group Description \n 1111111111 EN PETTY CASH AVAILABILITIES \n 1111111111 PT CAIXA DISPONIBILIDADES \n My questions: \n What is the correct way to import the member description in both languages? Should I enable multiple languages on the dimension and map the language column in the import job? \n As far as I know, only the member description can be translated, not the values of other properties, such as the group description. Is this still the case? \n If so, what do you recommend for those properties? Separate columns per language (GROUP_PT and GROUP_EN), or is there a better approach? \n Any help or examples would be much appreciated. Thank you! \n Best regards, \n Daiane"
+ },
+ {
+  "key": "0abbf28b44360518",
+  "title": "Are businesses overlooking governance before data enters their ERP?",
+  "link": "https://community.sap.com/t5/crm-and-cx-q-a/are-businesses-overlooking-governance-before-data-enters-their-erp/qaq-p/14548947",
+  "published": "2026-12-29T12:20:09+00:00",
+  "author": "taha_shahzad",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Many organizations invest heavily in ERP systems to streamline operations, improve reporting, and maintain accurate business records. \n But there's an important question: \n Who verifies the information before it enters the ERP? \n Consider these situations: \n A supplier invoice is submitted without proper approval. \n A new vendor is activated before compliance verification. \n An order reaches fulfillment without checking credit limits. \n Critical approvals remain buried in email conversations. \n Nobody can easily identify who approved a transaction. \n ERP systems are powerful, but governance often needs to begin before information reaches them. \n A structured approval layer can help organizations validate submissions, enforce policies, track SLAs, and maintain audit trails without requiring changes to the underlying ERP. \n I'm curious how ERP consultants and implementation partners handle this today. \n Do you typically build approval workflows inside the ERP, use external workflow tools, or rely on manual processes?"
+ },
+ {
+  "key": "abab188a94c7b810",
+  "title": "Are businesses overlooking governance before data enters their ERP?",
+  "link": "https://community.sap.com/t5/crm-and-cx-q-a/are-businesses-overlooking-governance-before-data-enters-their-erp/qaq-p/14548934",
+  "published": "2026-12-29T12:07:21+00:00",
+  "author": "taha_shahzad",
+  "tags": [],
+  "feed": "SAP Community questions",
+  "kind": "question",
+  "text": "Many organizations invest heavily in ERP systems to streamline operations, improve reporting, and maintain accurate business records. \n But there's an important question: \n Who verifies the information before it enters the ERP? \n Consider these situations: \n A supplier invoice is submitted without proper approval. \n A new vendor is activated before compliance verification. \n An order reaches fulfillment without checking credit limits. \n Critical approvals remain buried in email conversations. \n Nobody can easily identify who approved a transaction. \n ERP systems are powerful, but governance often needs to begin before information reaches them. \n A structured approval layer can help organizations validate submissions, enforce policies, track SLAs, and maintain audit trails without requiring changes to the underlying ERP. \n I'm curious how ERP consultants and implementation partners handle this today. \n Do you typically build approval workflows inside the ERP, use external workflow tools, or rely on manual processes?"
+ },
+ {
+  "key": "dd5c5233c23b8463",
+  "title": "Hello from Brazil!",
+  "link": "https://community.sap.com/t5/welcome-corner-discussions/hello-from-brazil/m-p/14549227#M10919",
+  "published": "2026-12-29T21:59:16+00:00",
+  "author": "RodriguesGabriel",
+  "tags": [],
+  "feed": "SAP Community discussions",
+  "kind": "discussion",
+  "text": "Hi everyone, I'm Gabriel, a solution architect lead from Brazil. I work with SAP BTP and integration, and I also teach. I'm here to share what I learn about AI agents and architecture, and to learn from you. Nice to meet you all!"
  }
 ]
