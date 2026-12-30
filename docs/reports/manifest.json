@@ -1,5 +1,12 @@
 [
  {
+  "date": "2026-12-30",
+  "label": "Wednesday, 30 December 2026",
+  "headline": "A thin day for ABAP releases: RAP fundamentals, workflow triggering from RAP, and a solid CAP local-debugging recipe stand out.",
+  "items": 48,
+  "deep": 15
+ },
+ {
   "date": "2026-12-29",
   "label": "Tuesday, 29 December 2026",
   "headline": "A quiet day of field problems: eDocument process determination, status-safe SRM attachments, SOAP security configuration and deep insert design.",

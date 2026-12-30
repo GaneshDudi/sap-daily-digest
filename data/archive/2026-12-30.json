@@ -1,0 +1,1449 @@
+{
+ "items": [
+  {
+   "key": "5ef4bd9e47e716d7",
+   "title": "Connecting Maintenance Notifications with Refurbishment Orders in SAP PM",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/connecting-maintenance-notifications-with-refurbishment-orders-in-sap-pm/ba-p/14549151",
+   "published": "2026-12-29T15:53:21+00:00",
+   "author": "LOURDES_16",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Introduction \n In SAP Plant Maintenance (PM), refurbishment orders are generally created using transaction IW81. These orders are used to repair and restore defective or damaged repairable components so that they can be returned to stock and reused. But SAP provides some useful standard functionalities to connect maintenance notifications and refurbishment orders. \n Did you know that you can: \n\n Create a refurbishment order directly from a maintenance notification. \n\n Assign multiple maintenance notifications to a single refurbishment order. \n These functionalities are particularly useful in organizations where defective or repairable components are identified by different maintenance teams but need to be managed through a common refurbishment process. Let's understand these two scenarios with a practical example from the aviation industry. \n Aircraft Hydraulic Pump Refurbishment \n Consider an aviation maintenance organization operating multiple aircraft. During different aircraft maintenance inspections, technicians identify defects in hydraulic pumps installed in different aircraft. \n For example: \n Material Material Description Reported Issue \n 1034 Hydraulic Pump Low pressure \n 1034 Hydraulic Pump Oil leakage \n 1034 Hydraulic Pump Abnormal vibration \n All three components belong to the same material number and reported defects. The maintenance team needs to document each defect, plan the refurbishment activities and track the components until they are repaired and returned to stock. This is where the integration between maintenance notifications and refurbishment orders becomes useful. \n Prerequisites and Configuration \n Before using these functionalities, check the following prerequisites: \n\n Ensure that the business function LOG_EAM_ROTSUB is activated in your system. Its availability depends on the SAP release and system scope. \n\n Configure a notification type that supports the material number field. This is particularly important when working with material and serial number information in maintenance notifications. In the notification type configuration, check the appropriate Object Screen Type. For example, O170-Equipment + Serial Number + Material Number. This screen type allows the relevant equipment, serial number and material number information to be maintained in the notification. \n\n Scenario 1 - Creating a Refurbishment Order from a Maintenance Notification \n Create Maintenance Notification in IW21 \n Enter the following information: \n\n Notification Type \n\n Material Number: Hydraulic Pump \n\n Equipment: Relevant equipment, where applicable \n\n Description: Hydraulic pump pressure below the specified operating range. \n Save the notification. \n\n Create a Refurbishment Order \n Open the notification and use the order creation functionality. Select the configured refurbishment order type, for example, PM04, depending on your system configuration. The relevant material and serial number information can be transferred to the refurbishment order. Save the refurbishment order. \n\n By following this approach, the maintenance team can document the defect first and subsequently initiate the refurbishment process without manually recreating all the relevant reference information. \n Scenario 2 - Assigning Multiple Notifications to One Refurbishment Order \n Now consider a situation where different maintenance teams report defects for hydraulic pumps of the same material number. \n Notification Material Material Description Reported Issue \n 100001 1034 Hydraulic Pump Low pressure \n 100002 1034 Hydraulic Pump Oil leakage \n 100003 1034 Hydraulic Pump Abnormal vibration \n Instead of processing each notification independently, SAP refurbishment functionality allows multiple notifications to be assigned to a single refurbishment order when the material number is the same. \n How does this work? \n\n Create the three maintenance notifications independently using transaction IW21 \n\n Ensure that all three notifications refer to the same material number. \n\n Create a refurbishment order. \n\n In the refurbishment order, navigate to the Objects tab. \n\n Click the Notifs button and select the relevant notifications to be assigned to the order. \n\n Save the changes. \n By using this approach, multiple reported defects can be linked to a common refurbishment process, and maintenance planners can obtain a consolidated view of the reported issues \n\n Conclusion \n Refurbishment management in SAP PM is not limited to creating an order directly through transaction IW81. SAP standard provides different ways to connect maintenance notifications and refurbishment orders, depending on the business requirement. Understanding these two functionalities can help maintenance planners and SAP PM consultants design a more traceable refurbishment process, particularly in industries such as aviation, manufacturing, energy and utilities, where repairable components are frequently maintained and reused"
+  },
+  {
+   "key": "57c2f8b7012c2290",
+   "title": "Architecting SAP Business AI Platform Piece by Piece: A 13-step Case",
+   "link": "https://community.sap.com/t5/artificial-intelligence-blogs-posts/architecting-sap-business-ai-platform-piece-by-piece-a-13-step-case/ba-p/14545268",
+   "published": "2026-12-29T15:19:46+00:00",
+   "author": "AffanF",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "A fictional pump manufacturer rebuilds a failed spare-parts process on SAP Business AI Platform. Thirteen steps add one component each, with an architecture diagram and a related SAP TechEd 2026 hands-on session per step."
+  },
+  {
+   "key": "57ca0729ed1ccd5b",
+   "title": "Embedded SAC Widgets in SAP Sales & Service Cloud V2 and SAP Enterprise Service Management",
+   "link": "https://community.sap.com/t5/crm-and-cx-blog-posts-by-sap/embedded-sac-widgets-in-sap-sales-amp-service-cloud-v2-and-sap-enterprise/ba-p/14549053",
+   "published": "2026-12-29T14:54:52+00:00",
+   "author": "shameek_sharma",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "With our October 2026 release, we introduce Embedded SAC Widgets — focused SAP Analytics Cloud visualizations that surface directly on the SAP Sales & Service Cloud V2 and SAP Enterprise Service Management Homepage, giving end users the insights they need at a glance and a clear path to act on them. This blog walks through the four-step admin configuration process and what to keep in mind as you get started."
+  },
+  {
+   "key": "838915ca4dfb94da",
+   "title": "Introducing Figaf Echo: A Free Mock Service Built for SAP Integration Suite Experts",
+   "link": "https://community.sap.com/t5/integration-blog-posts/introducing-figaf-echo-a-free-mock-service-built-for-sap-integration-suite/ba-p/14549026",
+   "published": "2026-12-29T14:42:11+00:00",
+   "author": "DG",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Stop waiting on target systems to build and test SAP Cloud Integration iFlows. Meet Figaf Echo - a free mock sandbox built for SAP Integration Suite experts with OAuth2, self-resetting OData V2/V4, live fault simulation, and full MCP support for AI assistants."
+  },
+  {
+   "key": "d7db90fdd558d573",
+   "title": "Start 2027 Strong: Your SAP Engagement Cloud Learning Journey Begins Now",
+   "link": "https://community.sap.com/t5/crm-and-cx-blog-posts-by-sap/start-2027-strong-your-sap-engagement-cloud-learning-journey-begins-now/ba-p/14549017",
+   "published": "2026-12-29T13:44:13+00:00",
+   "author": "katharina_winter",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Kickstart 2027 with new knowledge! Expand your SAP Engagement Cloud know-how with our Q1 live sessions and walk away with knowledge you can put to work straight away."
+  },
+  {
+   "key": "9f1b981e326e50bf",
+   "title": "3 Days of Waiting, a 16-Hour Build Sprint, and a 2:00 AM Pass: My Joule Studio Certification (C_JSD)",
+   "link": "https://community.sap.com/t5/artificial-intelligence-blogs-posts/3-days-of-waiting-a-16-hour-build-sprint-and-a-2-00-am-pass-my-joule-studio/ba-p/14548989",
+   "published": "2026-12-29T13:26:48+00:00",
+   "author": "manish_sethi",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Stepping deeper into hands-on building with SAP Business AI \n Expanding My AI Toolkit with SAP Joule Studio \n With around 22 years of experience in IT, my journey in the SAP ecosystem has spanned hands-on development, enterprise solution design, Product Ownership and Solution Architecture. Along the way, I have also gained experience owning and architecting AI solutions. So, this certification was not my first introduction to AI; rather, it was an opportunity to deepen my understanding of SAP's approach to Agentic AI and get hands-on with Joule Studio—exploring how it helps translate business needs into enterprise-ready agents. \n Of course, the journey came with a little drama. I spent three days trying to get the practice system provisioned, including raising a support ticket with SAP Learning. The landscape finally became available at 9:40 AM IST—with the 24-hour access window already ticking. \n What followed was a 16-hour sprint: getting familiar with Joule Studio, completing both hands-on exercises, testing boundary conditions, reviewing SAP documentation and community discussions, and preparing to explain the solutions I had built. I launched the live assessment past midnight and received the result at around 2:00 AM. The pass was a great milestone, but the more valuable outcome was the confidence gained from building and reasoning through the solutions myself. \n What I Built During the Hands-On Exercises \n The practical work helped me connect business requirements with agent design and validation. The two exercises gave me different perspectives on creating a custom agent and extending an SAP-delivered capability: \n Customer Billing Review Agent: Built a custom agent to bring together customer billing information and contractual information for a review. An important design consideration was source traceability —clearly distinguishing information originating from billing and contractual sources when presenting combined results. This helps users understand the context behind the information presented, rather than treating results from different business sources as one undifferentiated response. \n Financial Closing Assistant Extension: Worked on extending SAP's Financial Closing Assistant with additional business-specific capabilities, while considering the intended scope and governance boundaries of the extension. \n Working through the exercises reinforced that a useful enterprise agent is not just about getting a prompt to produce an answer. It starts with a clearly defined business intent, well-understood data sources, explicit boundaries and meaningful validation. Equally important is ensuring that the agent can distinguish between information from different sources, respect its intended scope, and provide responses that users can understand and trust. These are important considerations when moving from an AI experiment to an enterprise-ready business solution. \n From Traditional SAP Certifications to an AI-Driven Assessment \n If you are used to traditional multiple-choice certification exams, the Joule Studio assessment may feel quite different. In my experience, it was a live, conversational assessment in which I shared my Joule Studio screen and discussed the artifacts I had created with an AI Avatar examiner. \n Live AI Avatar conversation: Rather than selecting options from a question paper, I responded to conversational questions and follow-ups. The discussion was grounded in the artefacts and configurations visible in my Joule Studio environment. I opted for the AI roleplay format, which made the assessment feel like a live design discussion rather than a conventional certification exam. SAP also provides a recorded-video alternative, so check the current exam instructions for the available options. \n Hands-on build and design reasoning: I needed to navigate my actual artifacts, including the Intent Summary, Product Requirements Document (PRD), guardrails and execution information, and explain the reasoning behind the design choices. \n Business and architecture understanding: The experience tested more than familiarity with the interface. I had to connect the configuration and agent behaviour to business requirements, governance and operational considerations. \n SAP's official certification guidance lists a two-hour assessment duration and a 60% passing score. Since certification formats and requirements can evolve, I recommend checking the official certification page before scheduling your attempt. \n Practical Tips for Fellow Product Owners, Architects and Developers \n Complete the learning journey before starting the 24-hour practice window: Finish the foundational learning first. Once the practice environment is available, use that limited time for building, testing and rehearsing your walkthrough. \n Raise a support case early if provisioning stalls: If your practice tenant is delayed or you run into a capacity issue, contact SAP Learning support promptly rather than waiting until the final hours. \n Think in terms of business intent: Be comfortable explaining what problem the agent solves, which users it serves, what information it needs and what it must not do. Pay particular attention to missing-data handling, source boundaries and read-only guardrails. \n Understand the architecture around your agent: Review the differences between a conversational copilot and an event-triggered autonomous agent, MCP and A2A, and how extensions fit into an enterprise landscape. \n Know how to validate and monitor behaviour: Be ready to explain how you tested normal and boundary scenarios, and what operational signals such as INFO, WARN and ERROR logs can tell you. \n Do a final environment check: Before launching the assessment, make sure your preview or test environment is responsive and that your exercises are in the appropriate Draft/Test state. Follow the current assessment instructions for the required environment state. \n Official Resources to Bookmark \n These were the key SAP resources I used or referred to during the journey: \n Free Joule Studio Certification Offer Page \n SAP Certified – Joule Studio Developer certification overview \n Learning Journey: Developing with Joule Studio \n Joule Studio product documentation \n Free Joule Studio Certification FAQs and support \n A Note on the Free Certification Offer \n At the time of writing, SAP's free certification campaign lists December 31, 2026 as the last date to claim the free attempt and January 31, 2027 as the deadline to complete the exam. If you are reading this before December 31, claim your free voucher right away , you do not need to finish studying first, and you will still have until January 31, 2027 to complete the Learning Journey and take the assessment at a comfortable pace. Please verify the latest dates, eligibility conditions, and instructions on SAP's official offer page and FAQ before making plans. \n What's Next \n While AI solutions have been part of my portfolio for quite some time, getting hands-on with Joule Studio sharpened my perspective on what it takes to operationalize Agentic AI inside core SAP landscapes - where strict guardrails, source traceability, clean-core principles and upgradeability matter just as much as the prompt itself. \n Next, I plan to apply these architectural patterns across my SAP BTP engagements, helping teams move from isolated AI experiments to governed, production-ready business agents. If you're preparing for the C_JSD certification or exploring Joule Studio in your projects, feel free to connect or drop your questions in the comments! \n About the Author \n With extensive experience across enterprise software engineering, SAP Commerce, SAP BTP, and AI initiatives, my career bridges hands-on development, Product Ownership, and Solution Architecture. I focus on translating complex business processes into governed, scalable enterprise solutions powered by SAP Business AI."
+  },
+  {
+   "key": "f116c8a32f475ae0",
+   "title": "AI vs. Us: The Big Debate at SAP Stammtisch Mauritius 8th Edition",
+   "link": "https://community.sap.com/t5/mauritius-blog-posts/ai-vs-us-the-big-debate-at-sap-stammtisch-mauritius-8th-edition/ba-p/14548906",
+   "published": "2026-12-29T13:05:41+00:00",
+   "author": "Adhiveer_Behari",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Will AI take our jobs, or make us better at them? At the 8th edition of SAP Stammtisch Mauritius, two teams debated the Big Question."
+  },
+  {
+   "key": "a099cf5d2dae3a4a",
+   "title": "Solution Built on Claude for Process Industry",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/solution-built-on-claude-for-process-industry/ba-p/14548970",
+   "published": "2026-12-29T12:41:41+00:00",
+   "author": "jduppalapati",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Raw material strength varies from lot to lot, but the finished blend must not. This post shows how quality inspection, batch classification and material quantity calculation work together in SAP S/4HANA Cloud Public Edition, with test results and the gotchas we hit."
+  },
+  {
+   "key": "81a3560adb9837f5",
+   "title": "How to Trigger SAP Build Process Automation from an SAP ABAP RAP Application",
+   "link": "https://community.sap.com/t5/abap-blog-posts/how-to-trigger-sap-build-process-automation-from-an-sap-abap-rap/ba-p/14530917",
+   "published": "2026-12-29T11:17:30+00:00",
+   "author": "Gayathri_Vedagiri",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "When building an approval application using ABAP RAP, there may be a requirement to start an SAP Build Process Automation workflow after a user submits a request. In this post, I'll share how I approached this integration using an HTTP destination, an ABAP HTTP client, and the BPA Workflow API."
+  },
+  {
+   "key": "8db558b3692b188f",
+   "title": "Architecting the Agentic Enterprise with SAP Business AI Platform (BAIP), SAP Core & Cloud Solutions",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/architecting-the-agentic-enterprise-with-sap-business-ai-platform-baip-sap/ba-p/14548840",
+   "published": "2026-12-29T10:26:46+00:00",
+   "author": "thorsten-duevelmeyer",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Most enterprise AI pilots stall at the exact same point: moving from an isolated sandbox to a live SAP Core , cloud apps, and non-SAP systems without breaking security or Clean Core principles. \n To make AI agents production-ready, we need to stop treating them like standalone chatbots—and start treating them as first-class citizens in our enterprise architecture. \n In my new article, I break down a pragmatic blueprint: \n 🔹 How SAP Business AI Platform (BAIP) unifies Build, Context & Reason, and Govern across SAP Core, Cloud, and Non-SAP landscapes \n 🔹 Where AI agents deliver immediate value (and where they don't) \n 🔹 A 5-step action plan to move from isolated PoCs to governed, scalable execution \n How is your organization bridging the gap between SAP and non-SAP AI agents right now?"
+  },
+  {
+   "key": "a6d51d6fcd57e788",
+   "title": "SAP HANA Architecture in Detail - Part 5 !!!",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/sap-hana-architecture-in-detail-part-5/ba-p/14548807",
+   "published": "2026-12-29T10:24:50+00:00",
+   "author": "sapblogger789",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "This blog explains in detail about SAP HANA and Eclipse ADT in Detail. \n There are multiple parts for this blog. \n The Links for all the blogs have been provided in the Comments section of this blog. \n In this Part 5 of the blog , the below topics have been covered: \n SAP S/4 HANA On-Premise Released versions"
+  },
+  {
+   "key": "082015d85b0a6d24",
+   "title": "SAP HANA Architecture in Detail - Part 4 !!!",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/sap-hana-architecture-in-detail-part-4/ba-p/14548714",
+   "published": "2026-12-29T10:20:49+00:00",
+   "author": "sapblogger789",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "This blog explains in detail about SAP HANA Architecture in Detail. \n There are multiple parts for this blog. \n The Links for all the blogs have been provided in the Comments section of this blog. \n In this blog (Part 4) , the below topics have been covered: \n 4.HANA DB Architecture: \n The various components of SAP HANA Database are as below: \n Index Server \n Preprocessor Server \n Name Server \n Statistics Server \n Various parts of index Server \n Session and transaction Manager \n SQL/MDX Processor \n Data Engines \n Repository \n Persistence layer \n 5. Programming Approaches \n Data-to-Code \n Code-to-Data \n 6. Save data at regular checkpoints and Save data on COMMIT \n 7. Difference between ECC and SAP ABAP on HANA ( SOH ) and SAP ABAP for HANA ( S/4H) \n 8. How to check the Database of the System \n 9. How to check the ECC Version \n 10. How to check the SAP HANA Version \n 11. How to Differentiate between ECC and S/4 HANA based on MARA Table \n 12. How to Differentiate between ECC and S/4 HANA based on TCodes XD01 and XK01"
+  },
+  {
+   "key": "b233e41c42433291",
+   "title": "SAP HANA Architecture in Detail - Part 3",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/sap-hana-architecture-in-detail-part-3/ba-p/14548658",
+   "published": "2026-12-29T10:10:18+00:00",
+   "author": "sapblogger789",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "This blog explains about SAP HANA Architecture in detail. \n This blog has got several parts. \n The links for the all the parts have been provided in the Comments section of this blog. \n In this Part 3 of the blog , point 3(g) has been coveed. \n 3. Various Concepts of SAP HANA \n In-Memory Computing \n Integration of OLAP and OLTP \n Row and column storage \n Data compression \n Table Partitioning \n Insert only on delta \n Simplified data models"
+  },
+  {
+   "key": "3a9f349f147c7258",
+   "title": "SAP HANA Architecture in Detail - Part 2",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/sap-hana-architecture-in-detail-part-2/ba-p/14548653",
+   "published": "2026-12-29T10:04:10+00:00",
+   "author": "sapblogger789",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "This blog explains in detail about SAP HANA Architecture in Detail. \n This blog has got several parts. \n This is Part 2 of this blog. \n The link for Part 1 and remaining Parts of this blog have been provided in the comments section of this blog. \n In this Part 2 of the blog , 3(d), 3(e) ,3(f) have been covered. \n 3. Various Concepts of SAP HANA \n In-Memory Computing \n Integration of OLAP and OLTP \n Row and column storage \n Data compression \n Table Partitioning \n Insert only on delta \n Simplified data models"
+  },
+  {
+   "key": "778ce4ef4ced3e0a",
+   "title": "SAP HANA Architecture in Detail - Part 1 !!",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/sap-hana-architecture-in-detail-part-1/ba-p/14548629",
+   "published": "2026-12-29T09:57:25+00:00",
+   "author": "sapblogger789",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "In this Blog, we will get a detailed idea and SAP HANA Architecture. \n Detailed explanation of HANA Architecture have been given in this blog. \n There are multiple parts for this blog. \n The Links for all the blogs have been provided in the Comments section of this blog. \n The below Topics have been covered in this Blog post: \n SAP HANA : What is HANA \n DBMS: What is DBMS \n Various Concepts of SAP HANA \n In-Memory Computing \n Integration of OLAP and OLTP \n Row and column storage \n Data compression \n Table Partitioning \n Insert only on delta \n Simplified data models \n 4. HANA DB Architecture: \n The various components of SAP HANA Database are as below: \n Index Server \n Preprocessor Server \n Name Server \n Statistics Server \n Various parts of index Server \n Session and transaction Manager \n SQL/MDX Processor \n Data Engines \n Repository \n Persistence layer \n 5. Programming Approaches \n Data-to-Code \n Code-to-Data \n 6. Save data at regular checkpoints and Save data on COMMIT \n 7. Difference between ECC and SAP ABAP on HANA ( SOH ) and SAP ABAP for HANA ( S/4H) \n 8. How to check the Database of the System \n 9. How to check the ECC Version \n 10. How to check the SAP HANA Version \n 11. How to Differentiate between ECC and S/4 HANA based on MARA Table \n 12. How to Differentiate between ECC and S/4 HANA based on TCodes XD01 and XK01 and SAP S/4 HANA On-Premise Released versions"
+  },
+  {
+   "key": "b55da1cfb7e8803e",
+   "title": "Live Sessions coming up in January",
+   "link": "https://community.sap.com/t5/data-and-analytics-learning-group-blog-posts/live-sessions-coming-up-in-january/ba-p/14548818",
+   "published": "2026-12-29T09:15:06+00:00",
+   "author": "MelissaBoydag",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Start 2027 with new skills: live sessions in January \n Kick off the new year with 28 live sessions across SAP Analytics Cloud, SAP Datasphere, SAP BW, SAP Business Data Cloud, SAP HANA Cloud and S/4 Embedded Analytics."
+  },
+  {
+   "key": "c23859b9fa981b20",
+   "title": "Error During SAP Document Posting – No Debtor Found, Missing GL_ACCOUNT and No Customer Found",
+   "link": "https://community.sap.com/t5/human-capital-management-q-a/error-during-sap-document-posting-no-debtor-found-missing-gl-account-and-no/qaq-p/14549119",
+   "published": "2026-12-29T14:53:39+00:00",
+   "author": "Srismart_10-09-2001",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "We are facing an issue during SAP document posting, and the system is displaying the following error messages: \n Error messages: \n 1. No debtor has been found with the search key 4000 KNB1 PERNR 06400288. \n 2. Required field GL_ACCOUNT was not transferred in parameter ACCOUNTGL. \n 3. No customer found for this selection. \n We have checked the document, but the system is still unable to identify the relevant debtor/customer, and the GL_ACCOUNT field appears to be missing during the posting process. \n Could anyone please help us understand: \n 1. What could be the root cause of the debtor/customer not being identified? \n 2. Which configuration or master data settings should be checked? \n 3. How can we resolve the missing GL_ACCOUNT field in parameter ACCOUNTGL? \n 4. Is this related to customer master data, account determination, or the posting interface? \n Any suggestions, troubleshooting steps, or relevant SAP Notes/KBAs would be highly appreciated. \n Thanks in advance for your support!"
+  },
+  {
+   "key": "6371218fe17fe65b",
+   "title": "SAP ERP - ECC: Webdynpro CX_WDR_GENERAL exception (FPM)",
+   "link": "https://community.sap.com/t5/technology-q-a/sap-erp-ecc-webdynpro-cx-wdr-general-exception-fpm/qaq-p/14548834",
+   "published": "2026-12-29T10:18:57+00:00",
+   "author": "hadar_toledano",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi, \n so i had an issue today, performing a certain action in a webdynpro FPM-based screen. \n Once i tried to click the specific button, the next WD component which was supposed to render on screen, crashed with error text: \n 500 Internal Server Error (WebDynpro Exception Server time) \n So I looked at ST22, and saw a CX_WDR_GENERAL dump on my user. After some debug and dump analysis, this error appeared to happen because of a webdynpro component/configuration personalization. It appears I hid a component section which was necessary to the application. \n Easy fix: \n open transaction FPM_WB and select Analyze Personalization and Customizing under Web Dynpro Tools. In the WebDynpro Administration Application that opened, click Adapt Filters-> More Filters and select User . Then, you can filter by your own user id, and delete the problematic personalization. \n Hope this helps 🙂"
+  },
+  {
+   "key": "871aa8906358e367",
+   "title": "WebService function returns error but correc result is logged",
+   "link": "https://community.sap.com/t5/technology-q-a/webservice-function-returns-error-but-correc-result-is-logged/qaq-p/14548830",
+   "published": "2026-12-29T09:53:13+00:00",
+   "author": "floriankornhoffer",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello, \n since quite a long time we are sending emails using Postmark API. \n We have two functions for that: \n ALTER PROCEDURE \"DBA\".\"WebClientServicePostStatus\"(IN cURL LONG VARCHAR, IN cHeader LONG VARCHAR, IN body LONG NVARCHAR, OUT cResult LONG NVARCHAR, OUT cError char (256)) \n BEGIN \n SET cResult = WebClientServicePostJsonStatus(cURL, cHeader, body); \n\n EXCEPTION WHEN OTHERS THEN \n SET cError = ERRORMSG(); \n END \n\n ALTER FUNCTION \"dbo\".\"WebClientServicePostJsonStatus\"( in \"cURL\" long varchar,in \"cHeader\" long varchar,in \"body\" long nvarchar ) \n returns long nvarchar \n url '!cURL' \n type 'HTTP:POST:application/json' \n set 'HTTP(EXCEPTIONS=OFF)' \n header '!cHeader' \n certificate 'file=*' \n These worked fine.Usually we receive a json answer like this one: \n {\"ErrorCode\":0,\"Message\":\"OK\",\"MessageID\":\"76b6011c-480e-4cf0-ac09-691d2e8dc395\",\"SubmittedAt\":\"2026-12-29T09:00:48.7498783Z\",\"To\":\"info@domain.de\"} \n Or in case of an error f.e. \n {\"ErrorCode\":406,\"Message\":\"You tried to send to recipient(s) that have been marked as inactive.\",\"MessageID\":\"76b6011c-480e-4cf0-bb09-691d2e8dc395\",\"SubmittedAt\":\"2026-12-29T09:01:48.7498783Z\",\"To\":\"info@domain.com\"} \n In case of no error cError is NULL and cResult contains the result. \n But beginning with December 24th we always have the exeption fired and we receive 'The connection could not be established. The connection was terminated by the remote computer.' and cResult is empty. \n First we thought about a new SSL connection problem due to any update on remote side. \n But in fact our call is receiving the provider and also processed there. \n To get more information we set server options \n CALL sa_server_option( 'WebClientLogFile', 'clientinfo.txt' ); \n CALL sa_server_option( 'WebClientLogging', 'ON' ); \n File is written and the crazy stuff is, that there's an answer included: \n [connid = 60, [29/12/2026:10:00:48.612 0100], REQUEST] \n POST /email HTTP/1.0 \n Host: api.postmarkapp.com \n User-Agent: SQLAnywhere \n Content-Length: 145 \n Date: Tue, 29 Dec 2026 09:00:48 GMT \n Accept-Charset: windows-1252, UTF-8, * \n Content-Type: application/json; charset=UTF-8 \n Connection: close \n ASA-Id: 123 \n X-Postmark-Server-Token: 456 \n\n {\"From\":\"no-reply@domain.de\",\"To\":\"info@domain.de\",\"Subject\":\"Test-Betreff\",\"TextBody\":\"Test-Nachricht\",\"MessageStream\":\"nachrichten\"} \n [connid = 60, [29/12/2026:10:00:48.849 0100], RESPONSE] \n HTTP/1.1 200 OK \n Date: Tue, 29 Dec 2026 09:00:48 GMT \n Content-Type: application/json; charset=utf-8 \n Connection: close \n x-ratelimit-remaining-second: 4999 \n x-ratelimit-limit-second: 5000 \n ratelimit-limit: 5000 \n ratelimit-remaining: 4999 \n ratelimit-reset: 1 \n Server-Timing: cfCacheStatus;desc=\"DYNAMIC\" \n Server-Timing: cfEdge;dur=3,cfOrigin;dur=157 \n vary: Accept-Encoding \n vary: Origin \n strict-transport-security: max-age=16000000; \n cf-cache-status: DYNAMIC \n Server: cloudflare \n CF-RAY: a7179dd45ef2e85c-FRA \n\n {\"ErrorCode\":0,\"Message\":\"OK\",\"MessageID\":\"76b6011c-480e-4cf0-ac09-691d2e8dc395\",\"SubmittedAt\":\"2026-12-29T09:00:48.7498783Z\",\"To\":\"info@domain.de\"} \n [connid = 60, socket closed] \n\n My interpretation is that the API call is sent and answered normal, but then connection is closed abnormal by remote server and this leads into the error on our side. \n We tried to get support from postmark, if there were any changes on their side on this day and if yes which ones, but until now unsuccessful. \n So we tried to find a possible solution on our side: replacing the exeption by reading the result and determine what's next. \n But this does not work, because cResult is empty, as \"dbo\".\"WebClientServicePostJsonStatus\" returns either the result OR the error. \n All this leads to two questions: \n - any idea what could now lead to the connection error and maybe how to avoid it? \n - is there anything we can do on our side to receive result AND error from \"dbo\".\"WebClientServicePostJsonStatus\"? \n Thank you for your help \n Regards \n Florian"
+  },
+  {
+   "key": "04b7bc3b260c4364",
+   "title": "How Can I Make the Best Use of SAP Student Edition as a Finance Student?",
+   "link": "https://community.sap.com/t5/financial-management-q-a/how-can-i-make-the-best-use-of-sap-student-edition-as-a-finance-student/qaq-p/14548820",
+   "published": "2026-12-29T09:19:52+00:00",
+   "author": "_Kaynat-59",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "I am currently pursuing a Bachelor's degree in Accounting and Finance. My long-term goal is to become an FP&A Analyst or Financial Analyst, ideally working in international markets. \n I have access to the SAP Student Edition and want to make the best use of it. \n I am considering learning: \n - SAP Analytics Cloud – Planning \n - SAP S/4HANA Finance (FI) \n - SAP Controlling (CO) \n For professionals already working in finance: \n 1. Which of these would you prioritise for someone at my stage? \n 2. Is SAP Analytics Cloud Planning actually used in real FP&A roles? \n 3. Would practical SAP knowledge alongside Advanced Excel, Power BI and SQL make a fresh graduate more competitive? \n 4. What projects would demonstrate these skills to employers? \n 5. What would you recommend I learn before graduating? \n I would appreciate honest advice from people with actual industry experience."
+  },
+  {
+   "key": "ee1063afdc5cdc90",
+   "title": "Warehouse Setup in SAP",
+   "link": "https://community.sap.com/t5/supply-chain-management-q-a/warehouse-setup-in-sap/qaq-p/14548811",
+   "published": "2026-12-29T09:02:25+00:00",
+   "author": "Charisma_fitra",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Dear Experts, \n I have a question regarding warehouse setup in SAP. \n For example, let's say we have three warehouses located close to each other, and we want to create three separate warehouses in SAP. \n However, during the Sales Order Goods Issue (GI) process, one Outbound Delivery (OD) can only be assigned to one warehouse. \n Our requirement is to be able to pick materials from all three warehouses to fulfill a single Sales Order. \n What would be the best solution or recommended approach from SAP to handle this scenario? \n Thank you."
+  },
+  {
+   "key": "186e5773ebd28288",
+   "title": "Purchase Info Record",
+   "link": "https://community.sap.com/t5/supply-chain-management-q-a/purchase-info-record/qaq-p/14548761",
+   "published": "2026-12-29T08:22:03+00:00",
+   "author": "Preeti123_",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi Experts, Good day. I would like to know in depth about Purchase info record."
+  },
+  {
+   "key": "3b3520ddab0102ff",
+   "title": "How to debug a CAP Node.js service locally in SAP Business Application Studio",
+   "link": "https://community.sap.com/t5/technology-q-a/how-to-debug-a-cap-node-js-service-locally-in-sap-business-application/qaq-p/14548724",
+   "published": "2026-12-29T08:02:09+00:00",
+   "author": "PonnarasuP",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Question \n How can I debug a CAP Node.js service line by line in SAP Business Application Studio and test it with Postman without deploying the app? \n I ran into a few issues: HANA or XSUAA binding errors, a missing Destination service binding, and a debugger port that was already in use. \n Answer \n Start CAP with Node’s inspector, attach VS Code to that process, and send the request to the same server port. \n Steps \n\n Open the CAP project folder — the folder containing its package.json — in the terminal and VS Code. \n\n Check the active database configuration before starting: \n cds env get requires.db --profile development \n For a local SQLite test, it should report kind: 'sqlite' . For a hybrid test against HANA, make sure the correct HDI container is bound; that run will use HANA. \n\n Start CAP with available ports. If port 9229 is already in use, stop older CAP or debug sessions, or choose another inspector port: \n cds watch --profile development --port 4005 --inspect 127.0.0.1:9230 \n Confirm the terminal says both Debugger listening on port 9230 and server listening on port 4005. \n\n Attach VS Code using this .vscode/launch.json configuration: \n {\n \"version\": \"0.2.0\",\n \"configurations\": [\n {\n \"name\": \"Attach to CAP\",\n \"type\": \"node\",\n \"request\": \"attach\",\n \"address\": \"127.0.0.1\",\n \"port\": 9230,\n \"skipFiles\": [\"<node_internals>/**\"]\n }\n ]\n} \n In Run and Debug , select Attach to CAP and press F5 . \n\n Set a breakpoint inside the handler , on an executable statement. For example, break on the first line inside a srv.before(\"CREATE\", ...) callback. A breakpoint on the registration line itself may not be reached for each request. \n\n Send a Postman request to the same server. Use the forwarded URL for port 4005, method POST , and Content-Type: application/json . For example: \n <forwarded-port-4005-url>/ministryvisit/MinistryVisit_Request \n When VS Code pauses, inspect req or req.data ; press F10 to step over a line. \n Notes on bindings and auth \n\n A destination entry in a BTP subaccount is not the same as a Destination service binding. If the app calls IAS or another remote service, bind the Destination service instance and confirm it is available to the active profile. \n\n Mocked authentication can identify a local test user, but it does not provide the application’s IAS business roles. A handler that fetches those roles from IAS still needs a working IAS destination and suitable authentication, or a local mock for that remote call. \n\n If the terminal says the inspector port is already in use, this CAP process did not start its debugger on that port. Stop older sessions or choose another inspector port. \n\n If CAP reports a server port other than the one expected, send Postman requests to the port shown in the terminal. \n This setup lets me pause inside a CAP service handler and inspect the incoming request before the remaining business logic executes."
+  },
+  {
+   "key": "3439342ac151266e",
+   "title": "Guidance Required on Branch Office Setup in SAP S/4HANA Under an Existing Company Code",
+   "link": "https://community.sap.com/t5/financial-management-q-a/guidance-required-on-branch-office-setup-in-sap-s-4hana-under-an-existing/qaq-p/14548713",
+   "published": "2026-12-29T07:54:50+00:00",
+   "author": "VIKAS_GOWLIKAR",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Guidance Required on Branch Office Setup in SAP S/4HANA Under an Existing Company Code \n Hi Team, \n I would like to seek your advice on creating a separate branch office under an existing company code in SAP S/4HANA. \n Our company is registered in Hyderabad, which serves as the head office, and currently operates under a single company code. Recently, following a merger with an acquired group company in Bangalore, we now have two office locations operating under the same legal entity. \n The Bangalore office has a separate GST registration, while Hyderabad remains the head office. However, both locations will maintain a common set of books of accounts under the existing company code. \n We would appreciate your guidance on the following: \n Branch Office Configuration: Can we configure Bangalore as a separate branch under the existing company code in SAP S/4HANA, or is it necessary to create a separate company code? \n GST Registration: Can we maintain separate GST registrations for Hyderabad and Bangalore within a single company code? \n Vendor Invoice Processing: Can vendor invoices be posted using the respective location's GST registration to ensure accurate GST reporting and eligibility for Input Tax Credit (ITC)? \n Financial Reporting: Can we maintain consolidated books of accounts while tracking branch-specific transactions and GST compliance separately? \n Our preference is to retain a single company code for both locations while ensuring compliance with GST requirements and accurate financial reporting. \n Please advise on the recommended SAP S/4HANA configuration and any potential limitations or compliance considerations. \n Thank you for your guidance. \n Best regards, \n Vikas Gowlikar"
+  },
+  {
+   "key": "c58b0e1ef103facc",
+   "title": "how to trouble shoot when it says serial number not suitable? when posting difference",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/how-to-trouble-shoot-when-it-says-serial-number-not-suitable-when-posting/qaq-p/14548712",
+   "published": "2026-12-29T07:39:05+00:00",
+   "author": "hannahn",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "the 8738 wont let me post difference because of the serial number"
+  },
+  {
+   "key": "c1572b7d62dd2667",
+   "title": "RAG in Enterprise SAP Applications: How Do We Make AI Understand Business Context?",
+   "link": "https://community.sap.com/t5/technology-q-a/rag-in-enterprise-sap-applications-how-do-we-make-ai-understand-business/qaq-p/14548428",
+   "published": "2026-12-28T16:15:59+00:00",
+   "author": "VasanthAnanth",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Generative AI is creating new possibilities for enterprise application development. \n However, connecting an LLM to enterprise data introduces an important challenge: \n How do we ensure that AI responses are based on accurate, authorized, and relevant business information? \n Retrieval-Augmented Generation (RAG) is one approach worth exploring. \n A typical RAG architecture includes: \n\n Enterprise document ingestion. \n\n Text extraction and preprocessing. \n\n Document chunking. \n\n Embedding generation. \n\n Vector database storage. \n\n Semantic retrieval. \n\n Context-aware LLM generation. \n For SAP environments, potential knowledge sources include business documents, application documentation, process guidelines, and authorized enterprise knowledge repositories. \n But enterprise RAG introduces additional architectural challenges: \n\n Role-based document access. \n\n Data freshness and synchronization. \n\n Retrieval accuracy. \n\n Hallucination reduction. \n\n Sensitive information protection. \n\n Response evaluation. \n Here's what I'd like to discuss: \n If you were building a RAG-powered assistant for an SAP enterprise application, how would you design its retrieval and authorization layers? \n Would you use SAP-native AI capabilities, an external vector database, or a custom architecture? \n What has worked well in your implementations? \n #SAPAI #RAG #GenerativeAI #SAPBTP #EnterpriseAI"
+  },
+  {
+   "key": "402c035ef848b767",
+   "title": "SAP CAP vs ABAP RAP: Choosing the Right Programming Model for Enterprise Development",
+   "link": "https://community.sap.com/t5/technology-q-a/sap-cap-vs-abap-rap-choosing-the-right-programming-model-for-enterprise/qaq-p/14548426",
+   "published": "2026-12-28T16:14:05+00:00",
+   "author": "VasanthAnanth",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "SAP CAP and ABAP RAP are two important development models in the modern SAP ecosystem. \n Both support service-oriented application development, but they address different architectural contexts. \n SAP CAP \n\n Designed for cloud application development. \n\n Supports Node.js and Java. \n\n Provides CDS-based data modeling. \n\n Supports service definitions and event-driven patterns. \n\n Fits naturally into many SAP BTP extension scenarios. \n ABAP RAP \n\n Designed for modern ABAP application development. \n\n Supports transactional business objects. \n\n Uses CDS entities and behavior definitions. \n\n Supports managed and unmanaged implementation patterns. \n\n Fits naturally into ABAP-based S/4HANA development. \n Consider this scenario: \n An enterprise wants to build a new application that integrates with S/4HANA, handles business transactions, exposes APIs, and follows Clean Core principles. \n Would you choose CAP or RAP? \n There is no universal answer. The existing system landscape, deployment model, integration requirements, developer skills, and business logic all matter. \n Questions for SAP architects and developers: \n\n When would you choose CAP over RAP? \n\n When is RAP the better option? \n\n Can both models coexist in a single enterprise architecture? \n\n What factors influence your decision beyond programming language preference? \n I'd love to hear real-world implementation experiences. \n #SAPBTP #SAPCAP #SAPRAP #ABAP #CleanCore"
+  },
+  {
+   "key": "0131b747146d98f0",
+   "title": "Designing Reusable OData Services in SAP: Beyond Just Exposing Database Tables",
+   "link": "https://community.sap.com/t5/technology-q-a/designing-reusable-odata-services-in-sap-beyond-just-exposing-database/qaq-p/14548424",
+   "published": "2026-12-28T16:11:52+00:00",
+   "author": "VasanthAnanth",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "When developing SAP applications, one common approach is to expose backend data through OData services. \n However, designing a maintainable OData service requires more than simply mapping database tables to entity sets. \n A good service should represent business capabilities rather than expose internal database structures without considering the application requirements. \n 1. Design meaningful entity models \n Use business-oriented entities and relationships. \n For example: \n\n AssessmentSet \n\n MetricSet \n\n FacilitySet \n\n AttachmentSet \n 2. Define entity relationships \n Use associations and navigation properties where appropriate. \n This helps consumers retrieve related business information through a consistent service model. \n 3. Implement validation centrally \n Business validations should not depend entirely on frontend checks. \n Validate mandatory fields, business rules, authorization, and data consistency at the backend. \n 4. Handle errors consistently \n Return meaningful OData error messages that help frontend developers identify and resolve issues. \n 5. Consider service versioning \n Changes to existing service contracts can impact multiple consuming applications. \n Backward compatibility should be part of the design. \n 6. Think about scalability \n Avoid unnecessary database reads, large payloads, and repeated backend calls. \n My takeaway \n A well-designed OData service should provide a stable business interface that can be consumed by multiple applications without duplicating business logic. \n I'd like to hear from the SAP community: \n Do you prefer designing OData services around database entities or business capabilities? \n What design patterns have helped you maintain large SAP Gateway services? \n #ABAP #OData #SAPGateway #SAPArchitecture #SAPDevelopment"
+  },
+  {
+   "key": "e7a9a70f252be342",
+   "title": "SAP Codejam Request in Lisbon",
+   "link": "https://community.sap.com/t5/sap-codejam-discussions/sap-codejam-request-in-lisbon/m-p/14548824#M1018",
+   "published": "2026-12-29T09:27:55+00:00",
+   "author": "RodrigoSilva1-_",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "Dear SAP Community, \n We would like to organize a SAP Code Jam in Lisbon, Portugal, at Nagarro's offices. Ideal dates would be February/March. \n Our team expressed interest in these 2 topics, either one is good with us: \n Build code-based AI Agents on SAP Business Technology Platform \n ABAP AI Capabilities in SAP Joule for Developers \n Thank you very much!"
+  },
+  {
+   "key": "3932962ca265cba2",
+   "title": "Why does my CAP debugger not stop? A detailed local debugging guide for SAP Business Application Stu",
+   "link": "https://community.sap.com/t5/sap-cap-forum/why-does-my-cap-debugger-not-stop-a-detailed-local-debugging-guide-for-sap/m-p/14548729#M114",
+   "published": "2026-12-29T08:05:47+00:00",
+   "author": "PonnarasuP",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "Question \n I want to test a CAP Node.js service locally in SAP Business Application Studio and step through a handler line by line. My app starts, but breakpoints don’t trigger. I’ve also seen errors about a missing HANA HDI binding, XSUAA, a Destination service binding, and inspector port 9229 already being in use. \n What setup should I check, and how can I fix each issue? \n Answer \n Local debugging lets you inspect the incoming request, see which user CAP resolved, and identify the line that fails. It can save time when a request returns an unexpected error, especially when the handler calls a database or remote service. \n The key is to make sure VS Code, CAP, and Postman are all using the same project and running process. \n 1. Confirm you are in the right CAP project \n Open the folder containing the intended app’s package.json : \n cd /path/to/your/cap-project\npwd \n If you have several CAP projects open, check the path before starting the server. A SQLite or auth profile configured in one project does not automatically apply to another. \n 2. Decide whether this run uses SQLite or HANA \n Check the effective database setting: \n cds env get requires.db --profile development\ncds env get requires.db --profile hybrid \n For local SQLite testing, confirm the development profile reports kind: 'sqlite' . \n For a hybrid run against HANA, the profile should report kind: 'hana' and show a valid binding for the project’s HDI container. A binding can override settings such as impl: '@cap-js/sqlite' ; check the resolved kind and binding values. \n If the app is intended to use HANA, check the current Cloud Foundry target and available service instances: \n cf target\ncf services \n Then bind the actual HDI and XSUAA instances: \n cds bind -2 <hdi-instance>,<xsuaa-instance> \n If the app calls remote services through BTP destinations, bind the Destination service instance too: \n cds bind -2 <hdi-instance>,<xsuaa-instance>,<destination-instance> \n The destination entry and the Destination service binding are separate: the entry must exist in the relevant BTP subaccount, and the local app must be able to access the Destination service. \n 3. Start CAP with a free inspector port \n Stop old CAP processes and debug sessions first. If port 9229 is already occupied, choose another inspector port and an explicit app port: \n cds watch --profile hybrid --port 4005 --inspect 127.0.0.1:9230 \n For a local SQLite run, use the development profile instead: \n cds watch --profile development --port 4005 --inspect 127.0.0.1:9230 \n Check the terminal for both messages: \n Debugger listening on ...:9230\nserver listening on ...:4005 \n If the terminal says Starting inspector ... failed: address already in use , this CAP process did not start its inspector. Stop the older process or choose another inspector port. \n If CAP reports a different server port, make sure the request uses that port’s forwarded URL. A request sent to a port used by another CAP process will not hit the breakpoints in this process. \n 4. Attach VS Code to this process \n Create or update .vscode/launch.json : \n {\n \"version\": \"0.2.0\",\n \"configurations\": [\n {\n \"name\": \"Attach to CAP\",\n \"type\": \"node\",\n \"request\": \"attach\",\n \"address\": \"127.0.0.1\",\n \"port\": 9230,\n \"skipFiles\": [\"<node_internals>/**\"]\n }\n ]\n} \n In Run and Debug , select Attach to CAP and press F5 . Attach after the CAP terminal confirms the inspector is listening. \n Set breakpoints on executable statements inside the handler callback. For example, place a breakpoint on the first statement inside: \n srv.before(\"CREATE\", \"SomeEntity\", async (req) => {\n // Set a breakpoint on an executable statement here\n}); \n A breakpoint on the srv.before(...) registration line usually won’t stop for each request. \n 5. Send the request to the same CAP process \n Use Postman with the forwarded app URL for the port CAP is listening on. For a create request, set: \n\n Method: POST \n\n Header: Content-Type: application/json \n\n Body: raw → JSON \n\n URL: <forwarded-port-4005-url>/<service-path>/<entity-name> \n Send the request only after VS Code is attached. When it pauses, inspect req or add req.data to the Watch panel. Press F10 to step over one line. \n 6. Distinguish authentication from business roles \n With development mocked authentication, Postman can send a Basic Auth login for a configured mock user. Without a login, CAP may treat the request as anonymous . \n However, Basic Auth only supplies a local CAP identity. It does not supply custom business roles stored in IAS. If the handler calls IAS to look up roles, the app also needs a working Destination service binding and an authentication method accepted by IAS. Otherwise, the destination lookup fails before the role check can succeed. \n A missing destination binding cannot be fixed by adding an X-Roles header. Either configure the remote binding and authentication, or mock the IAS call for local tests. \n Common errors and their causes \n\n HANA says no HDI container is bound: the active profile selects HANA but has no usable HDI binding. \n\n XSUAA says no instance is bound: the active profile selects XSUAA but CAP cannot load the XSUAA binding. Bind the correct service instance or use mocked auth for a local-only test. \n\n Destination service binding not found: the local process cannot access a Destination service instance. Bind that instance; verify the destination entry exists in the same BTP subaccount. \n\n The request appears as anonymous : the request has no usable mocked-auth login or bearer token. \n\n The breakpoint never triggers: check that VS Code attached to the current inspector port and that Postman sent the request to the current server port. \n\n Inspector port already in use: stop old CAP/debug sessions or choose a different port. \n\n Unexpected server port: another process may occupy the default port. Use the port shown in the terminal and forward that port in SAP Business Application Studio. \n This setup makes it possible to debug the CAP handler before changing or deploying the application, while keeping the database and remote-service profile explicit."
+  },
+  {
+   "key": "e5b83c0825cf0f25",
+   "title": "Hello from Pakistan! Excited to join the SAP Community",
+   "link": "https://community.sap.com/t5/welcome-corner-discussions/hello-from-pakistan-excited-to-join-the-sap-community/m-p/14548638#M10916",
+   "published": "2026-12-29T05:05:36+00:00",
+   "author": "LaibaMukhtar_002",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "Glad to join the Welcome Corner group. I’m Laiba, working as an Associate Consultant at XPL Services with a background in Software Engineering. My main focus areas right now are learning about SAP S/4HANA, process automation, and practical ERP workflows. Excited to connect with fellow members, ask questions, and contribute helpful insights over time. Happy to be here!"
+  },
+  {
+   "key": "6765baeda5ace7ce",
+   "title": "Buffer nodes in SAP Cloud Transport Management and why they matter for retrofits",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/buffer-nodes-in-sap-cloud-transport-management-and-why-they-matter-for/ba-p/14549195",
+   "published": "2026-12-29T19:26:50+00:00",
+   "author": "vivek_anandhan",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Running a project track next to your maintenance line on BTP? Then your hotfixes also have to find their way into the project. Here's how a virtual node in SAP Cloud Transport Management, which I call a buffer node, gives you a controlled retrofit queue, and why I think it's one of the most underrated cTMS features."
+  },
+  {
+   "key": "4020b2095f08b1e2",
+   "title": "SAP Datasphere to On-Premise SAP HANA via Cloud Connector: A Sanitized Troubleshooting Example",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/sap-datasphere-to-on-premise-sap-hana-via-cloud-connector-a-sanitized/ba-p/14548709",
+   "published": "2026-12-29T19:19:56+00:00",
+   "author": "henry_goodenough",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "A sanitized troubleshooting example for SAP Datasphere connections to on-premise SAP HANA through Cloud Connector, covering subaccount matching, virtual mappings, validation, logs, and Remote Tables."
+  },
+  {
+   "key": "ed5c7ce8af216ec4",
+   "title": "Hazardous Storage in SAP EWM: Inbound Putaway with Hazard Rating Checks",
+   "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-members/hazardous-storage-in-sap-ewm-inbound-putaway-with-hazard-rating-checks/ba-p/14549094",
+   "published": "2026-12-29T17:48:28+00:00",
+   "author": "Sameer_Abdul",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "The Business Case \n Flammable liquids cannot go into the general racking just because a bin there is empty. EWM can read the hazard ratings of a product at putaway, compare them with what each storage type may hold, and refuse the wrong place before a warehouse task exists. \n The scenario. A warehouse in Hyderabad receives paint and building products from one supplier. A single delivery can hold three kinds of product: \n Highly flammable liquids, such as paint thinner \n Less flammable liquids, such as lamp oil, which must be kept in a storage of their own \n Harmless products, such as wall putty \n The requirement. Each hazardous product must go only to a storage type that is approved for its hazard ratings, without the operator having to know the rules. \n Business needs with the EWM feature and setup for each \n The business benefits. \n No hazardous product in a storage that is not approved for it \n No rule sheet for the operator: the system proposes a permitted bin \n A clear message with the hazard rating when no storage is allowed \n The example. One purchase order brings in 10 pieces each of paint thinner (A I), lamp oil (A III) and wall putty (no rating). The thinner belongs in 0060, the lamp oil in Z061 and the putty in normal storage. \n One delivery, three products, and only the permitted doors open: this is what we are building \n Configurations required \n 1. Activate the hazardous substance checks \n Transaction HSMC01. \n Tick Checks Active and save. The setting applies to the whole client, not only to one warehouse. \n One checkbox, and the whole client starts to care about hazardous goods \n 2. Storage hazard types and their country \n SPRO → SAP Reference IMG → SCM Extended Warehouse Management → SCM Basis → PS&S Services → Hazardous Substance Master → Mast. Data → Specify Storage Hazards \n The standard storage hazard types VBF (flammable liquids) and WGK (water hazard class) come with their ratings. \n VBF asks how easily it burns, WGK asks what it does to water \n What the hazard ratings mean. Every hazardous product gets two ratings, one for each hazard type. EWM does not judge the product itself. It only compares these ratings with the ones each storage type permits. \n Hazard ratings VBF A I to A III and WGK 1 to 3 with the permitted storage types \n The flash point is the lowest temperature at which a liquid gives off enough vapour to catch fire. The lower it is, the more dangerous the product. Take the ratings from the safety data sheet or from your safety officer. The VBF classes come from an older German regulation, so check which classification applies in your country. \n VBF for India is storage hazard 1. Germany has it the other way round, so do not copy blindly \n WGK takes the second place \n Without these two entries, HSMD does not save the product record and reports that no storage hazard types are defined for the country. \n 3. Hazardous storage types and storage bins \n SPRO → SAP Reference IMG → SCM Extended Warehouse Management → Extended Warehouse Management → Master Data → Define Storage Types, then Define Storage Sections \n The bins are created with transaction /SCWM/LS01. \n 0060 is the standard storage type for hazardous substances, with bins 0060-01-01 to 0060-01-06 \n Z061 is a copy of 0060 for A III products, with bins Z061-01-01 to Z061-01-04 \n Both have Hazardous Substance Management 1 , hazardous substance check only at storage type level. \n Same hazard check for both, but no section check for Z061 \n 4. Permitted hazard ratings per storage type \n SPRO → SAP Reference IMG → SCM Extended Warehouse Management → Extended Warehouse Management → Master Data → Hazardous Substance: \n Assign Permitted Hazard Rating 1 for Each Storage Type \n Assign Permitted Hazard Rating 2 for Each Storage Type \n The values in this setup: \n Hazard rating 1: A I and A II for 0060, A III for Z061 \n Hazard rating 2: WGK 1 to WGK 3 for both storage types \n The guest list: A III is not on it for 0060, but Z061 is waiting \n Water hazard is no obstacle here, every class is allowed in both \n 5. Warehouse process type and its determination \n SPRO → SAP Reference IMG → SCM Extended Warehouse Management → Extended Warehouse Management → Cross-Process Settings → Warehouse Task: \n Define Warehouse Process Type \n Define Control Indicators for Determining Warehouse Process Types \n Determine Warehouse Process Type \n Z060 starts at GR-ZONE and goes straight to the hazardous storage \n Indicator HZ on the product and document type INB lead to Z060, so only the hazardous products use it. \n Control indicator HZ \n INB plus HZ gives Z060, all other products keep their own process type \n 6. Putaway strategy \n SPRO → SAP Reference IMG → SCM Extended Warehouse Management → Extended Warehouse Management → Goods Receipt Process → Strategies → Storage Type Search: \n Define Storage Type Search Sequence for Putaway \n Assign Storage Types to Storage Type Search Sequence \n Define Putaway Control Indicator \n Specify Storage Type Search Sequence for Putaway \n The values in this setup: \n Search sequence HZ01 : 0060 with sequence number 1, Z061 with sequence number 2 \n Putaway control indicator HAZ with search sequence HZ01 \n Putaway control HAZ and process type Z060 lead to HZ01. The hazard rating columns stay blank, so the entry is valid for every rating \n Plan A is 0060, plan B is Z061, and there is no plan C in the general racking \n HAZ on the product points to HZ01 \n One line for all ratings: the storage types do the sorting \n 7. Warehouse address \n The country in the address of the warehouse number must match the country of the HSMD records. \n EWM uses the country in the warehouse address to find the hazard ratings \n Master data \n 1. Material master \n Transactions MM01 and MM02. \n The two hazardous products need two settings. Wall putty has neither of them. \n Basic Data 2, section Environment: DG indicator profile G00 \n WM Execution: Relevant for HS ticked \n Without G00 the product looks harmless to EWM, whatever is in the can \n The same setting for HAZ-LAMPOIL \n 2. Hazardous substance master \n Transaction HSMD. \n One record per product and country holds both ratings. The records here are for country IN without a region. \n Two products, two flammability classes, two different homes \n A I means a flash point below 21 °C: this one should never share a rack with the wall putty \n A III means a flash point above 55 °C: harder to ignite, but still not a product for the general racking \n 3. Warehouse product \n Transaction /SCWM/MAT1, tab Whse Data. \n Both hazardous products get the process type determination indicator HZ and the putaway control HAZ . \n HZ picks the process type \n HAZ picks the storage types \n The Storage tab shows whether the two flags from the material master have arrived in EWM. \n Check this screen first: tick and G00 must both be here before you test \n HAZ-LAMPOIL has the same indicators, HZ and HAZ, and the same two flags \n Testing \n The unit test covers all three products in one inbound process, from purchase order 4500002058 and inbound delivery 180000317 to the confirmed stock in the final bins. \n Results of the test for the three products \n Step 1. Create the purchase order \n Purchase order 4500002058 with three items \n Step 2. Create the inbound delivery. Use transaction VL31N and enter the purchase order number. After you save, the delivery is sent to EWM automatically. \n The Confirmations tab of the purchase order shows inbound delivery 180000317 \n Step 3. Post the goods receipt. In transaction /SCWM/PRDI, search for the delivery and choose Goods Receipt. EWM posts the stock to the staging bin GR-ZONE. \n Goods receipt status: Completed \n Step 4. Check the warehouse process types. Open the delivery in transaction /SCWM/TODLV_I. The two hazardous products must have process type Z060, and the wall putty must have Y010. \n Z060 is determined for the hazardous products and Y010 for the wall putty \n Step 5. Create the warehouse tasks. Select the three items and choose Create. The status of each item changes to green. \n Green status for all three items, with the bins determined by EWM \n Before you save, choose the log icon to see how EWM determined each bin. The pictures show the main lines of the log. The bins in the log are the same as in the warehouse tasks in step 6. \n HAZ-THINNER: hazard rating A I is permitted in 0060, so EWM selects bin 0060-01-05 \n HAZ-LAMPOIL: bin 0060-01-06 is empty, but A III is not supported in 0060, so EWM selects bin Z061-01-04 \n HAZ-PUTTY: no hazard rating, so EWM selects bin Y10-01-06-A in normal storage \n Save the entries. EWM creates three warehouse tasks. \n Step 6. Check the warehouse orders and tasks. In the warehouse monitor /SCWM/MON, go to Documents → Warehouse Order, select the three orders and choose Warehouse Task. Use Change Layout to add the columns Hazard Rating 1 and Hazard Rating 2. \n Warehouse orders and tasks with hazard ratings and destination bins \n HAZ-THINNER: A I is permitted in 0060, the first storage type in search sequence HZ01. \n HAZ-LAMPOIL: A III is not permitted in 0060, so EWM uses Z061, the second storage type. \n HAZ-PUTTY: the product has no hazard rating, so it goes to normal storage. \n Step 7. Confirm the warehouse tasks. In transaction /SCWM/TO_CONF, search for each warehouse order and choose Confirm + Save. Then check the tasks in the warehouse monitor under Documents → Warehouse Task. \n All three warehouse tasks have the status C (Confirmed) \n Step 8. Check the stock in the final bins. In the warehouse monitor, go to Stock and Bin → Physical Stock and filter by the three destination bins. The wall putty bin shows 30 pieces because it already held 20 from earlier tests. \n Stock in the final bins: thinner in 0060, lamp oil in Z061 and wall putty in Y010 \n Step 9. Test a storage type that is not permitted. In /SCWM/TODLV_I, select the lamp oil item of delivery 180000306. On the Default Values tab, enter bin 0060-01-01 manually and choose Create. \n Destination bin 0060-01-01 entered manually \n EWM rejects the bin and does not create a warehouse task. The log shows the hazard rating and the storage type that caused the error. \n The hazard check also applies to a bin that is entered manually \n Conclusion \n EWM can keep hazardous products in the right storage with standard configuration only. The product carries its hazard ratings, each storage type knows which ratings it may hold, and the search sequence offers a second place when the first one says no. \n In the test, one delivery brought in paint thinner, lamp oil and wall putty. EWM put the thinner into 0060 and the lamp oil, which 0060 does not accept, into Z061, and nobody had to look up a rule. The putty went into normal storage. \n Three points to remember: \n Set both flags in the material master, DG indicator profile and Relevant for HS, before you create the inbound delivery. \n Keep the country in the warehouse address and in the HSMD records the same. If they differ, the hazard rating stays blank. \n Give every rating a permitted storage type in the search sequence. Otherwise the refused stock waits in the goods receipt zone. \n This blog covers the inbound side with the check at storage type level. \n I hope this helps anyone facing the same requirement. Feedback and questions are welcome in the comments. \n Regards, \n Sameer Abdul."
+  },
+  {
+   "key": "32c2a8dbd772d746",
+   "title": "Supplier Consignment in SAP S/4HANA: When the Liability Arises and How MRKO Settles It",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/supplier-consignment-in-sap-s-4hana-when-the-liability-arises-and-how-mrko/ba-p/14548281",
+   "published": "2026-12-29T17:34:20+00:00",
+   "author": "Mohamed_Ashraf_Official",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "With supplier consignment, the stock sits in your warehouse but stays the supplier's property until you use it. That one rule explains why there is no invoice, why the goods receipt has no value, and what MRKO needs before it can settle. Here is the process from master data to settlement."
+  },
+  {
+   "key": "3c41d29fd203bcd2",
+   "title": "How can I transform a recommendation in SAP Signavio, that is a non recommendation for my process",
+   "link": "https://community.sap.com/t5/technology-q-a/how-can-i-transform-a-recommendation-in-sap-signavio-that-is-a-non/qaq-p/14549153",
+   "published": "2026-12-29T15:59:12+00:00",
+   "author": "Raquel_Cabacinha",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "When an improvement recommendation in SAP Signavio is not used to improve my company's process, how should I delete that recommendation or mark it as not valid in my process, so that it no longer appears as a recommendation?\""
+  },
+  {
+   "key": "8350ebd264aff6db",
+   "title": "SAP Joule Practice Sandbox not available ref support ticket 5000498124",
+   "link": "https://community.sap.com/t5/technology-q-a/sap-joule-practice-sandbox-not-available-ref-support-ticket-5000498124/qaq-p/14549148",
+   "published": "2026-12-29T15:41:58+00:00",
+   "author": "Nawanit",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "SAP Joule Practice Sandbox system is not available from couple of hours. ref support ticket 5000498124 \n can we get extension to the 24 hours deadline, that ends tomorrow morning 7 am ? \n Kindly guide."
+  },
+  {
+   "key": "12e36924e4d8164b",
+   "title": "What Is the Actual Purpose of Behavior Definitions in SAP RAP?",
+   "link": "https://community.sap.com/t5/abap-forum/what-is-the-actual-purpose-of-behavior-definitions-in-sap-rap/m-p/14549191#M1621",
+   "published": "2026-12-29T18:52:09+00:00",
+   "author": "Piradeep2409",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "Hello SAP Community, \n I am learning the ABAP RESTful Application Programming Model (RAP) and trying to understand the role of Behavior Definitions. \n In RAP development, we generally work with CDS Views, Behavior Definitions, Behavior Implementations and Service Definitions. \n I understand that CDS Views define the data model, but I am not completely clear about why Behavior Definitions are required. \n I have a few questions: \n\n Why can't we perform CRUD operations using CDS Views alone? \n\n What exactly is defined inside a Behavior Definition? \n\n What is the difference between Behavior Definition and Behavior Implementation? \n\n Are validations and determinations always implemented in the behavior implementation class? \n\n How does the RAP framework execute these operations during data saving? \n My current understanding is that Behavior Definitions specify the operations and business behavior supported by a RAP business object, while Behavior Implementations contain the ABAP logic for custom behavior. \n It would be great to hear how experienced developers approach this in real-world projects. \n Thanks!"
+  },
+  {
+   "key": "3091efecafa0d0fc",
+   "title": "SAP Cloud ERP (S/4HANA Cloud Public Edition)：过账基于信用风险的减值 (Post Risk-Based Impairment)",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/sap-cloud-erp-s-4hana-cloud-public-edition-%E8%BF%87%E8%B4%A6%E5%9F%BA%E4%BA%8E%E4%BF%A1%E7%94%A8%E9%A3%8E%E9%99%A9%E7%9A%84%E5%87%8F%E5%80%BC-post-risk-based/ba-p/14549397",
+   "published": "2026-12-30T05:27:11+00:00",
+   "author": "LynetteSun",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "业务背景 \n\n 在 SAP S/4HANA Cloud Public Edition 的 高级评估 (Advanced Valuation) 中，过账基于信用风险的减值 (Post Credit-Risk-Based Impairment) 主要用于期末评估应收款项的信用损失风险，并计算过账相应的减值损失。 \n 典型业务问题是：客户欠款尚未核销，但企业预计其中一部分可能无法收回，需要在财务报表中反映这一风险。该功能支持基于信用风险对应收账款及符合条件的总账余额计算和过账预期信用损失。 \n\n 系统配置 \n 定义财务报表版本的语义标签 \n Define Semantic Tags for Financial Statement Versions (ID: 101878) \n\n 分配财务报表版本到会计准则 \n Assign Financial Statement Versions to Accounting Principles (ID: 103215) \n\n 将语义标记分配到财务报表版本 \n Assign Semantic Tags to Financial Statement Versions (ID: 102659) \n\n 分配凭证类型到业务交易类型 \n Assign Document Types to Business Transaction Types (only available in CBC) (ID: 107266) \n\n 激活高级评估 \n Activate Advanced Valuation (ID: 103315) \n ***值得注意的是，所有SAP S/4HANA Cloud Public Edition新配置（provisioning）系统都默认激活高级评估，一旦系统存在高级评估流程产生的过账后，不得再取消激活高级评估。 \n\n 减值的国家/地区特定设置：净值或总值 \n Country/Region-Specific Settings for Impairment: Net or Gross (ID: 103741) \n\n 定义高级评估的账龄增量 \n Define Aging Increments for Advanced Valuation (ID: 103049) \n\n 定义减值规则 \n Define Rules for Impairment (ID: 105452) \n\n 将减值规则分配到会计准则 \n Assign Rules for Impairment to Accounting Principles (ID: 105453) \n\n 功能演示 \n 维护业务伙伴 \n Assign Risk Class in Business Partner Master Data \n\n 计划总账作业 \n Schedule General Ledger Jobs \n\n 分析关账运行结果 \n Analyze Closing Run Results \n\n 查看日记账分录 \n Manage Journal Entries \n\n 前提和限制 \n 评估范围由语义标签、规则和作业参数共同决定；不是所有应收款或总账余额都会自动纳入。非货币性科目（如固定资产科目）不得标记为评估科目，也不得作为高级评估结果的过账科目。 \n 缺少信用风险等级的项目可能被跳过；如出现异常，应检查结果清单和应用日志，并核对主数据、科目标签、规则分配和关键日期。 \n 高级评估在系统尚无高级评估流程过账时可以取消激活；一旦已存在此类过账，则不能取消激活。如需执行经典评估到高级评估的切换，在切换前应评估既有流程及相关配置。 \n\n 常见问题 \n\n 分配减值总账科目是否支持资产负债表科目？ \n 答：支持，资产负债表科目可正常过账基于信用风险的减值准备。 \n\n 应收款项已收回或者已核销，是否会影响减值过账？ \n 答：会的，应收款项已收回或者已核销，再次运行作业后系统会执行后续调整。 \n\n 总结 \n\n 过账基于信用风险的减值是高级评估中的期末处理功能，可根据适用规则对符合条件的应收账款及总账余额计算预期信用损失，并生成相应过账。 \n 实施重点在于：明确评估范围，维护信用风险等级和账龄减值规则，按会计准则与国家／地区要求完成配置，并通过测试运行、结果清单、日志及日记账分录进行核对。持续复核参数与异常项目，有助于提高关账处理的一致性和可追溯性。 \n\n 参考资料 \n SAP Help Portal — Post Credit-Risk-Based Impairment, 2702 \n SAP Help Portal — Configuration Requirements Checklist for Credit-Risk Based-Impairment, 2702 \n SAP Help Portal — Understanding the Result List of Post Credit-Risk-Based Impairment, 2702 \n SAP Best Practices — Credit-Risk-Based Impairment, 2702 \n SAP Help Portal — Advanced Valuation in Financial Accounting, 2702"
+  },
+  {
+   "key": "1ce3c0a3a154327d",
+   "title": "C_TS412 exam: configuration done, but \"PS Configuration and Master Data\" still \"Needs improvement\"",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/c-ts412-exam-configuration-done-but-quot-ps-configuration-and-master-data/qaq-p/14549364",
+   "published": "2026-12-30T04:17:28+00:00",
+   "author": "zauribrahimov",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi everyone, \n I want to share a problem I had with the system-based C_TS412 exam (SAP S/4HANA Project System), because it may help someone else. \n The problem: \n I did not pass at first, although I had completed the configuration. Two of the three topics, Project Planning and Project Execution, were rated \"Advanced\". Only \"PS Configuration and Master Data\" came back as \"Needs improvement\". I checked my configuration again and corrected small things, but the result stayed the same. \n What I did differently when I passed: \n 1. I created a customizing request manually. \n 2. I assigned my own customizing to this request. \n 3. I completed the rest of the exam as before. \n After that I passed. \n I cannot prove that this was the reason, because I don't know how the grading works. But it was the main difference, so I think customizing outside your own request may not be counted. \n My questions: \n 1. Has anyone had the same experience with this or another system-based exam? \n 2. Can someone from SAP confirm whether customizing must be assigned to a manually created transport request? \n 3. If yes, could this be stated clearly in the exam instructions? \n If your other topics are \"Advanced\" and only the configuration topic stays low, check your transport request before the next attempt. \n Thank you,"
+  },
+  {
+   "key": "f536a826f623ef1b",
+   "title": "Intercompany Maintenance Services in SAP S/4HANA Cloud Public Edition",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/intercompany-maintenance-services-in-sap-s-4hana-cloud-public-edition/qaq-p/14549307",
+   "published": "2026-12-30T02:06:52+00:00",
+   "author": "DavidAvila",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello SAP experts, \n I hope you are doing well !! \n We are currently implementing SAP S/4HANA Cloud Public Edition, Asset Management and Service Management . Our implementation involves multiple company codes, each representing a separate legal entity within the same corporate group. \n We have the following business scenario: \n One company owns and is responsible for maintaining its technical assets but does not have the technical personnel or operational resources required to perform maintenance activities. Therefore, another company within the same corporate group provides these maintenance services. \n The service-providing company is responsible for the entire operational execution of the maintenance work , including: \n\n Assigning its own maintenance technicians and personnel to perform the activities. \n\n Recording working hours and labor confirmations against the maintenance work. \n\n Consuming spare parts and other materials from its own inventory, when required. \n\n Procuring and consuming non-stock materials and externally purchased services, when necessary. \n\n Managing the operational activities required to complete the maintenance request. \n The intention is for the service-providing company to execute the work using its own resources and subsequently charge the company that owns the equipment for the services delivered and the associated costs. \n We are evaluating Scope Item 53Y – Intercompany Billing for Service Documents , using a service order that would be billed to the requesting company code. \n Unfortunately, we have not been able to test this scenario in the starter system because it does not contain the two company codes required to simulate the intercompany process. Due to the project's timeline, we need to assess the available alternatives before moving into the next implementation phase. \n We are currently considering three possible approaches: \n 1. Scope Item 53Y – Intercompany Billing for Service Documents \n Our main concern with this option is that, according to our understanding of the scope item's restrictions, spare part items may not be supported in the intercompany service scenario. \n\n Since the service-providing company must be able to consume materials from its own inventory as part of the maintenance execution, we are unsure whether this scope item can cover the complete business requirement, including labor and material consumption. \n 2. Scope Item 4AN – Intercompany Billing for Cross-Company Cost Accounting Postings \n We have not yet fully evaluated this option. We would like to understand whether it can be used to transfer and bill the costs generated by maintenance orders executed by one company for assets owned by another company within the group. \n In particular, we would appreciate clarification on the following points: \n\n Can maintenance order costs, including labor and material consumption, be included in the intercompany billing process? \n\n Are inventory-managed materials and non-stock materials supported? \n\n Does the process cover the operational postings generated during maintenance execution, or are there additional limitations or prerequisites? \n 3. Treating the service-providing company as an external supplier \n Under this approach, the company requesting the maintenance would create a maintenance order and include an external service operation. The corresponding purchase requisition and purchase order would be created with the other company code acting as the supplier (Business Partner). \n The service-providing company would then create its own service order to manage and execute the requested work. Its technicians would record their working hours, and the company would manage the consumption of inventory and non-stock materials required to complete the activities. \n Once the work is completed, the service-providing company would invoice the requesting company for the service through the standard sales and billing process. \n We understand that this approach does not follow the standard intercompany billing process described in Scope Item 53Y. However, it may provide greater flexibility to manage the complete service execution, including labor, inventory materials, non-stock materials, service contracts, and service plans. \n We would especially appreciate feedback, recommendations or another option that is possible using the standard capabilities of sap s/4hana cloud, from anyone who has implemented or tested a similar scenario in SAP S/4HANA Cloud Public Edition. \n Thank you in advance for your support. \n Best regards, \n David Avila"
+  },
+  {
+   "key": "6e8024d717b0a088",
+   "title": "Translate Master Data in SAP Planning",
+   "link": "https://community.sap.com/t5/technology-q-a/translate-master-data-in-sap-planning/qaq-p/14549232",
+   "published": "2026-12-29T22:32:52+00:00",
+   "author": "Daianesvpl",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi everyone, \n I'm loading G/L account master data from SAP S/4HANA into a public dimension in SAC Planning, and I need the texts in both Portuguese and English. \n The source returns two rows per account, one for each language, so the import reports duplicate member IDs. For example: \n G/L Account Language Account Text Group Description \n 1111111111 EN PETTY CASH AVAILABILITIES \n 1111111111 PT CAIXA DISPONIBILIDADES \n My questions: \n What is the correct way to import the member description in both languages? Should I enable multiple languages on the dimension and map the language column in the import job? \n As far as I know, only the member description can be translated, not the values of other properties, such as the group description. Is this still the case? \n If so, what do you recommend for those properties? Separate columns per language (GROUP_PT and GROUP_EN), or is there a better approach? \n Any help or examples would be much appreciated. Thank you! \n Best regards, \n Daiane"
+  },
+  {
+   "key": "0abbf28b44360518",
+   "title": "Are businesses overlooking governance before data enters their ERP?",
+   "link": "https://community.sap.com/t5/crm-and-cx-q-a/are-businesses-overlooking-governance-before-data-enters-their-erp/qaq-p/14548947",
+   "published": "2026-12-29T12:20:09+00:00",
+   "author": "taha_shahzad",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Many organizations invest heavily in ERP systems to streamline operations, improve reporting, and maintain accurate business records. \n But there's an important question: \n Who verifies the information before it enters the ERP? \n Consider these situations: \n A supplier invoice is submitted without proper approval. \n A new vendor is activated before compliance verification. \n An order reaches fulfillment without checking credit limits. \n Critical approvals remain buried in email conversations. \n Nobody can easily identify who approved a transaction. \n ERP systems are powerful, but governance often needs to begin before information reaches them. \n A structured approval layer can help organizations validate submissions, enforce policies, track SLAs, and maintain audit trails without requiring changes to the underlying ERP. \n I'm curious how ERP consultants and implementation partners handle this today. \n Do you typically build approval workflows inside the ERP, use external workflow tools, or rely on manual processes?"
+  },
+  {
+   "key": "abab188a94c7b810",
+   "title": "Are businesses overlooking governance before data enters their ERP?",
+   "link": "https://community.sap.com/t5/crm-and-cx-q-a/are-businesses-overlooking-governance-before-data-enters-their-erp/qaq-p/14548934",
+   "published": "2026-12-29T12:07:21+00:00",
+   "author": "taha_shahzad",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Many organizations invest heavily in ERP systems to streamline operations, improve reporting, and maintain accurate business records. \n But there's an important question: \n Who verifies the information before it enters the ERP? \n Consider these situations: \n A supplier invoice is submitted without proper approval. \n A new vendor is activated before compliance verification. \n An order reaches fulfillment without checking credit limits. \n Critical approvals remain buried in email conversations. \n Nobody can easily identify who approved a transaction. \n ERP systems are powerful, but governance often needs to begin before information reaches them. \n A structured approval layer can help organizations validate submissions, enforce policies, track SLAs, and maintain audit trails without requiring changes to the underlying ERP. \n I'm curious how ERP consultants and implementation partners handle this today. \n Do you typically build approval workflows inside the ERP, use external workflow tools, or rely on manual processes?"
+  },
+  {
+   "key": "dd5c5233c23b8463",
+   "title": "Hello from Brazil!",
+   "link": "https://community.sap.com/t5/welcome-corner-discussions/hello-from-brazil/m-p/14549227#M10919",
+   "published": "2026-12-29T21:59:16+00:00",
+   "author": "RodriguesGabriel",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "Hi everyone, I'm Gabriel, a solution architect lead from Brazil. I work with SAP BTP and integration, and I also teach. I'm here to share what I learn about AI agents and architecture, and to learn from you. Nice to meet you all!"
+  },
+  {
+   "key": "dc584fb9ec1c67c2",
+   "title": "Insurance Risk Profitability: From Gross Risk Exposure to Net Retained Results with SAP PaPM Cloud",
+   "link": "https://community.sap.com/t5/financial-management-blog-posts-by-members/insurance-risk-profitability-from-gross-risk-exposure-to-net-retained/ba-p/14547684",
+   "published": "2026-12-30T07:02:39+00:00",
+   "author": "CarlosCuesta",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "A healthy gross result can hide where value is lost, because reinsurance and capital only appear later and often in other systems. When both are calculated at the level of the contract and reconciled with the books, finance, actuarial and reinsurance teams can decide on the same figures which risks to grow , to reprice or to cede."
+  },
+  {
+   "key": "2feed675e336acb1",
+   "title": "Shared Service Agreements in Banking: From Fixed Fee to Usage-Based Charges with S/4 & SAP PaPM",
+   "link": "https://community.sap.com/t5/financial-management-blog-posts-by-members/shared-service-agreements-in-banking-from-fixed-fee-to-usage-based-charges/ba-p/14548356",
+   "published": "2026-12-30T07:01:11+00:00",
+   "author": "AndreasKugelmeier",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Most banking groups have a signed agreement for their trading and custody platform. Yet many of those agreements do not say who uses how much of it, what one order costs, or how much capacity is unused. The typical allocation keys used to distribute platform cost do not measure the use of the platform: FTE tells you how many employees a unit has. Revenue tells you how much it sells. Assets under management tell you how much client money it looks after, so one large mandate that rarely trades can pay more than thousands of small savings plans that trade every month. The heavy user looks more profitable than it is, the light user looks weaker, and the cost that no fee covers stays on the platform, charged to nobody. \n An activity-based shared service agreement is the solution to this problem: the agreement lists the services of the platform, puts a price on each of them, and charges every business unit and legal entity by usage times rate. It is calculated once, both for internal steering and for the invoices between legal entities. The activity-based shared service agreement ensures that costs are fairly distributed to the business units that consume the services and thereby should ultimately be responsible for carrying the cost. \n In this post I walk through the eight-step loop behind such an agreement in an SAP landscape. The outcomes are transparent shared services charges that every unit can explain, and unit results that the group can steer by."
+  },
+  {
+   "key": "ffe41bbb0c6b6452",
+   "title": "Centralized Maintenance Planning Approach",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/centralized-maintenance-planning-approach/qaq-p/14549443",
+   "published": "2026-12-30T06:19:54+00:00",
+   "author": "A_Siva-07",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello Community, can anyone help me to get the Standard business practices that we need to follow when we finalize the Centralized Maintenance Planning Plant approach, \n i) How the Planning Plant and Maintenance Plant Mapping to be done \n ii) How Functional Location, Planner group and Work Centre to be created \n iii) How the Maintenance activity is going to be executed in this approach since we are familiar with Decentralized approach."
+  }
+ ],
+ "triage": {
+  "0": {
+   "i": 0,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Explains standard SAP PM options to link maintenance notifications with refurbishment orders created via IW81."
+  },
+  "1": {
+   "i": 1,
+   "category": "AI & Joule",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Promotional 13-step architecture walkthrough of SAP Business AI Platform, tied to TechEd 2026 session promos rather than hands-on build detail."
+  },
+  "2": {
+   "i": 2,
+   "category": "Analytics & Data",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Admin-level announcement of Embedded SAC widgets on Sales & Service Cloud V2 homepage; configuration rather than development."
+  },
+  "3": {
+   "i": 3,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Free mock service for SAP Cloud Integration testing with OAuth2, self-resetting OData V2/V4 and fault simulation, useful for iFlow development."
+  },
+  "4": {
+   "i": 4,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Marketing promo for SAP Engagement Cloud Q1 live learning sessions."
+  },
+  "5": {
+   "i": 5,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Personal certification journey story for SAP Joule Studio (C_JSD) covering exam logistics and experience rather than technical content."
+  },
+  "6": {
+   "i": 6,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Event recap of a community debate on AI and jobs at SAP Stammtisch Mauritius."
+  },
+  "7": {
+   "i": 7,
+   "category": "AI & Joule",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Builds a Claude-based solution on S/4HANA Cloud Public Edition linking inspection, batch classification and quantity calculation, with test results and gotchas."
+  },
+  "8": {
+   "i": 8,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Shows how an ABAP RAP app triggers SAP Build Process Automation workflow via HTTP destination, ABAP HTTP client and BPA API."
+  },
+  "9": {
+   "i": 9,
+   "category": "AI & Joule",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Architectural guidance on integrating AI agents with SAP core and cloud systems while preserving clean core principles."
+  },
+  "10": {
+   "i": 10,
+   "category": "HANA, AMDP & Performance",
+   "in_scope": true,
+   "importance": 2,
+   "one_liner": "Part 5 of HANA architecture series covering S/4HANA on-premise release versions and Eclipse ADT basics."
+  },
+  "11": {
+   "i": 11,
+   "category": "HANA, AMDP & Performance",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Part 4 of HANA architecture series describing HANA DB components and index server internals, conceptual only."
+  },
+  "12": {
+   "i": 12,
+   "category": "HANA, AMDP & Performance",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Part 3 of HANA architecture series covering in-memory computing, OLAP/OLTP integration and row versus column storage concepts."
+  },
+  "13": {
+   "i": 13,
+   "category": "HANA, AMDP & Performance",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Part 2 of HANA architecture series covering conceptual sections 3(d) to 3(f) of HANA fundamentals."
+  },
+  "14": {
+   "i": 14,
+   "category": "HANA, AMDP & Performance",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Part 1 of HANA architecture series introducing what SAP HANA is and its architectural overview."
+  },
+  "15": {
+   "i": 15,
+   "category": "Analytics & Data",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Promotional list of January 2027 live learning sessions across SAC, Datasphere, BW and HANA Cloud."
+  },
+  "16": {
+   "i": 16,
+   "category": "ABAP & Clean Code",
+   "in_scope": true,
+   "importance": 2,
+   "one_liner": "Troubleshooting FI document posting errors (no debtor, missing GL_ACCOUNT, no customer found) from a BAPI-style posting call."
+  },
+  "17": {
+   "i": 17,
+   "category": "ABAP & Clean Code",
+   "in_scope": true,
+   "importance": 2,
+   "one_liner": "Debugging a Web Dynpro CX_WDR_GENERAL dump in an FPM-based screen on ECC, traced via ST22."
+  },
+  "18": {
+   "i": 18,
+   "category": "HANA, AMDP & Performance",
+   "in_scope": true,
+   "importance": 2,
+   "one_liner": "Debugging a HANA/SQL Anywhere stored procedure that calls the Postmark web service and returns a false error despite logging success."
+  },
+  "19": {
+   "i": 19,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks how a finance student can use SAP Student Edition for FP&A and analytics career goals."
+  },
+  "20": {
+   "i": 20,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Asks how to model multiple nearby warehouses in SAP given one outbound delivery maps to one warehouse."
+  },
+  "21": {
+   "i": 21,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Vague request for an in-depth explanation of purchase info records."
+  },
+  "22": {
+   "i": 22,
+   "category": "BTP & ABAP Cloud",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Step-by-step way to debug a CAP Node.js service line by line in BAS using Node inspector, VS Code attach and Postman testing."
+  },
+  "23": {
+   "i": 23,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Asks whether to create a branch office under an existing company code in S/4HANA for a Hyderabad head office."
+  },
+  "24": {
+   "i": 24,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks why a serial number check blocks posting a difference in physical inventory for one material."
+  },
+  "25": {
+   "i": 25,
+   "category": "AI & Joule",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Explains Retrieval-Augmented Generation for enterprise SAP apps, focusing on authorized, business-relevant context for LLM responses."
+  },
+  "26": {
+   "i": 26,
+   "category": "BTP & ABAP Cloud",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Compares SAP CAP and ABAP RAP as programming models, covering architectural contexts and when to choose each for development."
+  },
+  "27": {
+   "i": 27,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Discusses designing reusable OData services around business capabilities instead of exposing raw database tables."
+  },
+  "28": {
+   "i": 28,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Request to host an SAP Code Jam in Lisbon on BTP AI agents and ABAP AI topics."
+  },
+  "29": {
+   "i": 29,
+   "category": "BTP & ABAP Cloud",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Troubleshooting checklist for CAP Node.js breakpoints not triggering in BAS, covering HDI, XSUAA, Destination binding and port 9229 conflicts."
+  },
+  "30": {
+   "i": 30,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Welcome introduction post from a new SAP Community member in Pakistan."
+  },
+  "31": {
+   "i": 31,
+   "category": "Developer Tools & DevOps",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Explains buffer nodes in SAP Cloud Transport Management to create a controlled retrofit queue for hotfixes alongside project tracks."
+  },
+  "32": {
+   "i": 32,
+   "category": "Analytics & Data",
+   "in_scope": false,
+   "importance": 3,
+   "one_liner": "Troubleshooting Datasphere connections to on-premise HANA via Cloud Connector, covering subaccount mapping, validation and logs."
+  },
+  "33": {
+   "i": 33,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "EWM configuration example showing hazard rating checks during inbound putaway for hazardous storage types."
+  },
+  "34": {
+   "i": 34,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Explains supplier consignment liability and how MRKO settles consignment stock in S/4HANA, a business process topic."
+  },
+  "35": {
+   "i": 35,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks how to dismiss a non-applicable improvement recommendation in SAP Signavio process analysis."
+  },
+  "36": {
+   "i": 36,
+   "category": "AI & Joule",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Support escalation about Joule Practice Sandbox outage and requesting a deadline extension."
+  },
+  "37": {
+   "i": 37,
+   "category": "RAP",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Discussion of what behavior definitions do in RAP beyond the CDS data model, including implementation and service roles."
+  },
+  "38": {
+   "i": 38,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Configuration and posting steps for credit-risk-based impairment in Advanced Valuation on S/4HANA Cloud Public Edition."
+  },
+  "39": {
+   "i": 39,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Certification exam experience for C_TS412 about a rating issue despite completed configuration."
+  },
+  "40": {
+   "i": 40,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Asks about intercompany maintenance services across legal entities in S/4HANA Cloud Public Edition asset management."
+  },
+  "41": {
+   "i": 41,
+   "category": "Analytics & Data",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "SAC Planning import fails with duplicate member IDs when loading bilingual G/L account texts from S/4HANA."
+  },
+  "42": {
+   "i": 42,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Opinion piece on governance and verification of data before it enters ERP, with no technical content."
+  },
+  "43": {
+   "i": 43,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Duplicate of the governance opinion post about verifying data before ERP entry."
+  },
+  "44": {
+   "i": 44,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Welcome introduction post from a solution architect in Brazil."
+  },
+  "45": {
+   "i": 45,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Marketing-style explanation of insurance risk profitability calculations using SAP PaPM Cloud."
+  },
+  "46": {
+   "i": 46,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Marketing-style piece on usage-based shared service charges in banking using S/4 and SAP PaPM."
+  },
+  "47": {
+   "i": 47,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Asks for standard practices on centralized maintenance planning, planning plant mapping and work centre setup in PM."
+  }
+ },
+ "deep": {
+  "8": {
+   "summary": "A short blog introducing a pattern for starting an SAP Build Process Automation (BPA) workflow from an ABAP RAP approval application when a user submits a request. The author says the integration uses an HTTP destination, an ABAP HTTP client, and the BPA Workflow API. The excerpt stops at the introduction, so the actual implementation (destination setup, auth, payload, where the call sits in the RAP stack) is not shown.",
+   "key_points": [
+    "Trigger point: a user submitting a request in a RAP approval app starts a BPA workflow.",
+    "Connectivity is via an HTTP destination consumed by an ABAP HTTP client.",
+    "Target is the BPA Workflow API.",
+    "The excerpt gives no code, destination configuration, or error handling, so its depth cannot be judged from what is shown."
+   ],
+   "technical_details": [
+    "ABAP RAP application (approval scenario)",
+    "HTTP destination (BTP destination used by ABAP HTTP client)",
+    "ABAP HTTP client",
+    "SAP Build Process Automation Workflow API"
+   ],
+   "why_it_matters": "Connecting a RAP transactional app to BPA is a common real-world need for approvals, and the pattern is worth knowing. However, the excerpt alone does not give enough detail to reuse.",
+   "is_release_or_announcement": false,
+   "developer_problem": "How to start an SAP Build Process Automation workflow from an ABAP RAP application after a user submits a request.",
+   "teaching_angle": "Useful as a prompt for a class exercise: have trainees design where the outbound call belongs in RAP (behavior implementation on save or a determination/action), how to resolve the destination, and how to handle the HTTP response and retries. Check the full post for the actual code before using it as a reference.",
+   "quality": 2
+  },
+  "22": {
+   "summary": "A Q&A-style post on debugging a CAP Node.js service line by line in SAP Business Application Studio and sending requests from Postman without deploying. It explains that the inspector port must be chosen to avoid the default 9229 conflict, that CAP should be started with cds watch and --inspect, and that VS Code should attach to that exact process. It also flags that breakpoints belong on executable lines inside the handler, not on the srv.before registration line, and that Destination and IAS-related auth are separate concerns from the debugger itself.",
+   "key_points": [
+    "Check the active DB kind first with cds env get requires.db --profile development (expect kind: 'sqlite' for local SQLite).",
+    "Start the server on an explicit port and a free inspector port: cds watch --profile development --port 4005 --inspect 127.0.0.1:9230.",
+    "Attach with a VS Code launch.json of type node, request attach, address 127.0.0.1, port 9230.",
+    "Put the breakpoint on the first executable statement inside srv.before(\"CREATE\", ...), not on the registration line.",
+    "Send the Postman POST to the forwarded port 4005 URL with Content-Type: application/json, after VS Code is attached.",
+    "A Destination entry in a BTP subaccount is not the same as a Destination service binding in the app."
+   ],
+   "technical_details": [
+    "cds watch --profile development --port 4005 --inspect 127.0.0.1:9230",
+    "cds env get requires.db --profile development",
+    "launch.json: version 0.2.0, configuration type node, request attach, port 9230, skipFiles <node_internals>/**",
+    "srv.before(\"CREATE\", ...) handler breakpoint placement",
+    "Expected terminal messages: Debugger listening on port 9230 and server listening on port 4005",
+    "Default inspector port 9229 conflicts when another CAP or debug session is running",
+    "Postman: POST, Content-Type: application/json, forwarded-port URL"
+   ],
+   "why_it_matters": "It gives a concrete, working recipe for local CAP handler debugging in BAS, which is a real pain point for developers coming from ABAP where the debugger is built in. The port and attach mechanics are the usual reason breakpoints appear to do nothing.",
+   "is_release_or_announcement": false,
+   "developer_problem": "How to step through a CAP Node.js handler line by line in SAP Business Application Studio and drive it with Postman without deploying.",
+   "teaching_angle": "Good for a hands-on lab on CAP local debugging: have trainees run cds env first, start with a custom inspector port, attach, and set a breakpoint inside srv.before. Then ask why a breakpoint on the registration line is skipped on later requests (the handler is registered once at startup; the body runs per request). Note that the post is a condensed version of ref 29.",
+   "quality": 4
+  },
+  "3": {
+   "summary": "A vendor announcement for Figaf Echo, a free mock service for SAP Cloud Integration / Integration Suite testing. The post lists features: OAuth2, self-resetting OData V2 and V4 mocks, live fault simulation, and MCP support for AI assistants. The excerpt has no endpoints, setup steps, configuration examples, or limitations, so the claims cannot be verified from the post.",
+   "key_points": [
+    "Positioned as a free mock sandbox for testing iFlows without waiting on target systems.",
+    "Claimed features: OAuth2 authentication, self-resetting OData V2/V4 mocks, live fault simulation.",
+    "Claims MCP support so AI assistants can interact with it.",
+    "No technical depth, setup guide, or limits are given in the excerpt."
+   ],
+   "technical_details": [
+    "SAP Cloud Integration (iFlows) / SAP Integration Suite",
+    "OAuth2 (mock endpoint auth)",
+    "OData V2 and V4 mocks with self-reset",
+    "Fault simulation",
+    "MCP (Model Context Protocol) support"
+   ],
+   "why_it_matters": "Mocking target systems is a genuine productivity need for CPI developers. The product itself may be useful, but this post is promotional and does not let a reader evaluate it.",
+   "is_release_or_announcement": true,
+   "developer_problem": "Testing SAP Cloud Integration iFlows without live target systems, including auth and error scenarios.",
+   "teaching_angle": "Use as an example of evaluating vendor tooling: ask trainees which claims they would verify (OAuth2 flow, reset semantics, how faults are injected) before adopting a third-party mock in a project.",
+   "quality": 2
+  },
+  "7": {
+   "summary": "A promotional blog about a solution built on Claude for the process industry in SAP S/4HANA Cloud Public Edition. It says quality inspection, batch classification, and material quantity calculation work together, and mentions test results and gotchas. The excerpt does not include any of those results, the calculation logic, the classification setup, or the specific gotchas.",
+   "key_points": [
+    "Business scenario: blending raw materials with variable strength while keeping the finished blend consistent.",
+    "Three components named: quality inspection, batch classification, material quantity calculation.",
+    "Target platform: SAP S/4HANA Cloud Public Edition.",
+    "Promises test results and gotchas, but none are included in the excerpt."
+   ],
+   "technical_details": [
+    "SAP S/4HANA Cloud Public Edition",
+    "Quality inspection",
+    "Batch classification",
+    "Material quantity calculation"
+   ],
+   "why_it_matters": "Process-industry blending with batch-specific inputs is a real requirement. However, the excerpt is too thin to show how the solution actually works.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Keeping finished blend quality consistent when raw material lots vary, using inspection results and batch data to drive quantity calculations.",
+   "teaching_angle": "Could support a discussion on how quality inspection results feed batch classification and quantity logic in S/4HANA Public Edition, but the post itself needs to be read in full before using it for teaching.",
+   "quality": 2
+  },
+  "9": {
+   "summary": "A thought-leadership article on SAP Business AI Platform (BAIP) and governing AI agents across SAP core, cloud, and non-SAP systems while respecting Clean Core principles. It describes BAIP pillars (Build, Context and Reason, Govern), suggests where agents add value, and promises a five-step plan. The excerpt is strategy-level and gives no concrete APIs, configuration, or architecture diagrams.",
+   "key_points": [
+    "Argues AI pilots stall when moving from sandbox to production across SAP core, cloud apps and non-SAP systems.",
+    "Frames BAIP around three areas: Build, Context and Reason, and Govern.",
+    "Says agents should be treated as first-class citizens in enterprise architecture, not standalone chatbots.",
+    "Promises a 5-step action plan, but the steps are not in the excerpt."
+   ],
+   "technical_details": [
+    "SAP Business AI Platform (BAIP)",
+    "Build, Context & Reason, Govern (BAIP pillars as named in the post)",
+    "Clean Core principles",
+    "SAP core, cloud and non-SAP landscapes"
+   ],
+   "why_it_matters": "Architects need a view on governing agents against Clean Core, but this excerpt is opinion and marketing framing without verifiable technical detail.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Moving AI agents from isolated PoCs into governed, production use across SAP and non-SAP systems without breaking security or Clean Core.",
+   "teaching_angle": "Use as a discussion prompt for an architecture module on where agents belong versus classic extensibility (side-by-side, APIs, events). Ask trainees to name concrete controls they would need for agent access. Do not treat it as a technical reference.",
+   "quality": 2
+  },
+  "29": {
+   "summary": "A detailed Q&A-style guide for a CAP Node.js handler whose breakpoints do not trigger in SAP Business Application Studio. It covers confirming the project folder, checking SQLite versus HANA via cds env with profiles, binding HDI, XSUAA and Destination services with cds bind -2, starting CAP with a free inspector port, attaching VS Code, and sending the request to the same process. It also separates mocked Basic Auth identity from IAS business roles, and lists common errors with their causes. The text is cut off near the end, so the final conclusion is incomplete.",
+   "key_points": [
+    "Confirm the CAP project path, then check the effective DB with cds env get requires.db for both development and hybrid profiles.",
+    "Bind real services for HANA runs: cds bind -2 <hdi>,<xsuaa>[,<destination>], after checking cf target and cf services.",
+    "Start with cds watch --profile hybrid (or development) --port 4005 --inspect 127.0.0.1:9230, and check for 'Debugger listening' and 'server listening' messages.",
+    "Attach after the inspector is up; breakpoints belong inside the handler callback, not on the registration line.",
+    "Mocked Basic Auth gives a local identity only. It does not supply IAS business roles, which need a working Destination binding or a local mock.",
+    "Common errors map to causes: no HDI binding, no XSUAA instance, Destination binding not found, anonymous request, address already in use, unexpected server port."
+   ],
+   "technical_details": [
+    "cds env get requires.db --profile development / --profile hybrid (check kind: 'sqlite' or 'hana')",
+    "cds bind -2 <hdi-instance>,<xsuaa-instance>,<destination-instance>",
+    "cf target; cf services",
+    "cds watch --profile hybrid --port 4005 --inspect 127.0.0.1:9230",
+    "Error text: 'Starting inspector ... failed: address already in use'",
+    "launch.json attach config on port 9230 with skipFiles <node_internals>/**",
+    "Mocked auth with Basic Auth; X-Roles header is not a fix for a missing destination binding",
+    "Port forwarding of the server port in SAP Business Application Studio"
+   ],
+   "why_it_matters": "This is the most complete troubleshooting map of the set. It ties the 'breakpoint never hits' symptom to concrete causes across profiles, bindings, ports, and auth, which is where CAP local debugging usually breaks.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Why breakpoints in a CAP Node.js handler do not trigger locally in SAP Business Application Studio, and how to fix the binding, port, and auth problems behind it.",
+   "teaching_angle": "Strong material for an interview or lab on CAP troubleshooting: give trainees the error list and have them find the cause for each, separating auth identity from business roles and binding from destination entry. Note that the post overlaps heavily with ref 22 and is longer, and that the excerpt is truncated at the end.",
+   "quality": 4
+  },
+  "31": {
+   "summary": "The author describes a virtual node in SAP Cloud Transport Management (cTMS), which they call a buffer node, as a way to run hotfixes from a maintenance line into a parallel project track on BTP. The node gives a controlled retrofit queue, so hotfixes reach the project in a managed way rather than by ad hoc transports. The post is a short introduction and does not show configuration steps, transport route setup, or an example.",
+   "key_points": [
+    "Scenario: a project track runs alongside a maintenance line on BTP, and hotfixes must also reach the project.",
+    "A virtual node in SAP Cloud Transport Management, called a buffer node, holds the retrofits.",
+    "The buffer node gives a controlled retrofit queue instead of uncontrolled transport movement.",
+    "The author considers it one of the most underrated cTMS features.",
+    "The post gives no configuration steps, node types, or transport landscape example."
+   ],
+   "technical_details": [
+    "SAP Cloud Transport Management (cTMS)",
+    "Virtual node type in cTMS, referred to by the author as a buffer node",
+    "Context: BTP maintenance line and project track running in parallel"
+   ],
+   "why_it_matters": "Parallel tracks on BTP usually create retrofit conflicts, and a dedicated queue is a concrete way to manage them. The post explains the idea clearly but stays at concept level, so it is useful for orientation rather than implementation.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use it as a discussion prompt on transport strategy for parallel tracks: where do hotfixes land, and in what order do they reach the project? Ask trainees to sketch the landscape with and without a buffer node. Verify the actual cTMS node and route configuration in the official documentation before teaching it as a how-to.",
+   "quality": 2
+  },
+  "37": {
+   "summary": "A learner asks what Behavior Definitions (BDEFs) are for in RAP, since CDS views already define the data model. The questions cover why CRUD cannot be done with CDS views alone, what a BDEF contains, how it differs from a behavior implementation, whether validations and determinations always go in the implementation class, and how the framework runs operations on save. The post contains no answers, only the learner's own understanding that BDEFs specify supported operations and implementations hold the logic.",
+   "key_points": [
+    "Asks why CRUD cannot be done with CDS views alone.",
+    "Asks what exactly a Behavior Definition contains.",
+    "Asks how a behavior definition differs from a behavior implementation.",
+    "Asks whether validations and determinations are always in the implementation class.",
+    "Asks how the RAP framework executes operations during save.",
+    "Contains no answer. Its only technical claim is the learner's understanding of BDEF versus implementation."
+   ],
+   "technical_details": [
+    "RAP objects named in the post: CDS views, Behavior Definitions, Behavior Implementations, Service Definitions",
+    "Concepts named: CRUD, validations, determinations, save sequence"
+   ],
+   "why_it_matters": "This is a common RAP learning gap, and the questions are the right ones to ask. The post is useful for interview prep because it lists exactly what a candidate should be able to explain about the BDEF and save lifecycle.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Understanding why RAP needs Behavior Definitions and behavior implementations in addition to CDS views, and how the framework uses them during save.",
+   "teaching_angle": "Build the answer in layers. CDS views give read-side data model; the BDEF declares write-side capabilities (managed or unmanaged, create/update/delete, actions, validations, determinations, authorization); the behavior implementation class supplies the ABAP logic for those declarations. Show a managed BO and then an unmanaged one side by side, and walk through the save sequence. Note that determinations and validations are declared in the BDEF and implemented in the handler class, but the exact phase handling should be checked against current documentation.",
+   "quality": 2
+  },
+  "25": {
+   "summary": "The post proposes a retrieval-augmented generation (RAG) architecture for SAP applications and lists a seven-stage pipeline from ingestion to context-aware generation. It also lists enterprise concerns: role-based access, data freshness, retrieval accuracy, hallucination reduction, sensitive data, and evaluation. It ends with three questions on retrieval and authorization design, choice of SAP-native AI, an external vector database, or a custom build, and real experience. It names no specific SAP AI service, vector store, or code.",
+   "key_points": [
+    "Seven-stage RAG pipeline: ingestion, extraction and preprocessing, chunking, embedding, vector storage, semantic retrieval, and LLM generation.",
+    "Named sources: business documents, application documentation, process guidelines, authorized repositories.",
+    "Enterprise challenges: role-based access, freshness and sync, retrieval accuracy, hallucination, sensitive data, response evaluation.",
+    "Asks how to design retrieval and authorization layers.",
+    "Asks whether to use SAP-native AI, an external vector database, or a custom architecture.",
+    "No concrete SAP service, API, or code is named."
+   ],
+   "technical_details": [
+    "Pipeline stages as listed in the post",
+    "Hashtags: #SAPAI #RAG #SAPBTP"
+   ],
+   "why_it_matters": "Authorization in RAG is the hard part for SAP, because retrieved chunks must respect the same roles as the source data. The post raises the right questions but gives no answers or design detail.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Making LLM answers over enterprise SAP content accurate, authorized, and current, including how retrieval enforces role-based access.",
+   "teaching_angle": "Use it as an architecture exercise. Ask trainees where authorization is enforced: at ingestion (per-document ACL metadata), at retrieval (filter by the caller's identity), or at generation (post-filter). Discuss why filtering only at the LLM prompt is not a real control. Keep product claims out of the lesson unless verified.",
+   "quality": 2
+  },
+  "26": {
+   "summary": "The post compares SAP CAP (Node.js and Java, CDS-based modelling, service definitions, event-driven patterns, BTP extensions) with ABAP RAP (transactional business objects, CDS entities and behavior definitions, managed and unmanaged implementations, ABAP-based S/4HANA development). It sets a scenario of a new app that integrates with S/4HANA, handles transactions, exposes APIs, and follows Clean Core. It then asks for real-world criteria for choosing between CAP and RAP, and whether they can coexist. The post gives no decision framework beyond listing factors.",
+   "key_points": [
+    "CAP: Node.js and Java, CDS data modelling, service definitions, event-driven patterns, BTP extension fit.",
+    "RAP: transactional business objects, CDS entities with behavior definitions, managed and unmanaged implementation, S/4HANA-side development.",
+    "Scenario: a new app integrating with S/4HANA, handling transactions, exposing APIs, following Clean Core.",
+    "Asks when to pick CAP, when RAP, and whether they can coexist.",
+    "Lists factors: landscape, deployment, integration, skills, business logic.",
+    "Gives no decision matrix and no concrete example."
+   ],
+   "technical_details": [
+    "SAP CAP: Node.js, Java, CDS, service definitions, event-driven patterns",
+    "ABAP RAP: CDS entities, behavior definitions, managed and unmanaged implementations",
+    "Hashtags: #CleanCore #SAPCAP #SAPRAP"
+   ],
+   "why_it_matters": "Choosing between CAP and RAP is a real architecture decision for S/4HANA customers. The bullets are accurate, but the post stays at the level of a slogan list.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Deciding whether a new integrated, transactional, API-exposing application should be built with CAP on BTP or with RAP in the ABAP stack under Clean Core.",
+   "teaching_angle": "Turn it into a decision exercise. Give trainees a scenario and ask them to score it on factors: where the data lives (S/4 tables versus BTP), who maintains it (ABAP skills versus Node/Java), the Clean Core rule on in-app extensions, and the API exposure needs. Teach that RAP is ABAP-side and CAP is BTP-side, and that the coexistence question is about service boundaries, not language.",
+   "quality": 2
+  },
+  "27": {
+   "summary": "The post gives general guidance for designing reusable OData services over SAP backend data, not just mapping tables to entity sets. It lists six practices: business-oriented entities (AssessmentSet, MetricSet, FacilitySet, AttachmentSet), associations and navigation properties, central backend validation, consistent OData error messages, service versioning and backward compatibility, and avoiding excess reads and large payloads. It ends with two discussion questions about entity-centred versus capability-centred design and patterns for large Gateway services. No code or SAP Gateway specifics are shown.",
+   "key_points": [
+    "Model business-oriented entity sets, using the example names AssessmentSet, MetricSet, FacilitySet, AttachmentSet.",
+    "Use associations and navigation properties for related data.",
+    "Validate mandatory fields, business rules, authorization, and consistency in the backend, not only in the frontend.",
+    "Return meaningful OData error messages.",
+    "Plan versioning and backward compatibility for service contracts.",
+    "Reduce unnecessary DB reads, large payloads, and repeated backend calls."
+   ],
+   "technical_details": [
+    "OData entity sets: AssessmentSet, MetricSet, FacilitySet, AttachmentSet",
+    "Concepts: associations, navigation properties, backend validation, OData error messages, versioning",
+    "Hashtags: #SAPGateway #OData #ABAP"
+   ],
+   "why_it_matters": "The checklist is sound and a good reminder for Gateway developers. However, it is generic and does not say how to achieve any point in SAP Gateway, so it is a checklist more than a design guide.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Designing a maintainable OData service that represents business capabilities and stays backward compatible for several consumers.",
+   "teaching_angle": "Use the six points as a review checklist on an existing service. Ask trainees to map one real entity set to a business capability, then identify where validation, error messages, and versioning would go in the Gateway runtime. Make the point concrete with a SEGW or RAP-based service so trainees see the mechanism, not just the principle.",
+   "quality": 2
+  },
+  "10": {
+   "summary": "The post is titled as Part 5 of a series on SAP HANA architecture and says it covers SAP HANA and Eclipse ADT in detail. The only section listed is SAP S/4HANA On-Premise released versions. The body contains no content beyond this heading, and the links to other parts are said to be in the comments, which were not provided.",
+   "key_points": [
+    "Titled as Part 5 of a SAP HANA architecture series.",
+    "Says it covers SAP HANA and Eclipse ADT in detail.",
+    "The only listed topic is SAP S/4HANA On-Premise released versions.",
+    "The body has no technical content.",
+    "Links to other parts are in comments that are not included."
+   ],
+   "technical_details": [
+    "Topic listed: SAP S/4HANA On-Premise released versions",
+    "Tool named: Eclipse ADT"
+   ],
+   "why_it_matters": "The post does not deliver what its title promises. Its mismatch between a HANA architecture title and an S/4HANA release-list heading makes it hard to rely on.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Not usable for teaching in its current form. If the full part is available, check it for release details before using them, since version lists change often.",
+   "quality": 1
+  },
+  "16": {
+   "summary": "A user reports three errors during document posting: 'No debtor has been found with the search key 4000 KNB1 PERNR 06400288', 'Required field GL_ACCOUNT was not transferred in parameter ACCOUNTGL', and 'No customer found for this selection'. The post does not say which transaction, program, BAPI, or interface produces the posting, and it includes no code, no document data, and no system or release information. The four questions asked are generic (root cause, which settings to check, how to fill ACCOUNTGL, whether it is master data, account determination, or the interface), and no answer is offered.",
+   "key_points": [
+    "The error text mentions KNB1 and a value that looks like a personnel number (PERNR), which suggests the posting derives a customer/debtor from an HR-style key rather than from a customer number.",
+    "ACCOUNTGL is the G/L account structure of BAPI_ACC_DOCUMENT_POST, so the missing GL_ACCOUNT indicates the caller builds the accounting line incorrectly.",
+    "The post does not state which program or interface is posting, so the root cause cannot be pinned down from the text.",
+    "The three messages probably come from the same bad input line, but the post does not confirm this.",
+    "The post asks four broad questions without giving the context needed to answer any of them."
+   ],
+   "technical_details": [
+    "Error text: 'No debtor has been found with the search key 4000 KNB1 PERNR 06400288' (search key 4000 is quoted; KNB1 is the company-code customer master table).",
+    "Error text: 'Required field GL_ACCOUNT was not transferred in parameter ACCOUNTGL' (typical of BAPI_ACC_DOCUMENT_POST accounting-line structures).",
+    "Error text: 'No customer found for this selection'.",
+    "Missing from post: calling program or BAPI, company code, posting key, release/SP level, and the input data that fails."
+   ],
+   "why_it_matters": "Errors like these usually come from an interface that maps HR or external keys into FI line items. Reviewing the mapping at line level is more useful than changing customer master data. The post gives no concrete clues for a fix, so it is of limited use.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Why does a document posting fail with 'no debtor found' for a key that looks like a personnel number, and with a missing GL_ACCOUNT in ACCOUNTGL?",
+   "teaching_angle": "Use this as an example of how to triage an FI posting error. Start by identifying the caller (BAPI, RFC, or custom program), then check the accounting-line structures for GL_ACCOUNT vs. customer/vendor fields and the BAPI RETURN messages. Show how to verify the customer key via KNB1/KNA1 and how to ask for the minimum context (program, input payload, company code) before answering.",
+   "quality": 2
+  },
+  "17": {
+   "summary": "The author hit a 500 error in an FPM-based Web Dynpro screen (ECC). ST22 showed a CX_WDR_GENERAL dump, and the cause was a personalization that hid a UI section the application needed. The post gives a step-by-step way to find and delete that user-specific personalization through the Web Dynpro administration tools. It is short and practical, but it does not explain the dump text or any way to prevent the problem.",
+   "key_points": [
+    "The symptom is a 'WebDynpro Exception' 500 in the browser, and the matching short dump in ST22 is CX_WDR_GENERAL.",
+    "The root cause here was a user-level personalization that hid a UI section needed by the next component.",
+    "The fix is to delete the personalization for the user, using the Web Dynpro administration tools.",
+    "Deleting personalization resets that user's saved layout choices, which the post does not mention.",
+    "The post does not say which component or view was affected, nor how to find it in the dump."
+   ],
+   "technical_details": [
+    "Transaction FPM_WB, then 'Analyze Personalization and Customizing' under Web Dynpro Tools.",
+    "WebDynpro Administration Application: Adapt Filters -> More Filters -> select User, then filter by the user ID.",
+    "Short dump in ST22: CX_WDR_GENERAL.",
+    "Browser error: '500 Internal Server Error (WebDynpro Exception Server time)'.",
+    "Stack: FPM (Floorplan Manager) based screen on SAP ERP / ECC; no release or SP level given."
+   ],
+   "why_it_matters": "The problem comes up often when UI personalization hides a section that the application needs. Knowing that the ST22 dump can be fixed by deleting personalization data saves a lot of debugging time, so the post is useful to know about, though it is thin.",
+   "is_release_or_announcement": false,
+   "developer_problem": "After a user hid a UI section, a Web Dynpro FPM screen stopped rendering and raised CX_WDR_GENERAL. How do you recover the screen?",
+   "teaching_angle": "Good for a short lab on Web Dynpro troubleshooting: reproduce by hiding a section, read the dump in ST22, then use FPM_WB and the WDA administration app to find and remove the personalization. Add a discussion point about how to restrict users from personalizing critical sections and about checking the dump's component and view names before deleting anything.",
+   "quality": 3
+  },
+  "18": {
+   "summary": "The author uses SQL Anywhere stored procedures and functions to POST JSON to the Postmark API. Since 24 December, the client raises 'The connection could not be established. The connection was terminated by the remote computer' even though the email is sent and the logs show a valid 200 response. The client-side logs show the full response followed by 'socket closed', which points to a connection-close problem after the response rather than a failure of the API call. The author asks what could cause this and how to get both the result and the error back from the function. The post is well-documented and specific.",
+   "key_points": [
+    "The HTTP call succeeds on the server side: the log shows HTTP/1.1 200 OK with the JSON body, and the message is delivered.",
+    "The client then reports a connection error and 'socket closed', so the failure happens after the response was received.",
+    "Because the function returns either the body or an exception, a transport failure leaves cResult empty and the caller cannot see the result.",
+    "The wrapper procedure catches the exception and stores ERRORMSG() in cError, but the result is lost.",
+    "Retrying after this error could send the email twice, so the MessageID in the JSON response is needed to deduplicate.",
+    "The post does not say whether anything changed on the client side (SQL Anywhere build, OS, certificates) around 24 December."
+   ],
+   "technical_details": [
+    "Function: dbo.WebClientServicePostJsonStatus, declared with url '!cURL', type 'HTTP:POST:application/json', set 'HTTP(EXCEPTIONS=OFF)', header '!cHeader', certificate 'file=*'.",
+    "Procedure: DBA.WebClientServicePostStatus(IN cURL, IN cHeader, IN body, OUT cResult LONG NVARCHAR, OUT cError CHAR(256)), using EXCEPTION WHEN OTHERS and ERRORMSG().",
+    "Server options for diagnosis: sa_server_option('WebClientLogFile', 'clientinfo.txt') and sa_server_option('WebClientLogging', 'ON').",
+    "Log shows: POST /email HTTP/1.0 to api.postmarkapp.com with Connection: close, then HTTP/1.1 200 OK via Cloudflare (CF-RAY), then '[connid = 60, socket closed]'.",
+    "Application-level errors come back as JSON (ErrorCode 406 example) and are readable only when the transport call succeeds.",
+    "Open questions: SQL Anywhere version/EBF, TLS negotiation changes on the provider side, and whether the client was changed."
+   ],
+   "why_it_matters": "The post separates a transport failure from an application error, shows the log evidence, and points to a real limitation of using SQL Anywhere's HTTP client, which returns only a body or an exception. The duplicate-send risk on retry makes this a production concern. The pattern applies to any stored-procedure-based HTTP integration.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Why does the SQL Anywhere web client raise a connection-terminated error after a successful Postmark POST, and how can the application keep the response body when that happens?",
+   "teaching_angle": "Good for an advanced integration session. Walk through the function/procedure design, show how the web client log separates request, response, and socket close, and discuss how to make the call idempotent using the MessageID. Ask students to propose a wrapper design that keeps the result even on transport failure, such as using the log, a retry with deduplication, or a separate status-check call.",
+   "quality": 4
+  }
+ },
+ "digest": {
+  "headline": "A thin day for ABAP releases: RAP fundamentals, workflow triggering from RAP, and a solid CAP local-debugging recipe stand out.",
+  "overview": "The material holds no SAP core release news. The one product announcement is a vendor mock service (Figaf Echo). The most usable technical content is a CAP Node.js debugging recipe for Business Application Studio and a well-evidenced integration problem on SQL Anywhere. The ABAP items are mostly questions or short introductions: what a behavior definition is for, how to start SAP Build Process Automation from RAP, and how to design reusable OData services.\n\nFor teaching, the gap is the opportunity. Developers are asking where write behaviour and side effects belong in RAP, and today's posts raise the question without answering it. The RAP deep dives below therefore add editor's background on top of the sources, and say where they do so. Verify that background in your own ABAP Platform 2023 system before teaching it.",
+  "top_stories": [
+   {
+    "title": "RAP basics: why a behavior definition when you already have CDS views?",
+    "summary": "A learner asks what a BDEF contains, how it differs from the behavior implementation, where validations and determinations live, and how save works. The thread text contains no answers.",
+    "why_it_matters": "These are the exact points an experienced ABAP developer moving to RAP must be able to explain. Use them as a class opener or interview checklist.",
+    "priority": 1,
+    "refs": [
+     37
+    ]
+   },
+   {
+    "title": "CAP Node.js breakpoints not hitting in Business Application Studio",
+    "summary": "Two overlapping posts give a working recipe: check the DB profile with `cds env`, start `cds watch` on an explicit server port and inspector port, attach to that process, and set the breakpoint inside the handler body. The longer guide also covers `cds bind` and auth errors; its text is cut off near the end.",
+    "why_it_matters": "Port conflicts, wrong profile, missing bindings and breakpoints on the registration line are concrete causes you can check one by one.",
+    "priority": 1,
+    "refs": [
+     22,
+     29
+    ]
+   },
+   {
+    "title": "Starting SAP Build Process Automation from a RAP app",
+    "summary": "A short post describes triggering a BPA workflow on user submit, using an HTTP destination, the ABAP HTTP client and the BPA Workflow API. The excerpt shows no code, destination setup or error handling.",
+    "why_it_matters": "Approval apps need this often. The hard part is where the call sits in the RAP transaction, which the excerpt does not show.",
+    "priority": 2,
+    "refs": [
+     8
+    ]
+   },
+   {
+    "title": "SQL Anywhere: HTTP call succeeds, client still raises a connection error",
+    "summary": "Since 24 December, a POST to the Postmark API delivers the email and logs `200 OK`, but the client reports a terminated connection after the response. The function then returns no result. No cause is confirmed.",
+    "why_it_matters": "A blind retry can send the email twice. The lesson on separating transport failure from business failure applies to any outbound integration.",
+    "priority": 2,
+    "refs": [
+     18
+    ]
+   },
+   {
+    "title": "CAP or RAP for a new S/4HANA-integrated app?",
+    "summary": "A question sets out the scenario: transactions, API exposure, S/4HANA integration and Clean Core. It lists factors (landscape, deployment, integration, skills, business logic) but gives no decision matrix.",
+    "why_it_matters": "A real architecture decision, and a good basis for a scoring exercise.",
+    "priority": 2,
+    "refs": [
+     26
+    ]
+   },
+   {
+    "title": "Checklist for reusable OData services",
+    "summary": "Model business-oriented entities, use navigation properties, validate in the backend, return meaningful errors, plan versioning and limit payloads and reads. No code or Gateway specifics are given.",
+    "why_it_matters": "Useful as a review checklist for an existing SEGW or RAP service.",
+    "priority": 2,
+    "refs": [
+     27
+    ]
+   },
+   {
+    "title": "Web Dynpro FPM dump CX_WDR_GENERAL caused by personalization",
+    "summary": "On ECC, a user-level personalization hid a UI section the application needed, giving a 500 error. The fix is to delete that personalization via `FPM_WB` or the Web Dynpro administration application.",
+    "why_it_matters": "A quick thing to check before long debugging. Deleting personalization also resets the user's saved layout choices.",
+    "priority": 2,
+    "refs": [
+     17
+    ]
+   },
+   {
+    "title": "RAG and agents: authorization is the open question",
+    "summary": "One post outlines a seven-stage RAG pipeline with role-based access and data freshness as concerns. Another is a strategy piece on governing agents under SAP Business AI Platform. Neither gives APIs or design detail.",
+    "why_it_matters": "Retrieved content must respect the same access rules as the source data. Treat both posts as discussion prompts, not references.",
+    "priority": 3,
+    "refs": [
+     25,
+     9
+    ]
+   },
+   {
+    "title": "cTMS buffer node for retrofits",
+    "summary": "The author uses a virtual node in SAP Cloud Transport Management as a controlled retrofit queue between a maintenance line and a project track. No configuration steps are shown.",
+    "why_it_matters": "Worth knowing for parallel BTP tracks. Check the official documentation before setting it up.",
+    "priority": 3,
+    "refs": [
+     31
+    ]
+   }
+  ],
+  "releases": [
+   {
+    "title": "Figaf Echo: free mock service for SAP Integration Suite (vendor announcement)",
+    "summary": "Claims OAuth2, self-resetting OData V2 and V4 mocks, live fault simulation and MCP support for testing iFlows. The excerpt gives no endpoints, setup or limits, so verify the claims before using it in a project.",
+    "refs": [
+     3
+    ]
+   }
+  ],
+  "deep_dives": [
+   {
+    "title": "What the BDEF does that CDS views do not",
+    "explanation": "A learner's question today is a good one: CDS already describes the data, so why another object? The thread gives no answer. What follows is editor's background.\n\nA CDS view entity describes structure and read access. The behavior definition declares the transactional contract of the business object: the implementation type (`managed` or `unmanaged`), standard operations (`create`, `update`, `delete`), actions, `validation` and `determination` with their triggers, locking, ETag, authorization and draft. EML and OData can only do what is declared there. A projection behavior definition then selects what one service exposes, for example `use create;` or `use action Submit;`.\n\nThe behavior implementation is the ABAP behind the declarations. Handler classes (`lhc_...`) serve the interaction phase: actions, determinations, validations, authorization, and in unmanaged scenarios the CRUD operations themselves. Saver classes (`lsc_...`) serve the save sequence. In a managed BO the framework provides standard CRUD and persistence, so you write only the logic you declared on top.\n\nSave runs in two stages. The early save covers `finalize`, `check_before_save` and, with late numbering, `adjust_numbers`. Determinations `on save` run in `finalize` and validations in `check_before_save`, where a failure can still stop the save. The late save then writes the data (`save` or `save_modified`), followed by `cleanup`. The framework owns the commit, so handler and saver code must not issue `COMMIT WORK`.",
+    "key_concepts": [
+     "CDS = data model and read access; BDEF = transactional contract",
+     "managed vs unmanaged",
+     "Handler class vs saver class",
+     "Interaction phase, early save, late save",
+     "Projection behavior definition"
+    ],
+    "refs": [
+     37
+    ]
+   },
+   {
+    "title": "Triggering a workflow from RAP: where does the HTTP call go?",
+    "explanation": "A blog describes starting an SAP Build Process Automation workflow when a user submits a request in a RAP approval app. It names an HTTP destination, the ABAP HTTP client and the BPA Workflow API. The excerpt has no implementation, so the design points below are editor's background, not the author's solution.\n\nDo not call the API directly from the `Submit` action or from a determination. At that point nothing is committed. If a later validation fails, or the user discards the changes, a workflow exists for a request that was never saved. A synchronous call in `save_modified` is closer to the commit but still before it, and a slow or failing endpoint then affects the user's save.\n\nA safer pattern is to decouple. The action only sets a status such as `Submitted`. The BO, with additional save or unmanaged save, raises a business event in `save_modified` with `RAISE ENTITY EVENT`. A local event handler class consumes it asynchronously after the commit and performs the call. The background Processing Framework (bgPF) is the other option to evaluate.\n\nFor the call itself, keep destination resolution and the HTTP client behind your own interface, so ABAP Unit can replace it. In released ABAP the usual classes are `cl_http_destination_provider` and `cl_web_http_client_manager`. Which factory method fits depends on whether you run on BTP ABAP or on-premise, so check that for your system.\n\nPlan for failure. Store the returned workflow instance ID and a processing status on the request, log errors, and make retries check that ID first so you do not start two workflows.",
+    "key_concepts": [
+     "No remote side effects before commit",
+     "RAP business events and local event handlers",
+     "bgPF",
+     "Idempotent retry",
+     "Testable HTTP client wrapper"
+    ],
+    "refs": [
+     8
+    ]
+   },
+   {
+    "title": "CAP local debugging in BAS: attach to the right process",
+    "explanation": "If you come from ABAP, the surprise is that debugging a CAP handler depends on ports, profiles and service bindings. Start by checking which database is really in use: `cds env get requires.db --profile development` should show `kind: 'sqlite'` for local SQLite. For HANA runs, check the `hybrid` profile, confirm your target with `cf target` and `cf services`, and bind with `cds bind -2 <hdi>,<xsuaa>[,<destination>]`.\n\nStart with explicit ports: `cds watch --profile development --port 4005 --inspect 127.0.0.1:9230`. The default inspector port `9229` can clash with another CAP or debug session, which shows up as `address already in use`. Wait for both the `Debugger listening` and `server listening` messages.\n\nAttach with a `launch.json` entry of type `node`, request `attach`, address `127.0.0.1`, port `9230`, with `skipFiles` set to `<node_internals>/**`. Then send the Postman request to the forwarded URL of port `4005` with `Content-Type: application/json`.\n\nPut the breakpoint on the first executable statement inside `srv.before(\"CREATE\", ...)`, not on the registration line. Registration runs once at startup; the body runs for each request.\n\nKeep auth problems separate from debugger problems. Mocked Basic Auth gives a local identity only. It does not supply IAS business roles, which need a working Destination binding or a local mock. A Destination entry in the subaccount is not the same as a Destination service binding in the app.",
+    "key_concepts": [
+     "Inspector port vs server port",
+     "cds profiles",
+     "cds bind for hybrid testing",
+     "Breakpoint inside the handler body",
+     "Identity vs business roles"
+    ],
+    "refs": [
+     22,
+     29
+    ]
+   }
+  ],
+  "trending_problems": [
+   {
+    "theme": "RAP concepts: declaration vs implementation",
+    "description": "Developers can name CDS, BDEF and behavior classes but cannot explain why each exists or what happens on save.",
+    "teaching_tip": "Show one managed and one unmanaged BO side by side and set breakpoints across the save sequence.",
+    "refs": [
+     37
+    ]
+   },
+   {
+    "theme": "Local debugging and bindings in CAP",
+    "description": "Breakpoints do not trigger because of wrong folder or profile, inspector port clashes, missing bindings or breakpoints on the registration line.",
+    "teaching_tip": "Give trainees the error messages and have them name the cause of each before touching the code.",
+    "refs": [
+     22,
+     29
+    ]
+   },
+   {
+    "theme": "Outbound calls and partial failure",
+    "description": "Starting a BPA workflow from RAP, and a client error after a successful `200 OK`, both raise the question of what is really done when something fails.",
+    "teaching_tip": "Draw the commit and the remote call on one timeline and ask what happens if either side fails.",
+    "refs": [
+     8,
+     18
+    ]
+   },
+   {
+    "theme": "Choosing the model and designing the contract",
+    "description": "Questions about CAP versus RAP and about reusable OData services show uncertainty about service boundaries and versioning.",
+    "teaching_tip": "Score one scenario on data location, team skills, Clean Core and API consumers.",
+    "refs": [
+     26,
+     27
+    ]
+   },
+   {
+    "theme": "AI access to business data",
+    "description": "The concern is how retrieval and agents respect roles and stay current. The posts give no concrete controls.",
+    "teaching_tip": "Ask where authorization is enforced: ingestion metadata, retrieval filter or output. A prompt instruction alone is not a control.",
+    "refs": [
+     25,
+     9
+    ]
+   },
+   {
+    "theme": "Diagnosing from too little context",
+    "description": "A posting error (missing `GL_ACCOUNT` in `ACCOUNTGL`, no debtor found) is reported without the caller, code or input data.",
+    "teaching_tip": "Teach a triage template: calling program or BAPI, input lines, `RETURN` messages, company code and release.",
+    "refs": [
+     16
+    ]
+   }
+  ],
+  "post_drafts": [
+   {
+    "title": "RAP: CDS vs BDEF vs implementation",
+    "text": "*Why do we need a BDEF if we already have CDS?*\n\n• *CDS*: what the data looks like and how it is read\n• *BDEF*: what may be done with it (create, update, actions, validations, determinations)\n• *Implementation class*: the ABAP behind those declarations\n• *Managed*: framework handles standard CRUD and save\n• *Unmanaged*: you write it\n\nTakeaway: not declared in the BDEF = not available to EML or OData.\n\nQuestion from SAP Community (answer above is mine):\nhttps://community.sap.com/t5/abap-forum/what-is-the-actual-purpose-of-behavior-definitions-in-sap-rap/m-p/14549191#M1621"
+   },
+   {
+    "title": "CAP breakpoint not hitting?",
+    "text": "*CAP breakpoint never hits in BAS? Check these:*\n\n1. `cds env get requires.db --profile development`\n2. `cds watch --profile development --port 4005 --inspect 127.0.0.1:9230`\n3. Attach VS Code (type node, request attach) to port 9230\n4. Breakpoint *inside* `srv.before(...)`, not on the registration line\n5. Send Postman request to the forwarded port 4005\n\nTakeaway: attach to the *same process* that receives your request.\n\nhttps://community.sap.com/t5/technology-q-a/how-to-debug-a-cap-node-js-service-locally-in-sap-business-application/qaq-p/14548724"
+   },
+   {
+    "title": "Workflow from RAP: mind the commit",
+    "text": "*Starting a BPA workflow from a RAP app?*\n\nThe blog below uses an HTTP destination, the ABAP HTTP client and the BPA Workflow API.\n\nMy design advice:\n• Don't call it from the Submit action: nothing is saved yet\n• Raise a business event in the save phase\n• Call the API from the async event handler\n• Store the workflow instance ID to avoid duplicates\n\nTakeaway: *no remote side effects before commit*.\n\nhttps://community.sap.com/t5/abap-blog-posts/how-to-trigger-sap-build-process-automation-from-an-sap-abap-rap/ba-p/14530917"
+   }
+  ],
+  "interview_questions": [
+   {
+    "question": "You already have a CDS view entity. Why do you need a behavior definition and a behavior implementation, and where do validations and determinations go?",
+    "answer": "The CDS entity defines the data model and read access, not transactional behaviour. The behavior definition declares the contract: managed or unmanaged, standard operations, actions, validations, determinations, locking, authorization and draft. Validations and determinations are declared there with their triggers and implemented in handler classes. Determinations `on save` run in `finalize` and validations in `check_before_save`, while `on modify` determinations run during the interaction phase. In a managed BO the framework handles standard CRUD and persistence; in unmanaged you implement them. The framework controls the commit, so the implementation must not call `COMMIT WORK`.",
+    "level": "Mid-level",
+    "refs": [
+     37
+    ]
+   },
+   {
+    "question": "A RAP approval app must start an SAP Build Process Automation workflow when a request is submitted. How do you design it?",
+    "answer": "The `Submit` action should only change the status and check preconditions. I would not call the Workflow API there, because the transaction can still fail and leave an orphan workflow. I would raise a RAP business event in `save_modified` (additional or unmanaged save) and consume it in a local event handler that runs asynchronously after commit, or evaluate bgPF. The handler uses a configured HTTP destination and the ABAP HTTP client behind an interface, so it can be replaced by a test double. I would store the workflow instance ID and a processing status, and make retries check them to avoid duplicates. Failures must be logged and visible to support, since the user's save has already succeeded.",
+    "level": "Senior",
+    "refs": [
+     8
+    ]
+   },
+   {
+    "question": "How do you design an OData service that several consumers can reuse without it becoming a copy of your database tables?",
+    "answer": "I model entities around business capabilities and connect them with associations and navigation properties. Mandatory fields, business rules, authorization and consistency are enforced in the backend, because not every consumer is your own UI. Errors are returned as meaningful OData messages. The published contract is treated as stable: compatible additions go into the existing version, and breaking changes get a new service version. I also control payload size and database reads with server-side filtering and paging, and avoid per-row selects behind expands. In RAP, projection views and projection behavior definitions let each service expose only what its consumers need.",
+    "level": "Architect",
+    "refs": [
+     27
+    ]
+   }
+  ],
+  "class_idea": {
+   "title": "RAP side effects done right: from Submit action to external workflow",
+   "why_now": "Today's material has a learner unsure how BDEF, implementation and save fit together, and a blog on triggering BPA from RAP whose excerpt does not show where the call belongs. One class can answer both.",
+   "outline": [
+    "BDEF vs behavior implementation: declaration and logic",
+    "Managed BO save sequence: finalize, check_before_save, save, cleanup",
+    "Why a remote call in an action or determination is risky",
+    "Business event declared in the BDEF and raised in additional save",
+    "Local event handler for asynchronous consumption; bgPF as an alternative",
+    "HTTP destination and client behind an interface",
+    "Idempotency: instance ID, status and safe retry",
+    "Testing with a test double and debugging the async handler in ADT"
+   ],
+   "exercise": "In ADT, build a managed RAP BO for a purchase request with a `Submit` action and a mandatory-field validation. Add `with additional save` and an event `Submitted`, raise it in `save_modified` for requests that changed to submitted, and consume it in a local event handler. The handler calls an interface `zif_workflow_starter` (use your own prefix) with a fake implementation that writes a log entry and returns an instance ID. Verify that a failed validation starts nothing and that a repeated event does not create a second instance. No BPA tenant is needed; the real HTTP implementation is the stretch task.",
+   "refs": [
+    8,
+    37
+   ]
+  },
+  "whatsapp_highlights": "RAP: what a BDEF does that CDS views don't | CAP breakpoints not hitting in BAS? Check profile, ports 4005/9230 and attach | Starting a BPA workflow from RAP: plan the call around the commit | Web Dynpro CX_WDR_GENERAL? Check user personalization"
+ }
+}
