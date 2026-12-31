@@ -1,0 +1,1049 @@
+{
+ "items": [
+  {
+   "key": "9deeb118b0cf4c43",
+   "title": "Agentic AI in HR: Who owns the capacity we gain?",
+   "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-sap/agentic-ai-in-hr-who-owns-the-capacity-we-gain/ba-p/14549954",
+   "published": "2026-12-30T13:14:05+00:00",
+   "author": "Klaus_Kampen",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "What happens to the capacity we gain through agentic AI in HR? \n Using recent Destatis figures and the Performance Preparation Agent in SAP SuccessFactors, I explore how organizations can translate AI adoption into measurable outcomes. The article includes a practical example based on SAP's published estimates and an Excel calculator that customers can use to assess their own potential capacity gains. \n The question for HR and business leaders is how to turn that additional capacity into lasting organizational value."
+  },
+  {
+   "key": "8553942da00f15e2",
+   "title": "HCM Brasil - Novo Relatório: Validador das informações do informe de rendimentos do empregado",
+   "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-sap/hcm-brasil-novo-relat%C3%B3rio-validador-das-informa%C3%A7%C3%B5es-do-informe-de/ba-p/14548480",
+   "published": "2026-12-30T13:05:50+00:00",
+   "author": "GabrielPereira",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Olá pessoal, \n Garantir que as informações de Imposto de Renda consolidadas no ambiente do eSocial correspondam às geradas pelo Informe de Rendimentos (HBRCCED0) pode ser um desafio. Para isso desenvolvemos o novo relatório Validador das Informações do Informe de Rendimentos do Empregado (RPU_PAYBR_EFD_INCOME_VALIDATOR). \n O novo relatório compara as informações salvas no cluster de folha com as informações do evento totalizador Imposto de Renda Retido na Fonte por Trabalhador  (S-5002). \n\n Principais funcionalidades: \n Opções de Filtragem: Selecione os colaboradores e o período para a consulta de dados. \n Log resumido : exibe apenas se existe diferença por colaborador e período. \n Log detalhado: exibe os grupos de IRRF que compõem o valor do S-5002 e os tipos de salário que compõem os grupos da Declaração de Rendimentos, com botões de ação para: \n Navegar diretamente para os eventos Pagamentos de Rendimentos do Trabalh o (S-1210), Tabela de Rubricas (S-1010) e S-5002 relacionados. \n Consultar as informações detalhadas do S-1210 pelo relatório eSocial - Det. das informações de Imposto Renda por Código de Receita (RPU_PAYBR_EFD_INCOME_PAY_LOG). \n Filtro de Divergências: Exibe apenas os colaboradores com discrepâncias identificadas. \n Visualização em Log: Apresenta os dados em formato de log agrupados por empresa, CPF do colaborador, número pessoal e período. \n Exportação: Permite exportar os resultados para um arquivo .CSV. \n Instalação: \n Esse novo relatório está disponível através da SAP Note 3777873 - New Employee Income Declaration Information Validator report . \n Uma vez instalada a SAP Note, o relatório estará acessível através de: \n Programa : Após a instalação, você poderá executar o programa RPU_PAYBR_EFD_INCOME_VALIDATOR que contém todas as funcionalidades necessárias. \n Transação : Para maior conveniência, a transação PC00_M37_INC_DEC_VAL permitirá que o acesso ao relatório seja direto e eficiente. \n Compartilhe sua opinião! \n Se tiver alguma dúvida, sugestão ou comentário sobre este post, sinta-se à vontade para compartilhar na seção de comentários abaixo. \n Não se esqueça de dar um \"like\" neste post se você achou útil e compartilhá-lo com seus colegas. Siga a tag HCM Payroll Brazil  na SAP Community  para se manter atualizado sobre as últimas notícias. \n Um grande abraço!  \n Gabriel Antônio Pereira"
+  },
+  {
+   "key": "cc8671baa0e3ef56",
+   "title": "SAP PP Discrete End to End: From MRP Live to Production Order Confirmation in S/4HANA",
+   "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-members/sap-pp-discrete-end-to-end-from-mrp-live-to-production-order-confirmation/ba-p/14547770",
+   "published": "2026-12-30T10:32:59+00:00",
+   "author": "RicardoGenovez",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Discrete manufacturing in SAP S/4HANA is, at heart, a chain of commitments: demand commits capacity, MRP commits components, the production order commits the shop floor, and the confirmation commits the truth about what actually happened. Most \"MRP is wrong\" discussions are really broken links in that chain: a forecast that was never consumed, a lot size nobody reviewed, a component date nobody challenged, or a confirmation posted days late. This post walks through one complete discrete cycle, from demand to goods receipt, and adds the checks I use before blaming the planning run. \n System environment and example \n The screenshots come from an SAP S/4HANA study environment used for learning and demonstration, not from a customer production system. The example uses plant 1000 and a fictitious finished material, FG-200100, with planned independent requirements, MRP Live, a production order, operation confirmation and goods receipt. All material numbers, quantities, dates and results are fictitious. \n The scenario is simple: 400 units of FG-200100 are needed by Friday, 60 units are already in stock, and a sales order of 150 units should consume part of the forecast. If consumption is configured correctly, total demand remains 400 units and the shortage is 340 units. That small arithmetic check matters: teams can otherwise discuss capacity and purchasing for a quantity that is already wrong because forecast and sales order demand were added together. \n Screenshot 1, MD61, shows where the planned independent requirement is created and reviewed. The important fields are material FG-200100, plant 1000, requirement date Friday, quantity 400 and requirement type. My practical check is to confirm that the forecast quantity represents the demand that planning should cover, not an old number copied from a spreadsheet. \n\n Read the stock/requirements list before running anything \n Planners often run MRP first and investigate later. I do the opposite: MD04 first. It shows stock, demand elements and receipts on one timeline, with the available quantity accumulated line by line, so you see not only the final shortage, but also the date and the cause. Here, the first timeline shortage is the 340 units for Friday, after stock of 60 is netted against demand of 400 and the sales order of 150 consumes forecast instead of adding to it. \n Screenshot 2, MD04, is the screen I use to explain the shortage. Read it from top to bottom: opening stock, demand elements, receipts and the projected available quantity that turns negative. \n\n Lesson learned: if MD04 already shows duplicated demand, stop. Correct consumption, requirement type and dates first; no MRP run will fix duplicated demand afterwards. \n MRP Live: fast planning, same discipline \n MRP Live in MD01N runs on SAP HANA and creates proposals in seconds, exploding the BOM level by level, netting stock, applying lot sizing and generating planned orders and purchase requisitions. In the example, it creates a planned order for the missing 340 units and raises an exception for a late component whose receipt date does not cover the order requirement date. \n Screenshot 3, MD01N, shows the MRP Live selection and execution context. Before running it, I check the material and plant scope, then work the exception messages by date and owner. \n\n Practical experience: MRP Live is excellent for short planning cycles, but it can hide weak master data. Speed does not correct a wrong lot size, lead time or procurement type; it only produces the wrong proposal faster. \n Conversion: where planning becomes execution \n Converting the planned order in CO40 creates the production order. At conversion, the system explodes the BOM and routing from the selected production version, so I check the version, BOM and routing validity dates and the order quantity and dates before saving. \n Screenshot 4, CO40, shows the conversion of the planned order for 340 units into a production order, with the production version that determines the BOM and routing. \n\n Release: a commitment to the shop floor \n In CO02, releasing the order sets status REL. Before release, I review the missing parts list from the availability check, the basic and scheduled dates, and the capacity load from scheduling. Releasing with missing components only moves the problem to the shop floor. \n Screenshot 5, CO02, shows the production order at release, with status REL, the availability check result and the scheduling dates. \n\n Lesson learned: release is a commitment to the shop floor. Release only when components, dates and capacity give production a realistic chance to finish on time. \n Confirmation: recording what actually happened \n Components are issued to the order, normally with goods issue movement type 261, often through backflushing at confirmation. In CO11N, I confirm the operation with yield 340, scrap 2, the actual times and activities, which also posts component backflush consumption and capacity reduction. \n Screenshot 6, CO11N, shows the operation confirmation with yield, scrap and actual activity quantities. \n\n Goods receipt closes the loop \n The goods receipt in MIGO with movement type 101 puts the finished quantity into stock. In the example, the receipt is posted for batch B2601 into storage location 0001. Before posting, I check order number, quantity, batch, storage location and stock type, because stock in the wrong location is available on paper but not for delivery. \n Screenshot 7, MIGO, shows the goods receipt for the production order, movement type 101, batch B2601 and storage location 0001. \n\n Master data decides whether any of this can be trusted \n Every step above depends on the material master MRP views. For FG-200100, the key settings in this example are MRP type PD, lot size EX, procurement type E (in-house production), planning strategy 40 and an in-house production time of 3 days. Together they decide whether MRP plans the material, in what quantity, from which source and with what lead time. \n Screenshot 8, MM02, shows the material master MRP views where MRP type PD, lot size EX, procurement type E, strategy 40 and the 3-day in-house production time are maintained. \n\n My practical rule is simple: before blaming the planning run, check the material MRP views, production version and consumption settings. \n Troubleshooting examples from the discrete cycle \n Symptom What I check first Typical cause Practical action \n Demand appears duplicated in MD04 MD61 requirement type, sales order consumption, strategy group and consumption mode/period Forecast is not consumed by sales orders Correct consumption settings and demand dates, then rerun MRP for the material \n MRP creates no planned order MD04 shortage date, MRP type, planning file entry and planning horizon Material is not relevant for MRP, no planning file entry, or shortage is outside the horizon Correct MRP views, create the planning file entry if needed, and rerun MD01N with the right scope \n Planned order quantity is much larger than the shortage Lot size, rounding value, minimum lot size and assembly scrap Lot-sizing procedure creates excess supply Review lot size and scrap with planning and inventory owners before conversion \n Component exception says the receipt is late MD04 for the component, purchase requisition or order date, planned delivery time and lead time Supplier date or master data lead time does not match the requirement date Expedite, reschedule production, or split the order only after checking capacity and customer priority \n Production order cannot be released as expected Order status, availability check, missing parts list and production version validity Missing components or invalid production version Resolve missing parts or master data before release; do not force execution without a plan \n Confirmation posts unexpected component consumption BOM quantity, component scrap, backflush indicator and confirmation yield/scrap Backflushing uses BOM quantities that do not match actual consumption Correct the BOM or confirmation data and consider manual goods issue for controlled components \n Finished stock is available but delivery still fails Storage location, batch, stock type and goods receipt quantity Receipt posted to the wrong storage location, batch or restricted stock Transfer the stock correctly and check the availability scope before promising delivery \n These examples are deliberately ordinary. In my experience, discrete planning rarely fails because of the MRP algorithm; it fails because one link in the chain was not read in time. \n A short checklist for the daily discrete routine \n MD04, or MD06 for the collective view, before the MRP run: read the shortage date and cause first. \n Forecast consumption checked: sales orders consuming planned independent requirements, not adding to them. \n MRP Live exceptions worked by date and owner, especially late components, before conversion. \n Availability check and capacity load reviewed before releasing the production order. \n Confirmations posted during the shift, with scrap and actual times, not at week end. \n Goods receipt, batch, storage location and order status checked before delivery, variances and settlement. \n Conclusion \n Demand and consumption define what must be produced; MD04 shows the problem before any planning run; MRP Live proposes supply in seconds; conversion and release turn the proposal into a shop-floor commitment; confirmation and goods receipt record what really happened. The lesson I repeat to planners is that MRP is not a substitute for reading the chain. When each link is checked in order, the system stops looking unpredictable and starts working as the planning tool it is. \n Further reading: SAP Learning, Implementing Manufacturing in SAP S/4HANA Cloud Private Edition: https://learning.sap.com/learning-journeys/implementing-manufacturing-in-sap-s-4hana-cloud-private-edition \n This content was produced independently for exclusively educational purposes and technical knowledge sharing. All examples, data and scenarios presented are fictitious and do not represent real information from any company. Generative AI assisted with drafting and structuring this post; the content was reviewed before publication, and the screenshots are illustrative."
+  },
+  {
+   "key": "7a4632a7c513a035",
+   "title": "January 2027 SAP S/4HANA Cloud Private Edition EGI and Live Sessions: Registration Now Open",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/january-2027-sap-s-4hana-cloud-private-edition-egi-and-live-sessions/ba-p/14549566",
+   "published": "2026-12-30T09:42:21+00:00",
+   "author": "IcyHuang",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Whether you're embarking on a greenfield implementation , executing a system conversion to SAP S/4HANA Cloud Private Edition , driving UI adoption , or scaling SAP Business AI , join our upcoming live sessions this January to fast-track your transformation journey. Explore the tailored Expert-guided Implementation (EGI) schedule below and register today to secure your spot. \n Expert-guided Implementations (EGIs) are multi-day, remote, workshop-style sessions where participants work directly in their own system landscapes to learn how to customize and execute complex activities. Join experienced SAP service engineers for hands-on workshops focused on Cloud ERP. It's a great opportunity to learn from experts, ask questions, and gain practical skills that can help keep your implementation on track. Please note that EGI is an optimized, short-term service, designed to provide valuable guidance and support as part of SAP Enterprise Support. For more details on this service, please refer to the following link . \n\n Part 1: EGI schedule \n 1. System Conversion scenario \n Plan Your conversion to SAP S/4HANA \n Description: In this 4-day EGI session, we will demonstrate how to leverage the “Transition to SAP S/4HANA” roadmap and SAP Best Practices to implement an SAP S/4HANA conversion project. \n For details, please read the abstract here \n EMEA Region: January 18–21, 2027 | English \n NA Region: January 25–28, 2027 | English \n Register for the EGI session \n SAP Readiness check tool for SAP S/4HANA \n Description: The SAP Readiness Check for SAP S/4HANA enables you to better understand the implications of a conversion from an existing SAP ERP system to SAP S/4HANA. In this 3-day EGI session, SAP experts will demonstrate how to execute and navigate the till and how to understand the different tabs. \n For details, please read the abstract here \n APJ Region: January 19–21, 2027 | English \n NA Region: January 25–27, 2027 | English \n Register for the EGI session \n SAP S/4HANA: Custom Code Impact Analysis \n Description: In this 4-day EGI session, you will be enabled to identify your SAP ERP custom developments which will be impacted by the transition to SAP S/4HANA. We will discuss the challenges when adapting custom code to fit the simplified SAP S/4HANA data structures, and guide you through an analysis of existing custom code including objects and modifications and their impact during SAP S/4HANA migration. \n For details, please read the abstract here \n NA Region: January 25–28, 2027 | English \n Register for the EGI session \n\n 2. New Implementation scenario \n Planning Your New Implementation Path to SAP S/4HANA Cloud Private Edition with SAP Activate \n Description: In this 3-day EGI session, will demonstrate the end-to-end implementation of SAP S/4HANA Cloud Private Edition using the SAP Activate framework. You will get an overview of trial options, SAP Best Practices, the enterprise management layer for SAP S/4HANA, as well as the SAP Signavio offering, an introduction to the data migration cockpit, SAP Fiori, SAP Application Lifecycle Management, the integration and extensibility framework and more. \n For details, please read the abstract here \n EMEA Region: January 18–20, 2027 | English \n Register for the EGI session \n Data Migration Strategy and Tools for Greenfield Implementation of SAP S/4HANA \n Description: In this 3-day EGI session, we will introduce the data migration strategy and tools for new implementation of SAP S/4HANA. \n For details, please read the abstract here \n EMEA Region: January 11–13, 2027 | English \n APJ Region: January 19–21, 2027 | English \n NA Region: January 25–27, 2027 | English \n Register for the EGI session \n\n 3. Business and cross topic \n Logistics in SAP S/4HANA: Fundamentals \n Description: In this 4-day EGI live session, we will guide your through the benefits and added capabilities of Logistics in SAP S/4HANA, in order to build and evaluate the business case for your digital transformation. \n For details, please read the abstract here \n NA Region: January 25–28, 2027 | English \n APJ Region: January 26–29, 2027 | English \n Register for the EGI session \n SAP S/4HANA Finance: Fundamentals \n Description: In this 4-day EGI live session, we will give you the knowledge you need to fully understand the benefits and added capabilities of SAP Finance in SAP S/4HANA so that you are empowered to build and evaluate the business case for your digital transformation. \n For details, please read the abstract here \n EMEA Region: January 11–14, 2027 | English \n NA Region: January 25–28, 2027 | English \n Register for the EGI session \n SAP S/4HANA Embedded Analytics \n Description: In this 5-day EGI session, you will receive an introduction to SAP S/4HANA embedded analytics, including an overview of the overall architecture. You will also gain in-depth knowledge about end user tools, key user tools, IT user tools, and integration. Additionally, you will discover the different types of reports available, learn when to use them, and how to implement them in the tool. \n For details, please read the abstract here \n EMEA Region: January 18–22, 2027 | English \n Register for the EGI session \n 4. SAP Fiori Adoption \n SAP Fiori Configuration for SAP S/4HANA \n Description: In this 4-day EGI session, we’ll guide you on how to configure SAP Fiori for SAP S/4HANA on premise, SAP S/4HANA Private Cloud Edition and SAP S/4HANA Cloud Extended Edition. It also shows the SAP Fiori launchpad on SAP Gateway using automated task lists to accelerate configuration. \n For details, please read the abstract here \n APJ Region: January 19–22, 2027 | Chinese \n APJ Region: January 26–29, 2027 | English \n Register for the EGI session \n SAP Fiori Performance and Troubleshooting in SAP S/4HANA \n Description: In this 4-day EGI session, we'll provide you an overview of the SAP Fiori performance best practices; from configurations (administration) which impact performance, to troubleshooting root-cause analysis and monitoring for exception management. \n For details, please read the abstract here \n EMEA Region: January 11–14, 2027 | English \n NA Region: January 25–28, 2027 | English \n Register for the EGI session \n 5. Unlocking SAP Business AI and Activating Joule \n Discover how Joule and SAP Business AI can help organizations streamline processes, enhance decision-making, and increase productivity across the enterprise. Explore the full January EGI schedule in this blog post , which includes dedicated sessions on SAP Business AI and Activating Joule, designed to help accelerate your Cloud ERP transformation journey. \n\n Part 2: MTE Live Sessions \n In addition, we have scheduled below live deep-dive sessions, these sessions provide an opportunity to engage directly with SAP experts and ask questions in real time. \n MTE: Getting Started with SAP S/4HANA: Fundamentals \n Description: This live session provides practical guidance for planning your digital transformation to SAP S/4HANA. You will learn about SAP S/4HANA product features, deployment options, transition paths, the SAP Activate methodology, and available trial options. The course also introduces the SAP S/4HANA user interface and embedded analytics, equipping you with foundational knowledge to begin your transformation journey. \n NA Region: January 27, 2027, 09:30 – 11:15 America/New York time | Register \n MTE: Accelerating User Adoption with SAP's AI-Assisted User Learning and Change Management \n Description: Understand how adoption is a key risk in transformations and investigate the people challenge behind adoption. In this MTE session, you’ll learn how to accelerate adoption through learning and change management and how SAP’s AI-assisted user learning and change management solution can support your adoption journey. \n EMEA Region: January 21, 2027, 10:00– 11:30 CET | Register \n 📝 Note: Access to EGI sessions or MTE live sessions require a one-time registration to SAP Enterprise Support Academy on SAP Learning. \n\n Enhance Your SAP Experience with Value Maps \n Beyond Expert-guided Implementation sessions, SAP Enterprise Support offers additional resources to help you drive innovation. Value maps on SAP Community bring together guidance, recommended actions, and supporting resources to help you decide what to focus on next - all included in your SAP cloud subscription. \n Looking for more e-learning resources on SAP S/4HANA Cloud Private Edition? Visit Cloud ERP Private value map to discover additional learning content and resources. \n To access the Value Map Groups , login to the SAP Community using an S-user ID or a Universal ID. \n 👉 Watch our short demo video , then head over to our page to explore our range of topics and request a call with a value map topic expert for guidance tailored to your goals. \n About the author: \n Icy Huang is a Topic Expert for SAP Enterprise Support value maps, specializing in SAP S/4HANA Cloud. Based in Singapore, Icy has been with SAP since 2007, taking on diverse roles that have largely centered around customer engagement and success across the organization. Now she focuses on helping business accelerate the adoption of SAP S/4HANA Cloud solutions with value map content and SAP Enterprise Support offerings."
+  },
+  {
+   "key": "da44129dd47f7292",
+   "title": "SAP OM: Error \"Validity of object does not match relationship A011\" – Position 8268",
+   "link": "https://community.sap.com/t5/human-capital-management-q-a/sap-om-error-quot-validity-of-object-does-not-match-relationship-a011-quot/qaq-p/14549998",
+   "published": "2026-12-30T14:09:06+00:00",
+   "author": "AMIT_SHARMA01",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Question: \n Hi SAP Experts, \n We are encountering the following error during a batch processing operation in SAP Organizational Management (OM). \n Error message: \n Position 8268: Validity of object 000000223XXX does not match relationship A011 \n Error details: \n Area: SAP Organizational Management (OM) \n Process: Batch Processing \n Program: PAOC_SFI_OM (as displayed in the log) \n Error: Validity of object does not match relationship A011. \n Position: 8268 \n Issue: \n During batch processing, the system throws the above error for a particular organizational object/position. \n It appears that there may be a mismatch between the validity period of the object and the validity period of relationship A011. \n Questions: \n What are the possible reasons for this error in SAP OM? \n How can we identify which object or relationship has an inconsistent validity period? \n Which infotypes or tables should we check to investigate this issue? \n Is there a recommended way to correct the validity dates without affecting existing organizational assignments? \n Could this issue be related to inconsistent or overlapping validity periods in Organizational Management? \n Has anyone encountered a similar issue during SAP OM batch processing? Any suggestions on how to troubleshoot and resolve it would be appreciated. \n Thanks in advance for your help!"
+  },
+  {
+   "key": "adf6e3efb5cae8c9",
+   "title": "Mass migration of historical serialized equipment with ECUS system status in SAP S4 Public Cloud",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/mass-migration-of-historical-serialized-equipment-with-ecus-system-status/qaq-p/14549871",
+   "published": "2026-12-30T12:45:23+00:00",
+   "author": "Esnowy",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello SAP Community, \n We are currently implementing SAP S/4HANA Cloud Public Edition (2608) and defining the migration strategy for historical serialized equipment. \n Our customer needs to migrate approximately 2,000 pieces of equipment corresponding to products sold before the SAP go-live. These products are already at customer premises and are no longer part of the company's inventory. \n We have performed several migration tests using the PM – Equipment migration object in SAP Migration Cockpit, with the following results: \n\n Equipment numbers are successfully generated using internal number assignment. \n\n Material and existing serial numbers are correctly assigned to the equipment. \n\n Customer partner functions (sold-to party and ship-to party) are successfully migrated. \n\n Historical customer warranty start and end dates are correctly migrated. \n\n However, the system status of the migrated serialized equipment is AVLB (Available) instead of ECUS (At Customer) . \n We have also confirmed that assigning customer partner functions during migration does not automatically set the ECUS system status. \n Using the Change Material Serial Number application, we have successfully changed the system status from AVLB to ECUS through the special serial number function Manual Transaction → To Customer . \n However, performing this operation individually for approximately 2,000 serial numbers is not a feasible migration approach. \n Our questions are: \n\n Is there a standard migration approach to create historical serialized equipment directly with the ECUS system status? \n\n Is there a standard mass-processing functionality that allows the execution of the manual transaction \"To Customer\" for multiple serial numbers? \n\n Is there a released API or another supported extensibility option in SAP S/4HANA Cloud Public Edition that allows this operation to be performed in bulk? \n\n Is there an SAP-recommended approach for migrating the customer assignment in the serial number's stock information, in addition to the equipment partner functions? \n Our objective is to correctly represent the historical logistical situation of these serialized products without generating artificial sales documents, goods movements or accounting postings. \n Has anyone faced a similar requirement during a migration project in SAP S/4HANA Cloud Public Edition? \n Any guidance, official documentation or experience with this scenario would be greatly appreciated. \n\n Thank you in advance!"
+  },
+  {
+   "key": "a65e9495c8783952",
+   "title": "Practice with the AI roleplay – Yoodli issue during C_JSD preparation: roleplay doesn't start after",
+   "link": "https://community.sap.com/t5/sap-learning-q-a/practice-with-the-ai-roleplay-yoodli-issue-during-c-jsd-preparation/qaq-p/14549591",
+   "published": "2026-12-30T10:21:47+00:00",
+   "author": "bertrand_romanoe26623",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello everyone, \n I am currently preparing for the SAP Certified Associate – Joule Studio Developer (C_JSD) certification, and I am facing a technical issue with the AI-guided roleplay assessment (Yoodli) that I cannot resolve. \n The problem: I can access the platform and I successfully complete the tech check, but the roleplay does not appear afterwards. I am stuck at this step and cannot start the assessment. \n I contacted SAP support and received standard troubleshooting tips, but none of them match my situation: \n Network: I am not using my company's Wi-Fi. I am preparing from my home, on my personal internet connection. \n Error messages: I have not received any \"This content is blocked\" error. \n Browser settings : I have already allowed insecure content in my browser settings (screenshot available if needed). \n Has anyone experienced a similar problem during the C_JSD assessment, where the tech check passes but the roleplay never loads? If so, how did you solve it? Any advice on additional checks (browser, network, firewall, VPN) or on who to contact for further investigation would be greatly appreciated. \n Thanks in advance for your help! \n Bertrand"
+  },
+  {
+   "key": "06fddeaf79f390c3",
+   "title": "Manage Maintenance Orders (F5241): sold-to party for billable maintenance orders in 2025 FPS03?",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/manage-maintenance-orders-f5241-sold-to-party-for-billable-maintenance/qaq-p/14549590",
+   "published": "2026-12-30T10:20:04+00:00",
+   "author": "Sam_s_a",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello everyone, \n can anyone help with a question about entering the sold-to party in the Manage Maintenance Orders app (F5241)? \n In our system (S/4HANA 2025 FPS01), we cannot find a way to enter it in the app. In IW31/IW32 we use the Partner tab. \n The SAP Road Map Explorer lists \"Service with advanced execution: Create capability for billable maintenance orders\" for Q1 2027, including this app. Does anyone know more about it? \n 1. Will it be delivered with S/4HANA 2025 FPS03? \n 2. Where will the sold-to party be entered in F5241? \n 3. Will it also be saved as a partner in the maintenance order, as in IW32? \n 4. Can an existing service order be assigned when creating the order? \n 5. Is a partner section planned for standard maintenance orders? \n Even an answer to one of these questions would help. If you have solved this in another way, I would also be happy to hear about it. \n Thank you and best regards"
+  },
+  {
+   "key": "96d31f9dd2fb0523",
+   "title": "The substitution rule is not applied during execution of Advanced FCV",
+   "link": "https://community.sap.com/t5/financial-management-q-a/the-substitution-rule-is-not-applied-during-execution-of-advanced-fcv/qaq-p/14549585",
+   "published": "2026-12-30T10:08:18+00:00",
+   "author": "KAANATALAY1",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "The business requirement is to populate the Journal Entry Item Text with the original accounting document number of the valuated document, the relevant fiscal period, and the fiscal year. \n A comparable logic is currently available in our SAP S/4HANA Private Cloud system (PH1). \n However, after configuring the substitution rule and performing a test execution of Advanced Foreign Currency Valuation in Public Cloud, the expected substitution was not applied. The Journal Entry Item Text was not populated according to the configured rule."
+  },
+  {
+   "key": "c70bc902cda3a262",
+   "title": "Not able to Access the practice system for C_JDC",
+   "link": "https://community.sap.com/t5/sap-learning-q-a/not-able-to-access-the-practice-system-for-c-jdc/qaq-p/14549578",
+   "published": "2026-12-30T09:55:33+00:00",
+   "author": "Anuradha_Chilewar",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello, \n I got the practice system for SAP JOUle Studio, however system preparation went in error. Kindly assist with this. \n Thanks"
+  },
+  {
+   "key": "50e34cb9cdae4e23",
+   "title": "SAP BTP Trial account (Our trial environment is temporarily offline)",
+   "link": "https://community.sap.com/t5/technology-q-a/sap-btp-trial-account-our-trial-environment-is-temporarily-offline/qaq-p/14549496",
+   "published": "2026-12-30T08:06:10+00:00",
+   "author": "Nileshv91",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Dear trial users, \n when BTP trial account will work? below link not working for me: \n https://cockpit.hanatrial.ondemand.com/trial/#/home/trial \n Sign In \n SAP BTP Trial (Our trial environment is temporarily offline) \n\n Br, \n Nilesh V."
+  },
+  {
+   "key": "3326b6ccaa8151ed",
+   "title": "C_JSD practice system enrolment does not complete",
+   "link": "https://community.sap.com/t5/technology-q-a/c-jsd-practice-system-enrolment-does-not-complete/qaq-p/14549376",
+   "published": "2026-12-30T05:11:21+00:00",
+   "author": "Marian-1",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Is anyone else unable to enrol in the Joule Studio practice system? After I agree and confirm, I return to the same page and Practice Systems stays empty."
+  },
+  {
+   "key": "7ac4279521e013f0",
+   "title": "Hello from Guru: ABAP developer exploring Clean Core, RAP and AI",
+   "link": "https://community.sap.com/t5/welcome-corner-discussions/hello-from-guru-abap-developer-exploring-clean-core-rap-and-ai/m-p/14549599#M10920",
+   "published": "2026-12-30T10:31:04+00:00",
+   "author": "GuruDuttt_A",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "Hi everyone, I'm Guru, an SAP ABAP developer from India with nearly 6 years of experience. \n\n I work on S/4HANA custom development: RAP, CDS views, BAdIs, user exits, reports and data extraction. On the side, I build AI-assisted tools for ABAP development. I'm also SAP certified as a Generative AI Developer and a Joule Studio Developer. \n\n Topics I follow: \n - S/4HANA, ABAP Cloud and Clean Core \n - RAP and CDS \n - SAP BTP \n - AI in ABAP development \n\n What I'm here for: \n - Swapping Clean Core and RAP best practices from real projects \n - Asking and answering ABAP questions \n - Blogging about AI-assisted SAP development"
+  },
+  {
+   "key": "9e69b2af3d4b6933",
+   "title": "Access Joule Studio",
+   "link": "https://community.sap.com/t5/artificial-intelligence-learning-group-discussions/access-joule-studio/m-p/14549571#M64",
+   "published": "2026-12-30T09:43:38+00:00",
+   "author": "prashantgouda92",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "I'm looking for a way to access Joule Studio on this platform so I can gain hands-on experience with what I've learned. Is access available? If anyone knows how to access it, I'd appreciate your help."
+  },
+  {
+   "key": "5fdde8c714bf39b4",
+   "title": "Mass update Storage Bins in SAP Logistics Management",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/mass-update-storage-bins-in-sap-logistics-management/ba-p/14550178",
+   "published": "2026-12-30T19:19:48+00:00",
+   "author": "Sheeba",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "You have just completed a racking reconfiguration in a full warehouse zone. 40 aisles. 300 bins. The bin types need updating. The capacity values need adjusting. You need to assign pick path sequences for the first time. \n You open SAP Logistics Management, navigate to the first bin, make the changes, and save. Then you move to bin two. Then bin three. At that rate, updating 300 bins will take the rest of the week. \n And somewhere in the middle of that process, someone will make a mistake — enter the wrong value, skip a bin, or lose track of where they were. The manual approach works for small changes. For anything at scale, it creates risk. SAP Logistics Management now gives you a better way. \n What the feature does \n You can now update multiple storage bins at once in the Manage Storage Bins section of the Manage Warehouse Layout app. The process works through a spreadsheet import: you prepare a file with the bin data you want to change, import it into the app, and the system applies your changes across all the bins in the file at once. \n Before the import starts, you select which bin attributes you want to update. This keeps the scope focused — only the attributes you have explicitly chosen are changed. Everything else on those bins stays exactly as it is. \n How to use it — Step by Step \n Here is how the process works. \n Step 1 — Select the attributes you want to update. Before anything is imported, choose which bin attributes the update will apply to. You might be updating bin type only, pick path sequence only, or a combination. Selecting the scope upfront means other attributes on the same bins are not touched, even if your spreadsheet contains additional columns. \n Step 2 — Prepare and import your spreadsheet. Put together your spreadsheet with the bins you want to update and the new values for the selected attributes. Import the file into the Manage Storage Bins section of the Manage Warehouse Layout app. \n\n Step 3 — Review the preview. Once the file is imported, the app shows you a full preview of the data before any changes are made. Any rows with errors — a bin that does not exist, an invalid value, a missing required field — are highlighted clearly. The system blocks the update until every error is resolved. Fix your file, re-import, and check again. \n\n Import: \n\n Step 4 — Confirm or cancel. When the preview is clean, confirm the update. All changes are applied at once. If at any point before confirmation you decide the import is not right, cancel and discard the data entirely. Nothing in the system will have changed. \n\n Four safeguards built into the process \n Each of these four design decisions is deliberate — and together they make mass updates safe to run on a live warehouse layout. \n Focused scope. You choose which attributes to update before the import starts. Even if your spreadsheet contains more data than you need, only the attributes you selected are affected. Other bin settings remain untouched. \n Preview before commit. No changes go into the system until you have reviewed the full picture. The preview gives you one last chance to check that the data is correct before it is applied. \n Error blocking. The system will not let an import proceed while errors exist. There are no partial updates, no silent failures. Every row must be valid before the update runs. \n Cancel at any point. Right up until you click confirm, you can walk away. The imported data is discarded and the warehouse layout remains exactly as it was. There is no pressure to rush the review. \n When this is most useful \n This feature is most valuable in three situations. \n The first is initial layout setup . When a new warehouse goes live or a major zone is commissioned, dozens or hundreds of bins need their attributes set at once. The spreadsheet import turns that from a week-long task into an afternoon. \n The second is rolling out pick path sequences . If you are implementing pick path sequencing across a full aisle or section, mass update is the practical way to assign sequences to all affected bins at once — especially when combined with the Pick Path Sequence feature for storage bins. \n The third is post-racking reconfiguration . When physical changes are made to storage infrastructure, bin types and capacity values need to reflect the new reality quickly. Mass update handles that efficiently. \n Business value and what to do next \n Maintaining a large warehouse layout has always involved a degree of manual overhead. This feature reduces that overhead significantly — without introducing risk. The scope controls, the preview, the error blocking, and the cancel option mean you can run mass updates with confidence, even on a live production system. \n If you are setting up or reconfiguring a warehouse layout in SAP Logistics Management, this feature is worth trying early in the process."
+  },
+  {
+   "key": "94e85979984fe845",
+   "title": "Assign Counters to Physical Inventory tasks in SAP Logistics Management",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/assign-counters-to-physical-inventory-tasks-in-sap-logistics-management/ba-p/14550154",
+   "published": "2026-12-30T18:50:55+00:00",
+   "author": "Sheeba",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "A discrepancy comes up after a physical inventory cycle. The count result does not match the system stock. Someone needs to investigate — but the first question the inventory manager asks has no clear answer: who counted that bin? If your physical inventory tasks do not have a named person attached to them, that question stays open. \n You cannot hold anyone accountable, you cannot determine whether the count was done correctly, and you cannot decide with confidence whether a recount is even necessary. For a process as critical as stock counting, that is a gap that matters. SAP Logistics Management now closes it. \n What counter assignment does \n You can now assign a counter — the named person responsible for performing the count — directly to physical inventory tasks in SAP Logistics Management. This is not just a label. It creates a clear link between a task and the person expected to complete it. The assignment is visible across the inventory process, from planning through execution and recount. SAP has built in three different entry points, so you can assign a counter at whichever stage makes the most sense for your process. \n Three ways to assign a counter \n Here is how each entry point works and when to use it. \n Manage Physical Inventory Tasks — bulk assignment for a full bundle. This is the planning view. If you are a supervisor or inventory manager setting up a counting cycle, open the Manage Physical Inventory Tasks app and assign a counter to all open tasks in a bundle at once. One action, one counter, all tasks covered. \n You can also unassign a counter from the same view if plans change. This entry point is best for pre-cycle preparation when you already know who will be counting which area. \n App: Manage Physical Inventory \n\n Create Physical Inventory Tasks — assign at the point of creation. If responsibilities are agreed before counting begins, specify the counter at the moment the tasks are created in the Create Physical Inventory Tasks app. The counter is built in from the start. This works well for scheduled inventory cycles with pre-planned assignments. \n App: Create Physical Inventory Task \n\n Confirm Count Results — assign specifically for recount. This entry point is the most targeted of the three. When a task is set for recount — perhaps because the first result was unexpected or did not align with system stock — you can assign a different counter to that specific recount task. This is where the audit trail becomes particularly powerful, which the next section covers. \n App: Confirm Count Results \n\n The recount scenario \n A recount is not just a second count. It is a check on the first count. For that check to be meaningful, the recount should ideally be performed by a different person — not the same counter who may have made the original error. With counter assignment in the Confirm Count Results app, you can do exactly that. \n You set the task for recount and assign a different named counter to it. The result is a clear, documented trail: Counter A performed the original count on this date, Counter B performed the recount. That separation is what gives the recount credibility — both for internal review and for any external audit or compliance requirement. \n Flexibility on the floor \n Pre-assignment happens at the planning stage, but plans do not always survive contact with the warehouse floor. Someone calls in sick. A supervisor assigns tasks in advance but a different team member ends up on that aisle. For these situations, SAP Logistics Management builds in practical flexibility: during the actual count, the counter performing the work can overwrite the assigned counter name with their own name. \n This means the system always reflects the actual person who performed the count — not just whoever was scheduled. That distinction matters. An audit trail that shows who was planned to count is useful. One that shows who actually counted is reliable."
+  },
+  {
+   "key": "76ae72d47f8f1d14",
+   "title": "Inbound delivery items with zero quantities in SAP Logistics Management",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/inbound-delivery-items-with-zero-quantities-in-sap-logistics-management/ba-p/14550147",
+   "published": "2026-12-30T18:10:21+00:00",
+   "author": "Sheeba",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "The truck pulls up at the dock. The delivery document shows ten lines. Seven lines have quantities. Three show zero. Someone on the goods receipt team tries to post the receipt for the items that actually arrived — and the system either blocks the posting or throws validation errors. The goods sit in the receiving area while the team tries to work out how to handle the zero-quantity lines. Meanwhile, the carrier is waiting, the dock is occupied, and the putaway team has nothing to work with. It is a situation that happens more often than you might think, and it has caused real friction on warehouse floors for a long time. SAP Logistics Management now handles it cleanly. \n Why zero-quantity lines appear \n Understanding why this happens makes the fix easier to appreciate. When a supplier cannot fulfil all items on a delivery — because stock is unavailable, held for quality inspection, or delayed at their facility — they often do not create a new, separate delivery document for the partial shipment. Instead, they keep the original delivery and set the quantity to zero for the items they cannot ship yet. This is standard supplier behaviour in many industries. \n It keeps the delivery reference intact and avoids creating duplicate paperwork. But in SAP, those zero-quantity lines used to get in the way of posting goods receipt for the items that did arrive. The receiving team had to manually delete lines, wait for a corrected delivery, or build a workaround just to process what was physically in front of them. \n What SAP Logistics Management now does \n SAP Logistics Management now handles mixed deliveries — deliveries that contain both zero-quantity items and items with quantities greater than zero — without requiring any manual workaround. When you process an inbound delivery of this type, the system automatically skips the zero-quantity lines. You only need to post goods receipt for the non-zero items. No manual deletion. No backend correction. No workaround required. The goods that physically arrived are received, warehouse tasks are created for putaway, and stock is updated in SAP S/4HANA for those items only. The zero-quantity lines are not ignored permanently — they stay on the delivery, which we will come to in a moment. \n Walk through it step by step \n Here is how the process works in practice. \n Step 1 — Open the inbound warehouse request. The delivery arrives with ten lines. Seven have quantities. Three show zero. Open the inbound warehouse request in SAP Logistics Management. You will see all ten lines listed — the system does not hide or remove the zero-quantity lines at this stage. \n Step 2 — Create putaway tasks. Trigger task creation for the inbound warehouse request. The system generates putaway tasks only for the seven non-zero quantity items. The three zero-quantity lines are excluded from task creation automatically. No action is needed from you to filter or remove them. \n Step 3 — Confirm warehouse tasks. The picker moves the seven items to their storage locations and confirms the warehouse tasks in SAP Logistics Management. \n Step 4 — Post goods receipt. Post goods receipt for the inbound delivery. The posting goes through without errors. SAP S/4HANA is updated with the received quantities for the seven items. The three zero-quantity lines do not block or affect the posting in any way. \n What happens to the zero-quantity lines \n The zero-quantity lines do not disappear after goods receipt is posted. They remain on the inbound delivery document as open items. When the supplier ships the remaining three items — in a follow-up delivery or as a later partial shipment — those lines are still there, ready to be fulfilled. There is no inconsistency in the system, no manual cleanup to perform, and no need to create a new delivery reference. The process picks up naturally from where the first shipment left off. Your inventory position is accurate. Your delivery document reflects the full picture of what was ordered and what has arrived"
+  },
+  {
+   "key": "e2ba4e3d456de74d",
+   "title": "Visibility of Portlets based on Days in Company: A Dynamic Visibility Approach",
+   "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-members/visibility-of-portlets-based-on-days-in-company-a-dynamic-visibility/ba-p/14545941",
+   "published": "2026-12-30T17:28:50+00:00",
+   "author": "RISHIKA_R",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Hi all, \n I'm Rishika, an SAP SuccessFactors consultant with hands-on work in Employee Central. I enjoy solving configuration challenges and finding simple ways to automate everyday HR processes. This is my second blog in the SAP Community, and I look forward to your feedback. \n Introduction \n Ever wanted employees to see the right portlet at the right time, without any manual updates? For example, one survey should appear 7 days after the hire date, and another after 6 months. \n In this post, you'll learn how to do this by combining a custom field, an onSave rule, a dynamic group filter, permission groups and roles, and a daily Integration Center job. It is intended for consultants and administrators who are familiar with RBP and business rules. \n How permission roles work \n Each permission role has two main parts: the Access Population and the Target Population . Each population is determined either by direct assignment or through a Permission Group, which is based on a filter or condition. Users who match the filter become part of the Permission Role through the Permission Group. \n Now we will walkthrough the implementation step by step. \n Step 1: Create a New Custom Field \n First create a custom field in any portlet. I would recommend you using employment or biographical as they are not effective dated entities. In my case, I have created this field in Biographical Information as “ Days In Company ”. \n\n Step 2: Calculate the Days in Company \n Configure a onSave rule that calculates the days in company with the help of the function “ Get Number of Calendar Days() ” \n\n Step 3: Set up a Dynamic Group Filter \n Go to Manage business Configuration -> Filters -> Dynamic Group Filters -> DGFilters . \n\n Go to permission group filters and add biographical information if not present and then click on the details. \n\n Add the newly created custom field. \n\n Once you save this, the newly created field is now available as a dynamic group filter. \n Step 4: Creation of Permission Group \n Now you can add the condition accordingly. Based on my scenario, I have provided the condition as \n First object: visible only to users with 7 or more days. Filter: Days in Company >= 7 . \n Second object: visible only to users with 6 or more months. Filter: Days in Company >= 180 . \n\n Once the permission groups are created, create the permission role accordingly to your scenario. \n Okay so we have created a dynamic permission group which updates the permission of users based on their days in company. But how does this field gets updated in biographical portlet? An administrator goes and save all users biographical information. LOL. \n So here comes our interesting part!! To update the biographical information automatically daily, we use Integration Center. \n Step 5: Daily Update with Integration Center \n I set up the integration center with Biographical Information as source & target. Why? Because all employees in the company should have biographical information. So our IC touches every user’s bio record daily updating the “Days in Company” field via onSave rule. \n\n Settings: \n Time-based filter: none \n Schedule: daily, early in the morning, so it finishes before the RBP Refresh job runs \n You can also add a filter to select users whose hire date is less than 6 months. \n\n The ordering matters here, check your RBPRefresh job and set up the IC accordingly. So once the IC updates the days, the users are added to the group via RBPRefresh job. \n Conclusion: \n With this setup, access updates automatically based on how many days an employee has been in the company. No one has to save records manually. \n Key points to remember: \n Create a field for the number of days and add it to the dynamic group filter. \n Use an onSave rule to calculate the days, and Integration Center to run it daily. \n Make sure the daily job finishes before the RBP refresh job starts. \n Edge cases and alternatives \n Rehires: This setup does not cover rehires. If a rehire gets a new hire date, the day count may start again, so test this before using it for rehired employees. \n No Biographical Information portlet: You can use the Employment Information portlet instead, as it is also not effective dated. Set up the field, rule and Integration Center job there. \n Existing employees: If your job only picks up employees who joined in the last 6 months, run it once for all employees first so older employees also get a value. \n Survey end date: With the condition \"7 days or more\", the survey group keeps the employee even after the survey is filled. If access should end, add an upper limit to the condition. \n Have you done this in a different way? Share your feedback and questions in the comments."
+  },
+  {
+   "key": "1080b2e1904624f3",
+   "title": "Identifier Perception and Key Group Creation Mechanism in erwin During SAP PowerDesigner Migration",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/identifier-perception-and-key-group-creation-mechanism-in-erwin-during-sap/ba-p/14550080",
+   "published": "2026-12-30T17:27:00+00:00",
+   "author": "Anondomoy",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Why does an empty Identifier_1 in SAP PowerDesigner become an XPK Key Group in erwin, while a populated Identifier_1 retains its original name and attributes? In this blog, I explore an interesting identifier-handling behaviour observed during SAP PowerDesigner to erwin migration using the MIMB bridge, connecting the migration outcome with erwin's native Key Group creation and naming conventions. I also discuss why understanding this distinction is important for accurate migration validation and avoiding false-positive mismatches."
+  },
+  {
+   "key": "119e0416240356dc",
+   "title": "S/4HANA Service: order looks healthy, nothing posts to Controlling - six checks in order",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/s-4hana-service-order-looks-healthy-nothing-posts-to-controlling-six-checks/ba-p/14549946",
+   "published": "2026-12-30T17:26:03+00:00",
+   "author": "Fahrettin",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "The service order saves and releases cleanly, there is no internal order behind it, and nothing reaches Controlling. The cause is almost never in the order. Here is the determination table that decides it, and the six checks to run in order."
+  },
+  {
+   "key": "9ec388b45c7cc817",
+   "title": "Opening the VSR Black box in SAP Transportation Management with AI",
+   "link": "https://community.sap.com/t5/supply-chain-management-blog-posts-by-sap/opening-the-vsr-black-box-in-sap-transportation-management-with-ai/ba-p/14550119",
+   "published": "2026-12-30T17:05:43+00:00",
+   "author": "SaundattikarR",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "One of the most difficult questions to answer in an SAP Transportation Management workshop often comes immediately after a successful planning run. “I can see what the optimizer did. Can you tell me why it did that?” \n There’s no error message to investigate. The freight units have been planned. The freight orders are available in the transportation cockpit. The planner has reviewed the result and would have done something differently. \n Now comes the difficult part. The planner can explain, in a couple of sentences, why they would have combined two shipments, used a different means of transport or waited until tomorrow to dispatch a vehicle. How easily can we explain the plan TM has just proposed? \n That question is what led me to explore a new use for AI in transportation planning. What if an AI agent could read the technical records of a Vehicle Scheduling and Routing (VSR) run and explain the result in the language of a transportation planner? \n The custom feature I’m sharing here, AI Analysis of VSR Run , does that by bringing together the optimizer input, the log files and the solution returned to TM. It gives users a way to investigate a planning decision while the question is still fresh. \n The part of planning we rarely see \n Before we start automatic planning, we have considerable visibility. We can examine the freight units, their quantities, pickup and delivery windows, available resources, means of transport (MTr), transportation lanes and calendars. We can review the planning profile and discuss how we want to balance transportation costs and service requirements. \n Once planning finishes, visibility returns. We can inspect the freight orders, stop sequences, schedules, resource assignments and utilization. We can also see which freight units remain unplanned. \n It’s the interval between those two views that has made VSR feel like a black box for so many users. \n During that interval, VSR works with the planning problem TM has passed to it. Some assignments may already be fixed. Some resources may be unavailable for the required period. A seemingly attractive option may be unable to serve a destination. Among feasible plans, the relative costs and penalties influence which solution VSR returns. \n A freight order shows the outcome of those interactions. It rarely tells you which of them mattered. And when a planner points to a vehicle that was not used, there may be nothing on the resulting freight order that explains its absence. \n The evidence is there. Finding it is the hard part. \n Anyone who has investigated a VSR run in detail will be familiar with optimizer logs and traces. RCC_LOG provides a starting point for that investigation. Getting to the log is usually the easy part. \n Imagine trying to answer a straightforward question. “We have a cheaper option on this lane. Why didn’t VSR use it?” \n The planner knows the lane and the means of transport. The trace may refer to an internal vehicle type, a location index or a technical identifier. The information needed to interpret that message may sit in a separate input table. The cost of the selected tour may appear in the output under a different identifier again. \n Before comparing costs, someone has to establish whether the cheaper option even reached the optimizer. If it did, was it available to the freight units in question? Could it meet the delivery window after accounting for loading, transit and unloading? Did it have enough capacity? Was the price the planner had in mind actually represented in the planning costs? \n All of those questions can lead to the same visible outcome. The cheaper option is absent from the plan. Each answer, however, calls for a different action. \n This is why a successful run can be harder to explain than a failed one. There may be no single error to find. The explanation has to be assembled from several perfectly valid pieces of information. \n How an AI agent connects the evidence \n A language model can turn a technical warning into a readable sentence. A planner usually needs to know whether that warning had anything to do with the freight order they’re looking at. \n The agent can search across the run data, match identifiers, group recurring messages, perform calculations and trace assignments from input to output. It can then use those results to explain the planning outcome and point the user back to the supporting evidence. \n What did VSR actually receive? \n The analysis starts with the data supplied for that specific run. This matters because the transportation network a consultant sees today may differ from the one used when the planner ran optimization yesterday. \n Consider a vehicle type that the business expected to be available. If it’s absent from the captured input, the investigation moves upstream. We need to understand how TM selected and prepared the planning data. Comparing that vehicle’s costs with the selected vehicle’s costs would take us in the wrong direction. \n Which decisions were still open? \n Being present in the input doesn’t automatically make a freight unit available for reassignment. A fixed relationship can leave VSR with very little freedom. Similarly, an option listed in the input can be removed during preprocessing if it cannot be used for the relevant demand. \n By linking these messages to the affected business objects, the agent can make a distinction that is easy to miss in the cockpit. Some parts of a plan are decisions VSR made. Others are decisions VSR was asked to preserve. \n What influenced the cost of the solution? \n Planners often use the word “cost” to mean the amount a carrier will charge. In a VSR discussion, we need to understand the objective used for that particular run. A fixed tour cost, distance-related cost, time-related cost or penalty can change how two feasible plans compare. \n The analysis can separate the values that were measured from those that contributed to the objective. For example, a run can report travel distance even when the distance cost is zero. In that situation, saving 50 miles offers no direct distance-cost advantage. It could still shorten the journey enough to meet a delivery window or avoid an additional tour. \n That’s a much more useful answer to “Why didn’t it choose the shorter route?” than a generic explanation that VSR minimizes total cost. \n Which warnings deserve attention? \n A recurring warning can dominate a log simply because the same property is missing on many resources. A message that appears once can explain the entire outcome for a particular freight unit. \n The agent can group the recurring messages and put them in context. An undefined vehicle dimension deserves attention if the business relies on dimensional fit. If the investigation concerns a weight limit, the capacity recorded for the vehicle and the combined freight unit weight may be far more relevant. \n For the person investigating the run, the starting point changes from “Which of these hundreds of messages should I read?” to “Which evidence relates to the decision I’m questioning?” \n What a good explanation sounds like \n Let’s return to the planner who expected two shipments to travel together. A technical message indicating that an order was ignored can be particularly confusing when the planner can see that very order in the result. \n Once the agent connects the message to the original assignment, the explanation can be as simple as this. “The freight unit was already fixed to an existing tour when this run started. VSR kept that assignment. The spare capacity you see on the other vehicle was available for freight that could still be reassigned.” \n That last sentence is what makes the explanation useful. It connects the technical reason to the planner’s perfectly reasonable observation about unused capacity. We can now ask whether the assignment was supposed to be fixed. We can leave the cost settings alone. \n How much of the black box can we open? \n One design choice I consider essential is making it clear where an explanation comes from. The analysis distinguishes findings stated in the data from conclusions inferred by the agent. References to log lines and output fields give a consultant a way to verify the finding. \n Take a vehicle that arrives at exactly the time a warehouse opens. The schedule and calendar may suggest that the opening time influenced the plan. A recorded waiting period or a scheduling message would give us stronger evidence. Without it, the honest answer is that the timing is consistent with the calendar. We still don’t know whether another constraint produced the same arrival time. \n The same principle applies to alternatives. A smaller vehicle would require multiple trips. That calculation can explain why a low per-trip cost is misleading. It doesn’t establish that VSR explicitly constructed, priced and rejected that exact combination during its search. \n The agent can explain what the available records support. Where the question is “What would VSR have done if we changed this constraint?”, a controlled planning run is still the best way to find out. \n What changes for the people using TM? \n For a transportation planner, the first benefit is being able to challenge a result before manually changing it. If a delivery has been scheduled a day later than expected, the planner can look for the relevant receiving hours, acceptable delivery window and applicable penalties before moving the stop. \n For a functional consultant, the analysis helps narrow the investigation. An expected option missing from the input, an option excluded during preprocessing and an option that appears expensive under the active cost settings lead to three very different conversations. \n For an implementation team, I see particular value during user acceptance testing. When an experienced dispatcher and VSR produce different plans, ask the dispatcher to explain their choice. Then use the analysis to identify what the system knew. Often the most interesting discovery is a business rule the dispatcher has applied for years and nobody thought to capture during design. \n That is also how I would measure the value of this feature. How quickly can a planner and a consultant agree on the reason for a surprising result? Can they identify the next thing to check without having an optimizer specialist reconstruct the entire run? \n From accepting a plan to understanding it \n When a planner disagrees with a freight order, I want to be able to put two explanations side by side. Here’s why the planner would have done it differently. Here’s what VSR received, what it was allowed to change and what its cost model rewarded. \n Once we can have that conversation, we can decide whether the plan makes sense, whether the input needs correcting or whether our planning model is missing something the business cares about. \n For me, that’s what opening the VSR black box means. The next time someone points at a freight order and asks “Why?”, we can start with that freight order and follow the evidence back to the decision. \n Which VSR decision would you most like TM to explain to your planners? \n A look at the AI analysis \n These excerpts show how the same run appears at different levels of detail, from the overall result to the evidence behind each freight order. \n 1. Summary \n Log Summary \n 2. Input \n Input Data \n 3. Freight Order 1 \n Fixed FO - No participation in the Planning run \n 4. Freight Order 2 \n\n Conclusion \n For years, the VSR optimizer has been one of the most powerful yet least understood capabilities of SAP Transportation Management. With AI-powered analysis, we now have an opportunity to change that. By translating complex technical logs into meaningful business insights, we can give planners and consultants unprecedented visibility into what the optimizer considered, which constraints influenced the outcome, and why a particular solution emerged. This opens the door to faster troubleshooting, better-informed configuration decision"
+  },
+  {
+   "key": "6623071801f8d736",
+   "title": "Blurring the Border Between SuccessFactors Integration Consultants and CPI Developers with AI",
+   "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-members/blurring-the-border-between-successfactors-integration-consultants-and-cpi/ba-p/14550111",
+   "published": "2026-12-30T16:33:07+00:00",
+   "author": "Berg_Song",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "What happens when a SuccessFactors Integration Consultant—without a deep CPI development background—pairs domain knowledge with a general-purpose LLM (Gemini) to deliver a real, multi-iFlow SAP Cloud Integration project end to end? From requirement analysis and 20+ XSLT/Groovy artifacts to local Python offline simulation and AMS handover, here is how AI is blurring the border between integration consultants and CPI developers—and what I hope SAP opens up next."
+  },
+  {
+   "key": "f22e41a30ab1f930",
+   "title": "Rust on SAP BTP, Part Three: Bringing an ABAP Cloud Playground to the Browser and Beyond",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/rust-on-sap-btp-part-three-bringing-an-abap-cloud-playground-to-the-browser/ba-p/14550104",
+   "published": "2026-12-30T16:22:19+00:00",
+   "author": "thomas_jung",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "In Part One and Part Two of this series, we explored bringing pure Rust to SAP BTP and compiling our tutorial engine to WebAssembly. In Part Three, we tackle a point of friction every ABAP developer knows well: wanting to try out modern ABAP Cloud, analytical ABAP SQL, Managed RAP, or upcoming 2611 and 2702 syntax without waiting to provision an entire backend system just to run three lines of code. \n\n Meet sap-tutorials/abap-cloud-rs, a pure-Rust (#![forbid(unsafe_code)]) ABAP Cloud (Language Version 5) and CDS compiler, relational SQL engine, Managed RAP runtime, and flat-bytecode virtual machine built on top of Nils Lutz's open-source kirigami parser. Right up front, I am very clear about what it is and what it is not: it is a strict, compile-time-capped educational sandbox, never a production ABAP runtime, built as a zero-friction on-ramp to real SAP BTP ABAP Environment and SAP S/4HANA Cloud systems. \n Instead of cross-compiling ABAP to JavaScript, we built a purpose-built stack-based bytecode VM with deterministic loop fuel limits, indexed local variable slots, and O(1) hashed tables (yielding up to 70.35x native and 30.49x WebAssembly speedups) in a single 680 KB gzipped WASM bundle. Best of all, that one pure-Rust core powers eight different developer surfaces at once: the standalone browser Playground with an interactive /h Time-Travel Debugger, lazy-loaded interactive playgrounds embedded inside developers.sap.com tutorials, real IDE connections from both SAP's official VS Code extension (SAPSE.adt-vscode) and Eclipse ADT, a live ADT-compatible MCP server ( https://developers.sap.com/mcp/abap ) so AI coding assistants actually compile and test ABAP Cloud code, a single-binary Clean Core CLI linter, and two experimental prototyping harnesses for standalone OData V4 microservices and ABAP Cloud business rules running inside SAP CAP. \n\n Try the Playground live: https://developers.sap.com/abap-playground/"
+  },
+  {
+   "key": "fdbeaf25f75da253",
+   "title": "JPK_MAG(2) with SAP DRC– preparation of the S/4Hana system for new reporting requirements.",
+   "link": "https://community.sap.com/t5/financial-management-blog-posts-by-sap/jpk-mag-2-with-sap-drc-preparation-of-the-s-4hana-system-for-new-reporting/ba-p/14522082",
+   "published": "2026-12-30T14:59:05+00:00",
+   "author": "Piotr_1",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "JPK_MAG(2) with SAP Document and Reporting Compliance – preparation of the S/4HANA system for new reporting requirements. \n Description of the new requirements for JPK_MAG(2). \n Configuration of settings for JPK_MAG(2) reporting in the S/4HANA with SAP DRC. \n Description of the process for generating the JPK_MAG(2) report."
+  },
+  {
+   "key": "4721cc9086b52be2",
+   "title": "Joule Work: Web, Desktop, Mobile - One Product, Three Formats — Why SAP Ships All Three",
+   "link": "https://community.sap.com/t5/spend-management-blog-posts-by-sap/joule-work-web-desktop-mobile-one-product-three-formats-why-sap-ships-all/ba-p/14549967",
+   "published": "2026-12-30T15:04:21+00:00",
+   "author": "Praveen_Rohan",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "You're a Procurement leader. SAP just walked you through Joule Work. You liked what you saw — but then came the product page: Web. Desktop. Mobile. Three apps, one name. Your immediate reaction: \"Do I really need all three? Or is this just the same thing repackaged for different screens?\" \n Fair instinct. But the answer is no — these aren't three copies of the same product. Each format exists because it solves a different problem for a different user, in a different context. Here's how to think about it."
+  },
+  {
+   "key": "c99287ebd889c48a",
+   "title": "Rewiring for SAP Datasphere to SAP Business Data Cloud (BDC)",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/rewiring-for-sap-datasphere-to-sap-business-data-cloud-bdc/ba-p/14548567",
+   "published": "2026-12-30T15:10:50+00:00",
+   "author": "FernandaFroelich",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "**Updated December 2026** \n Symptom : You need to move your SAP Datasphere (DSP) tenant from the BTP Cockpit to SAP Business Data Cloud (BDC). This process is commonly known as rewiring. \n Highlights : \n You don't have to go through this process alone! Take advantage of the SAP BDC Onboarding team's support to guide you every step of the way. If you're interested, please fill out this form , and a BDC Onboarding Advisor will contact you soon. \n Not all SAP Datasphere tenants need to go through this process. Only tenants provisioned through the BTP Cockpit (Self-Service Provisioned Systems) are required to do so. \n The rewiring is a commercial remapping, NOT a technical migration. The tenant stays the same (URL, data center, configurations, etc). \n Once the rewiring is complete, the DSP consumption will be reported under SAP BDC for the next reporting cycle. \n The rewiring process can take up to 12 hours. \n The rewiring of TDD Datasphere/SAC tenants (partner tenants) is not supported by SAP; for more details, click here . \n Free plans for DSP are not supported. If you want to rewire a service currently on a free tier, please upgrade to a paid plan before proceeding. \n Requirements : \n You are a Super Admin or Cloud Admin with BDC installation access (SAP CLOUD GENERIC) with edit rights in SAP for Me. You can find more information here . \n You are a Super Admin or Subaccount Admin for the subaccount in which the DSP was provisioned in BTP Cockpit. \n Your BTP Cockpit, where you provisioned DSP, and the SAP BDC contract must be associated with the same customer ID. \n Your SAP BDC Cockpit must be provisioned in the same data center as your rewired DSP tenant. \n If you have multiple DSP tenants, you need to perform this operation for each of them. \n Resolution : \n 1. Provision the SAP BDC Cockpit in SAP for Me (guidance is here ). The BDC Cockpit must exist in the same data center as the rewired tenant. Wait until it shows as \" Ready \". \n 2. Log in to your BTP Cockpit, go to \" Account Explorer \", then open the DSP subaccount. \n 3. Click \" Instances and Subscriptions \". \n 4. Go to the \" Instances \" section, click the three dots \" ... \" in the DSP tenant line, then \" Update \". Please note that the DSP line needs to be in the Instances section, not Environments. \n 5. Click \" Next \". \n 6. Copy the following sample code into the JSON field under \" Parameters \", then click \" Update Instance \". {\n\n\"rewire_tenant\": \"true\"\n\n} \n 7. The \" Instance Status \" changes to \" Update in Progress \", indicating that the rewiring process has started. Leave this page open; we will come back in step 9. \n 8. Go back to the BDC page in SAP for Me. Update the page after a few minutes (~15 min). Wait until you have a new resource group named \" Business Data Cloud - Rewired \" and a new line for the specific rewired DSP tenant. If the Status is \" Ready \" for the DSP, you can continue to step 9. \n 9. Go back to the DSP subaccount in BTP Cockpit (the previously opened page in step 7). Go to \" Instances \" and click the three dots \" ... \" in the DSP tenant line, then \" Delete \". \n 10. Click \" Delete \" for the pop-up \" Delete Service Instance \". \n 11. Wait until the line for the DSP tenant disappears. Once it is gone, the rewiring process is complete. If applicable, you can delete the entire subaccount. Please note that you need to remove the environment line first, then the subaccount itself. \n\n Image 01 \n Image 02 \n\n Image 03 \n\n Image 04 \n\n Image 05 \n\n Image 06 \n\n Image 07 \n\n Image 08 \n Image 09 \n\n Image 10 \n\n Image 11 \n\n Sources : \n Updating Your SAP Datasphere and SAP Analytics Cloud Subscriptions to SAP Business Data Cloud \n 3745687 - SAP BDC Rewiring FAQ \n 3793312 - Unable to trigger rewiring of a SAP Datasphere subscriptions in BTP Cockpit due missing subaccount privileges"
+  },
+  {
+   "key": "0454e925e24f52bf",
+   "title": "From Agents to Apps to Mobile :: Understanding SAP's Full Development Landscape",
+   "link": "https://community.sap.com/t5/technology-q-a/from-agents-to-apps-to-mobile-understanding-sap-s-full-development/qaq-p/14550176",
+   "published": "2026-12-30T19:15:33+00:00",
+   "author": "GouthamiR",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Introduction \n As SAP moves deeper into the AI-first, agent-driven era, it is easy to focus only on what agents do — and lose sight of the broader platform that makes it all possible. This post is a quick, practical guide to understanding how agents run, how apps are built, and how mobile fits into the picture — all within the SAP ecosystem. \n 1. Where Do Agents Run? Joule Studio Runtime vs. Customer-Managed Environments \n When a Joule agent executes, it needs a runtime environment the infrastructure that actually runs the agent logic. \n SAP offers two paths: \n SAP Managed - Joule Studio Runtime \n The default and simplest path. SAP manages everything: \n Memory Service : context retention across conversations \n Observability : real-time monitoring of agent behaviour \n AI Core : the LLM and reasoning engine \n Agents connect outward via the Agent Gateway to LoB systems, MCP servers, and other integrations. \n Customer Managed - Additional Runtime Environments \n For teams that need more control or already have BTP infrastructure, SAP supports three additional runtimes: Runtime Best For \n Cloud Foundry Scalable cloud-native microservices \n Kyma Kubernetes-based containerised workloads \n ABAP Environment ABAP-based extensions and integrations \n\n 2. Programming Models - CAP vs. RAP \n Regardless of runtime, SAP provides two primary programming models for building business applications: Model Description \n CAP (Cloud Application Programming Model) Node.js / Java-based, runs on Kyma or Cloud Foundry, ideal for modern cloud-native apps \n RAP (ABAP RESTful Application Programming Model) ABAP-based, runs on the ABAP environment, ideal for teams already invested in ABAP \n Both models are designed to work seamlessly with SAP Fiori for the user interface layer. \n\n 3. SAP Fiori - The UI Standard \n SAP Fiori is SAP's design system and UI framework the consistent, role-based user experience layer across all SAP applications. \n Fiori provides ready-to-use page templates that developers can configure rather than build from scratch: Page Type Purpose \n List Report Browse and filter large sets of records \n Worklist Action-oriented task lists \n Object Page Detailed view of a single business object \n Overview Page KPI-driven dashboard with actionable cards \n Analytical List Page Combined analytics + transactional list in one view \n For most enterprise use cases, these templates cover 80–90% of what teams need significantly accelerating development. \n\n 4. Mobile - The Four Pillars \n SAP's mobile strategy is built on four complementary tools: Tool Role Best For \n SAP Mobile Services Cloud backend — auth, sync, notifications, offline, lifecycle Build, Manage, Monitor \n SAP Build Apps Low-code/no-code app builder for iOS, Android, Web Build and Automate \n SAP Mobile Start Native central entry point to all SAP enterprise apps Central Entry Point \n SAP Mobile Cards Micro-app framework delivering contextual data as push cards Notifications, Approvals, Quick Reference \n\n 5. Choosing the Right Mobile Development Approach \n This is the question most project teams struggle with. Here is a quick comparison: MDK BTP SDK for iOS BTP SDK for Android \n Development Style No-code/Low-code (WYSIWYG) Pro-code (Swift) Pro-code (Java/Kotlin) \n IDE Business App Studio / VS Code Xcode Android Studio \n OS Access Limited Robust Robust \n UI Control Limited (predefined templates) Robust Robust \n Offline Support Yes (OData) Yes (OData) Yes (OData) \n Best Use Case Rapid enterprise apps Highly tailored native iOS apps Highly tailored native Android apps \n Simple rule of thumb: \n Need something fast and reusable across iOS + Android? → MDK \n Need a deeply customised, consumer-grade iOS app? → BTP SDK for iOS \n Need a deeply customised, consumer-grade Android app? → BTP SDK for Android \n\n Summary Layer What it covers \n Agent Runtime Joule Studio (SAP Managed) or Cloud Foundry / Kyma / ABAP (Customer Managed) \n Programming Models CAP (cloud-native) or RAP (ABAP-based) \n UI Framework SAP Fiori — 5 standard page types \n Mobile Platform Mobile Services + Build Apps + Mobile Start + Mobile Cards \n Mobile Dev Approach MDK (low-code) vs. BTP SDK for iOS/Android (pro-code)"
+  },
+  {
+   "key": "f553e20b0651ca53",
+   "title": "Jouele Work not working for Desktop Mode",
+   "link": "https://community.sap.com/t5/technology-q-a/jouele-work-not-working-for-desktop-mode/qaq-p/14550079",
+   "published": "2026-12-30T15:40:27+00:00",
+   "author": "RK99",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello Everyone, \n Greetings! \n I am unable to access Joule Work Platform on Desktop. There is an issue when trying to go into Products and Portfolio unlike the mention of the step by step process for downloading the Platform as per the User Guide Manual. Can you please assist me for the same? \n Thank you, \n Angshuman"
+  },
+  {
+   "key": "d4c9ce444a6c2712",
+   "title": "How to gain practical SAP S/4HANA experience as an aspiring Functional Consultant?",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/how-to-gain-practical-sap-s-4hana-experience-as-an-aspiring-functional/qaq-p/14550075",
+   "published": "2026-12-30T15:23:40+00:00",
+   "author": "skeprat",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello SAP Community, \n I have a background in software testing, business systems, stock reconciliation and process automation, but no direct professional SAP experience. \n I'm currently learning SAP S/4HANA Sourcing and Procurement and exploring Joule Studio, with the aim of transitioning into SAP functional consulting and business analysis. \n I would appreciate guidance on: \n\n Accessible SAP practice environments for hands-on learning. \n\n Realistic end-to-end procurement scenarios to practise. \n\n Essential configuration, integration and business process knowledge. \n\n Relevant certifications and portfolio projects for entering the SAP ecosystem. \n\n How SAP Business AI and Joule skills complement traditional ERP functional consulting. \n What practical learning roadmap would experienced SAP professionals recommend for someone with my background? \n Thank you for your guidance."
+  },
+  {
+   "key": "ef37b76b75ecab0c",
+   "title": "Antigravity IDE - Cannot activate the 'SAP Fiori Tools - Service Modeler'",
+   "link": "https://community.sap.com/t5/technology-q-a/antigravity-ide-cannot-activate-the-sap-fiori-tools-service-modeler/qaq-p/14550064",
+   "published": "2026-12-30T14:54:46+00:00",
+   "author": "VICENTERJ",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Cannot activate the 'SAP Fiori Tools - Service Modeler' extension because it depends on an unknown 'saposs.sap-ux-sap-systems-ext' extension."
+  },
+  {
+   "key": "c4c629b79e052b8e",
+   "title": "Beyond Go-Live: Why Hypercare Planning Matters in SAP Projects",
+   "link": "https://community.sap.com/t5/technology-q-a/beyond-go-live-why-hypercare-planning-matters-in-sap-projects/qaq-p/14549833",
+   "published": "2026-12-30T12:35:56+00:00",
+   "author": "reinitathomas",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "In every SAP implementation, Go-Live is one of the most anticipated milestones. Months of planning, design, development, testing and coordination finally lead to the moment when the system becomes available for business users. \n But does a successful Go-Live mean the project is truly successful? \n Not necessarily. \n The real challenge often begins after Go-Live, when business users start working with the system in their day-to-day activities. This is where Hypercare becomes important. \n What makes Hypercare so important? \n Hypercare is the period immediately following Go-Live during which additional support is provided to ensure that the system functions as expected and business operations continue without major disruption. \n During implementation, most scenarios are validated through testing. However, once the system goes live, actual business transactions can bring unexpected situations to the surface. \n Some common challenges include: \n\n Users facing difficulties while executing business transactions. \n\n Issues with data accuracy or migration. \n\n Unexpected system errors or integration failures. \n\n Delays in processing business-critical activities. \n\n Users requiring additional guidance and support. \n\n Issues that were not identified during UAT. \n These situations are not always signs of a failed implementation. In many cases, they are part of the transition from a controlled testing environment to actual business operations. \n What matters is how effectively these situations are managed. \n Hypercare should be planned well before Go-Live \n One thing that is often overlooked is that Hypercare planning should not start after Go-Live. \n It should be part of the project planning process itself. \n A few important areas need attention: \n 1. Clearly defined support ownership \n Every issue needs an owner. Whether it is a functional, technical, integration or data-related issue, the support team should know who is responsible for investigating and resolving it. \n 2. Defined support timelines \n The duration of Hypercare, support availability, escalation timelines and expected response times should be agreed upon in advance. \n 3. Issue tracking and prioritisation \n Not every issue has the same business impact. Critical business disruptions need immediate attention, while minor issues can be addressed based on agreed priorities. \n A structured issue tracker helps the project team monitor open issues, ownership, ageing and resolution status. \n 4. Knowledge transfer \n The transition from the implementation team to the support team should be properly managed. Relevant documentation, known issues, configuration details and resolution approaches should be shared. \n 5. Clear exit criteria \n Hypercare should not end simply because the planned support period is over. \n The project team should evaluate whether critical issues have been resolved, business operations are stable, users are comfortable with the system and the support team is ready to take ownership. \n The Project Management Perspective \n From a project management perspective, Hypercare involves much more than monitoring technical issues. \n It requires continuous coordination between the client, functional consultants, technical teams, business users and support teams. \n There are several things a project manager needs to keep an eye on: \n\n Are critical issues being resolved within the agreed timelines? \n\n Are there recurring issues that indicate a bigger underlying problem? \n\n Is the client comfortable with the current system performance? \n\n Are the business users able to perform their daily activities? \n\n Is the support team prepared to take over once Hypercare ends? \n Regular status reviews and transparent communication help ensure that everyone has the same understanding of the project's stability. \n Another important aspect is stakeholder alignment. The client and delivery team should have a common understanding of the Hypercare scope, support duration, responsibilities and exit conditions. \n Without this alignment, even a technically stable project can face unnecessary challenges during closure and transition. \n A successful Go-Live is only one part of the journey \n One of the biggest takeaways from SAP implementations is that delivering the system is not the same as delivering business value. \n The real success of an implementation is reflected in how effectively the organisation can use the system after Go-Live. \n Hypercare provides that bridge between implementation and business-as-usual operations. \n It gives users the confidence to adopt the new system, helps teams address unexpected challenges and ensures that the transition is managed in a structured manner. \n Final Thoughts \n Go-Live is an important achievement, and every project team deserves recognition for reaching that milestone. \n However, the journey does not end there. \n A well-planned Hypercare phase can make the difference between simply going live and achieving a stable, successful implementation. \n Because at the end of the day, a successful SAP project is not just about putting a system into production. It is about making sure the business can confidently run on it."
+  },
+  {
+   "key": "dba731fcb1438ffd",
+   "title": "Hello from the UK: student building PODs in SAP Digital Manufacturing",
+   "link": "https://community.sap.com/t5/welcome-corner-discussions/hello-from-the-uk-student-building-pods-in-sap-digital-manufacturing/m-p/14549625#M10921",
+   "published": "2026-12-30T11:05:15+00:00",
+   "author": "MaximilianWarren",
+   "tags": [],
+   "feed": "SAP Community discussions",
+   "kind": "discussion",
+   "text": "Hi everyone, I'm Max, a Computer Science student at Cardiff University on a year-long software engineering placement. I work on SAP Digital Manufacturing, mostly building PODs. I'm hoping to share what I've learned so far and pick up tips from people who've been doing it longer. If you work with POD 2.0, I'd love to hear what you're building."
+  },
+  {
+   "key": "46bdf8272bfacc90",
+   "title": "SAP BW or BW/4HANA: Understanding and Managing the 2 Billion SID Limit for Master Data",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-bw-or-bw-4hana-understanding-and-managing-the-2-billion-sid-limit-for/ba-p/14550193",
+   "published": "2026-12-31T03:21:45+00:00",
+   "author": "kalaiarasu_thirunavukkara",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Introduction \n Have you ever encountered a situation where an SAP BW or BW/4HANA system starts running out of available SID values for an InfoObject? This is a key challenge in large-scale SAP BW environments, especially for customers managing high-volume master data and rapidly growing transactional datasets. \n SAP BW uses Surrogate IDs (SIDs) to internally represent characteristic values. These SIDs are maintained as 4-byte signed integers (INT4). Consequently, the maximum positive SID value is 2,147,483,647 . Once an InfoObject approaches this technical limit, the system can no longer generate new SID values beyond the maximum supported range. This can eventually impact master data processing and data loads. \n In this article, we will explore why the SID limit exists, how to monitor SID consumption, and the different SID distribution scenarios. We will also discuss short-term and long-term preventive measures, master data deletion and SID renumbering considerations, and key precautions to keep in mind when working with SID number ranges. \n 1. Understanding the SID Limitation \n In SAP BW, a SID (Surrogate ID) is an internally generated numeric identifier associated with a characteristic value. \n The SID is represented using the data element RSSID, with the underlying data type INT4. Therefore, the maximum positive SID value available for an InfoObject is 2,147,483,647. This is a technical limitation of the underlying data type. It cannot be overcome simply by extending the number range interval in SNRO. It is important to understand that this limitation applies to the SID-based representation of characteristic values, not to the overall storage capacity of SAP HANA. \n\n 2. When Should We Start Monitoring SID Consumption? \n Waiting until the SID number range is exhausted is not recommended. Proactive monitoring is essential, especially for InfoObjects that experience continuous master data growth. \n The following thresholds provide a useful planning guideline: \n SID Consumption Recommended Action \n 1 billion Start evaluating future growth and architecture \n 1.5 billion Begin proactive remediation planning \n 1.9 billion Immediate attention and remediation planning required \n Monitoring tools and reports \n The following programs can help monitor SID consumption: \n ZSAP_SIDMAXGET \n Use this program to identify the maximum SID values and monitor consumption by number range. \n Run it periodically, depending on the rate of master data growth. \n ZSAP_SIDVALDISTRIB \n This program helps analyze the distribution of SID values across the available number range. \n Understanding the SID distribution is particularly important because two InfoObjects with similar SID consumption can have completely different remediation requirements. \n The relevant SAP Note referenced in the technical material is 1331403 . \n Always verify the latest available program versions and applicable SAP corrections before implementation. \n Additionally, monitor the EarlyWatch Alert (EWA) KPI: \n 3047569 – EWA – BW KPI Alert (Maximum SIDs for InfoObjects) \n This provides another opportunity to identify potential SID-related issues before they become critical. \n 3. Understanding Different SID Distribution Scenarios \n Not every SID exhaustion situation has the same root cause. \n Analyzing the SID distribution is one of the most important steps before selecting a remediation strategy. \n The following scenarios illustrate common patterns. \n Scenario C_ALL: All SID Numbers Are Used \n In this scenario, the available SID range is completely consumed, with no meaningful gaps for reuse. \n Example: \n 1, 2, 3, 4, 5, 6, ... 9,999,998, 9,999,999, 10,000,000 \n Possible reason: Continuous master data growth and complete utilization of the available number range. \n Recommended approach: \n Remodeling should be considered. There is no straightforward SID compaction workaround when all available numbers are already occupied. One possible architectural approach is to introduce a new characteristic and gradually transition the relevant data models and dependent objects to it. Carefully evaluate the impact on existing providers, transformations, queries, and reporting . \n Scenario C_1: One Continuous Block of Numbers \n Example: 1,000,001, 1,000,002, 1,000,003, 1,000,004, 1,000,005 \n Possible reason: \n Repeated deletion and reloading of master data, resulting in a continuous block of SID values being allocated. \n Potential approach: \n If the existing master data and dependent usage are completely removed and the conditions are satisfied, resetting the relevant number range status may be considered. However, this should never be treated as a routine administrative activity. The number range status must align with actual SID usage to avoid duplicate SID generation and data inconsistencies. \n Scenario C_2: Clusters of Consecutive Numbers with Large Gaps \n Example: 101, 102, 104, 910, 915, 916, 10,121, 10,124 \n Possible reason: \n Number range buffering can contribute to gaps in SID allocation. Excessive buffering or allocation of unused buffered numbers can result in fragmented SID distribution. \n Recommended approach: \n Review number range buffering. The technical material highlights checking table TNRO for relevant BIM0* objects, including the buffering configuration and NOIVBUFFER values. A SID compaction approach using ZSAP_SIDHI2LO may also be evaluated. This program is intended to move existing higher SID values into unused lower SID intervals. Its execution requires controlled assessment and should not be treated as a routine customer-run activity. \n Scenario C_3: SID Numbers Distributed with Small Gaps \n Example: 2, 3, 13, 14, 25, 27, 38, 39, 67, 69 \n Possible reason: \n Regular deletion of selected master data values followed by loading new master data. \n Recommended approach: \n Evaluate SID renumbering using ZSAP_SIDHI2LO, subject to SAP Development assessment and approval. The objective is to utilize available lower SID ranges more efficiently. \n 4. Short-Term Preventive Measures \n 4.1 Review SAP Notes and Corrections \n Make sure the relevant corrections are implemented. \n The following SAP Notes are referenced in the technical material: \n\n 2530410 – [BW Central KBA] HowTo proceed in case the number range limit of an InfoObject is reached. \n\n 3341495 – BW4: Gaps in SIDs seen during master data attribute update. \n\n 3253251 – Classic master data update: Runtime optimization in \"Generate Navigation Data\" step ineffective. \n\n 2982254 – Gaps between SIDs in an InfoObject. \n Review the applicable corrections and dependencies for your SAP BW or BW/4HANA release. \n 4.2 Review Number Range Buffering \n Analyze the number range configuration and determine whether buffering is contributing to unnecessary SID gaps. \n Avoid changing buffering settings without understanding their impact on number allocation and system behavior. \n 4.3 Evaluate Master Data Deletion \n Unused master data values may occupy SID entries even when they are no longer required. \n The report RSDMDD_DELETE_BATCH or RSDMDD_DELETE_BATCH_PACKAGE can be used to identify and delete eligible master data entries. Please review notes 1370848 , 2066288 , and 2951612 . \n Before actual deletion, execute the report in simulation mode. This report helps identify the number of selected records, the number of used and unused SIDs, and potential opportunities for master data deletion. \n\n An important consideration is that master data values still referenced by transactional data cannot simply be deleted. If necessary, evaluate archiving or deleting historical transactional data according to business retention and reporting requirements. After transactional data is removed or archived, master data deletion can help release unused SID entries. \n\n 5. Long-Term Architectural Considerations \n When SID consumption continues to increase, short-term housekeeping will not provide a sustainable solution. Evaluate the following architectural alternatives . \n 5.1 High Cardinality \n High Cardinality is an important option for characteristics expected to contain a very large number of distinct values. \n A characteristic configured with High Cardinality does not maintain persistent SID values or a SID table. \n Instead, it can only be used in InfoProviders that store the characteristic key rather than the SID value. \n However, High Cardinality comes with important restrictions. Such characteristics cannot be used in SAP HANA analysis processes, as compounding parents, navigation attributes, or in hierarchies. \n Therefore, High Cardinality should be considered during data model design, not as an automatic solution for an existing SID exhaustion problem. Review the applicable SAP BW/4HANA documentation before making this architectural decision. \n 5.2 Remodeling \n If SID utilization is approaching the technical maximum and there is insufficient free space for SID rearrangement, remodeling may become necessary. \n Consider the following questions: \n\n Is persistent SID generation really required for the characteristic? \n\n Can High Cardinality be used? \n\n Can the characteristic be redesigned? \n\n Can dependent InfoProviders be remodeled? \n\n Can the reporting architecture accommodate a new characteristic? \n Assess the impact on existing data models and reporting dependencies before implementing a remodeling strategy. \n 6. Master Data Deletion: Important Execution Considerations \n The report RSDMDD_DELETE_BATCH is an important tool for identifying and removing unused master data entries. \n However, it is important to understand its operational behavior. \n\n Does master data deletion require system downtime? \n The deletion process does not inherently require full system downtime. However, data deletion and data loading cannot take place simultaneously. Therefore, data loads into the affected InfoProviders should be completed or paused while the deletion process is running. \n Can reporting be impacted? \n Reporting activities are not affected because the deletion process removes only master data records that are not used in transactional data. Records that are actively used in reporting remain unaffected. Nevertheless, appropriate testing and impact assessment are recommended before execution. \n 7. SID Renumbering: A Controlled Remediation Approach \n For fragmented SID distributions, SID renumbering may provide an opportunity to consolidate existing SID values into lower available ranges. \n The program ZSAP_SIDHI2LO is referenced for this purpose. \n However, SID renumbering is not a simple number range adjustment. \n It is a system-wide operation involving the SID table and dependent InfoProviders. \n The technical recommendations include the following considerations. \n 7.1 SAP Development Involvement \n For C_2 and C_3 scenarios, the recommended approach is to open an SAP support incident and have SAP Development evaluate the actual system situation. Avoid executing the renumbering program independently without an approved and controlled approach. \n 7.2 Understand the Execution Timeline \n A useful planning estimate mentioned in the technical material is approximately three million rows per day. However, the actual execution time depends on the number of SIDs to be renumbered, the number of dependent InfoProviders, the number of SID-containing providers, master data usage, and persistent SID requirements. If there are more than ten usages, execution can slow down. Running the process in a test system can help estimate realistic execution time. If the estimated execution time exceeds a few days, remodeling should be seriously considered as an alternative. \n 7.3 Freeze Relevant Data Loads \n During SID renumbering, data loads and data activation involving the affected InfoObject are not permitted. Appropriate operational planning is therefore essential. \n 7.4 Post-Renumbering Activities \n After completing the SID renumbering, adjust the SID number range status to a value higher than the highest SID currently available in t"
+  },
+  {
+   "key": "ea94d97b9aae1d9c",
+   "title": "JS Storefront remains accessible after enabling maintenance mode on Cloud Portal",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/js-storefront-remains-accessible-after-enabling-maintenance-mode-on-cloud/ba-p/14550219",
+   "published": "2026-12-31T03:01:37+00:00",
+   "author": "Timothy_Li",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Symptom \n\n After setting the JS Storefront service to maintenance mode, the storefront remains accessible \n Environment \n\n SAP Commerce Cloud \n Reproducing the Issue \n\n Set the JS Storefront service to maintenance mode \n Access JS Storefront \n Cause \n\n Because the CSR js storefront runs in the browser, previously loaded javascript assets are cached and continue to run \n Resolution \n\n In addition to JS Storefront, set the API service to maintenance mode as well."
+  },
+  {
+   "key": "56452cb1a7e512e7",
+   "title": "Gmail, Yahoo and Outlook Sender Rules: Checklist for SAP Engagement Cloud (Emarsys)",
+   "link": "https://community.sap.com/t5/crm-and-cx-blog-posts-by-members/gmail-yahoo-and-outlook-sender-rules-checklist-for-sap-engagement-cloud/ba-p/14549966",
+   "published": "2026-12-30T13:41:47+00:00",
+   "author": "azman2",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Gmail, Yahoo and Outlook now junk or reject bulk email that fails their sender rules. This checklist covers SPF, DKIM, DMARC alignment, one-click unsubscribe and spam complaint limits, and shows where each one sits in SAP Engagement Cloud (Emarsys Edition)."
+  },
+  {
+   "key": "571865a20cbe44ab",
+   "title": "在IAS启用Two-Factor Methods的情况下，硬件设备的型号或要求",
+   "link": "https://community.sap.com/t5/supply-chain-management-q-a/%E5%9C%A8ias%E5%90%AF%E7%94%A8two-factor-methods%E7%9A%84%E6%83%85%E5%86%B5%E4%B8%8B-%E7%A1%AC%E4%BB%B6%E8%AE%BE%E5%A4%87%E7%9A%84%E5%9E%8B%E5%8F%B7%E6%88%96%E8%A6%81%E6%B1%82/qaq-p/14550244",
+   "published": "2026-12-31T05:15:39+00:00",
+   "author": "omega-ou",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi， \n 我在IAS启用 Two-Factor Methods的情况下，如果我选择了TOTP或者其他类型。在中国，应该什么型号或品牌的硬件设备来接收动态密码？"
+  },
+  {
+   "key": "9db78684f759cba6",
+   "title": "How to delete my own comment?",
+   "link": "https://community.sap.com/t5/questions-about-sap-websites/how-to-delete-my-own-comment/qaq-p/14550221",
+   "published": "2026-12-31T03:05:13+00:00",
+   "author": "Timothy_Li",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "I don't see a delete button in the context menu"
+  },
+  {
+   "key": "7107a036c4769ce0",
+   "title": "Are there some help doc or materials of Spartacus for beginner?",
+   "link": "https://community.sap.com/t5/crm-and-cx-q-a/are-there-some-help-doc-or-materials-of-spartacus-for-beginner/qaq-p/14550214",
+   "published": "2026-12-31T02:35:57+00:00",
+   "author": "jianfeng",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "more and more customers adopt SAP composable storefront - aka Spartacus, \n as a CSM or a customer facing role, is there a high-level design architecture docs for me to better understand this solution? \n any luck?"
+  },
+  {
+   "key": "f22eb9e86339f364",
+   "title": "PL_Elixir-O and KSeF collective identifier",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/pl-elixir-o-and-ksef-collective-identifier/qaq-p/14550207",
+   "published": "2026-12-31T01:52:28+00:00",
+   "author": "krzysztof_trybowski",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi all, \n the (supposedly) standard solution for filling the KSeF collective identifier in PL_Elixir-O is to fill in FPAYHX-REF05. This has an unwanted side effect that it sets Order Class to \"53\", like it was a split payment. \n My proposed way to deal with this is to edit the node \"VAT_SPLIT_NOT_USED\" and change the condition there to: \n FPAYHX REF05 CS '/VAT/': \n\n It seems to work on my initial tests, I attach the XMLs of the DMEE/DMEEX trees. \n\n Has anyone experimented with this already? \n Do you know what the SAP official approach for this will be?"
+  },
+  {
+   "key": "5fcf8b8bf022bf18",
+   "title": "Joule Studio Practice System Access Issue",
+   "link": "https://community.sap.com/t5/questions-about-sap-websites/joule-studio-practice-system-access-issue/qaq-p/14550138",
+   "published": "2026-12-30T17:47:49+00:00",
+   "author": "AK_56-11",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi SAP team, \n I registered for the free certification voucher to complete the SAP Certified – Joule Studio Developer (C _ JSD) certification and successfully completed the one-hour Introducing Joule Studio learning module. \n However, I am experiencing an issue accessing the Hands-on Practice for Joule Studio Developer system. \n Issue description \n\n After several attempts to access the practice system due to capacity limitations, the Accept button became available. \n\n I immediately accepted the terms and conditions, expecting to be redirected to the Joule Studio environment. However, the browser remained on the same page. \n\n I did not receive any email confirmation, system access credentials or provisioning notification. \n\n Upon refreshing the page, the following message was displayed: \n Looks like we're at capacity right now. All available seats for this system are currently in use. Seats are available on a first-come, first-served basis. The next seat will be available on December 18-XXXXXX \n Subsequently, I noticed that the Hands-on Practice for Joule Studio Developer activity was marked as Completed on the Developing with Joule Studio learning journey, even though I had neither accessed the practice system nor performed any hands-on exercises. \n Seeking help on this issue."
+  },
+  {
+   "key": "1c5d07255a1709a1",
+   "title": "E-Way Bill 14-Digit Change (IN): Fix \"E-Way Bill number length is invalid\" in J1IGEBILL NOTE 3870612",
+   "link": "https://community.sap.com/t5/questions-about-sap-websites/e-way-bill-14-digit-change-in-fix-quot-e-way-bill-number-length-is-invalid/qaq-p/14550088",
+   "published": "2026-12-30T15:57:21+00:00",
+   "author": "Sagar4215",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello Community, \n From 1 January 2027, the E-Way Bill number in India changes from 12 to 14 digits. After implementing the SAP Notes for this change, every E-Way Bill number was rejected in our system. Here is the cause and the solution. \n Issue \n After implementing SAP Notes 3860169 (v4), 3864360 (v4) and 3865557, both 12-digit and 14-digit numbers gave the error \"E-Way Bill number length is invalid\". The same error comes in the standard transaction J1IGEBILL (bulk upload). \n Root cause \n The problem is in class J_1IG_CL_EBILL, method PREP_VALID_FILE_DATA (line 325 in our system): \n IF strlen( l_ebillno ) NE 12 OR strlen( l_ebillno ) NE 14. \n This condition is always true. A 12-digit number is not 14, and a 14-digit number is not 12, so every number is rejected. \n When I skipped only this check in the debugger in a test system, the number was saved correctly in table J_1IG_EWAYBILL_2. \n My suggestion to SAP \n I raised a case with SAP, shared the debugger proof, and suggested changing OR to AND: \n IF strlen( l_ebillno ) NE 12 AND strlen( l_ebillno ) NE 14. \n Solution \n SAP has now released SAP Note 3870612 - E-Way Bill India: Issue fix for E-Way Bill length changes. The note corrects the condition from OR to AND, as I suggested. The related KBA is 3870819. \n Release status (30.12.2026) \n S4CORE 106 to 109: correction available in Note 3870612 \n S4CORE 103 and ECC (SAP_APPL 617/618): not covered yet; we have requested the correction from SAP \n What to do \n Check the condition in the above method in your system. \n Implement the latest version of Note 3870612 through SNOTE. \n Test J1IGEBILL with both a 12-digit and a 14-digit number. \n If the note is not valid for your release, raise a case with SAP and refer to this note. \n Also check your custom Z programs, tables, forms and interfaces for a fixed 12-digit length, as the note corrects only the standard code. \n I will update this post when SAP provides the correction for the other releases. If you have already received it, please share it in the comments. \n Regards, \n Sagar Darade"
+  },
+  {
+   "key": "651a51b5265a85a5",
+   "title": "Error when delimiting Infotype 1001\" during data replication from SF to ECC",
+   "link": "https://community.sap.com/t5/human-capital-management-q-a/error-when-delimiting-infotype-1001-quot-during-data-replication-from-sf-to/qaq-p/14550325",
+   "published": "2026-12-31T07:57:30+00:00",
+   "author": "Gayathri_V26",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Facing the following error during replication \n Error when delimiting Infotype 1001\" during data replication from SF to ECC"
+  },
+  {
+   "key": "fb176e903370a19c",
+   "title": "Resource Scheduling (RSH) for Project System",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/resource-scheduling-rsh-for-project-system/qaq-p/14550268",
+   "published": "2026-12-31T06:17:01+00:00",
+   "author": "A_Siva-07",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi Experts, I have a question regarding Resource Scheduling (RSH) in SAP S/4 Hana 2025 FPS01 Private Cloud edition, we can use RSH for Maintenance Order Planning and execution that is the standard feature. I have a client requirement where I need to use RSH for Project System (PS) Module for Shutdown/Turnaround and as well as normal project maintenance execution. Currently they are using third party software for scheduling part for both PS and PM. They want to replace it with RSH. \n Can anyone confirm on this and if there is a way can you share your comments here with any supporting SAP blogs or knowledge article."
+  }
+ ],
+ "triage": {
+  "0": {
+   "i": 0,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Business-value essay on capacity gained from agentic AI in SuccessFactors HR; no developer content."
+  },
+  "1": {
+   "i": 1,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Brazilian HR report validating income-tax statement data against eSocial; a functional payroll reconciliation tool, not development."
+  },
+  "2": {
+   "i": 2,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Functional walkthrough of discrete manufacturing MRP through production order confirmation in S/4HANA PP."
+  },
+  "3": {
+   "i": 3,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Registration announcement for S/4HANA Cloud Private Edition live implementation sessions; event promotion only."
+  },
+  "4": {
+   "i": 4,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Batch processing error in OM (PAOC_SF) about object validity versus relationship A011; HR master data issue."
+  },
+  "5": {
+   "i": 5,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Migration strategy question for about 2,000 historical serialized equipment records in S/4HANA Public Cloud."
+  },
+  "6": {
+   "i": 6,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Certification prep issue: Yoodli AI roleplay for C_JSD does not start; exam logistics, not development."
+  },
+  "7": {
+   "i": 7,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Asks where to enter sold-to party in F5241 billable maintenance orders; functional service process question."
+  },
+  "8": {
+   "i": 8,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Substitution rule for Advanced FCV journal entry text not firing; configuration issue in FI valuation."
+  },
+  "9": {
+   "i": 9,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Cannot access the C_JDC practice system after receiving it; certification access problem."
+  },
+  "10": {
+   "i": 10,
+   "category": "BTP & ABAP Cloud",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks when the SAP BTP trial environment will be back online; account availability, not development."
+  },
+  "11": {
+   "i": 11,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "C_JSD Joule Studio practice system enrolment stays empty after confirming; certification access issue."
+  },
+  "12": {
+   "i": 12,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Self-introduction from an ABAP developer exploring Clean Core, RAP and AI; no technical content."
+  },
+  "13": {
+   "i": 13,
+   "category": "AI & Joule",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks how to get access to Joule Studio for hands-on practice; access request, no technical content."
+  },
+  "14": {
+   "i": 14,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Mass maintenance of storage bins in SAP Logistics Management for racking changes; warehouse master data process."
+  },
+  "15": {
+   "i": 15,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Assigning counters to physical inventory tasks in SAP Logistics Management; warehouse process configuration."
+  },
+  "16": {
+   "i": 16,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Handling zero-quantity inbound delivery items in SAP Logistics Management; goods receipt business process."
+  },
+  "17": {
+   "i": 17,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "SuccessFactors Employee Central portlet visibility by days in company; configuration-level dynamic rule approach."
+  },
+  "18": {
+   "i": 18,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Explains how empty identifiers in PowerDesigner become erwin XPK key groups during MIMB migration; modeling tool migration."
+  },
+  "19": {
+   "i": 19,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Six-step checklist for why S/4HANA service orders do not post to Controlling; functional determination configuration."
+  },
+  "20": {
+   "i": 20,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Explaining VSR optimizer decisions in SAP Transportation Management with AI; functional planning analysis."
+  },
+  "21": {
+   "i": 21,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Consultant builds multi-iFlow SAP Cloud Integration project with Gemini, XSLT/Groovy artifacts and local Python offline simulation."
+  },
+  "22": {
+   "i": 22,
+   "category": "BTP & ABAP Cloud",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Browser-based ABAP Cloud playground for trying Managed RAP, ABAP SQL and 2611/2702 syntax without provisioning a system."
+  },
+  "23": {
+   "i": 23,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Configuring SAP DRC for Polish JPK_MAG(2) reporting requirements; tax compliance configuration, not development."
+  },
+  "24": {
+   "i": 24,
+   "category": "AI & Joule",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Marketing explainer on why Joule Work ships as web, desktop and mobile for business users."
+  },
+  "25": {
+   "i": 25,
+   "category": "Analytics & Data",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Steps to rewire an SAP Datasphere tenant from BTP cockpit to SAP Business Data Cloud; admin migration."
+  },
+  "26": {
+   "i": 26,
+   "category": "AI & Joule",
+   "in_scope": true,
+   "importance": 2,
+   "one_liner": "Overview of SAP's developer landscape covering agents, app building and mobile development within the SAP ecosystem."
+  },
+  "27": {
+   "i": 27,
+   "category": "AI & Joule",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "User cannot reach Joule Work desktop product page; business-user access issue, not development."
+  },
+  "28": {
+   "i": 28,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Career advice on moving from testing into SAP functional consulting; no developer content."
+  },
+  "29": {
+   "i": 29,
+   "category": "Developer Tools & DevOps",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Antigravity IDE cannot activate SAP Fiori Tools Service Modeler due to an unknown saposs.sap-ux-sap-systems-ext dependency."
+  },
+  "30": {
+   "i": 30,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "General article on why hypercare planning matters after SAP go-live; project management, not development."
+  },
+  "31": {
+   "i": 31,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Student introduces themselves as building PODs in SAP Digital Manufacturing; social intro, no technical detail."
+  },
+  "32": {
+   "i": 32,
+   "category": "Analytics & Data",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Managing the 2-billion SID limit for BW and BW/4HANA master data InfoObjects; BW administration topic."
+  },
+  "33": {
+   "i": 33,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Commerce JS storefront stays reachable after maintenance mode because browser-cached JavaScript assets persist."
+  },
+  "34": {
+   "i": 34,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Checklist for Gmail, Yahoo and Outlook bulk sender rules in SAP Emarsys; marketing email deliverability."
+  },
+  "35": {
+   "i": 35,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks which hardware token works in China for TOTP two-factor on SAP Identity Authentication Service."
+  },
+  "36": {
+   "i": 36,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks how to delete own comment; community forum usage question."
+  },
+  "37": {
+   "i": 37,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Requests beginner architecture docs for Spartacus composable storefront; a CSM-oriented overview request."
+  },
+  "38": {
+   "i": 38,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Polish localization question on filling KSeF collective identifier via FPAYHX-REF05 and changing Elixir-O condition."
+  },
+  "39": {
+   "i": 39,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Cannot access the Joule Studio practice system after completing the learning module; certification access issue."
+  },
+  "40": {
+   "i": 40,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "India E-Way Bill 14-digit change causes J1IGEBILL length rejections; fix via SAP notes, compliance localization."
+  },
+  "41": {
+   "i": 41,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Error delimiting Infotype 1001 during SuccessFactors to ECC data replication; HR integration configuration issue."
+  },
+  "42": {
+   "i": 42,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Asks whether Resource Scheduling (RSH) can be used for Project System shutdown and maintenance planning in S/4HANA 2025."
+  }
+ },
+ "deep": {
+  "21": {
+   "summary": "A SuccessFactors Integration Consultant without a deep CPI development background describes delivering a multi-iFlow SAP Cloud Integration project end to end with a general-purpose LLM (Gemini) as the main development aid. The scope covers requirement analysis, more than 20 XSLT and Groovy artifacts, local Python-based offline simulation, and handover to an AMS (Application Management Services) team. The teaser does not show the actual prompts, code, test results, or what went wrong along the way, so the detail available is limited to the outline.",
+   "key_points": [
+    "Author is a SuccessFactors integration consultant, not a CPI developer by background",
+    "Gemini is used as a general-purpose LLM across the project lifecycle",
+    "Deliverable is a multi-iFlow SAP Cloud Integration project with more than 20 XSLT and Groovy artifacts",
+    "Local Python offline simulation is used to test logic outside the tenant",
+    "The project ends with AMS handover, so maintainability is part of the scope",
+    "The author asks what SAP should open up next, which is a product wish rather than a technical finding"
+   ],
+   "technical_details": [
+    "SAP Cloud Integration (CPI) iFlows",
+    "XSLT mapping artifacts",
+    "Groovy script artifacts",
+    "Local Python simulation harness (details not given in the text)",
+    "SuccessFactors integration context"
+   ],
+   "why_it_matters": "It is a realistic example of domain consultants using LLMs to produce integration artifacts they would not otherwise write. The useful questions for a trainer are the ones the teaser leaves open: how the LLM output was validated, how the offline simulation matched tenant behaviour, and how the artifacts were documented for AMS.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use it as a discussion case on AI-assisted integration development. Ask students to list what a reviewer must check in LLM-generated Groovy and XSLT (null handling, exception handling, message header and property use, namespace handling in XSLT) and how they would test an iFlow offline before deployment. The post supplies the scenario but not the evidence, so students should ask for the evidence.",
+   "quality": 2
+  },
+  "22": {
+   "summary": "The author presents abap-cloud-rs, a pure-Rust educational ABAP Cloud (Language Version 5) and CDS compiler with a relational SQL engine, Managed RAP runtime, and bytecode VM, built on Nils Lutz's kirigami parser. It is explicitly a strict, compile-time-capped sandbox and not a production ABAP runtime. The same core is exposed through a browser Playground, embedded tutorial playgrounds, VS Code and Eclipse ADT connections, an ADT-compatible MCP server, a Clean Core CLI linter, and two experimental prototypes (OData V4 and CAP business rules). Performance figures are the author's own and the post gives no benchmark method.",
+   "key_points": [
+    "Scope is clearly stated as an educational sandbox, not a production ABAP runtime",
+    "Implements ABAP Cloud Language Version 5, a CDS compiler, a relational SQL engine and Managed RAP in Rust",
+    "Uses a stack-based bytecode VM with deterministic loop fuel limits and indexed local slots instead of transpiling to JavaScript",
+    "One pure-Rust core serves eight surfaces, including an MCP server and IDE connections",
+    "Build is a single 680 KB gzipped WASM bundle",
+    "Claimed speedups (70.35x native, 30.49x WebAssembly) are the author's and are not backed by method details in the text"
+   ],
+   "technical_details": [
+    "Repository: sap-tutorials/abap-cloud-rs, #![forbid(unsafe_code)]",
+    "Parser: kirigami (Nils Lutz)",
+    "Syntax mentioned: ABAP Cloud Language Version 5, analytical ABAP SQL, Managed RAP, 2611 and 2702 syntax",
+    "VM: stack-based bytecode, deterministic loop fuel limits, indexed local variable slots, O(1) hashed tables",
+    "Interactive /h Time-Travel Debugger in the browser Playground",
+    "IDE connections: SAPSE.adt-vscode (SAP VS Code extension) and Eclipse ADT",
+    "MCP endpoint: https://developers.sap.com/mcp/abap",
+    "Clean Core CLI linter, single binary"
+   ],
+   "why_it_matters": "It gives trainers a zero-setup way to show ABAP Cloud, CDS and Managed RAP concepts without a provisioned ABAP environment. The MCP endpoint is relevant for teaching how AI assistants can compile and test ABAP Cloud code against a real-ish checker. Students still need to know that the sandbox does not match SAP's runtime, so it should not be used to judge production behaviour or performance.",
+   "is_release_or_announcement": true,
+   "developer_problem": "Developers want to try ABAP Cloud, CDS, and RAP syntax quickly without provisioning a full ABAP Environment or S/4HANA Cloud system.",
+   "teaching_angle": "Use the browser Playground to demonstrate ABAP Cloud restrictions and analytical ABAP SQL in a short exercise. Then show the Time-Travel Debugger for stepping through a VM run. Ask students to compare the sandbox's results with a real ABAP Environment, and to explain why a sandbox's semantics may differ from SAP's runtime.",
+   "quality": 3
+  },
+  "29": {
+   "summary": "A developer reports that the SAP Fiori Tools - Service Modeler extension cannot be activated in Antigravity IDE. The error says it depends on an unknown extension, saposs.sap-ux-sap-systems-ext. The post has no replies or diagnosis in the text, so the cause and fix are not stated.",
+   "key_points": [
+    "Error is an extension dependency failure, not a Fiori or service-modelling error",
+    "Required dependency is named as saposs.sap-ux-sap-systems-ext",
+    "The text shows no answer, workaround, or version details",
+    "The IDE is Antigravity, not standard VS Code or Eclipse ADT"
+   ],
+   "technical_details": [
+    "Extension: SAP Fiori Tools - Service Modeler",
+    "Missing dependency: saposs.sap-ux-sap-systems-ext",
+    "Host IDE: Antigravity IDE"
+   ],
+   "why_it_matters": "It flags a compatibility risk for SAP developers using VS Code-derived or third-party IDEs. Extensions from SAP's marketplace may depend on companion extensions that a fork does not install or resolve the same way. The post itself does not confirm this.",
+   "is_release_or_announcement": false,
+   "developer_problem": "The Fiori Tools Service Modeler cannot be activated in Antigravity because a dependency extension (saposs.sap-ux-sap-systems-ext) cannot be found.",
+   "teaching_angle": "Use it to discuss extension dependency resolution in VS Code-based IDEs. Ask students to check whether the dependency is installed, whether the IDE uses the same extension marketplace, and whether the required extension is available for that IDE. Students should verify any fix themselves, since none is given here.",
+   "quality": 2
+  },
+  "26": {
+   "summary": "Despite being tagged as a question, the post is an overview guide to SAP's development landscape. It covers where Joule agents run (Joule Studio Runtime or customer-managed Cloud Foundry, Kyma, or ABAP Environment), CAP versus RAP, the five standard Fiori page types, the four mobile tools, and a comparison of MDK with the BTP SDKs for iOS and Android. It is a useful orientation, but it is high-level and some claims are unsourced.",
+   "key_points": [
+    "Joule agents run on Joule Studio Runtime (SAP managed) or on customer-managed runtimes: Cloud Foundry, Kyma, or ABAP Environment",
+    "CAP runs on Kyma or Cloud Foundry (Node.js or Java); RAP runs on the ABAP environment",
+    "Five standard Fiori page types: List Report, Worklist, Object Page, Overview Page, Analytical List Page",
+    "Mobile tools: SAP Mobile Services, SAP Build Apps, SAP Mobile Start, SAP Mobile Cards",
+    "MDK is low-code with limited OS access and UI control; BTP SDKs for iOS (Swift) and Android (Java/Kotlin) are pro-code",
+    "The claim that Fiori templates cover 80-90% of needs has no source"
+   ],
+   "technical_details": [
+    "Joule Studio Runtime components: Memory Service, Observability, AI Core, Agent Gateway",
+    "Customer-managed runtimes: Cloud Foundry, Kyma, ABAP Environment",
+    "Programming models: CAP (Node.js/Java) and RAP (ABAP)",
+    "Fiori page types: List Report, Worklist, Object Page, Overview Page, Analytical List Page",
+    "Mobile: MDK (Business Application Studio or VS Code), BTP SDK for iOS (Xcode), BTP SDK for Android (Android Studio)",
+    "Offline support via OData is listed for all three mobile approaches"
+   ],
+   "why_it_matters": "It gives a single map of SAP's agent, app and mobile options, which is useful for architecture discussions. However, it does not explain how the runtimes differ in operational terms (for example, how Agent Gateway connects to ABAP back ends), so it is a starting point rather than a decision guide.",
+   "is_release_or_announcement": false,
+   "developer_problem": "Teams need to know where agents run, whether to use CAP or RAP, and which mobile tool to pick, but the SAP landscape is spread across many products.",
+   "teaching_angle": "Use the tables as a starting map for a platform-overview session. Ask students to justify CAP versus RAP for a given project, and to pick MDK or a BTP SDK from stated requirements such as UI control and OS access. Ask them to verify the unsourced 80-90% claim against SAP documentation.",
+   "quality": 3
+  }
+ },
+ "digest": {
+  "headline": "A Rust-built ABAP Cloud sandbox runs in the browser, while integration and tooling posts raise questions about validation and IDE compatibility.",
+  "overview": "This is a thin day for core ABAP: four items were read in full. The most relevant is abap-cloud-rs, an educational ABAP Cloud, CDS and Managed RAP sandbox written in Rust [22]. The others are an AI-assisted Cloud Integration project [21], a map of SAP's agent, app and mobile options [26], and an unanswered extension activation error in Antigravity IDE [29].\n\nFor trainers, the sandbox is useful for zero-setup demos, but it is not SAP's runtime and should not be used to judge behaviour or performance [22]. The AI integration story describes what was delivered but shows no prompts, code or test results, so treat it as a discussion case and not as evidence [21].",
+  "top_stories": [
+   {
+    "title": "abap-cloud-rs: ABAP Cloud, CDS and Managed RAP in a browser sandbox",
+    "summary": "A pure-Rust educational compiler with a relational SQL engine, Managed RAP runtime and bytecode VM, built on Nils Lutz's kirigami parser. It is offered as a browser Playground, VS Code and Eclipse ADT connections, an ADT-compatible MCP server and a Clean Core CLI linter, among other surfaces.",
+    "why_it_matters": "You can demo concepts without provisioning a system. It is a capped sandbox, not a production ABAP runtime, and the published speedup figures come with no benchmark method.",
+    "priority": 1,
+    "refs": [
+     22
+    ]
+   },
+   {
+    "title": "Multi-iFlow Cloud Integration project built with an LLM",
+    "summary": "A SuccessFactors consultant without a deep CPI background reports delivering a project with more than 20 XSLT and Groovy artifacts, using Gemini, local Python simulation and an AMS handover.",
+    "why_it_matters": "Domain consultants are producing code they might not otherwise write. The teaser does not show how the output was validated or how well the simulation matched the tenant.",
+    "priority": 2,
+    "refs": [
+     21
+    ]
+   },
+   {
+    "title": "One map of agent runtimes, CAP vs RAP, Fiori page types and mobile tools",
+    "summary": "An overview post: Joule agents run on Joule Studio Runtime or on customer-managed Cloud Foundry, Kyma or ABAP Environment. CAP runs on Kyma or Cloud Foundry, RAP on the ABAP environment.",
+    "why_it_matters": "A reasonable starting point for architecture discussions. It is high-level, and the claim that Fiori templates cover 80-90% of needs is unsourced.",
+    "priority": 2,
+    "refs": [
+     26
+    ]
+   },
+   {
+    "title": "Fiori Tools Service Modeler fails to activate in Antigravity IDE",
+    "summary": "The error reports a dependency on an unknown extension, `saposs.sap-ux-sap-systems-ext`. No reply, cause or fix is given.",
+    "why_it_matters": "It points to a possible compatibility risk when using SAP extensions outside standard VS Code, though the post does not confirm the cause.",
+    "priority": 3,
+    "refs": [
+     29
+    ]
+   }
+  ],
+  "releases": [
+   {
+    "title": "abap-cloud-rs (educational sandbox)",
+    "summary": "Repository `sap-tutorials/abap-cloud-rs`. Targets ABAP Cloud Language Version 5 with CDS, analytical ABAP SQL and Managed RAP, ships as a single 680 KB gzipped WASM bundle and includes a Time-Travel Debugger in the Playground. The OData V4 and CAP business rules pieces are experimental prototypes.",
+    "refs": [
+     22
+    ]
+   }
+  ],
+  "deep_dives": [
+   {
+    "title": "What an ABAP Cloud sandbox can and cannot teach you",
+    "explanation": "abap-cloud-rs reimplements a slice of the ABAP stack in Rust: a parser (Nils Lutz's kirigami), a CDS compiler, a relational SQL engine, a Managed RAP runtime and a stack-based bytecode VM [22]. It compiles to its own bytecode instead of transpiling to JavaScript, with indexed local variable slots, O(1) hashed tables and deterministic loop fuel limits.\n\nThe fuel limit matters in class. Execution is deliberately capped, so a long loop can stop in the sandbox for a reason that belongs to the sandbox and not to your ABAP logic. The author states plainly that this is an educational sandbox and not a production ABAP runtime [22].\n\nTreat every result as a hypothesis to confirm on a real system. An independent implementation can differ in SQL semantics, RAP behaviour and error handling. The post also mentions 2611 and 2702 syntax [22], so check that anything you demo exists on your students' release, for example ABAP Platform 2023.\n\nDo not use the 70.35x native or 30.49x WebAssembly speedups in teaching material as performance facts. They are the author's figures and the post gives no benchmark method [22]. They say nothing about how your code will perform on an ABAP server with SAP HANA.\n\nFor AI-assisted work, the project offers an ADT-compatible MCP server, with `https://developers.sap.com/mcp/abap` listed as the endpoint [22]. That lets an assistant compile and test code against a checker, but a pass there is not a pass in ADT with ABAP Cloud checks on your system.",
+    "key_concepts": [
+     "ABAP Cloud language version",
+     "Managed RAP",
+     "CDS compilation",
+     "Bytecode VM and loop fuel limits",
+     "Sandbox vs. real runtime semantics",
+     "MCP server"
+    ],
+    "refs": [
+     22
+    ]
+   },
+   {
+    "title": "CAP or RAP, and where the agent runs: two separate decisions",
+    "explanation": "The landscape post separates programming model from agent hosting [26]. For applications, CAP uses Node.js or Java and runs on Kyma or Cloud Foundry. RAP uses ABAP and runs on the ABAP environment.\n\nFor Joule agents, the choice is between the SAP-managed Joule Studio Runtime (listed with Memory Service, Observability, AI Core and Agent Gateway) and customer-managed runtimes: Cloud Foundry, Kyma or ABAP Environment [26].\n\nFor an ABAP team, a practical reading is to start from where the business logic and data already live. If they are in ABAP, RAP is the natural candidate. That is an architectural judgement, not a rule stated in the post.\n\nThe post does not explain operational differences between runtimes, such as how Agent Gateway connects to ABAP back ends [26]. Do not finalise a design from these tables. Verify connectivity, authorization, monitoring and lifecycle in SAP documentation first.",
+    "key_concepts": [
+     "RAP on ABAP environment",
+     "CAP on Cloud Foundry or Kyma",
+     "Joule Studio Runtime",
+     "Customer-managed agent runtimes",
+     "Agent Gateway"
+    ],
+    "refs": [
+     26
+    ]
+   }
+  ],
+  "trending_problems": [
+   {
+    "theme": "Trying ABAP Cloud without a system",
+    "description": "Developers want to try ABAP Cloud, CDS and RAP syntax without provisioning an ABAP Environment or S/4HANA Cloud system.",
+    "teaching_tip": "Use the browser Playground for first contact, then repeat the same example in ADT and have students record every difference.",
+    "refs": [
+     22
+    ]
+   },
+   {
+    "theme": "Validating LLM-generated artifacts",
+    "description": "Consultants are using LLMs to produce Groovy and XSLT they may not be able to review deeply. The source post does not show its validation evidence.",
+    "teaching_tip": "Give students a review checklist: null handling, exception handling, header and property use, XSLT namespaces, offline tests and AMS documentation.",
+    "refs": [
+     21
+    ]
+   },
+   {
+    "theme": "Extension dependencies in VS Code-based IDEs",
+    "description": "The Fiori Tools Service Modeler cannot activate in Antigravity because `saposs.sap-ux-sap-systems-ext` is not found.",
+    "teaching_tip": "Have students check whether the dependency is installed and available from that IDE's extension marketplace. No confirmed fix exists in the post.",
+    "refs": [
+     29
+    ]
+   },
+   {
+    "theme": "Choosing across a wide SAP product landscape",
+    "description": "Teams must decide where agents run, CAP versus RAP, and which mobile tool fits.",
+    "teaching_tip": "Set a requirements scenario and make students justify each choice, including UI control and OS access for MDK versus the BTP SDKs.",
+    "refs": [
+     26
+    ]
+   }
+  ],
+  "post_drafts": [
+   {
+    "title": "ABAP Cloud in the browser",
+    "text": "*Try ABAP Cloud syntax without a system*\nabap-cloud-rs is an educational sandbox written in Rust.\nIt covers ABAP Cloud, CDS, analytical ABAP SQL and Managed RAP.\nThe browser Playground includes a Time-Travel Debugger.\n⚠️ It is *not* SAP's ABAP runtime.\nUse it to learn and experiment.\n*Takeaway:* confirm behaviour and performance on a real system.\nhttps://community.sap.com/t5/technology-blog-posts-by-sap/rust-on-sap-btp-part-three-bringing-an-abap-cloud-playground-to-the-browser/ba-p/14550104"
+   },
+   {
+    "title": "Reviewing AI-generated integration code",
+    "text": "*LLM wrote your Groovy and XSLT? Now review it.*\nA consultant reports a multi-iFlow CPI project with 20+ artifacts, built with Gemini's help.\nThe teaser does not show test results, so ask your own questions:\n• Are nulls and exceptions handled?\n• Are headers and properties used correctly?\n• Are XSLT namespaces right?\n• Can AMS maintain it?\n*Takeaway:* generated code needs evidence, not trust.\nhttps://community.sap.com/t5/human-capital-management-blog-posts-by-members/blurring-the-border-between-successfactors-integration-consultants-and-cpi/ba-p/14550111"
+   },
+   {
+    "title": "CAP vs RAP and agent runtimes",
+    "text": "*Two decisions, don't mix them*\n*App model:* CAP (Node.js/Java) on Kyma or Cloud Foundry.\nRAP (ABAP) on the ABAP environment.\n*Joule agent runtime:* SAP-managed Joule Studio Runtime,\nor your own Cloud Foundry, Kyma or ABAP Environment.\n*Takeaway:* use the overview as a map, then verify details in SAP docs.\nhttps://community.sap.com/t5/technology-q-a/from-agents-to-apps-to-mobile-understanding-sap-s-full-development/qaq-p/14550176"
+   }
+  ],
+  "interview_questions": [
+   {
+    "question": "You validated a Managed RAP example in a third-party ABAP Cloud sandbox. Why is that not enough to release it, and what do you do next?",
+    "answer": "A sandbox such as abap-cloud-rs is an independent implementation and its author says it is not a production ABAP runtime. Its parser, SQL engine, RAP runtime and execution limits can differ from SAP's. I would recreate the objects in ADT with the ABAP Cloud language version on the target release and activate them there. I would check that the syntax used exists on that release. Then I would run ABAP Unit tests for determinations, validations and actions, and run ATC. Performance I would measure on the SAP system with realistic data volumes.",
+    "level": "Senior",
+    "refs": [
+     22
+    ]
+   },
+   {
+    "question": "How do you decide between CAP and RAP for a new application?",
+    "answer": "CAP is developed in Node.js or Java and runs on Kyma or Cloud Foundry, while RAP is developed in ABAP and runs on the ABAP environment. I look first at where the data and business logic live and what has to stay transactionally consistent with them. I also weigh team skills, operations and lifecycle. Logic tightly bound to ABAP business objects favours RAP. A service that is mainly independent of the ABAP system, built by a Node.js or Java team, can favour CAP. I would confirm connectivity and authorization design before committing.",
+    "level": "Architect",
+    "refs": [
+     26
+    ]
+   },
+   {
+    "question": "A colleague hands you LLM-generated transformation code that passes a local simulation. What do you check before accepting it?",
+    "answer": "First I ask how the local simulation differs from the real runtime, because passing locally does not prove tenant behaviour. I review null and empty input handling, exception handling and, for XSLT, namespace handling. For Cloud Integration Groovy I check how message headers and properties are read and set. I ask for test cases with negative and high-volume payloads and run them in the tenant. Finally the artifacts need enough documentation for the support team to change them without the original prompt history. The same discipline applies to generated ABAP.",
+    "level": "Mid-level",
+    "refs": [
+     21
+    ]
+   }
+  ],
+  "class_idea": {
+   "title": "Trust, but activate: comparing a sandbox RAP example with real ADT behaviour",
+   "why_now": "A browser-based ABAP Cloud and Managed RAP sandbox with its own runtime and MCP server is now described publicly [22], and LLM-assisted development raises the same question of how to verify output [21].",
+   "outline": [
+    "What abap-cloud-rs implements and what its author says it is not",
+    "Build a small CDS model and Managed RAP behavior in the Playground",
+    "Rebuild the same objects in ADT with ABAP Cloud language version",
+    "Record differences in syntax checks, activation messages and runtime results",
+    "Check release availability: 2611/2702 syntax versus your system",
+    "Add ABAP Unit tests as the real acceptance criterion",
+    "Discussion: what a sandbox or MCP check can and cannot prove for AI-generated code"
+   ],
+   "exercise": "In ADT, create a travel table, a root view entity and a managed behavior definition with one validation that rejects an end date earlier than the begin date. Write an ABAP Unit test using EML that expects the save to fail for invalid dates and succeed for valid ones. Try the same model in the Playground, and list each point where it behaves differently or does not support a construct.",
+   "refs": [
+    22,
+    21
+   ]
+  },
+  "whatsapp_highlights": "ABAP Cloud + Managed RAP sandbox in your browser (educational, not SAP's runtime) | LLM-assisted CPI project: 20+ XSLT/Groovy artifacts, validation evidence not shown | CAP vs RAP and Joule agent runtimes in one overview | Fiori Service Modeler fails to activate in Antigravity IDE, no fix yet"
+ }
+}
