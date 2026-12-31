@@ -86,5 +86,71 @@
   "feed": "SAP Community questions",
   "kind": "question",
   "text": "Hi SAP Community, \n We have a requirement where employees use different terminals to clock in and clock out. \n If an employee clocks in and clocks out using a specific terminal, they should receive an additional allowance. \n We would like to achieve this through Time Valuation without creating multiple Time Types. \n Is there a way to identify the Terminal ID in Time Valuation and use it as a condition for granting the additional allowance? \n Any suggestions or alternative approaches would be appreciated. \n Thank you!"
+ },
+ {
+  "key": "81a6a2cd16bc3928",
+  "title": "From Notebooks to AI Agents: Better Decisions Start with the Records Underneath",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/from-notebooks-to-ai-agents-better-decisions-start-with-the-records/ba-p/14550658",
+  "published": "2026-12-31T20:06:22+00:00",
+  "author": "Sicheng_Zuo",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Repeat pricing disputes fell by half. The rate stayed at 10%. Would you roll out the new invoice check to eleven more teams? I follow one €5,000 dispute through SAP S/4HANA Cloud Public Edition to see what an AI agent can uncover and what we still need to decide."
+ },
+ {
+  "key": "cc449b880a4994c0",
+  "title": "CAP Node.jsのOutboxを使えば、Cloud FoundryのEvacuationは怖くない？",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/cap-node-js%E3%81%AEoutbox%E3%82%92%E4%BD%BF%E3%81%88%E3%81%B0-cloud-foundry%E3%81%AEevacuation%E3%81%AF%E6%80%96%E3%81%8F%E3%81%AA%E3%81%84/ba-p/14549997",
+  "published": "2026-12-31T19:59:10+00:00",
+  "author": "tomo178",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "CAP Node.jsのOutboxは、Cloud FoundryのEvacuationから連携処理を守ってくれるのか。検証すると、再実行されずに残るか、二重登録になるかのどちらかでした。原因と暫定的な対策を紹介します。"
+ },
+ {
+  "key": "fc3b0f2ccd572606",
+  "title": "Subcontracting in SAP S/4HANA: Following the Components from Provision to Consumption",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/subcontracting-in-sap-s-4hana-following-the-components-from-provision-to/ba-p/14550340",
+  "published": "2026-12-31T19:58:02+00:00",
+  "author": "Mohamed_Ashraf_Official",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "In subcontracting, the components you send to the supplier stay in your stock until the finished product comes back. Knowing where they sit at each step explains most stock questions about the process. Here is the path from the purchase order to the subsequent adjustment."
+ },
+ {
+  "key": "5696a6099106a06d",
+  "title": "Noworoczne życzenia",
+  "link": "https://community.sap.com/t5/katowice-blog-posts/noworoczne-%C5%BCyczenia/ba-p/14550648",
+  "published": "2026-12-31T19:32:56+00:00",
+  "author": "Ewelina",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "Szczęśliwego Nowego Roku!"
+ },
+ {
+  "key": "b733df3072650b68",
+  "title": "SAP Business Data Cloud and Databricks: Understanding Zero-Copy Data Sharing Using Delta Sharing",
+  "link": "https://community.sap.com/t5/technology-blog-posts-by-members/sap-business-data-cloud-and-databricks-understanding-zero-copy-data-sharing/ba-p/14550632",
+  "published": "2026-12-31T17:58:55+00:00",
+  "author": "sraji2486",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "How can organizations combine SAP business data with the advanced analytics and AI/ML capabilities of Databricks without repeatedly moving and duplicating data? \n In this blog, we explore the integration between SAP Business Data Cloud and Databricks, focusing on Delta Sharing and the concept of zero-copy data sharing. We will look at how data can be shared between the platforms, understand the provider and recipient approach, and explore a practical business scenario. \n Let's see how this integration helps build a connected data and analytics ecosystem."
+ },
+ {
+  "key": "f9a741129e954537",
+  "title": "Overview of advanced payment management XSD Schema Functionality",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/overview-of-advanced-payment-management-xsd-schema-functionality/ba-p/14550606",
+  "published": "2026-12-31T15:59:37+00:00",
+  "author": "DHARMENDRANEMALLAPUDIREDDY",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "advanced payment management (APM) provides two options for generating payment files in ISO 20022 formats: \n 1) Usage of DMEEX framework \n 2) Embedded XSD-based framework"
  }
 ]
