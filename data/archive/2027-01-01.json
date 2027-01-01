@@ -1,0 +1,622 @@
+{
+ "items": [
+  {
+   "key": "4e1586d7a53c2345",
+   "title": "When AI Accelerates Enterprise Delivery, Who Owns the Outcome?",
+   "link": "https://community.sap.com/t5/artificial-intelligence-blogs-posts/when-ai-accelerates-enterprise-delivery-who-owns-the-outcome/ba-p/14550509",
+   "published": "2026-12-31T14:20:38+00:00",
+   "author": "manish_sethi",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "The hidden risks, delivery challenges, and governance of AI-assisted enterprise software \n In one enterprise project, a system passed every sprint demo, completed UAT, and received formal delivery sign-off. Then it reached the technicians who use it every shift. They rejected it, because what they needed had never made it into a single acceptance criterion. \n This is not a story about bad code. AI was used to accelerate development and to power the application's core capability. The code did exactly what had been specified. The problem was that the specification had never been grounded in how the work actually gets done. \n Internal innovation teams, product groups, and external partners are all under pressure to prove how quickly an idea can become a working application. With AI coding tools, work that once took weeks can be demonstrated in days. Stakeholders see a live workflow and naturally ask why delivery teams cannot move at the same pace. \n Are we accelerating the delivery of the right solution, or simply accelerating the production of code? The danger is rarely that AI writes obviously broken code — it is that AI generates convincing code faster than an organisation can validate, govern, own, and maintain the assumptions behind it. \n The Speed Advantage — and Where It Breaks Down \n AI-assisted coding delivers genuine leverage when paired with clear boundaries and human review: \n Faster prototyping: Teams turn an idea into a clickable workflow quickly to test assumptions before committing to a full build. \n Less repetitive work: Boilerplate, common patterns, and routine transformations take far less effort. \n More concrete early discussions: Analysts and developers build low-fidelity prototypes sooner, aligning on scope before too much is built. \n That same speed creates risk the moment generated output is treated as a finished deliverable: \n Speed becomes a liability: Implementation moves ahead of discovery, embedding unverified assumptions before business users ever see them. \n A demo becomes premature acceptance: A happy-path demo proves one scenario works — not that permissions, edge cases, or integrations hold up in production. \n Polished output becomes false confidence: When the same incomplete prompt generates code, tests, and specs, all three agree with each other while repeating the exact same flaw. \n The Pressure to Take Over: When a Working Demo Becomes a Production Expectation \n Another challenge emerges when management and stakeholders see a working AI-assisted application and expect an existing delivery team to take it over and make it production-ready. \n The assumption is often that the difficult part is already done and what remains is code review, technical hardening, and deployment. But a working demonstration does not establish that the underlying architecture, business assumptions, integrations, or operational behaviour are ready for production. \n The team inheriting the code must be given the time and authority to assess what it is being asked to own. This is not just a delivery team responsibility; it is an organisational accountability issue. Management must recognise that accepting working code is not the same as accepting a production-ready solution. \n How Technical Gaps Turn Into Delivery Escalations \n Across enterprise projects, the same sequence repeats: \n Rapid AI-assisted development: An internal innovation team, product group, or external partner builds a working prototype quickly. \n Premature confidence: A polished demo convinces stakeholders most of the hard work is done. \n Incomplete validation: Edge cases, integrations, security controls, and real user workflows get light scrutiny. \n Formal acceptance: Sign-off happens against documented criteria and happy-path demos. \n Operational reality: Day-to-day users discover missing behaviour and workflow mismatches. \n Escalation: Business stakeholders question quality, timelines, scope, and delivery credibility. \n Expensive recovery: Teams revisit discovery, requirements, architecture, and code under delivery pressure. \n When AI generates the code, a developer accepts it, a Product Owner approves the backlog, an IT stakeholder signs off the demo, and operational users reject the result, who owns the outcome? Delegating coding to AI never delegates accountability. \n Case Study: When the Code Came First \n An operator maintaining offshore wind turbines needed help at the moment a fault notification arrives: which cause is most likely, what should the crew check first, and what has worked before on this equipment? \n The solution was developed using AI-assisted coding, with an initial development team generating the baseline application code. AI was also embedded in the solution itself to extract probable causes from PDF troubleshooting guides and OEM manuals, using fault codes to rank the possible causes. Field technicians would upvote the cause they considered correct, allowing the rankings to improve over time. The application was demonstrated successfully, and IT signed it off. \n Then the system reached the technicians who use it every shift. They said it did not reflect how they actually diagnose faults. The IT stakeholders found it reasonable — it did exactly what had been specified. The business users rejected it — because what they needed had never been specified. \n Two gaps explained nearly everything: \n Insufficient knowledge source. PDFs capture prescribed knowledge — what someone decided was worth writing down. The knowledge technicians actually trust is operational: what has happened on this fleet, on this turbine, confirmed by real repairs. That knowledge lived in thousands of historical notifications and completed work orders in the ERP. The original system never touched any of it. The upvote mechanism alone was expected to build this operational knowledge incrementally, one user interaction at a time, even though the ERP already contained a substantial history of completed repairs and operational outcomes. \n Context-insensitive ranking. Every notification with the same fault code received the same ranked list. But the same fault code can mean very different things depending on the notification text, the turbine's repair history, and the fleet's pattern for that fault. The system ranked by category, not by situation. \n Those gaps did not surface during sprint demos, UAT, or delivery sign-off because the delivery process itself had shortcomings: insufficient operational discovery, incomplete acceptance criteria, and inadequate end-user validation. \n A more context-aware architecture would draw on three evidence pools — asset-specific repair history, fleet-wide fault patterns, and the OEM cause catalogue — with causes sourced from ERP history rather than PDFs alone. Ranking would then be performed against each notification's own context, not just its fault code. Every outcome would feed a learning loop: AI suggestion, technician decision, and actual field outcome, recorded together to provide feedback for improving future recommendations. Before full rollout, that revised ranking would be benchmarked against historical closed work orders and tested in unguided shift trials with frontline technicians. \n A Delivery Roadmap for AI-Assisted Projects \n The wind turbine project did not fail because the delivery team moved too fast. It failed because the standard governance questions - does it match the spec, does it pass UAT, does IT sign it off - were never extended to the question that mattered most: does the spec reflect how the work gets done? A six-stage roadmap addresses that gap directly. \n Whether a codebase is built internally, delivered by a partner, or inherited mid-stream, move through six stages in order — requiring observable evidence at each step rather than a convincing demo: \n\n Business & knowledge: Ground scope in real shift work and trusted operational history (such as ERP records). Ensure frontline technicians are represented alongside business owners, rather than relying only on static manuals or specifications generated alongside the code. \n Architecture: Verify live API contracts, data flows, and situation-aware ranking. \n Code ownership: Treat AI-generated code as a draft requiring peer review, validation and a named engineering owner. Separately validate the AI capabilities embedded in the application against real business scenarios and expected outcomes. \n Security baseline: Independently test permissions, encryption, and integration failure paths before adding features. \n User walkthrough: Have first-time end users work through realistic shift pressure and unguided screens, rather than relying on reviewers who already know what it is meant to do. \n Release & loop: Log the AI suggestion, human override, and final field result together. \n Inheriting a codebase mid-stream? Start back at Stage 1 — treat the existing code as a hypothesis, close security gaps first, and confirm your team can support it without relying on the original prompts. \n Standard governance asks whether the system matches the spec. For AI systems, the more important question is whether the spec matched the job — and that question only gets answered when the people who actually do the job are in the room. \n AI can accelerate implementation. Only disciplined engineering, business understanding, and explicit human ownership turn that speed into a system users trust. If an AI assistant can generate a solution in a fraction of the time, has your organisation strengthened how it validates, owns, and supports it? \n What patterns have you seen when AI enters the delivery chain in your organisation? I’m particularly curious whether others have found ways to get frontline users into the loop earlier — before formal acceptance, not after."
+  },
+  {
+   "key": "6ae0e0f3f58d4620",
+   "title": "All in on AI: lessons learned from 2026, and what it means for HR",
+   "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-sap/all-in-on-ai-lessons-learned-from-2026-and-what-it-means-for-hr/ba-p/14550517",
+   "published": "2026-12-31T14:23:35+00:00",
+   "author": "pblume",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "In 2026, \"All in on AI\" changed what our SAP HCM customers ask us, and also how we work ourselves. In this blog, I share what my team learned, and four questions you should be able to answer before you activate AI agents in HR."
+  },
+  {
+   "key": "21a6b1d635d970c8",
+   "title": "SAP SuccessFactors Employee Central: A Practical Guide to Manage Business Configuration (BCUI), HRIS",
+   "link": "https://community.sap.com/t5/human-capital-management-blog-posts-by-members/sap-successfactors-employee-central-a-practical-guide-to-manage-business/ba-p/14548258",
+   "published": "2026-12-31T11:08:28+00:00",
+   "author": "mohd_sabeel",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Explore SAP SuccessFactors Employee Central Manage Business Configuration (BCUI), including HRIS elements, custom strings, numbers, dates, picklists, and Foundation Object references. Learn how custom-field identifiers can be reused across base and country-specific HRIS elements, understand data-model consistency, configure business rules, and troubleshoot field dependencies and missing dropdown values through practical examples."
+  },
+  {
+   "key": "04e1b58e28cb72b4",
+   "title": "C_JSD PRactice system not available",
+   "link": "https://community.sap.com/t5/questions-about-sap-websites/c-jsd-practice-system-not-available/qaq-p/14550368",
+   "published": "2026-12-31T10:56:52+00:00",
+   "author": "aditya-wadgaonkar_22",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello Team , \n Greetings for the day ! \n Unable to see practice system for Joule Certification. \n Could you please help on this. \n PFA snaps for the referece."
+  },
+  {
+   "key": "a2b52c9037f80053",
+   "title": "New subscription: permission issue",
+   "link": "https://community.sap.com/t5/sap-learning-q-a/new-subscription-permission-issue/qaq-p/14550347",
+   "published": "2026-12-31T09:25:19+00:00",
+   "author": "tafkap95",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hello, \n I am raising this issue again, as the previous thread was closed (why?). \n I realized that I had missed a step: an email from SAP required me to activate the new SAP ID assigned to the Learning Hub. I completed this, the registration process proceeded, and I received a welcome email. \n My bank account has also been charged. However, it still isn't working. I discovered an email in my SAP inbox (why wasn't it sent to my login email address?). \n Here is the content of the email—simplified: \n \"Your SAP user S0028524658 has been assigned as a SAP Learning license manager for Eric CAILLET. \n How to assign your license(s) \n To assign license(s), please open the SAP Learning User and License Management UI and log in with your SAP user S0028524658. You can also find the link to the license management UI on the \"My Learning\" -> \"My profile\" page at learning.sap.com. Simply use the \"Assign license\" button within the \"User and License Management Overview\" to assign licenses to individual users, or upload a file containing email addresses for bulk assignment. \n Please remember that you must still assign the license, even if you purchased it for yourself. \n Please note that you need an SAP Universal ID linked to the SAP S-user used for the contract processing in order to access the license management UI. \n Your product details \n Your company, Eric CAILLET, has authorized you to manage licenses for the following products: \n . SAP Learning Hub\" \n The problem is that I do not see an \"Assign license\" button, nor do I see a \"User and License Management Overview\" menu option. \n I included all of this in my support case, 5000495804, but I have yet to receive a response. This is disappointing. \n Thank you for helping me quickly \n Best regards"
+  },
+  {
+   "key": "dff33bebff903365",
+   "title": "供應商發票金額與稅額計算邏輯問題",
+   "link": "https://community.sap.com/t5/technology-q-a/%E4%BE%9B%E6%87%89%E5%95%86%E7%99%BC%E7%A5%A8%E9%87%91%E9%A1%8D%E8%88%87%E7%A8%85%E9%A1%8D%E8%A8%88%E7%AE%97%E9%82%8F%E8%BC%AF%E5%95%8F%E9%A1%8C/qaq-p/14550312",
+   "published": "2026-12-31T07:33:11+00:00",
+   "author": "Minna1234",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi SAP, \n 我們因為配合國外客戶貿易需求， \n 需要委託外部公司製作制式的應付憑單。 \n 因為會套用到ByD中計算的數據， \n 為避免系統與客戶方計算有出入， \n 所以我們需先確認供應商發票以下計算邏輯： \n 1. 本幣金額系統計算邏輯： \n 是「各項目原幣未稅金額×匯率後再加總」？ \n 小數點後的金額是四捨五入？無條件捨去？尾數補入的規則？ \n\n 2. 本幣營業稅額計算邏輯： \n 是各項目原幣 含稅 金額×匯率再加總？ \n 還是各項目原幣未稅金額×匯率後再加總，最後再加入稅額？ \n 小數點後的金額是四捨五入？無條件捨去？尾數如何處理？ \n\n 3. 外幣供應商發票的匯率計算邏輯(未稅、含稅、稅額) ： \n 承上問題，外幣與本幣轉換過程的計算規則為如何？"
+  },
+  {
+   "key": "9d9d05c8acb2c750",
+   "title": "SAP SuccessFactors Time Valuation: 48-Hour Threshold, Work Extension Prioritization, and Duty Allowa",
+   "link": "https://community.sap.com/t5/human-capital-management-q-a/sap-successfactors-time-valuation-48-hour-threshold-work-extension/qaq-p/14550260",
+   "published": "2026-12-31T06:05:29+00:00",
+   "author": "ectimeee",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi SAP Community, \n We have a requirement involving a Compressed Work Schedule , where employees have a standard weekly schedule of 44 hours. However, employees must first complete 48 hours before any excess Work Extension hours become eligible for Duty Allowance (DA). \n Employees can file Work Extension to fulfill the remaining hours required to reach the 48-hour threshold. \n\n The main concern is the Work Extension and its function are: \n You can use this to fill the remaining hours so you can hit the 48hrs \n If you have reached the 48 hours and a ll Work Extension will be now Duty Allowance \n Duty Allowance Calculation (Counted events: \n >= 2 hours to < 4 hours (DA 2Hrs) \n >= 4 hours to < 8 hours (DA 4Hrs) \n >= 8 Hours (DA 8Hrs) \n The problem: \n The business requires Work Extension hours to be consumed in a specific sequence whenever the employee has not yet reached 48 hours. \n\n Saturday → Monday → Tuesday → Wednesday → Thursday → Friday \n\n I have a scenario here that I can discuss the process: \n Scenario 1: Day Regular Working Hours Work ExtensionTotal \n Monday 8 3 \n Tuesday 9 0 \n Wednesday 8 2 \n Thursday 9 4 \n Friday 8 0 \n Saturday 0 0 \n 42 9 \n\n Process: \n 1. Total the weekly hours (42 hours). \n 2. Consume Work Extension Based on Priority \n\n Regular Hours = 42 \n Saturday: 42 + 0 = 42 \n Monday: 42 + 3 = 45 (Still not reached the threshold of 48 hours) \n Tuesday: 45 + 0 = 45 \n Wednesday: 45 + 2 = 47 (Still not reached the threshold of 48 hours) \n Thursday: 47 + 4 = 51 (Reached but has 3 hours excess) \n Expected Result: 1 count of DA 2 Hrs. \n Only Thursday's remaining Work Extension hours are considered for Duty Allowance, as the Work Extension hours from the previous days were fully consumed to meet the 48-hour requireme \n\n Another Scenario: \n\n Day Regular Hours Work ExtensionTotal \n Monday 9 4 \n Tuesday 9 4 \n Wednesday 9 2 \n Thursday 9 2 \n Friday 8 0 \n Saturday 0 0 \n 44 12 \n Process: \n 1. 1. Total the weekly hours (44 hours). \n 2. Consume Work Extension Based on Priority: \n\n Regular Hours = 44 \n Saturday: 42 + 0 = 44 \n Monday: 44 + 4 = 48 (reached the threshold of 48 hours) \n Tuesday: 4 hours (will be counted to DA Allowance) \n Wednesday: 2 hours (will be counted to DA Allowance) \n Thursday: 2 hours (will be counted to DA Allowance) \n Expected Result: \n 2 counts of 2 DA; 1 count of 4 DA \n\n Monday DA will not be counted as it is used to fulfill the 48 hours \n\n Thank you"
+  },
+  {
+   "key": "361ba656d09e1a7c",
+   "title": "How to Configure Terminal-Based Allowance Using Time Valuation in SAP SuccessFactors",
+   "link": "https://community.sap.com/t5/human-capital-management-q-a/how-to-configure-terminal-based-allowance-using-time-valuation-in-sap/qaq-p/14550250",
+   "published": "2026-12-31T05:23:07+00:00",
+   "author": "ectimeee",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi SAP Community, \n We have a requirement where employees use different terminals to clock in and clock out. \n If an employee clocks in and clocks out using a specific terminal, they should receive an additional allowance. \n We would like to achieve this through Time Valuation without creating multiple Time Types. \n Is there a way to identify the Terminal ID in Time Valuation and use it as a condition for granting the additional allowance? \n Any suggestions or alternative approaches would be appreciated. \n Thank you!"
+  },
+  {
+   "key": "81a6a2cd16bc3928",
+   "title": "From Notebooks to AI Agents: Better Decisions Start with the Records Underneath",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/from-notebooks-to-ai-agents-better-decisions-start-with-the-records/ba-p/14550658",
+   "published": "2026-12-31T20:06:22+00:00",
+   "author": "Sicheng_Zuo",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Repeat pricing disputes fell by half. The rate stayed at 10%. Would you roll out the new invoice check to eleven more teams? I follow one €5,000 dispute through SAP S/4HANA Cloud Public Edition to see what an AI agent can uncover and what we still need to decide."
+  },
+  {
+   "key": "cc449b880a4994c0",
+   "title": "CAP Node.jsのOutboxを使えば、Cloud FoundryのEvacuationは怖くない？",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/cap-node-js%E3%81%AEoutbox%E3%82%92%E4%BD%BF%E3%81%88%E3%81%B0-cloud-foundry%E3%81%AEevacuation%E3%81%AF%E6%80%96%E3%81%8F%E3%81%AA%E3%81%84/ba-p/14549997",
+   "published": "2026-12-31T19:59:10+00:00",
+   "author": "tomo178",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "CAP Node.jsのOutboxは、Cloud FoundryのEvacuationから連携処理を守ってくれるのか。検証すると、再実行されずに残るか、二重登録になるかのどちらかでした。原因と暫定的な対策を紹介します。"
+  },
+  {
+   "key": "fc3b0f2ccd572606",
+   "title": "Subcontracting in SAP S/4HANA: Following the Components from Provision to Consumption",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/subcontracting-in-sap-s-4hana-following-the-components-from-provision-to/ba-p/14550340",
+   "published": "2026-12-31T19:58:02+00:00",
+   "author": "Mohamed_Ashraf_Official",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "In subcontracting, the components you send to the supplier stay in your stock until the finished product comes back. Knowing where they sit at each step explains most stock questions about the process. Here is the path from the purchase order to the subsequent adjustment."
+  },
+  {
+   "key": "5696a6099106a06d",
+   "title": "Noworoczne życzenia",
+   "link": "https://community.sap.com/t5/katowice-blog-posts/noworoczne-%C5%BCyczenia/ba-p/14550648",
+   "published": "2026-12-31T19:32:56+00:00",
+   "author": "Ewelina",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Szczęśliwego Nowego Roku!"
+  },
+  {
+   "key": "b733df3072650b68",
+   "title": "SAP Business Data Cloud and Databricks: Understanding Zero-Copy Data Sharing Using Delta Sharing",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/sap-business-data-cloud-and-databricks-understanding-zero-copy-data-sharing/ba-p/14550632",
+   "published": "2026-12-31T17:58:55+00:00",
+   "author": "sraji2486",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "How can organizations combine SAP business data with the advanced analytics and AI/ML capabilities of Databricks without repeatedly moving and duplicating data? \n In this blog, we explore the integration between SAP Business Data Cloud and Databricks, focusing on Delta Sharing and the concept of zero-copy data sharing. We will look at how data can be shared between the platforms, understand the provider and recipient approach, and explore a practical business scenario. \n Let's see how this integration helps build a connected data and analytics ecosystem."
+  },
+  {
+   "key": "f9a741129e954537",
+   "title": "Overview of advanced payment management XSD Schema Functionality",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/overview-of-advanced-payment-management-xsd-schema-functionality/ba-p/14550606",
+   "published": "2026-12-31T15:59:37+00:00",
+   "author": "DHARMENDRANEMALLAPUDIREDDY",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "advanced payment management (APM) provides two options for generating payment files in ISO 20022 formats: \n 1) Usage of DMEEX framework \n 2) Embedded XSD-based framework"
+  },
+  {
+   "key": "97661d774aef80ed",
+   "title": "Building an MCP Server for SAP Service Cloud V2 with Integration Suite and Joule Work Desktop",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-members/building-an-mcp-server-for-sap-service-cloud-v2-with-integration-suite-and/ba-p/14549498",
+   "published": "2027-01-01T05:30:31+00:00",
+   "author": "pvsbprasad",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "Introduction \n This blog explores how MCP can connect SAP enterprise capabilities with AI assistants. We will create an MCP Server using SAP Integration Suite, expose business operations as AI-ready tools, deploy it on Integration Cell, and connect it with Joule Work Desktop to enable conversational interactions. The approach also highlights how existing APIs can support intelligent, connected SAP CX experiences. \n MCP Server on SAP Integration Suite \n An MCP Server enables AI assistants and agents to discover and interact with enterprise business capabilities through AI-ready tools. SAP Integration Suite supports creating MCP Servers from APIs, HTTP Endpoints, and SAP RFCs , allowing organizations to reuse existing business services and integrate them into AI-driven scenarios without changing the underlying backend systems. \n In this blog, we will focus on creating an MCP Server from an existing API artifact and explore how it can support SAP CX-related use cases and conversational experiences using Joule Work Desktop. The HTTP Endpoint and RFC-based approaches will be covered in future articles. \n For a deeper understanding of MCP concepts such as Servers, Tools, Resources, Prompts, Clients, and Hosts, refer to my previous blog. \n Scenario \n Imagine a customer service representative preparing for the daily service review. They need to quickly check the status of customer cases, review case details, and update relevant information without navigating multiple screens in SAP Service Cloud Version 2. \n Instead of manually searching for cases and performing updates, the representative simply asks an AI assistant: \n “Retrieve the details of case 12345, show its current status and priority, and update the case with the latest information.” \n To fulfil this request, the AI assistant needs to interact with SAP Service Cloud Version 2 case management APIs. Rather than manually identifying and calling individual APIs, the assistant discovers the appropriate MCP Tools and invokes them through the MCP Server. \n In this blog, we will create an MCP Server using SAP Integration Suite and expose selected SAP Service Cloud Version 2 Case APIs as MCP Tools. These tools will support read and update operations, including: \n GET: Retrieve case details and information. \n PUT: Update case information. \n PATCH: Modify selected case attributes. \n We will deploy the MCP Server on Integration Cell and connect it to an AI assistant to demonstrate how case-related operations can be performed using natural language. \n What We Are Building \n We will expose selected Case Management API operations from SAP Service Cloud Version 2 through an MCP Server created in SAP Integration Suite. The MCP Server will be deployed on Integration Cell and consumed by an AI assistant. \n When a user submits a natural language request, the AI assistant discovers the relevant MCP Tool, invokes the corresponding GET, PUT, or PATCH operation, and retrieves or updates case information in SAP Service Cloud Version 2. \n Prerequisites \n Before starting the implementation, ensure the following prerequisites are available: \n Supported Service Plan: MCP Server artifacts are supported with SAP Integration Suite service plans such as Enhanced, Premium, Trial, and Free Tier. Refer to SAP Note 2903776 for the latest availability details. \n SAP Integration Suite: An SAP Integration Suite tenant is provisioned with the API Management capability activated. \n Integration Cell Runtime: An Integration Cell runtime is activated and available for deploying the MCP Server. \n Developer Role: The PI_Integration_Developer role collection is assigned to your user to create, configure, and deploy MCP Server artifacts. \n SAP Service Cloud Version 2: Access to an SAP Service Cloud Version 2 tenant with the required Case Management API permissions to retrieve and update case information. \n Model and Deploy the MCP Server \n With the prerequisites in place, we can now create our first MCP Server on SAP Integration Suite. Navigate to your package under Design → Integrations and APIs → Artifacts , click Add , and select MCP Server . \n\n 1. Select Source Type \n Navigate to the MCP Server creation screen in SAP Integration Suite. You will find different source types for creating or connecting an MCP Server. \n The available options are: \n API: Create an MCP Server using APIs managed within SAP Integration Suite. We will use this option to expose SAP Service Cloud Version 2 Case APIs. \n HTTP Endpoint with OpenAPI Specification: Create an MCP Server from an HTTP endpoint by providing its URL and importing the corresponding OpenAPI Specification. \n RFC: Create an MCP Server by modelling and exposing RFC operations from an SAP backend system. \n Remote MCP Servers: Connect to an existing remote MCP Server and discover its available tools, resources, and prompts. \n For this implementation, select API to expose the SAP Service Cloud Version 2 Case Management operations through MCP Tools. \n Note: If the AI-powered OpenAPI Specification Generator is not enabled in your tenant, contact your tenant administrator. Refer to the SAP Help documentation for more details. \n\n 2. Provide MCP Server Details \n After selecting API as the source type, navigate to the Add MCP Server screen. Configure the following details to create the MCP Server for SAP Service Cloud Version 2 Case Management. \n Method \n Choose the creation method: \n Create: Create an MCP Server using an existing API artifact managed in SAP Integration Suite. \n Upload: Upload an API specification to create an MCP Server. \n Source \n Configure the source API details: \n File Name: Select the relevant SAP Service Cloud Version 2 Case API specification. \n Source: Choose the source API artifact. \n URL: Specify the source API URL. \n Destination: Select the configured destination for connecting to SAP Service Cloud Version 2. \n Relative URL: Specify the relative path of the Case API, for example /sap/c4c/api/v1/case-service/cases . \n General \n Provide the basic MCP Server information: \n Name: Enter a meaningful name, such as SAP_Service_Cloud_V2_Case_MCP . \n ID: Provide a unique identifier for the MCP Server. \n MCP Path: Specify the endpoint path through which the MCP Server will be accessed. \n Version: Enter the MCP Server artifact version. \n Runtime \n Configure the deployment runtime: \n Runtime Profile: Select the appropriate runtime profile for the MCP Server. \n Virtual Host: Select the virtual host associated with the Integration Cell runtime. \n Once all the required details are configured, proceed to create the MCP Server. \n Note: The source API, destination, URL, and relative URL should match your actual SAP Service Cloud Version 2 API configuration. The values above are illustrative. Clarify source field differencesAdd field value examplesSeparate creation workflows \n\n 3. Create MCP Tools \n After configuring the MCP Server details, navigate to the Create Tools section. The uploaded SAP Service Cloud Version 2 Case API specification displays the available API operations. \n Select the operations that you want to expose as MCP Tools. \n For this implementation, we will use the following four operations: \n HTTP Method API Path Description \n GET /sap/c4c/api/v1/case-service/cases Retrieve a list of cases based on query parameters. \n POST /sap/c4c/api/v1/case-service/cases Create a new case in SAP Service Cloud Version 2. \n GET /sap/c4c/api/v1/case-service/cases/{id} Retrieve details of a specific case using its ID. \n PUT /sap/c4c/api/v1/case-service/cases/{id} Update an existing case using its ID. \n For our CX scenario, these tools allow an AI assistant to interact with case management capabilities through natural language. \n For example, users can ask the AI assistant to: \n Retrieve a list of customer service cases. \n Get the details of a specific case. \n Create a new customer service case. \n Update an existing case with the latest information. \n Once the required operations are selected, proceed with the MCP Server configuration. \n Note: The API specification contains 17 available operations. You can select additional operations depending on the business requirements and the capabilities you want to expose to the AI assistant. \n\n Configure the MCP Server \n Once the MCP Server is created, you can further configure and customize it from the MCP Configuration tab before deployment. \n The configuration is organized into four sections: Source, Tools, Resources, and Prompts . \n Source \n The Source tab displays the enterprise API artifact used to create the MCP Server. \n In our scenario, the source is the managed SAP Service Cloud Version 2 Case Management API . \n The source association is read-only and maintains traceability between the MCP Server and the underlying API. If the source API is updated, you can synchronize the MCP Server to incorporate the latest API changes and keep the exposed MCP Tools aligned with the backend services. \n Tools \n The Tools tab lists all MCP Tools exposed by the server. Each tool represents a business capability derived from an API operation. \n\n Tools \n The Tools tab displays the API operations selected during MCP Server creation. Selecting an individual tool opens its configuration, where you can review and customize the following details: \n Tool Name, Title, and Description: These fields are editable. Provide meaningful, action-oriented names and descriptions that clearly explain the case management operation, when the tool should be used, and the information it returns. This helps AI agents identify and invoke the correct tool based on user requests. \n HTTP Method and API Resource Path: Displays the underlying SAP Service Cloud Version 2 API operation, such as GET, POST, or PUT, along with its resource path. \n Generated Input Schema: Defines the parameters and input data required by the AI assistant when invoking the tool. \n Generated Output Schema: Describes the structure of the response returned by the API after the tool execution. \n API Reference: Provides a direct link to the corresponding API documentation for additional details about the operation. \n For our Case Management scenario, well-defined tool names and descriptions help the AI assistant distinguish between retrieving case lists, fetching individual case details, creating new cases, and updating existing cases. \n Recommendation: Use clear business-oriented descriptions rather than relying only on technical API names. This improves tool discovery and selection by AI agents. \n\n The generated input and output schemas establish a clear contract between the AI application and the MCP Server. They allow MCP-compatible clients to understand the required parameters and expected responses without needing to know the underlying SAP Service Cloud Version 2 API implementation. \n The Add option also allows you to expose additional API operations as MCP Tools after the MCP Server has been created. This provides flexibility to extend the server as new case management requirements and business capabilities arise. \n Policies \n An MCP Server exposes enterprise business capabilities to AI applications, making security and access control essential. SAP Integration Suite provides a default policy model for every MCP Server, which can be customized based on organizational security and governance requirements. \n By default, the policy model includes the MCP Sender Adapter , HTTP Receiver Adapter , Authentication , and Authorization policies. \n Together, these policies manage incoming MCP requests, backend API communication, authentication, and access control. In our SAP Service Cloud Version 2 scenario, they help establish a secure communication channel between the AI assistant and the Case Management APIs, ensuring that case information and update operations are accessed through the configured security mechanisms. \n\n Invoke the MCP Server Using an Joule Desktop \n Open Joule Work Desktop. \n Navigate to the Extensions -> Add connector. \n Add Name an"
+  },
+  {
+   "key": "2006f7d249049a1a",
+   "title": "SAP Asset Management Integration with Caterpillar and Komatsu Heavy Equipment",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-members/sap-asset-management-integration-with-caterpillar-and-komatsu-heavy/ba-p/14550690",
+   "published": "2027-01-01T06:39:52+00:00",
+   "author": "hammadulhaq",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "API-based integration for fault codes, operating hours and oil analysis for Caterpillar and Komatsu heavy equipment with SAP"
+  },
+  {
+   "key": "cd0dc3d00851f1a3",
+   "title": "Building a Cart Abandonment Prediction Model in SAP Commerce Cloud with SAP Joule and ML",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/building-a-cart-abandonment-prediction-model-in-sap-commerce-cloud-with-sap/ba-p/14550681",
+   "published": "2027-01-01T01:35:58+00:00",
+   "author": "Pradeeppai",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "How I used SAP Joule to generate and prepare ML training data, train models and predict cart abandonment in a local SAP Commerce 2211 system, with a step-by-step, beginner-friendly walkthrough from HAC Groovy scripts to a Streamlit risk dashboard."
+  },
+  {
+   "key": "782a8b6b23192ad0",
+   "title": "OAuth 2.0 authentication fails for ADT services on ECC EHP8 – SAP_BASIS 750 SP09",
+   "link": "https://community.sap.com/t5/technology-q-a/oauth-2-0-authentication-fails-for-adt-services-on-ecc-ehp8-sap-basis-750/qaq-p/14550644",
+   "published": "2026-12-31T18:55:38+00:00",
+   "author": "Fury-101",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "Hi SAP Community, \n We are trying to authenticate SAP ADT REST APIs using OAuth 2.0 on SAP ECC EHP8. \n OAuth token generation and Basic Authentication work successfully. However, ADT requests using bearer tokens return HTTP 401 Unauthorized. \n SAP_BASIS 750 SP09 \n SAP_ABA 750 SP09 \n SAP_GWFND 750 SP09 \n OAuth scope ADT_0001 \n The OAuth authentication trace reports the following error. \n “No OAuth 2.0 applicable ICF handler registered” \n During debugging, we identified that CL_ADT_WB_RES_APP is missing from the whitelist returned by CL_OAUTH2_S_SCOPE_CONTROLLER=>GET_WHITELIST. \n The same handler is explicitly registered in our working S/4HANA system. \n Could someone please clarify the following? \n 1. Is OAuth 2.0 authentication for /sap/bc/adt supported on SAP_BASIS 750? \n 2. Is there an SAP Note or supported backport that enables this functionality? \n 3. What is the minimum SAP_BASIS release and support package required? \n 4. Is there any supported configuration to register the ADT handler without modifying SAP standard code? \n Thanks in advance."
+  },
+  {
+   "key": "b9d4cc44123d35ed",
+   "title": "Is there a way to create a report of Variable Pay budget details?",
+   "link": "https://community.sap.com/t5/enterprise-resource-planning-q-a/is-there-a-way-to-create-a-report-of-variable-pay-budget-details/qaq-p/14550379",
+   "published": "2026-12-31T12:40:56+00:00",
+   "author": "LeslieLessig19",
+   "tags": [],
+   "feed": "SAP Community questions",
+   "kind": "question",
+   "text": "I would like to create a report that would show the budget details during compensation planning. Ideally a dashboard that would show live data of the roll-up of budget details. However, the rollup reports 1) don't show budget information and 2) don't include variable pay details. \n Any ideas?"
+  },
+  {
+   "key": "2c233684d2fb2421",
+   "title": "SAP Cloud ALM Business Service Management",
+   "link": "https://community.sap.com/t5/technology-blog-posts-by-sap/sap-cloud-alm-business-service-management/ba-p/14518786",
+   "published": "2027-01-01T08:00:00+00:00",
+   "author": "Jens_Kinkel",
+   "tags": [],
+   "feed": "SAP Community blog posts",
+   "kind": "blog",
+   "text": "When a system goes down, the last thing a business needs is to hunt across multiple dashboards for answers. SAP Cloud ALM Business Service Management consolidates SAP-published and customer-created events into one unified calendar, giving every stakeholder a clear, business-centric view of what is affected, how it impacts services, and when events occur. With built-in alert suppression, automated notifications, IT Service Management (ITSM) integration, and service-level reporting, SAP Cloud ALM Business Service Management turns cloud availability management from a reactive scramble into a controlled, proactive process."
+  }
+ ],
+ "triage": {
+  "0": {
+   "i": 0,
+   "category": "Other",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Discusses project governance, delivery risk and sign-off ownership for AI-assisted enterprise software, not hands-on developer tooling or code."
+  },
+  "1": {
+   "i": 1,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Reflections on AI adoption for SAP HCM customers and questions to answer before activating HR AI agents; no developer content."
+  },
+  "2": {
+   "i": 2,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Walkthrough of SuccessFactors Employee Central BCUI business configuration for HRIS elements and custom fields; functional admin configuration, not development."
+  },
+  "3": {
+   "i": 3,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Support request about the practice system being unavailable for the C_JSD Joule certification exam."
+  },
+  "4": {
+   "i": 4,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Learning Hub subscription and SAP ID activation problem with a billing issue; account and certification support, not technical content."
+  },
+  "5": {
+   "i": 5,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks how ByD calculates foreign-currency supplier invoice amounts, tax and rounding; finance configuration question."
+  },
+  "6": {
+   "i": 6,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "SuccessFactors time valuation rules for 48-hour thresholds and duty allowance on compressed schedules; HR configuration question."
+  },
+  "7": {
+   "i": 7,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks how to pay terminal-based allowances in SuccessFactors Time Valuation without extra time types; HR configuration question."
+  },
+  "8": {
+   "i": 8,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Business-level story of using an AI agent on S/4HANA Cloud invoice disputes and the data decisions behind it, with no build or code detail."
+  },
+  "9": {
+   "i": 9,
+   "category": "BTP & ABAP Cloud",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Tests whether CAP Node.js Outbox protects integration processing during Cloud Foundry Evacuation, finding duplicate or lost runs, with root cause and workarounds."
+  },
+  "10": {
+   "i": 10,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Explains stock movement of components through the subcontracting process in S/4HANA MM/PP; functional logistics process content."
+  },
+  "11": {
+   "i": 11,
+   "category": "Community, Events & Careers",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Polish New Year greeting with no technical content."
+  },
+  "12": {
+   "i": 12,
+   "category": "Analytics & Data",
+   "in_scope": false,
+   "importance": 3,
+   "one_liner": "Explains zero-copy sharing between SAP Business Data Cloud and Databricks via Delta Sharing; data platform architecture, not developer build work."
+  },
+  "13": {
+   "i": 13,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Overview of Advanced Payment Management options for ISO 20022 payment files via DMEEX or embedded XSD; finance configuration, not custom development."
+  },
+  "14": {
+   "i": 14,
+   "category": "AI & Joule",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "Step-by-step build of an MCP server on Integration Suite exposing Service Cloud V2 operations as tools for Joule Work Desktop, deployed on Integration Cell."
+  },
+  "15": {
+   "i": 15,
+   "category": "OData, APIs & Integration",
+   "in_scope": true,
+   "importance": 2,
+   "one_liner": "API-based integration pulling Caterpillar and Komatsu fault codes, operating hours and oil analysis into SAP Asset Management."
+  },
+  "16": {
+   "i": 16,
+   "category": "AI & Joule",
+   "in_scope": true,
+   "importance": 3,
+   "one_liner": "Uses Joule to generate training data and a ML model for cart abandonment in SAP Commerce 2211, with HAC Groovy scripts and a Streamlit dashboard."
+  },
+  "17": {
+   "i": 17,
+   "category": "Developer Tools & DevOps",
+   "in_scope": true,
+   "importance": 4,
+   "one_liner": "OAuth 2.0 bearer tokens get HTTP 401 on ADT REST APIs on ECC EHP8 / SAP_BASIS 750 SP09 despite successful token generation; a common hard ADT access problem."
+  },
+  "18": {
+   "i": 18,
+   "category": "Functional & Business Processes",
+   "in_scope": false,
+   "importance": 1,
+   "one_liner": "Asks for a live report of variable pay budget roll-ups in SuccessFactors compensation planning; HR reporting question, not development."
+  },
+  "19": {
+   "i": 19,
+   "category": "Security & Basis",
+   "in_scope": false,
+   "importance": 2,
+   "one_liner": "Cloud ALM Business Service Management consolidates SAP and custom events into one calendar for business impact; operations monitoring, not development."
+  }
+ },
+ "deep": {
+  "9": {
+   "summary": "The post (in Japanese) tests whether the CAP Node.js Outbox protects integration processing when Cloud Foundry Evacuation moves application instances off a host. According to the abstract, the author's verification ended in one of two failure modes: the pending work is left unprocessed and never retried, or the work is registered twice. The abstract says the post covers the cause and a provisional workaround. The excerpt does not spell out the root cause or the workaround, so those details cannot be confirmed from what was provided.",
+   "key_points": [
+    "Question tested: does CAP Node.js Outbox keep integration work safe during Cloud Foundry Evacuation?",
+    "Observed outcome 1: outbox entries remain and are not re-executed.",
+    "Observed outcome 2: the same registration occurs twice (duplicate registration).",
+    "The author states a cause and a temporary mitigation are included; the excerpt does not show them.",
+    "Relevant area: CAP Node.js outbox behaviour during app instance shutdown on Cloud Foundry."
+   ],
+   "technical_details": [
+    "CAP Node.js Outbox (cds outbox / persistent outbox for asynchronous message delivery)",
+    "Cloud Foundry Evacuation (platform relocating instances away from a cell during maintenance)",
+    "Failure modes: stuck (not retried) vs. duplicate registration"
+   ],
+   "why_it_matters": "Teams running async integration through CAP on Cloud Foundry could lose or duplicate messages during platform maintenance, which directly affects data consistency with downstream SAP systems. Verified failure modes are more useful than generic claims that the outbox is 'safe'.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Use as a case study on at-least-once delivery and idempotency: ask trainees to design an idempotent handler for outbox messages and to explain why a graceful-shutdown window matters. Students can reproduce the behaviour by killing instances locally and checking the outbox table.",
+   "quality": 3
+  },
+  "14": {
+   "summary": "A step-by-step tutorial on creating an MCP Server in SAP Integration Suite from an existing API artifact, deploying it to Integration Cell, and connecting it to Joule Work Desktop. It targets SAP Service Cloud Version 2 case management, exposing GET, PUT and PATCH operations as MCP tools. The excerpt covers the concept, scenario, prerequisites and the source-type and method selection in the wizard, and cuts off before the tool generation, deployment and Joule connection steps.",
+   "key_points": [
+    "MCP Server artifact is created under Design > Integrations and APIs > Artifacts > Add > MCP Server.",
+    "Four source types: API, HTTP Endpoint with OpenAPI Specification, RFC, and Remote MCP Servers; this post uses API.",
+    "Creation method is either Create (from an existing API artifact) or Upload (an API spec).",
+    "Source configuration includes destination, relative URL (example /sap/c4c/api/v1/case-service/cases) and the generated-spec option.",
+    "Exposed operations are GET (case details), PUT (full update) and PATCH (partial update) on Case APIs.",
+    "Prerequisites: API Management capability active, Integration Cell runtime activated, PI_Integration_Developer role collection."
+   ],
+   "technical_details": [
+    "SAP Integration Suite: MCP Server artifact type (source: API, HTTP Endpoint with OpenAPI, RFC, Remote MCP Server)",
+    "Integration Cell runtime for deployment",
+    "Destination configured to SAP Service Cloud Version 2 tenant",
+    "Relative URL example: /sap/c4c/api/v1/case-service/cases",
+    "AI-powered OpenAPI Specification Generator must be enabled in the tenant for the generation step",
+    "SAP Note 2903776 cited for MCP Server artifact service-plan availability",
+    "Role collection: PI_Integration_Developer"
+   ],
+   "why_it_matters": "It gives a concrete path for exposing existing SAP CX/C4C APIs to AI assistants without changing the backend. The source-type breakdown is useful for deciding between API, OpenAPI endpoint, RFC and remote MCP routes.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Good for a module on integration-based AI enablement: compare the four MCP source types, then have trainees map an existing OData or REST API to MCP tools and discuss why PUT and PATCH need different tool descriptions. Note the excerpt stops before the deployment and testing steps, so the full post is needed for a complete lab.",
+   "quality": 4
+  },
+  "17": {
+   "summary": "A community question about OAuth 2.0 bearer-token authentication for SAP ADT REST services (/sap/bc/adt) on an SAP ECC EHP8 system with SAP_BASIS 750 SP09. Basic authentication and token generation work, but ADT requests with bearer tokens return HTTP 401. The trace reports 'No OAuth 2.0 applicable ICF handler registered', and the author found that CL_ADT_WB_RES_APP is missing from the whitelist from CL_OAUTH2_S_SCOPE_CONTROLLER=>GET_WHITELIST, while a working S/4HANA system has it registered. The post asks four questions: support on BASIS 750, a relevant SAP Note or backport, minimum release and SP, and a supported way to register the handler without modifying standard code. No answers appear in the text.",
+   "key_points": [
+    "Symptom: token issued successfully, but ADT calls return 401 Unauthorized.",
+    "Trace message: 'No OAuth 2.0 applicable ICF handler registered'.",
+    "Root observation: CL_ADT_WB_RES_APP missing from the whitelist returned by CL_OAUTH2_S_SCOPE_CONTROLLER=>GET_WHITELIST.",
+    "Comparison: the handler is explicitly registered in a working S/4HANA system.",
+    "Scope used: ADT_0001.",
+    "Four specific questions asked, including whether a supported, non-modifying registration exists."
+   ],
+   "technical_details": [
+    "Releases: SAP_BASIS 750 SP09, SAP_ABA 750 SP09, SAP_GWFND 750 SP09 (ECC EHP8)",
+    "Class: CL_OAUTH2_S_SCOPE_CONTROLLER=>GET_WHITELIST",
+    "Handler class: CL_ADT_WB_RES_APP",
+    "OAuth scope: ADT_0001",
+    "Endpoint: /sap/bc/adt (ADT REST services)",
+    "Error text: 'No OAuth 2.0 applicable ICF handler registered'"
+   ],
+   "why_it_matters": "OAuth for ADT is a common requirement for tooling and CI integration, and ECC systems still run many landscapes. The post pins down the exact gap (handler missing from whitelist), which makes it diagnosable, even though no resolution is given.",
+   "is_release_or_announcement": false,
+   "developer_problem": "How to make ADT REST calls authenticate with OAuth 2.0 bearer tokens on SAP_BASIS 750 when the ADT resource handler is absent from the OAuth scope whitelist.",
+   "teaching_angle": "Good debugging exercise: walk trainees from a 401 in the trace to the scope controller whitelist, and discuss how the OAuth 2.0 ICF handler model differs from Basic auth. Stress checking SAP Notes and support-package levels before proposing code changes to standard classes.",
+   "quality": 3
+  },
+  "16": {
+   "summary": "The post is an abstract for a beginner-friendly walkthrough of building a cart abandonment prediction model in SAP Commerce 2211 (local instance). It says SAP Joule is used to generate and prepare ML training data, models are trained, and predictions feed a Streamlit risk dashboard, with HAC Groovy scripts involved. The excerpt contains no code, data schema, model type, metrics or results, so the technical depth cannot be judged from it.",
+   "key_points": [
+    "Target system: local SAP Commerce 2211.",
+    "Joule used for generating and preparing ML training data.",
+    "Model training and prediction of cart abandonment.",
+    "Tooling: HAC Groovy scripts and a Streamlit risk dashboard.",
+    "Audience: beginners, step-by-step format."
+   ],
+   "technical_details": [
+    "SAP Commerce 2211",
+    "HAC (Hybris Administration Console) Groovy scripts",
+    "Streamlit dashboard",
+    "SAP Joule (used for training data generation)"
+   ],
+   "why_it_matters": "It shows an end-to-end ML pattern that stays inside a commerce platform and exposes predictions to a separate dashboard. Its value depends on the full article, which is not in the excerpt.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Useful as a discussion prompt on where ML belongs in an e-commerce stack (in-platform scripting versus external model and dashboard), and on the risks of using generative AI to produce training data. Read the full post before using it as a lab, since the excerpt gives no implementation detail.",
+   "quality": 2
+  },
+  "15": {
+   "summary": "A very short abstract describing API-based integration of SAP Asset Management with Caterpillar and Komatsu heavy equipment. It lists three data types: fault codes, operating hours and oil analysis. The text names no APIs, objects, endpoints, authentication method or architecture, so it gives no technical detail beyond the topic.",
+   "key_points": [
+    "Scope: SAP Asset Management integration with Caterpillar and Komatsu equipment.",
+    "Data domains: fault codes, operating hours, oil analysis.",
+    "Integration style: API-based (unspecified)."
+   ],
+   "technical_details": [
+    "No specific APIs, endpoints, objects, releases or authentication named in the text"
+   ],
+   "why_it_matters": "The topic, equipment telemetry feeding SAP PM/EAM maintenance, is relevant to plant maintenance teams. The excerpt does not give enough to act on.",
+   "is_release_or_announcement": false,
+   "developer_problem": "",
+   "teaching_angle": "Limited teaching value from this excerpt. It could prompt a discussion on how machine telemetry maps to SAP PM objects (measuring points, counters, maintenance notifications), but the post itself would need to be read for that.",
+   "quality": 1
+  }
+ },
+ "digest": {
+  "headline": "A thin New Year's Day: ADT OAuth fails on a 7.50 system, and CAP's Outbox shows failure modes under Cloud Foundry Evacuation.",
+  "overview": "Today is light, with no releases or announcements in the items read. The most useful item for ABAP developers is an unanswered question: ADT REST calls with OAuth 2.0 bearer tokens return 401 on ECC EHP8 (SAP_BASIS 750 SP09), and the author traced the gap to a handler missing from a scope whitelist [17]. Outside ABAP, a Japanese post reports that CAP Node.js Outbox work can be left stuck or registered twice during Cloud Foundry Evacuation [9], and a tutorial shows how to expose Service Cloud V2 APIs as MCP tools through Integration Suite [14].\n\nOnly one item touches the core ABAP stack, and nothing covers RAP, CDS or SQL performance. So there are two deep dives instead of three, and only one is core ABAP.",
+  "top_stories": [
+   {
+    "title": "OAuth 2.0 for ADT services returns 401 on SAP_BASIS 750",
+    "summary": "On ECC EHP8 (SAP_BASIS 750 SP09), token issue and Basic authentication work, but bearer-token calls to `/sap/bc/adt` fail with 'No OAuth 2.0 applicable ICF handler registered'. The author found `CL_ADT_WB_RES_APP` missing from the whitelist returned by `CL_OAUTH2_S_SCOPE_CONTROLLER=>GET_WHITELIST`, while a working S/4HANA system has it. No answer appears in the post.",
+    "why_it_matters": "Check this before planning OAuth-based tooling or CI access to ADT on ECC. A valid token does not mean the target ICF handler accepts OAuth.",
+    "priority": 1,
+    "refs": [
+     17
+    ]
+   },
+   {
+    "title": "CAP Node.js Outbox under Cloud Foundry Evacuation",
+    "summary": "The author tested whether the Outbox protects integration processing when instances are moved. The reported outcomes are entries left unprocessed and never retried, or duplicate registration. The post says it covers the cause and a temporary workaround, but the excerpt shows neither. The post is in Japanese.",
+    "why_it_matters": "Lost or duplicated messages affect data consistency in downstream SAP systems. Do not assume an outbox alone makes delivery safe.",
+    "priority": 2,
+    "refs": [
+     9
+    ]
+   },
+   {
+    "title": "MCP Server for Service Cloud V2 with Integration Suite",
+    "summary": "A tutorial creates an MCP Server artifact from an existing API artifact and exposes case GET, PUT and PATCH as tools for Joule Work Desktop. Source types are API, HTTP Endpoint with OpenAPI, RFC and Remote MCP Servers. The excerpt stops before tool generation, deployment and the Joule connection.",
+    "why_it_matters": "It is a concrete route for exposing existing APIs to AI assistants without changing the backend. The RFC source type is worth a closer look for ABAP teams, though this post does not use it.",
+    "priority": 2,
+    "refs": [
+     14
+    ]
+   },
+   {
+    "title": "Cart abandonment prediction in SAP Commerce 2211",
+    "summary": "A beginner walkthrough that uses Joule to generate and prepare training data, trains a model, and shows risk in a Streamlit dashboard, with HAC Groovy scripts involved. The excerpt has no code, model type or results.",
+    "why_it_matters": "Of limited use to ABAP developers. Read the full post before relying on it, and question how generated training data affects model validity.",
+    "priority": 3,
+    "refs": [
+     16
+    ]
+   }
+  ],
+  "releases": [],
+  "deep_dives": [
+   {
+    "title": "Diagnosing a 401 on ADT with OAuth 2.0 (SAP_BASIS 750)",
+    "explanation": "The reported system is ECC EHP8 with `SAP_BASIS`, `SAP_ABA` and `SAP_GWFND` at 750 SP09. Token generation succeeds with scope `ADT_0001`, and Basic authentication works against the ADT REST services. Only the bearer-token request to `/sap/bc/adt` fails, with HTTP 401.\n\nThe useful clue is the trace text 'No OAuth 2.0 applicable ICF handler registered'. It points away from credentials and towards whether the handler serving the request is allowed to use OAuth at all. The author checked the whitelist returned by `CL_OAUTH2_S_SCOPE_CONTROLLER=>GET_WHITELIST` and found no entry for `CL_ADT_WB_RES_APP`. On a working S/4HANA system the handler is registered.\n\nThe open questions are whether OAuth for ADT is supported on 7.50 at all, whether an SAP Note or backport exists, which release and SP are the minimum, and whether there is a supported registration without modifying standard code. The material answers none of them.\n\nMy recommendation: treat the missing entry as a strong lead, not a proven fix. Search SAP Notes and raise it with SAP before touching the scope controller. Do not copy the S/4HANA entry into ECC by modification, because nothing here shows that this would be supported or sufficient.",
+    "key_concepts": [
+     "ADT REST services under `/sap/bc/adt`",
+     "OAuth 2.0 bearer token and scope `ADT_0001`",
+     "ICF handler whitelist",
+     "`CL_OAUTH2_S_SCOPE_CONTROLLER=>GET_WHITELIST`",
+     "Cross-release comparison as a diagnostic method"
+    ],
+    "refs": [
+     17
+    ]
+   },
+   {
+    "title": "Outbox is not a guarantee: stuck and duplicate work during Evacuation (CAP, not ABAP)",
+    "explanation": "The post asks a practical question: if Cloud Foundry Evacuation moves application instances off a host, does the CAP Node.js Outbox keep integration processing safe? The author's test found two bad outcomes. Work can remain in place and never be executed again, or the same registration can happen twice.\n\nThe excerpt does not explain the root cause or the temporary workaround, so read the full post before changing any configuration. Do not infer the mechanism from the symptoms.\n\nThe design lesson for any asynchronous integration is to plan for both outcomes. As general practice, make the receiver idempotent with a stable business or message key, and monitor for entries that stay pending longer than expected. Also test by interrupting processing mid-flight, not only by testing the successful path.",
+    "key_concepts": [
+     "Transactional outbox",
+     "Idempotent receiver",
+     "Stuck entries versus duplicate registration",
+     "Shutdown and interruption testing"
+    ],
+    "refs": [
+     9
+    ]
+   }
+  ],
+  "trending_problems": [
+   {
+    "theme": "OAuth access to ADT on older releases",
+    "description": "A single question today: token-based ADT calls fail on SAP_BASIS 750 although Basic authentication works. One post is not a trend, but the diagnosis is worth teaching.",
+    "teaching_tip": "Have students separate three checks: was the token issued, does it carry the scope, and does the target ICF handler accept OAuth.",
+    "refs": [
+     17
+    ]
+   },
+   {
+    "theme": "Reliability of asynchronous integration",
+    "description": "CAP Outbox processing interrupted by Cloud Foundry Evacuation can end up stuck or duplicated. Again this is one report, from one author's test.",
+    "teaching_tip": "Draw the outbox lifecycle and ask what happens if the process dies at each step. Then design a duplicate check on the receiver.",
+    "refs": [
+     9
+    ]
+   }
+  ],
+  "post_drafts": [
+   {
+    "title": "ADT + OAuth 401 on 7.50",
+    "text": "*Token issued, but ADT still says 401?*\nReported on ECC EHP8, SAP_BASIS 750 SP09.\nBasic auth works. Bearer token on /sap/bc/adt fails.\nTrace: 'No OAuth 2.0 applicable ICF handler registered'\nAuthor's finding: CL_ADT_WB_RES_APP is missing from\nCL_OAUTH2_S_SCOPE_CONTROLLER=>GET_WHITELIST\n*Takeaway:* a valid token is not enough. Check that the ICF handler is OAuth-enabled.\nNo answer in the post yet. Solved it? Share the SAP Note.\nhttps://community.sap.com/t5/technology-q-a/oauth-2-0-authentication-fails-for-adt-services-on-ecc-ehp8-sap-basis-750/qaq-p/14550644"
+   },
+   {
+    "title": "Outbox and Evacuation",
+    "text": "*Does an outbox make your integration safe? Not by itself.*\nA test with CAP Node.js Outbox during Cloud Foundry Evacuation reported:\n• work left pending and never retried, or\n• the same registration done twice\n*Takeaway:* design receivers to be idempotent and monitor old pending entries.\nPost is in Japanese. It says it covers cause and a temporary workaround.\nhttps://community.sap.com/t5/technology-blog-posts-by-members/cap-node-js%E3%81%AEoutbox%E3%82%92%E4%BD%BF%E3%81%88%E3%81%B0-cloud-foundry%E3%81%AEevacuation%E3%81%AF%E6%80%96%E3%81%8F%E3%81%AA%E3%81%84/ba-p/14549997"
+   },
+   {
+    "title": "MCP Server from an existing API",
+    "text": "*Turning an existing API into MCP tools*\nIn Integration Suite:\nDesign > Integrations and APIs > Artifacts > Add > MCP Server\nSource types: API, HTTP Endpoint with OpenAPI, RFC, Remote MCP Server\nExample: Service Cloud V2 cases with GET, PUT, PATCH\n*Takeaway:* decide which write operations an AI assistant really needs before exposing them.\nNeeds API Management, Integration Cell and PI_Integration_Developer.\nhttps://community.sap.com/t5/technology-blog-posts-by-members/building-an-mcp-server-for-sap-service-cloud-v2-with-integration-suite-and/ba-p/14549498"
+   }
+  ],
+  "interview_questions": [
+   {
+    "question": "An ADT REST call with an OAuth 2.0 bearer token returns 401, but the token was issued successfully and Basic authentication works. How do you diagnose it?",
+    "answer": "Successful token issue only proves that the authorization server side worked for that client and user. I would trace the resource request and read the exact rejection reason, then confirm that the token carries the expected scope, such as `ADT_0001`. A message like 'No OAuth 2.0 applicable ICF handler registered' points to the handler, not the credentials. I would check the whitelist from `CL_OAUTH2_S_SCOPE_CONTROLLER=>GET_WHITELIST` for the ADT handler `CL_ADT_WB_RES_APP`. Comparing with a working system and release shows whether this is configuration or a release gap. Then I would search SAP Notes or open an incident rather than modify standard code.",
+    "level": "Senior",
+    "refs": [
+     17
+    ]
+   },
+   {
+    "question": "Your asynchronous integration uses an outbox. The application instance is moved during platform maintenance. What can still go wrong, and how do you design for it?",
+    "answer": "An outbox records the intent to send, but it does not by itself guarantee exactly-once processing. A CAP Node.js test during Cloud Foundry Evacuation reported entries left unprocessed, and also duplicate registration. I would give every message a stable key and make the receiver reject or safely repeat a key it has already handled. I would monitor the age and status of pending entries and have a controlled reprocessing procedure. I would also test interruption during processing, because successful-path tests will not show these failures.",
+    "level": "Architect",
+    "refs": [
+     9
+    ]
+   },
+   {
+    "question": "You are exposing case-management APIs as MCP tools for an AI assistant. What do you consider for GET, PUT and PATCH?",
+    "answer": "GET reads case details, while PUT performs a full update and PATCH a partial update, so the tool descriptions must make that difference explicit. An assistant that uses PUT with an incomplete payload could overwrite data, depending on the API's semantics. I would expose only the operations the use case needs and prefer PATCH for targeted changes. I would review generated OpenAPI and tool descriptions manually before deployment. I would also verify how the destination authenticates and which user's authorizations apply to each call.",
+    "level": "Senior",
+    "refs": [
+     14
+    ]
+   }
+  ],
+  "class_idea": {
+   "title": "From 401 to root cause: how an OAuth request reaches an ADT handler",
+   "why_now": "An open community question shows ADT OAuth failing on SAP_BASIS 750 with a clear trace message and a specific missing whitelist entry. It is a compact, realistic debugging case.",
+   "outline": [
+    "ADT as REST services under /sap/bc/adt",
+    "Basic authentication versus OAuth 2.0 bearer tokens",
+    "Token issue versus resource access, and the role of scope ADT_0001",
+    "Reading the trace: 'No OAuth 2.0 applicable ICF handler registered'",
+    "The whitelist in CL_OAUTH2_S_SCOPE_CONTROLLER=>GET_WHITELIST",
+    "Comparing releases to separate configuration errors from release gaps",
+    "Supported fixes: SAP Notes and incidents before any modification"
+   ],
+   "exercise": "In ADT, on a sandbox system, open `CL_OAUTH2_S_SCOPE_CONTROLLER` with Ctrl+Shift+A and study `GET_WHITELIST`. Determine whether `CL_ADT_WB_RES_APP` is included on your release. Then call an ADT resource with Basic authentication and, if OAuth is configured, with a bearer token, and compare the status codes and traces. Each student writes a short diagnosis stating the release and SP level, the evidence and the next supported step, without changing standard code.",
+   "refs": [
+    17
+   ]
+  },
+  "whatsapp_highlights": "ADT OAuth returns 401 on SAP_BASIS 750: handler missing from whitelist, no answer yet | CAP Node.js Outbox during CF Evacuation: stuck or duplicate work reported | Tutorial: expose Service Cloud V2 case APIs as MCP tools via Integration Suite"
+ }
+}
