@@ -75,5 +75,16 @@
   "feed": "abapGit releases",
   "kind": "release",
   "text": "1.135.0 ( #8152 )"
+ },
+ {
+  "key": "24d386360712c6c2",
+  "title": "Custom AI Agent Use Case - When a Parked Invoice Meets a Posted Invoice",
+  "link": "https://community.sap.com/t5/enterprise-resource-planning-blog-posts-by-sap/custom-ai-agent-use-case-when-a-parked-invoice-meets-a-posted-invoice/ba-p/14550274",
+  "published": "2027-01-02T05:00:00+00:00",
+  "author": "Qi_Liu",
+  "tags": [],
+  "feed": "SAP Community blog posts",
+  "kind": "blog",
+  "text": "How a custom AI agent can help accounts payable teams identify potential PO/GR invoice overlap"
  }
 ]
