@@ -1,5 +1,12 @@
 [
  {
+  "date": "2027-01-02",
+  "label": "Saturday, 2 January 2027",
+  "headline": "Thin day: an SAP blog teaser on filtering versus Joule agents, and abapGit v1.135.0 tagged without visible release notes.",
+  "items": 8,
+  "deep": 2
+ },
+ {
   "date": "2027-01-01",
   "label": "Friday, 1 January 2027",
   "headline": "A thin New Year's Day: ADT OAuth fails on a 7.50 system, and CAP's Outbox shows failure modes under Cloud Foundry Evacuation.",
